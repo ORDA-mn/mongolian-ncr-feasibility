@@ -3,6 +3,7 @@ import { useState } from 'react';
 import './layout.header.scss';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { BankOutlined } from '@ant-design/icons';
 import thumbnail from '../../Assets/Images/thumbnail.png';
 import { HeaderProps } from '../../Definitions/Definitions/layout.header';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
@@ -36,14 +37,17 @@ const LayoutHeader = (props: HeaderProps) => {
   return (
     <div className="header-container">
       <div className="header-prof">
-        <div className="header-country-logo">
-          <img
-            src={companyLogo as string}
-            alt="logo"
-            onClick={() => {
-              navigate(ROUTES.VIEW_USER_PROFILE);
-            }}
-          />
+        <div
+          className="header-country-logo"
+          onClick={() => {
+            navigate(ROUTES.VIEW_USER_PROFILE);
+          }}
+        >
+          {companyLogo ? (
+            <img src={companyLogo as string} alt="logo" />
+          ) : (
+            <BankOutlined className="header-country-logo-placeholder" />
+          )}
         </div>
         <img src={thumbnail} alt="thumbnail" style={{ display: 'none' }} />
       </div>

@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable no-use-before-define */
 import {
+  BankOutlined,
   CheckCircleOutlined,
   ExclamationCircleTwoTone,
   FileSyncOutlined,
@@ -462,7 +463,11 @@ export const CompanyProfileComponent = (props: any) => {
               <Card className="card-container">
                 <Skeleton loading={isLoading} active>
                   <Row justify="center">
-                    <img className="profile-img" alt="profile image" src={companyDetails.logo} />
+                    {companyDetails.logo ? (
+                      <img className="profile-img" alt="profile image" src={companyDetails.logo} />
+                    ) : (
+                      <BankOutlined className="profile-img-placeholder" />
+                    )}
                   </Row>
                   <Row justify="center">
                     <div className="padding-top-1 company-name">{companyDetails.name}</div>
