@@ -2571,7 +2571,9 @@ export class ProgrammeService {
       );
     }
 
-    const program = await this.findById(ndcActionDto.programmeId);
+    const program = await this.programmeLedger.getProgrammeById(
+      ndcActionDto.programmeId
+    );
     if (!program) {
       throw new HttpException(
         this.helperService.formatReqMessagesString(
