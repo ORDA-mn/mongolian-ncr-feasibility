@@ -3,15 +3,31 @@
 #
 # Scripts the existing single-record REST API (no bulk-import mechanism
 # exists in this codebase) to populate realistic Mongolia-context demo
-# data: two Project Developer orgs, one Independent Certifier org, one
-# authorised programme with issued ITMO credits, and one completed
-# domestic transfer between the two developers.
+# data through the REAL, current project system: `documentManagement`
+# (INF -> PDD -> Validation -> Authorisation -> Monitoring ->
+# Verification -> credit issuance), NOT the legacy `programme.controller.ts`
+# system (confirmed dead code left over from a "Programmes renamed to
+# Project" rename — see PLAN.md and TODO.md).
+#
+# Populates: two Project Developer orgs, one Independent Certifier org,
+# one project carried through the full real approval chain to issued
+# credits, and one completed domestic transfer between the two developers.
+# Verified end-to-end (manually, step by step) to correctly populate the
+# Dashboard, Project Details, Credits, and AEF Reports pages via the
+# ledger -> background-replicator -> Postgres pipeline.
 #
 # Requires: curl, jq, docker (with the compose stack already up).
 #
 # Root's temp password is regenerated on every `docker compose down -v`
 # (see docker logs national for "Email disabled, printing payload
 # instead"). Pass the current one via ROOT_PASSWORD.
+#
+# IMPORTANT: run this against a freshly reseeded stack (`docker compose
+# down -v && docker compose up -d`) — the `documentManagement/verify`
+# calls below reference hardcoded numeric document ids (1=INF, 2=PDD,
+# 3=VALIDATION, 4=MONITORING, 5=VERIFICATION), which only line up if this
+# is the very first project/document sequence created since the DB was
+# last wiped.
 #
 # Usage:
 #   ROOT_PASSWORD='...' ./scripts/seed-demo-data.sh
@@ -79,10 +95,6 @@ register_org() {
   | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-
 }
 
-pdf_data_uri() {
-  echo "data:application/pdf;base64,$(printf '%s' "$1" | base64)"
-}
-
 # --- 0. Root login ---
 log "Logging in as root..."
 ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
@@ -115,119 +127,134 @@ done
 
 PD1_PW=$(extract_temp_password "bat-erdene@erdenetsolar.mn")
 PD2_PW=$(extract_temp_password "n.oyunaa@khangaienergy.mn")
+IC_PW=$(extract_temp_password "tuya@steppeverify.mn")
 log "Org admin temp passwords retrieved."
 
-# --- 2. Create programme (as PD1) ---
-log "Logging in as Erdenet Solar admin..."
 PD1_TOKEN=$(login "bat-erdene@erdenetsolar.mn" "$PD1_PW")
 [ -n "$PD1_TOKEN" ] || die "PD1 login failed"
+IC_TOKEN=$(login "tuya@steppeverify.mn" "$IC_PW")
+[ -n "$IC_TOKEN" ] || die "IC login failed"
 
-START_TS=$(( $(date -j -f "%Y-%m-%d" "2026-08-01" "+%s" 2>/dev/null || date -d "2026-08-01" "+%s") * 1000 ))
-END_TS=$(( $(date -j -f "%Y-%m-%d" "2027-08-01" "+%s" 2>/dev/null || date -d "2027-08-01" "+%s") * 1000 ))
-DESIGN_DOC=$(pdf_data_uri "Placeholder Design Document - Erdenet Solar Power JCM Project - Mongolia NCR Demo")
-
-log "Creating programme (Erdenet Solar Power JCM Project)..."
-CREATE_BODY=$(jq -n --argjson start "$START_TS" --argjson end "$END_TS" --arg doc "$DESIGN_DOC" '{
-  title: "Erdenet Solar Power JCM Project",
-  externalId: "JCM-MN-001",
-  sectoralScope: "2",
-  sector: "Energy",
-  startTime: $start,
-  endTime: $end,
-  proponentTaxVatId: ["5010001"],
-  article6trade: true,
-  proponentPercentage: [100],
-  creditUnit: "ITMO",
-  designDocument: $doc,
-  programmeProperties: {
-    estimatedProgrammeCostUSD: 500000,
-    sourceOfFunding: "BoardSourceFunding",
-    geographicalLocation: ["Orkhon"],
-    greenHouseGasses: [0]
-  },
-  creditEst: 5000,
-  environmentalAssessmentRegistrationNo: "EIA-2026-001"
+# --- 2. INF (Initial Notification Form) ---
+log "Submitting INF (Erdenet Solar Power JCM Project)..."
+INF_RESP=$(api POST "/documentManagement/add" "$PD1_TOKEN" '{
+  "documentType": "INF",
+  "data": {
+    "title": "Erdenet Solar Power JCM Project (INF)",
+    "independentCertifiers": ['"$IC_ID"'],
+    "sectoralScope": "ENERGY_INDUSTRIES",
+    "sector": "ENERGY"
+  }
 }')
-CREATE_RESP=$(api POST "/programme/create" "$PD1_TOKEN" "$CREATE_BODY")
-PROGRAMME_ID=$(echo "$CREATE_RESP" | jq -r .programmeId)
-[ -n "$PROGRAMME_ID" ] && [ "$PROGRAMME_ID" != "null" ] || die "Programme create failed: $CREATE_RESP"
-log "Programme created: $PROGRAMME_ID"
-# The programme table is populated via an async ledger-replicator process
-# that polls roughly once per second (see docker logs replicator); allow
-# it to catch up before querying/mutating the programme further.
+PROJECT_REF_ID=$(echo "$INF_RESP" | jq -r .data.refId)
+[ -n "$PROJECT_REF_ID" ] && [ "$PROJECT_REF_ID" != "null" ] || die "INF submission failed: $INF_RESP"
+log "Project created: refId=$PROJECT_REF_ID"
 sleep 3
 
-# --- 3. Approve design doc -> add methodology doc (auto-accepted, moves to Approved) ---
-log "Accepting design document..."
-DOCS=$(api POST "/programme/queryDocs" "$ROOT_TOKEN" "$(jq -n --arg pid "$PROGRAMME_ID" '{page:1,size:10,filterAnd:[{key:"programmeId",operation:"=",value:$pid}]}')")
-DESIGN_DOC_ID=$(echo "$DOCS" | jq -r '.data[] | select(.type == "0") | .id')
-api POST "/programme/docAction" "$ROOT_TOKEN" "$(jq -n --argjson id "$DESIGN_DOC_ID" '{id:$id, status:"Accepted"}')" >/dev/null
-
-log "Adding methodology document (auto-accepted by DNA, moves programme to Approved)..."
-METH_DOC=$(pdf_data_uri "Placeholder Methodology Document - Mongolia NCR Demo")
-api POST "/programme/addDocument" "$ROOT_TOKEN" "$(jq -n --arg doc "$METH_DOC" --arg pid "$PROGRAMME_ID" '{data:$doc, programmeId:$pid, type:"1"}')" >/dev/null
-
-# --- 4. Authorize ---
-# Note: adding the methodology document (previous step) already triggers
-# authorization as a side effect when done by the DNA, so this call is
-# usually a no-op that fails with "already been authorised" — tolerate
-# that specific case rather than treating it as an error.
-log "Authorizing programme..."
-AUTH_RESP=$(api PUT "/programme/authorize" "$ROOT_TOKEN" "$(jq -n --arg pid "$PROGRAMME_ID" '{programmeId:$pid}')")
-if echo "$AUTH_RESP" | jq -e '.data.currentStage == "Authorised"' >/dev/null 2>&1; then
-  log "Programme authorised."
-elif echo "$AUTH_RESP" | jq -e '.message == "This project has already been authorised"' >/dev/null 2>&1; then
-  log "Programme was already authorised (side effect of methodology doc approval)."
-else
-  die "Authorize failed: $AUTH_RESP"
-fi
+# --- 3. Approve INF (DNA) ---
+log "Approving INF as DNA..."
+api POST "/documentManagement/verify" "$ROOT_TOKEN" '{"refId":1,"remarks":"Approved for demo","action":"DNA_APPROVED"}' \
+  | jq -e '.statusCode == 200' >/dev/null || die "INF approval failed"
 sleep 3
 
-# --- 5. NDC mitigation action -> monitoring report -> verification report ---
-log "Adding NDC mitigation action..."
-NDC_RESP=$(api POST "/programme/addNDCAction" "$ROOT_TOKEN" "$(jq -n --arg pid "$PROGRAMME_ID" '{
-  programmeId: $pid, action: "mitigation", methodology: "AMS-I.D",
-  typeOfMitigation: "Solar", subTypeOfMitigation: "SolarThermalPower",
-  ndcFinancing: { userEstimatedCredits: 5000 }
-}')")
-ACTION_ID=$(echo "$NDC_RESP" | jq -r .data.id)
-[ -n "$ACTION_ID" ] && [ "$ACTION_ID" != "null" ] || die "addNDCAction failed: $NDC_RESP"
-log "NDC action created: $ACTION_ID"
+# --- 4. PDD (Project Design Document) ---
+log "Submitting PDD..."
+PDD_RESP=$(api POST "/documentManagement/add" "$PD1_TOKEN" '{
+  "projectRefId": "'"$PROJECT_REF_ID"'",
+  "documentType": "PDD",
+  "data": {
+    "applicationOfMethodology": {
+      "netGHGEmissionReductions": { "totalNetEmissionReductions": 5000 }
+    }
+  }
+}')
+echo "$PDD_RESP" | jq -e '.statusCode == 200' >/dev/null || die "PDD submission failed: $PDD_RESP"
+sleep 3
 
-log "Adding monitoring report..."
-MON_DOC=$(pdf_data_uri "Placeholder Monitoring Report - Mongolia NCR Demo")
-api POST "/programme/addDocument" "$ROOT_TOKEN" "$(jq -n --arg doc "$MON_DOC" --arg pid "$PROGRAMME_ID" --arg aid "$ACTION_ID" '{data:$doc, programmeId:$pid, type:"2", actionId:$aid}')" >/dev/null
+log "Approving PDD as IC, then DNA..."
+api POST "/documentManagement/verify" "$IC_TOKEN" '{"refId":2,"remarks":"Looks good","action":"IC_APPROVED"}' \
+  | jq -e '.statusCode == 200' >/dev/null || die "PDD IC approval failed"
+sleep 2
+api POST "/documentManagement/verify" "$ROOT_TOKEN" '{"refId":2,"remarks":"Approved","action":"DNA_APPROVED"}' \
+  | jq -e '.statusCode == 200' >/dev/null || die "PDD DNA approval failed"
+sleep 3
 
-log "Adding verification report..."
-VER_DOC=$(pdf_data_uri "Placeholder Verification Report - Mongolia NCR Demo")
-api POST "/programme/addDocument" "$ROOT_TOKEN" "$(jq -n --arg doc "$VER_DOC" --arg pid "$PROGRAMME_ID" --arg aid "$ACTION_ID" '{data:$doc, programmeId:$pid, type:"3", actionId:$aid}')" >/dev/null
+# --- 5. Validation report (IC) -> Authorisation (DNA) ---
+log "Submitting validation report..."
+VAL_RESP=$(api POST "/documentManagement/add" "$IC_TOKEN" '{
+  "projectRefId": "'"$PROJECT_REF_ID"'",
+  "documentType": "VALIDATION",
+  "data": {
+    "ghgProjectDescription": { "totalNetEmissionReductions": 5000 }
+  }
+}')
+echo "$VAL_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Validation report submission failed: $VAL_RESP"
+sleep 3
 
-# --- 6. Issue credits ---
-log "Issuing 4500 credits..."
-ISSUE_RESP=$(api PUT "/programme/issue" "$ROOT_TOKEN" "$(jq -n --arg pid "$PROGRAMME_ID" --arg aid "$ACTION_ID" '{
-  programmeId: $pid,
-  issueAmount: [{actionId: $aid, issueCredit: 4500}],
-  comment: "Initial credit issuance for Erdenet Solar Power JCM Project"
-}')")
-CREDIT_BALANCE=$(echo "$ISSUE_RESP" | jq -r .data.creditBalance)
-[ "$CREDIT_BALANCE" = "4500" ] || die "Issue failed or unexpected balance: $ISSUE_RESP"
-SERIAL_NO=$(echo "$ISSUE_RESP" | jq -r .data.serialNo)
-log "Credits issued. Balance: $CREDIT_BALANCE. Serial number: $SERIAL_NO"
+log "Approving validation report as DNA (this authorises the project and generates the LoA)..."
+api POST "/documentManagement/verify" "$ROOT_TOKEN" '{"refId":3,"remarks":"Approved for authorisation","action":"DNA_APPROVED"}' \
+  | jq -e '.statusCode == 200' >/dev/null || die "Validation report DNA approval failed"
+sleep 3
+
+# --- 6. Monitoring report (PD) -> Verification report (IC) -> credit issuance (DNA) ---
+VINTAGE_TS=$(( $(date -j -f "%Y-%m-%d" "2026-01-01" "+%s" 2>/dev/null || date -d "2026-01-01" "+%s") * 1000 ))
+
+log "Submitting monitoring report (4500 credits)..."
+MON_RESP=$(api POST "/documentManagement/add" "$PD1_TOKEN" '{
+  "projectRefId": "'"$PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "calcEmissionReductions": {
+      "netGHGEmissionReductions": {
+        "yearlyGHGEmissionReductions": [
+          { "vintage": "'"$VINTAGE_TS"'", "netEmissionReductions": "4500" }
+        ]
+      }
+    }
+  }
+}')
+echo "$MON_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Monitoring report submission failed: $MON_RESP"
+sleep 3
+
+log "Approving monitoring report as IC..."
+api POST "/documentManagement/verify" "$IC_TOKEN" '{"refId":4,"remarks":"Monitoring verified","action":"IC_APPROVED"}' \
+  | jq -e '.statusCode == 200' >/dev/null || die "Monitoring report IC approval failed"
+sleep 3
+
+log "Submitting verification report (4500 credits)..."
+VER_RESP=$(api POST "/documentManagement/add" "$IC_TOKEN" '{
+  "projectRefId": "'"$PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "ghgProjectDescription": {
+      "estimatedNetEmissionReductions": [
+        { "vintage": "'"$VINTAGE_TS"'", "netEmissionReductions": "4500" }
+      ]
+    }
+  }
+}')
+echo "$VER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Verification report submission failed: $VER_RESP"
+sleep 3
+
+log "Approving verification report as DNA (this issues the credits)..."
+api POST "/documentManagement/verify" "$ROOT_TOKEN" '{"refId":5,"remarks":"Verification approved, issue credits","action":"DNA_APPROVED"}' \
+  | jq -e '.statusCode == 200' >/dev/null || die "Verification report DNA approval failed"
+sleep 4
 
 # --- 7. Domestic transfer (PD1 -> PD2) ---
 log "Requesting transfer of 1000 credits to Khangai Energy Partners..."
-TRANSFER_RESP=$(api POST "/programme/transferRequest" "$PD1_TOKEN" "$(jq -n --arg pid "$PROGRAMME_ID" --argjson from "$PD1_ID" --argjson to "$PD2_ID" '{
-  programmeId: $pid, fromCompanyIds: [$from], toCompanyId: $to, companyCredit: [1000],
-  comment: "Domestic transfer demo - Erdenet Solar to Khangai Energy Partners"
-}')")
-TRANSFER_STATUS=$(echo "$TRANSFER_RESP" | jq -r .data.creditTransferred[0])
-[ "$TRANSFER_STATUS" = "1000" ] || die "Transfer request failed: $TRANSFER_RESP"
-log "Transfer completed (auto-approved)."
+TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$PD1_TOKEN" '{
+  "receiverOrgId": '"$PD2_ID"',
+  "blockId": "CA0NNN-MN-XX-1-1",
+  "amount": 1000
+}')
+echo "$TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Transfer failed: $TRANSFER_RESP"
+log "Transfer completed."
 
 log ""
 log "=== Seed complete ==="
-log "Programme: $PROGRAMME_ID ($SERIAL_NO)"
+log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
 log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn / $PD1_PW"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn / $PD2_PW"
-log "Steppe Verification Services (IC, id=$IC_ID)"
+log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn / $IC_PW"
 log "Credit balance: Erdenet Solar 3500, Khangai Energy 1000"
