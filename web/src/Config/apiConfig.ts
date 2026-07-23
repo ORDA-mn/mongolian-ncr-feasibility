@@ -15,6 +15,9 @@ export const API_PATHS = {
   RESET_PASSWORD_USER: "national/user/resetPassword",
   USER_PROFILE_DETAILS: "national/user/profile",
   DOWNLOAD_USER_DATA: "national/user/download",
+  //APPROVAL GATE (Mongolia NCR demo: dual-signature mockup)
+  APPROVAL_GATE_STATUS: "national/approvalGate/status",
+  APPROVAL_GATE_SIGNOFF: "national/approvalGate/signoff",
   //PROJECT
   PROJECT_CREATE: "national/projectManagement/create",
   GET_PROJECT: "national/projectManagement/query",

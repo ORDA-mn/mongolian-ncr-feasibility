@@ -7,6 +7,8 @@ export type UserProps = {
   companyName: string;
   companyState: number;
   name: string;
+  // Mongolia NCR demo: eight-role RBAC mockup — see PLAN.md Phase 1.
+  designation?: string;
 };
 
 export interface UserContextProps {

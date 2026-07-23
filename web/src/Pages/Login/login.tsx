@@ -75,6 +75,7 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
           companyName: response.data.companyName,
           companyState: response.data.companyState,
           name: response.data.name,
+          designation: response.data.designation,
         });
         removeToken();
         setIsTokenExpired(false);

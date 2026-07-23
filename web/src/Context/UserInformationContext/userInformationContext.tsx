@@ -63,6 +63,7 @@ export const UserInformationContextProvider = ({
       ? parseInt(import.meta.env.STORYBOOK_COMPANY_STATE)
       : 0,
     name: localStorage.getItem("name") || "",
+    designation: localStorage.getItem("designation") || undefined,
   };
   const [userInfoState, setUserInfoState] =
     useState<UserProps>(initialUserProps);
@@ -79,6 +80,7 @@ export const UserInformationContextProvider = ({
       companyName,
       companyState = state,
       name,
+      designation,
     } = value;
     if (id) {
       setUserInfoState((prev) => ({ ...prev, id }));
@@ -119,6 +121,14 @@ export const UserInformationContextProvider = ({
 
     setUserInfoState((prev) => ({ ...prev, companyState }));
     localStorage.setItem("companyState", companyState + "");
+
+    if (designation) {
+      setUserInfoState((prev) => ({ ...prev, designation }));
+      localStorage.setItem("designation", designation);
+    } else {
+      setUserInfoState((prev) => ({ ...prev, designation: undefined }));
+      localStorage.removeItem("designation");
+    }
   };
 
   const IsAuthenticated = useCallback(

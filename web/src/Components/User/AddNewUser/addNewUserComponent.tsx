@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
-import { Row, Col, Button, Form, Input, message, Radio, Tooltip, Skeleton } from 'antd';
+import { Row, Col, Button, Form, Input, message, Radio, Select, Tooltip, Skeleton } from 'antd';
 import PhoneInput, {
   formatPhoneNumber,
   formatPhoneNumberIntl,
@@ -368,6 +368,28 @@ export const AddNewUserComponent = (props: any) => {
                       </Tooltip>
                     </div>
                   </Radio.Group>
+                </Form.Item>
+
+                <Form.Item
+                  label="Designation (demo: eight-role RBAC mockup)"
+                  initialValue={state?.record?.designation}
+                  name="designation"
+                >
+                  <Select
+                    size="large"
+                    allowClear
+                    placeholder="None"
+                    options={[
+                      { value: 'REGISTRY_ADMIN', label: 'Registry Administrator' },
+                      { value: 'A6_COMPLIANCE_OFFICER', label: 'Article 6 Compliance Officer' },
+                      { value: 'DATA_REPORTING_OFFICER', label: 'Data & Reporting Officer' },
+                      { value: 'IT_SECURITY_OFFICER', label: 'IT Security Officer' },
+                      { value: 'AUTHORITY_PRIMARY', label: 'Registry Authority — Primary' },
+                      { value: 'AUTHORITY_SECONDARY', label: 'Registry Authority — Secondary' },
+                      { value: 'PROJECT_PARTICIPANT', label: 'Project Participant' },
+                      { value: 'VERIFIER', label: 'Third-Party Verifier' },
+                    ]}
+                  />
                 </Form.Item>
 
                 <Form.Item

@@ -27,6 +27,7 @@ import {
 import { CreditRetirementTypeEmnum } from "../Enums/creditRetirementType.enum";
 import { COLOR_CONFIGS } from "../../../Config/colorConfigs";
 import { CreditEventStatusEnum } from "../Enums/creditEventEnum";
+import { DualSignoffPanel } from "../../../Components/DualSignoffPanel/dualSignoffPanel";
 
 interface CreditActionModalProps {
   icon?: any;
@@ -82,6 +83,12 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
   const [dropDownList, setDropDownList] = useState<
     { value: string; label: string }[]
   >([]);
+  // Mongolia NCR demo: dual-signature mockup gate for ITMO transfers — see
+  // PLAN.md Phase 1. Defaults to true for non-transfer actions (e.g.
+  // retirement) so this doesn't affect them.
+  const [dualSignoffReady, setDualSignoffReady] = useState<boolean>(
+    type !== CreditActionType.TRANSFER
+  );
 
   const getDropDownList = async () => {
     setListLoading(true);
@@ -659,6 +666,14 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
               </Row>
             )}
 
+            {type === CreditActionType.TRANSFER && data?.id !== undefined && (
+              <DualSignoffPanel
+                targetType="CREDIT_TRANSFER"
+                targetRef={String(data.id)}
+                onReadyChange={setDualSignoffReady}
+              />
+            )}
+
             <Form.Item className="footer">
               <Button htmlType="button" onClick={onCancel}>
                 {t("view:cancel")}
@@ -688,7 +703,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                 type="primary"
                 htmlType="submit"
                 loading={loading}
-                disabled={actionDisable}
+                disabled={actionDisable || !dualSignoffReady}
               >
                 {actionBtnText}
               </Button>

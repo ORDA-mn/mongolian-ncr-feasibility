@@ -28,6 +28,7 @@ import { API_PATHS } from "../../Config/apiConfig";
 import { useConnection } from "../../Context/ConnectionContext/connectionContext";
 import { DocumentEnum } from "../../Definitions/Enums/document.enum";
 import { DocumentStateEnum } from "../../Definitions/Definitions/documentState.enum";
+import { DualSignoffPanel } from "../DualSignoffPanel/dualSignoffPanel";
 import { FormActionModel } from "../Models/FormActionModel";
 import { useLocation } from "react-router-dom";
 import ConfirmSubmitSVG from "../../Assets/DialogIcons/ConfirmSubmit.svg";
@@ -87,6 +88,9 @@ export const AppendixStep = (props: VerificationStepProps) => {
 
   const [showVerifyDialog, setShowVerifyDialog] = useState<boolean>(false);
   const [showDeclineDialog, setShowDeclineDialog] = useState<boolean>(false);
+  // Mongolia NCR demo: dual-signature mockup gate for the DNA approval
+  // that issues credits — see PLAN.md Phase 1.
+  const [dualSignoffReady, setDualSignoffReady] = useState<boolean>(false);
 
   const closeVerifyDialogBox = () => {
     setShowVerifyDialog(false);
@@ -768,6 +772,14 @@ export const AppendixStep = (props: VerificationStepProps) => {
                 </Col>
               </Row>
 
+              {state?.mode === FormMode.VERIFY && documentId && (
+                <DualSignoffPanel
+                  targetType="VERIFICATION_ISSUE"
+                  targetRef={String(documentId)}
+                  onReadyChange={setDualSignoffReady}
+                />
+              )}
+
               <Row justify={"end"} className="step-actions-end">
                 {(state?.mode === FormMode.CREATE ||
                   state?.mode === FormMode.EDIT) && (
@@ -806,6 +818,7 @@ export const AppendixStep = (props: VerificationStepProps) => {
                       size={"large"}
                       onClick={() => setShowVerifyDialog(true)}
                       type="primary"
+                      disabled={!dualSignoffReady}
                     >
                       {t("verificationReport:approve")}
                     </Button>
