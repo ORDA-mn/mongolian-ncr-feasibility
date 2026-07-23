@@ -317,7 +317,7 @@ const ReportingComponent = (props: { translator: i18n }) => {
         <ReportCard
           title={"ACTIONS REPORT"}
           reportType={REPORT_TYPES.ACTIONS}
-          host={"Sri Lanka"}
+          host={import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
           year={String(selectedYear.year())}
           columns={getActionsReportColumns(t)}
           handlePaginationChange={handlePaginationInfoChange}
@@ -337,7 +337,7 @@ const ReportingComponent = (props: { translator: i18n }) => {
         <ReportCard
           title={"HOLDINGS REPORT"}
           reportType={REPORT_TYPES.HOLDINGS}
-          host={"Sri Lanka"}
+          host={import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
           year={String(selectedYear.year())}
           columns={getHoldingsReportColumns(t)}
           handlePaginationChange={handlePaginationInfoChange}
