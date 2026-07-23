@@ -1,0 +1,49 @@
+import { Column, Entity, PrimaryGeneratedColumn, BeforeInsert } from "typeorm";
+
+// Mongolia NCR demo: four-tier dual-signature mockup (feasibility report
+// Section 4.2). Tracks Primary/Secondary Registry Authority sign-off for
+// a real irreversible action, keyed by (targetType, targetId), layered on
+// top of the existing documentManagement/verify and
+// creditTransactionsManagement/transfer endpoints rather than replacing
+// them — see PLAN.md Phase 1.
+export enum ApprovalGateTargetType {
+  VERIFICATION_ISSUE = "VERIFICATION_ISSUE",
+  CREDIT_TRANSFER = "CREDIT_TRANSFER",
+}
+
+@Entity()
+export class ApprovalGateEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({
+    type: "enum",
+    enum: ApprovalGateTargetType,
+    array: false,
+    nullable: false,
+  })
+  targetType: ApprovalGateTargetType;
+
+  @Column({ nullable: false })
+  targetRef: string;
+
+  @Column({ nullable: true })
+  primaryUserId: number;
+
+  @Column({ type: "bigint", nullable: true })
+  primarySignoffTime: number;
+
+  @Column({ nullable: true })
+  secondaryUserId: number;
+
+  @Column({ type: "bigint", nullable: true })
+  secondarySignoffTime: number;
+
+  @Column({ type: "bigint", nullable: false })
+  createdTime: number;
+
+  @BeforeInsert()
+  setCreatedTime() {
+    this.createdTime = new Date().getTime();
+  }
+}

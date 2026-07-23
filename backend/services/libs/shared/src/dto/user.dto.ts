@@ -14,6 +14,7 @@ import {
 import { Role } from "../casl/role.enum";
 import MutuallyExclusive from "../decorators/mutualexclusive.decorator";
 import { OrganisationDto } from "./organisation.dto";
+import { Designation } from "../enum/designation.enum";
 
 export class UserDto {
   @IsNotEmpty()
@@ -57,4 +58,10 @@ export class UserDto {
   password: string;
 
   apiKey?: string;
+
+  // Mongolia NCR demo: eight-role RBAC mockup — see PLAN.md Phase 1.
+  @IsEnum(Designation)
+  @IsOptional()
+  @ApiPropertyOptional({ enum: Designation })
+  designation?: Designation;
 }

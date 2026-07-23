@@ -113,6 +113,7 @@ export class UserService {
         "companyRole",
         "name",
         "isPending",
+        "designation",
       ],
       where: {
         email: email,

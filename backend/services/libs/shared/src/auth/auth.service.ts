@@ -82,7 +82,8 @@ export class AuthService {
       user.role,
       user.companyId,
       user.companyRole,
-      parseInt(organisationDetails.state)
+      parseInt(organisationDetails.state),
+      user.designation
     );
 
     const refreshPayload = {
@@ -110,6 +111,7 @@ export class AuthService {
       companyLogo: organisationDetails.logo,
       ability: JSON.stringify(ability),
       companyState: parseInt(organisationDetails.state),
+      designation: user.designation,
     };
   }
 
@@ -144,7 +146,8 @@ export class AuthService {
       user.role,
       user.companyId,
       user.companyRole,
-      parseInt(organisationDetails.state)
+      parseInt(organisationDetails.state),
+      user.designation
     );
     return this.jwtService.sign(instanceToPlain(payload));
   }

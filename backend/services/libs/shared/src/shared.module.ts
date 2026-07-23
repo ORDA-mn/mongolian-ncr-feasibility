@@ -25,6 +25,7 @@ import { CreditBlocksManagementModule } from "./credit-blocks-management/credit-
 import { AnalyticsModule } from "./analytics/analytics.module";
 import { CreditTransactionsManagementModule } from "./credit-transactions-management/credit-transactions-management.module";
 import { AefReportManagementModule } from "./aef-report-management/aef-report-management.module";
+import { ApprovalGateModule } from "./approval-gate/approval-gate.module";
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { AefReportManagementModule } from "./aef-report-management/aef-report-ma
     AnalyticsModule,
     CreditTransactionsManagementModule,
     AefReportManagementModule,
+    ApprovalGateModule,
   ],
   providers: [SharedService],
   exports: [
@@ -82,6 +84,7 @@ import { AefReportManagementModule } from "./aef-report-management/aef-report-ma
     AnalyticsModule,
     CreditTransactionsManagementModule,
     AefReportManagementModule,
+    ApprovalGateModule,
   ],
 })
 export class SharedModule {}

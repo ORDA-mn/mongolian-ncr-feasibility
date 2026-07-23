@@ -11,6 +11,7 @@ import {
 import { EntitySubject } from "./entity.subject";
 import { CompanyRole } from "../enum/company.role.enum";
 import { Company } from "./company.entity";
+import { Designation } from "../enum/designation.enum";
 
 @Entity()
 export class User implements EntitySubject {
@@ -61,4 +62,15 @@ export class User implements EntitySubject {
 
   @Column({ type: "boolean", nullable: false, default: false })
   isPending: boolean;
+
+  // Mongolia NCR demo: eight-role RBAC mockup, orthogonal to companyRole/
+  // role. Nullable/optional so existing users are unaffected — see
+  // PLAN.md Phase 1.
+  @Column({
+    type: "enum",
+    enum: Designation,
+    array: false,
+    nullable: true,
+  })
+  designation: Designation;
 }
