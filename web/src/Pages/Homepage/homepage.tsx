@@ -150,7 +150,7 @@ const Homepage = () => {
                   <div>
                     <div style={{ display: "flex" }}>
                       <div className="title">
-                        {"CARBON MARKET DIGITAL PLATFORM"}
+                        {"National Carbon Registry"}
                       </div>
                     </div>
                     <div className="country-name">
