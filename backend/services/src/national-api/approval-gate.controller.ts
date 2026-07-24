@@ -1,6 +1,7 @@
 import { JwtAuthGuard } from "@app/shared/auth/guards/jwt-auth.guard";
 import { ApprovalGateService } from "@app/shared/approval-gate/approval-gate.service";
 import {
+  ApprovalGateRegisterDto,
   ApprovalGateSignoffDto,
   ApprovalGateStatusDto,
 } from "@app/shared/dto/approval.gate.signoff.dto";
@@ -32,5 +33,24 @@ export class ApprovalGateController {
       dto.signoffRole,
       req.user
     );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post("register")
+  async register(@Body() dto: ApprovalGateRegisterDto, @Request() req) {
+    return this.approvalGateService.register(
+      dto.targetType,
+      dto.targetRef,
+      dto.payload,
+      req.user
+    );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post("pending")
+  async pending(@Request() req) {
+    return this.approvalGateService.listPending(req.user);
   }
 }

@@ -13,6 +13,7 @@ import {
   UnorderedListOutlined,
   UserOutlined,
   SwapOutlined,
+  SafetyCertificateOutlined,
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { LayoutSiderProps } from "../../Definitions/Definitions/layout.sider.definitions";
@@ -98,8 +99,21 @@ const LayoutSider = (props: LayoutSiderProps) => {
       getItem(t("nav:reports"), "reports", <Icon.ClipboardData />)
     );
   }
-  
-  
+
+  if (
+    userInfoState?.designation === "AUTHORITY_PRIMARY" ||
+    userInfoState?.designation === "AUTHORITY_SECONDARY"
+  ) {
+    items.push(
+      getItem(
+        t("nav:pendingSignoffs"),
+        "pendingSignoffs",
+        <SafetyCertificateOutlined />
+      )
+    );
+  }
+
+
 
   useEffect(() => {
     setSelectKey(currentPage);

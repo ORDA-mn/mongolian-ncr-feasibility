@@ -27,6 +27,16 @@ export class ApprovalGateEntity {
   @Column({ nullable: false })
   targetRef: string;
 
+  // Free-form summary of the pending action (e.g. transfer amount,
+  // receiving org, block id) so an Authority user who isn't the
+  // initiator can see what they're signing off on — see Pending
+  // Sign-offs (PLAN.md Phase 1 follow-up).
+  @Column({ type: "jsonb", nullable: true })
+  payload: any;
+
+  @Column({ nullable: true })
+  initiatorUserId: number;
+
   @Column({ nullable: true })
   primaryUserId: number;
 

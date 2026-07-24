@@ -1,5 +1,5 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsEnum, IsNotEmpty, IsString } from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { IsEnum, IsNotEmpty, IsObject, IsOptional, IsString } from "class-validator";
 import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
 import { SignoffRole } from "../approval-gate/approval-gate.service";
 
@@ -30,4 +30,21 @@ export class ApprovalGateStatusDto {
   @IsString()
   @IsNotEmpty()
   targetRef: string;
+}
+
+export class ApprovalGateRegisterDto {
+  @ApiProperty({ enum: ApprovalGateTargetType })
+  @IsEnum(ApprovalGateTargetType)
+  @IsNotEmpty()
+  targetType: ApprovalGateTargetType;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  targetRef: string;
+
+  @ApiPropertyOptional()
+  @IsObject()
+  @IsOptional()
+  payload?: any;
 }

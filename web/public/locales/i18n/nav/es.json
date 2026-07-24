@@ -17,5 +17,6 @@
   "support": "Financiamiento",
   "nationalAccounting": "Contabilidad Nacional",
   "retirements": "Retiros",
-  "settings": "Configuraciones"
+  "settings": "Configuraciones",
+  "pendingSignoffs": "Firmas Pendientes"
 }

@@ -71,6 +71,8 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
   const { get, post } = useConnection();
   const { userInfoState } = useUserContext();
   const [form] = Form.useForm();
+  const watchedToCompanyId = Form.useWatch("toCompanyId", form);
+  const watchedCreditAmount = Form.useWatch("creditAmount", form);
   const [retirementType, setRetirementType] = useState<RetirementType>(
     RetirementType.CROSS_BORDER
   );
@@ -671,6 +673,16 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                 targetType="CREDIT_TRANSFER"
                 targetRef={String(data.id)}
                 onReadyChange={setDualSignoffReady}
+                registerPayload={{
+                  fromCompany: userInfoState?.companyName,
+                  toCompany:
+                    dropDownList?.find(
+                      (item) => item.value === watchedToCompanyId
+                    )?.label ?? watchedToCompanyId,
+                  amount: watchedCreditAmount,
+                  blockId: data.id,
+                  projectName: data?.projectName,
+                }}
               />
             )}
 

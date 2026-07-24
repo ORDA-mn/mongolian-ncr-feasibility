@@ -44,6 +44,7 @@ import ProgrammeManagement from "./Pages/ProgrammeManagement/programmeManagement
 import { CreditBalancePage } from "./Pages/CreditPages/creditBalancePage";
 import { CreditTransfersPage } from "./Pages/CreditPages/creditTransfersPage";
 import { CreditRetirementsPage } from "./Pages/CreditPages/creditRetirementsPage";
+import { PendingSignoffsPage } from "./Pages/PendingSignoffsPage/pendingSignoffsPage";
 import Reports from "./Pages/Reports/Reports";
 
 const App = () => {
@@ -188,6 +189,12 @@ const App = () => {
                     element={<CustomLayout selectedKey="reports" />}
                   >
                     <Route path="" element={<Reports />} />
+                  </Route>
+                  <Route
+                    path="/pendingSignoffs"
+                    element={<CustomLayout selectedKey="pendingSignoffs" />}
+                  >
+                    <Route path="" element={<PendingSignoffsPage />} />
                   </Route>
                   <Route
                     path="/companyProfile"

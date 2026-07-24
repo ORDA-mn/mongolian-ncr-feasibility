@@ -18,6 +18,13 @@ export interface DualSignoffPanelProps {
   targetType: ApprovalGateTargetType;
   targetRef: string;
   onReadyChange?: (ready: boolean) => void;
+  // When provided, registers this pending action (with a display payload)
+  // so it shows up on Authority-designated users' Pending Sign-offs page
+  // — needed because they otherwise have no path to this component (e.g.
+  // they don't own the credit block being transferred, so they can't
+  // open this same modal). Safe to pass on every render; the backend
+  // upserts. See PLAN.md Phase 1 follow-up.
+  registerPayload?: Record<string, unknown>;
 }
 
 interface GateStatus {
@@ -30,6 +37,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   targetType,
   targetRef,
   onReadyChange,
+  registerPayload,
 }) => {
   const { post } = useConnection();
   const { userInfoState } = useUserContext();
@@ -38,10 +46,16 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
 
   const fetchStatus = async () => {
     try {
-      const response: any = await post(API_PATHS.APPROVAL_GATE_STATUS, {
-        targetType,
-        targetRef,
-      });
+      const response: any = registerPayload
+        ? await post(API_PATHS.APPROVAL_GATE_REGISTER, {
+            targetType,
+            targetRef,
+            payload: registerPayload,
+          })
+        : await post(API_PATHS.APPROVAL_GATE_STATUS, {
+            targetType,
+            targetRef,
+          });
       const data = response?.data;
       if (data) {
         setStatus(data);
@@ -56,7 +70,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   useEffect(() => {
     fetchStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetType, targetRef]);
+  }, [targetType, targetRef, JSON.stringify(registerPayload)]);
 
   const signoff = async (signoffRole: 'PRIMARY' | 'SECONDARY') => {
     setLoading(true);

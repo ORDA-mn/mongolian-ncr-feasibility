@@ -18,6 +18,8 @@ export const API_PATHS = {
   //APPROVAL GATE (Mongolia NCR demo: dual-signature mockup)
   APPROVAL_GATE_STATUS: "national/approvalGate/status",
   APPROVAL_GATE_SIGNOFF: "national/approvalGate/signoff",
+  APPROVAL_GATE_REGISTER: "national/approvalGate/register",
+  APPROVAL_GATE_PENDING: "national/approvalGate/pending",
   //PROJECT
   PROJECT_CREATE: "national/projectManagement/create",
   GET_PROJECT: "national/projectManagement/query",
