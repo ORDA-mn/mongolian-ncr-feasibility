@@ -44,6 +44,8 @@ export const ROUTES = {
   //DASHBOARD
   DASHBOARD: '/dashboard',
   REGISTRY_DASHBOARD: '/dashboard/cr',
+  //PENDING SIGN-OFFS
+  PENDING_SIGNOFFS: '/pendingSignoffs',
   //ORGANIZATION
   VIEW_ORGANIZATIONS: '/companyManagement/viewAll',
   VIEW_ORGANIZATION_PROFILE: '/companyProfile/view',
