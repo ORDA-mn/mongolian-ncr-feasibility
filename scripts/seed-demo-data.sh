@@ -88,8 +88,7 @@ register_org() {
       company: {
         taxId: $taxId, paymentId: $taxId, name: $orgName, email: $orgEmail,
         phoneNo: $phone, website: "https://example.mn",
-        address: "Ulaanbaatar, Mongolia", country: "MN", companyRole: $role,
-        logo: "placeholder-logo"
+        address: "Ulaanbaatar, Mongolia", country: "MN", companyRole: $role
       }
     }' \
   | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-
