@@ -122,8 +122,8 @@ export class OrganisationDto {
   @ApiPropertyOptional()
   address: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
   @ApiPropertyOptional()
   @MaxLength(1048576, { message: "Logo cannot exceed 1MB" })
   logo: string;
