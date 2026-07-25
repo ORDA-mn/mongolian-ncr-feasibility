@@ -7,6 +7,8 @@ import { CreditTransactionsManagementService } from "@app/shared/credit-transact
 import { CreditRetireActionDto } from "@app/shared/dto/credit.retire.action.dto";
 import { CreditRetireRequestDto } from "@app/shared/dto/credit.retire.request.dto";
 import { CreditTransferDto } from "@app/shared/dto/credit.transfer.dto";
+import { CreditInternationalTransferRequestDto } from "@app/shared/dto/credit.international.transfer.request.dto";
+import { CreditInternationalTransferActionDto } from "@app/shared/dto/credit.international.transfer.action.dto";
 import { QueryDto } from "@app/shared/dto/query.dto";
 import { ProjectEntity } from "@app/shared/entities/projects.entity";
 import { Body, Controller, Request, Post, UseGuards } from "@nestjs/common";
@@ -105,6 +107,55 @@ export class CreditTransactionsManagementController {
     @Request() req
   ): Promise<any> {
     return this.creditTransactionsManagementService.queryRetirements(
+      queryDto,
+      req.abilityCondition,
+      req.user
+    );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Update, ProjectEntity)
+  )
+  @Post("internationalTransferRequest")
+  async internationalTransferRequest(
+    @Body() dto: CreditInternationalTransferRequestDto,
+    @Request() req
+  ) {
+    return await this.creditTransactionsManagementService.createInternationalTransferRequest(
+      dto,
+      req.user
+    );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Update, ProjectEntity)
+  )
+  @Post("performInternationalTransferAction")
+  async performInternationalTransferAction(
+    @Body() transferAction: CreditInternationalTransferActionDto,
+    @Request() req
+  ) {
+    return await this.creditTransactionsManagementService.internationalTransferAction(
+      transferAction,
+      req.user
+    );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Read, ProjectEntity)
+  )
+  @Post("queryInternationalTransfers")
+  async queryInternationalTransfers(
+    @Body() queryDto: QueryDto,
+    @Request() req
+  ): Promise<any> {
+    return this.creditTransactionsManagementService.queryInternationalTransfers(
       queryDto,
       req.abilityCondition,
       req.user

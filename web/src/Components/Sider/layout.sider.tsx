@@ -103,6 +103,11 @@ const LayoutSider = (props: LayoutSiderProps) => {
           "credits/retirements",
           <Icon.ClockHistory />
         ),
+        getItem(
+          t("nav:internationalTransfers"),
+          "credits/internationalTransfers",
+          <Icon.Globe2 />
+        ),
       ])
     );
   }

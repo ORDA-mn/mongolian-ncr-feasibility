@@ -173,9 +173,11 @@
     "AGRICULTURE": "Agriculture",
     "project": "Project",
     "to": "To",
-    "receivingPartyItmoTransfer": "Receiving Party (ITMO Transfer)",
-    "receivingPartyItmoTransferTooltip": "Set this if the transfer is a first ITMO transfer to a bilateral partner under Article 6.2 — it triggers the Corresponding Adjustment (CA) module. Leave blank for a domestic transfer.",
-    "domesticTransferNoCa": "Domestic transfer (no Corresponding Adjustment)",
+    "internationalTransfer": "International Transfer",
+    "receivingCountry": "Receiving Country",
+    "receivingOrganization": "Receiving Organization",
+    "internationalTransferSubmitted": "The international ITMO transfer request has been submitted.",
+    "internationalTransferSubmittedFailed": "International transfer request failed, please try again.",
     "required": "Required",
     "searchOrganizationByName": "Search Organization by Name",
     "crossBoarderTransaction": "Cross-Border Transactions",
@@ -232,5 +234,11 @@
     "creditRetireCancelledSuccessfully": "The credit retire request has been cancelled successfully",
     "country": "Country",
     "shouldBeInterger": "Credit Amount Should be Interger Value",
-    "invalidOrganizationName":"Invalid organization name"
+    "invalidOrganizationName":"Invalid organization name",
+    "internationalTransfers": "International Transfers",
+    "acceptInternationalTransferRequest": "Accept International Transfer Request",
+    "internationalTransferAcceptedSuccessfully": "The international transfer request, acceptance has been initiated",
+    "internationalTransferRejectedSuccessfully": "The international transfer request has been rejected successfully",
+    "internationalTransferCancelledSuccessfully": "The international transfer request has been cancelled successfully",
+    "noInternationalTransfers": "No International Transfers"
 }

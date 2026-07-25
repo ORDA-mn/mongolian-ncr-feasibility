@@ -6,12 +6,12 @@ import {
 } from "typeorm";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) register (feasibility
-// report Section 5.1, ca_register table) — see PLAN.md Phase 2. Created
-// when a credit transfer is flagged as a first ITMO transfer
-// (receivingPartyIso set on CreditTransferDto); confirmed via the same
-// ApprovalGateService (targetType CA_ENTRY) Phase 1 built for dual-
-// signature sign-off, reconciled lazily on read rather than via a
-// callback — see CaService.
+// report Section 5.1, ca_register table) — see PLAN.md Phase 2/3. Created
+// when a cross-border ITMO transfer request is accepted by the DNA
+// (creditTransactionsManagement/performInternationalTransferAction);
+// confirmed via the same ApprovalGateService (targetType CA_ENTRY)
+// Phase 1 built for dual-signature sign-off, reconciled lazily on read
+// rather than via a callback — see CaService.
 export enum CaEntryStatus {
   PENDING_APPROVAL = "PENDING_APPROVAL",
   CONFIRMED = "CONFIRMED",
@@ -54,11 +54,8 @@ export class CaRegisterEntity {
   @Column({ type: "text", nullable: true })
   fromCompanyName?: string;
 
-  @Column({ type: "bigint" })
-  toCompanyId: number;
-
   @Column({ type: "text", nullable: true })
-  toCompanyName?: string;
+  organizationName?: string;
 
   @Column({
     type: "enum",

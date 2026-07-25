@@ -250,7 +250,8 @@ TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$PD1_TOKEN" '
 echo "$TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Transfer failed: $TRANSFER_RESP"
 log "Transfer completed."
 
-# --- 8. Corresponding Adjustment (CA) demo — see PLAN.md Phase 2 ---
+# --- 8. Cross-border ITMO transfer + Corresponding Adjustment (CA) demo
+# — see PLAN.md's Corresponding Adjustment correction note (Phase 2/3).
 # Root needs the AUTHORITY_PRIMARY designation to sign off Tier 3/4
 # dual-signature gates (Phase 1's approval-gate mockup); no seed-script
 # support exists yet for assigning designations through the API (see
@@ -260,19 +261,35 @@ log "Granting root the AUTHORITY_PRIMARY designation (for CA/dual-sig demo)..."
 docker exec db psql -U root -d carbondev -c \
   "UPDATE \"user\" SET designation = 'AUTHORITY_PRIMARY' WHERE email = '$ROOT_EMAIL'" \
   >/dev/null || die "Failed to set root's designation"
+# designation flows through the JWT payload, not a live DB lookup per
+# request — the token from the top-of-script login is now stale and
+# would fail approvalGate/signoff's designation check. Re-login to pick
+# up the fresh claim.
+ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
+[ -n "$ROOT_TOKEN" ] || die "Root re-login (post-designation) failed"
 
-log "Requesting an international ITMO transfer (500 credits) to Japan (JCM)..."
-CA_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$PD1_TOKEN" '{
-  "receiverOrgId": '"$PD2_ID"',
+log "Requesting a cross-border ITMO transfer (500 credits) to Japan (JCM)..."
+INTL_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/internationalTransferRequest" "$PD1_TOKEN" '{
   "blockId": "CA0NNN-MN-XX-1-1",
   "amount": 500,
-  "receivingPartyIso": "JP"
+  "country": "JP",
+  "organizationName": "JCM Secretariat / METI"
 }')
-echo "$CA_TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "ITMO transfer failed: $CA_TRANSFER_RESP"
-log "ITMO transfer completed — a PENDING_APPROVAL CA register entry now exists."
-log "(Left pending intentionally: no Ministry/AUTHORITY_SECONDARY user is created by this"
-log " script — see README_feasibility.md. Sign off live via the Pending Sign-offs page as"
-log " both root (Primary) and the Ministry user (Secondary) to confirm it.)"
+echo "$INTL_TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "International transfer request failed: $INTL_TRANSFER_RESP"
+INTL_TRANSFER_ID=$(echo "$INTL_TRANSFER_RESP" | jq -r .data.id)
+log "International transfer request created (id=$INTL_TRANSFER_ID)."
+
+log "Signing Tier 3 (net transfer volume) as root (Primary)..."
+SIGNOFF_RESP=$(api POST "/approvalGate/signoff" "$ROOT_TOKEN" '{
+  "targetType": "INTERNATIONAL_TRANSFER",
+  "targetRef": "'"$INTL_TRANSFER_ID"'",
+  "signoffRole": "PRIMARY"
+}')
+echo "$SIGNOFF_RESP" | jq -e '.primarySigned == true' >/dev/null || die "Tier 3 Primary signoff failed: $SIGNOFF_RESP"
+log "(Left PENDING intentionally: no Ministry/AUTHORITY_SECONDARY user is created by this"
+log " script — see README_feasibility.md. Complete live via DEMO_GUIDE.md: sign Tier 3 as"
+log " Secondary too, then the DNA can Accept — which is what fires the Tier 4 CA/ring-fence"
+log " check and creates the Corresponding Adjustment register entry.)"
 
 log ""
 log "=== Seed complete ==="
@@ -280,4 +297,4 @@ log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
 log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn / $PD1_PW"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn / $PD2_PW"
 log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn / $IC_PW"
-log "Credit balance: Erdenet Solar 3000, Khangai Energy 1500"
+log "Credit balance: Erdenet Solar 3500 (500 reserved pending international transfer), Khangai Energy 1000"

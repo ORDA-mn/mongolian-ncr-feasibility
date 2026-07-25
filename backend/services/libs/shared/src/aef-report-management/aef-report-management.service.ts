@@ -9,6 +9,7 @@ import { AefActionsTableEntity } from "../entities/aef.actions.table.entity";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
 import { AefActionTypeEnum } from "../enum/aef.action.type.enum";
 import { CreditRetireActionDto } from "../dto/credit.retire.action.dto";
+import { CreditInternationalTransferActionDto } from "../dto/credit.international.transfer.action.dto";
 import { InjectRepository } from "@nestjs/typeorm";
 import { CreditTransactionsEntity } from "../entities/credit.transactions.entity";
 import { RetirementACtionEnum } from "../enum/retirement.action.enum";
@@ -78,7 +79,14 @@ export class AefReportManagementService {
   ) {}
 
   public async handleAefRecord(creditBlock: CreditBlocksEntity, em: EntityManager) {
-    if (![TxType.ISSUE, TxType.TRANSFER, TxType.RETIRE].includes(creditBlock.txType)) {
+    if (
+      ![
+        TxType.ISSUE,
+        TxType.TRANSFER,
+        TxType.RETIRE,
+        TxType.TRANSFER_INTL,
+      ].includes(creditBlock.txType)
+    ) {
       return;
     }
     const project = await this.programmeLedgerService.getProjectById(creditBlock.projectRefId);
@@ -112,6 +120,22 @@ export class AefReportManagementService {
         } else {
           newAefActionRecord.actionType = AefActionTypeEnum.RETIRE;
         }
+      } else {
+        return;
+      }
+    } else if (creditBlock.txType == TxType.TRANSFER_INTL) {
+      // Mongolia NCR demo: cross-border ITMO transfer — distinct AEF
+      // action type from RETIRE's CROSS_BOARDER_TRANSFER, since this is
+      // a live-credit transfer, not a permanent cancellation. See
+      // PLAN.md's Corresponding Adjustment correction note.
+      const txData: CreditInternationalTransferActionDto = creditBlock.txData;
+      if (txData.action == RetirementACtionEnum.ACCEPT) {
+        const transferTransaction =
+          await this.creditTransactionsEntityRepository.findOne({
+            where: { id: txData.transactionId },
+          });
+        newAefActionRecord.actionType = AefActionTypeEnum.INTERNATIONAL_TRANSFER;
+        newAefActionRecord.aquiringParty = transferTransaction.country;
       } else {
         return;
       }

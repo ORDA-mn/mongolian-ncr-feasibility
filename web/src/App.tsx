@@ -44,6 +44,7 @@ import ProgrammeManagement from "./Pages/ProgrammeManagement/programmeManagement
 import { CreditBalancePage } from "./Pages/CreditPages/creditBalancePage";
 import { CreditTransfersPage } from "./Pages/CreditPages/creditTransfersPage";
 import { CreditRetirementsPage } from "./Pages/CreditPages/creditRetirementsPage";
+import { CreditInternationalTransfersPage } from "./Pages/CreditPages/creditInternationalTransfersPage";
 import { PendingSignoffsPage } from "./Pages/PendingSignoffsPage/pendingSignoffsPage";
 import { CARegisterPage } from "./Pages/CorrespondingAdjustment/caRegisterPage";
 import Reports from "./Pages/Reports/Reports";
@@ -155,6 +156,10 @@ const App = () => {
                     <Route
                       path="retirements"
                       element={<CreditRetirementsPage />}
+                    />
+                    <Route
+                      path="internationalTransfers"
+                      element={<CreditInternationalTransfersPage />}
                     />
                   </Route>
                   <Route

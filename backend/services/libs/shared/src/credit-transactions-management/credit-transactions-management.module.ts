@@ -10,9 +10,11 @@ import { CreditBlocksEntity } from "../entities/credit.blocks.entity";
 import { CreditBlockBalancesViewEntity } from "../view-entities/credit.block.balances.view.entity";
 import { CreditBlockTransfersViewEntity } from "../view-entities/credit.block.transfers.view.entity";
 import { CreditBlockRetirementsViewEntity } from "../view-entities/credit.block.retirements.view.entity";
+import { CreditBlockInternationalTransfersViewEntity } from "../view-entities/credit.block.international.transfers.view.entity";
 import { DocumentManagementModule } from "../document-management/document-management.module";
 import { AefReportManagementModule } from "../aef-report-management/aef-report-management.module";
 import { CaModule } from "../ca/ca.module";
+import { ApprovalGateModule } from "../approval-gate/approval-gate.module";
 
 @Module({
   imports: [
@@ -25,10 +27,12 @@ import { CaModule } from "../ca/ca.module";
       CreditBlockBalancesViewEntity,
       CreditBlockTransfersViewEntity,
       CreditBlockRetirementsViewEntity,
+      CreditBlockInternationalTransfersViewEntity,
     ]),
     DocumentManagementModule,
     AefReportManagementModule,
     CaModule,
+    ApprovalGateModule,
   ],
   providers: [CreditTransactionsManagementService],
   exports: [CreditTransactionsManagementService],

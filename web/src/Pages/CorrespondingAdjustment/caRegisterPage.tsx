@@ -21,13 +21,16 @@ import { API_PATHS } from '../../Config/apiConfig';
 import './caRegisterPage.scss';
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module mockup
-// (feasibility report Section 5 / 9.4.3) — see PLAN.md Phase 2. Displays
-// the NDC headroom register and the CA register table. Sign-off for
-// PENDING_APPROVAL entries happens on the existing Pending Sign-offs page
-// (reused as-is, targetType CA_ENTRY) — this page is read-only for the
-// register itself, plus an Authority-only control to edit the headroom
-// configuration (also the mechanism for demoing the ring-fence block at
-// realistic demo credit scale — see README_feasibility.md).
+// (feasibility report Section 5 / 9.4.3) — see PLAN.md Phase 2/3.
+// Created when a cross-border ITMO transfer request is accepted by the
+// DNA — see the International Transfers page for the request/accept
+// flow itself. Displays the NDC headroom register and the CA register
+// table. Sign-off for PENDING_APPROVAL entries happens on the existing
+// Pending Sign-offs page (reused as-is, targetType CA_ENTRY) — this page
+// is read-only for the register itself, plus an Authority-only control
+// to edit the headroom configuration (also the mechanism for demoing
+// the ring-fence block at realistic demo credit scale — see
+// DEMO_GUIDE.md).
 interface CaEntry {
   caEventId: string;
   projectRefId: string;
@@ -37,7 +40,7 @@ interface CaEntry {
   caDirection: string;
   receivingPartyIso: string;
   fromCompanyName?: string;
-  toCompanyName?: string;
+  organizationName?: string;
   status: 'PENDING_APPROVAL' | 'CONFIRMED';
   caTimestamp: number;
 }
@@ -158,12 +161,16 @@ export const CARegisterPage = () => {
       dataIndex: 'fromCompanyName',
       key: 'fromCompanyName',
     },
-    { title: 'To', dataIndex: 'toCompanyName', key: 'toCompanyName' },
     {
       title: 'Receiving Party',
       dataIndex: 'receivingPartyIso',
       key: 'receivingPartyIso',
       render: (iso: string) => partyLabel(iso),
+    },
+    {
+      title: 'Foreign Organization',
+      dataIndex: 'organizationName',
+      key: 'organizationName',
     },
     {
       title: 'CA Quantity',

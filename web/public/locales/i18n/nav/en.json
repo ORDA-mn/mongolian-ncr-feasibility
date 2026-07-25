@@ -28,5 +28,6 @@
   "organization": "Organisation",
   "user": "User",
   "pendingSignoffs": "Pending Sign-offs",
-  "correspondingAdjustment": "Corresponding Adjustment"
+  "correspondingAdjustment": "Corresponding Adjustment",
+  "internationalTransfers": "International Transfers"
 }

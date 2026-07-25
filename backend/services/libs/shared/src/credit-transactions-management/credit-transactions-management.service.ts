@@ -33,6 +33,11 @@ import { AefReportManagementService } from "../aef-report-management/aef-report-
 import { Role } from "../casl/role.enum";
 import { CompanyState } from "../enum/company.state.enum";
 import { CaService } from "../ca/ca.service";
+import { CreditInternationalTransferRequestDto } from "../dto/credit.international.transfer.request.dto";
+import { CreditInternationalTransferActionDto } from "../dto/credit.international.transfer.action.dto";
+import { CreditBlockInternationalTransfersViewEntity } from "../view-entities/credit.block.international.transfers.view.entity";
+import { ApprovalGateService } from "../approval-gate/approval-gate.service";
+import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
 
 @Injectable()
 export class CreditTransactionsManagementService {
@@ -52,8 +57,11 @@ export class CreditTransactionsManagementService {
     private creditBlockTransfersViewEntityRepository: Repository<CreditBlockTransfersViewEntity>,
     @InjectRepository(CreditBlockRetirementsViewEntity)
     private creditBlockRetirementsViewEntityRepository: Repository<CreditBlockRetirementsViewEntity>,
+    @InjectRepository(CreditBlockInternationalTransfersViewEntity)
+    private creditBlockInternationalTransfersViewEntityRepository: Repository<CreditBlockInternationalTransfersViewEntity>,
     private readonly aefReportManagementService: AefReportManagementService,
-    private readonly caService: CaService
+    private readonly caService: CaService,
+    private readonly approvalGateService: ApprovalGateService
   ) {}
 
   public async transferCredits(
@@ -145,22 +153,6 @@ export class CreditTransactionsManagementService {
             []
           ),
           HttpStatus.BAD_REQUEST
-        );
-      }
-      if (creditTransferDto.receivingPartyIso) {
-        // Mongolia NCR demo: Corresponding Adjustment (CA) ring-fence
-        // check — see PLAN.md Phase 2. Runs BEFORE the real ledger write
-        // below, so a breach genuinely blocks the transfer rather than
-        // being recorded as a best-effort side effect afterward.
-        await this.caService.evaluateAndRegisterCaDebit(
-          creditBlock.projectRefId,
-          undefined,
-          creditBlock.creditBlockId,
-          creditTransferDto.amount,
-          creditTransferDto.receivingPartyIso,
-          company,
-          recieverCompany,
-          user
         );
       }
       await this.programmeLedgerService.transferCredits(
@@ -414,6 +406,332 @@ export class CreditTransactionsManagementService {
     }
   }
 
+  // Mongolia NCR demo: cross-border ITMO transfer — modeled closely on
+  // createRetireRequest/creditRetirementAction above (same PD-request →
+  // DNA-accept/reject/PD-cancel shape), but kept as a distinct event: a
+  // live credit leaving Mongolia's domestic stock via a bilateral
+  // Article 6.2 transfer, not a permanent cancellation. See PLAN.md's
+  // Corresponding Adjustment correction note.
+  public async createInternationalTransferRequest(
+    dto: CreditInternationalTransferRequestDto,
+    user: User
+  ) {
+    try {
+      if (
+        user.companyRole != CompanyRole.PROJECT_DEVELOPER ||
+        user.role != Role.Admin
+      ) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "creditTransaction.noTransferPermission",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      const companyId = user.companyId;
+      const company = await this.companyService.findByCompanyId(companyId);
+      if (!company) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "project.noCompanyExistingInSystem",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      const creditBlock = await this.creditBlocksEntityRepository.findOne({
+        where: { creditBlockId: dto.blockId },
+      });
+      if (!creditBlock) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "creditTransaction.creditBlockNotExists",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      if (creditBlock.ownerCompanyId != companyId) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "creditTransaction.creditBlockDoesNotOwnBySender",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      if (
+        creditBlock.creditAmount - creditBlock.reservedCreditAmount <
+        dto.amount
+      ) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "creditTransaction.notEnoughCreditAmount",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      const newTransferId = await this.counterService.incrementCount(
+        CounterType.CREDIT_TRANSACTIONS,
+        0
+      );
+      await this.programmeLedgerService.addInternationalTransferRequest(
+        newTransferId,
+        dto,
+        user
+      );
+
+      // Tier 3 (report Section 5.2, step 2): make this request visible to
+      // Authority users for net-transfer-volume sign-off — same
+      // register/Pending-Sign-offs pattern the existing domestic
+      // transfer already uses.
+      await this.approvalGateService.register(
+        ApprovalGateTargetType.INTERNATIONAL_TRANSFER,
+        newTransferId,
+        {
+          fromCompany: company.name,
+          receivingParty: dto.country,
+          organizationName: dto.organizationName,
+          amount: `${dto.amount} tCO2e`,
+          blockId: dto.blockId,
+        },
+        user
+      );
+
+      await this.documentManagementService.logProjectStage(
+        creditBlock.projectRefId,
+        ProjectAuditLogType.INTERNATIONAL_TRANSFER_REQUESTED,
+        user.id,
+        undefined,
+        {
+          amount: dto.amount,
+          remarks: dto.remarks,
+          country: dto.country,
+          organizationName: dto.organizationName,
+          fromCompanyId: companyId,
+        }
+      );
+      return new DataResponseMessageDto(
+        HttpStatus.OK,
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.internationalTransferReqCreated",
+          []
+        ),
+        {
+          id: newTransferId,
+          amount: dto.amount,
+        }
+      );
+    } catch (error) {
+      throw new HttpException(error.message, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  public async internationalTransferAction(
+    transferAction: CreditInternationalTransferActionDto,
+    user: User
+  ) {
+    try {
+      const internationalTransferRequest =
+        await this.creditTransactionsEntityRepository.findOne({
+          where: { id: transferAction.transactionId },
+        });
+      if (!internationalTransferRequest) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "project.creditRetirementRequestNotExists",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      if (
+        internationalTransferRequest.status !=
+        CreditTransactionStatusEnum.PENDING
+      ) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "project.creditRetirementRequestNotPending",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      const senderCompany = await this.companyService.findByCompanyId(
+        internationalTransferRequest.senderId
+      );
+      if (senderCompany.state == CompanyState.SUSPENDED) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "project.companyInDeactivatedState",
+            []
+          ),
+          HttpStatus.UNAUTHORIZED
+        );
+      }
+      if (
+        transferAction.action == RetirementACtionEnum.ACCEPT ||
+        transferAction.action == RetirementACtionEnum.REJECT
+      ) {
+        if (
+          user.companyRole != CompanyRole.DESIGNATED_NATIONAL_AUTHORITY ||
+          ![Role.Admin, Role.Root].includes(user.role)
+        ) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "creditTransaction.noRetireActionPermission",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+      } else if (transferAction.action == RetirementACtionEnum.CANCEL) {
+        if (
+          user.companyRole != CompanyRole.PROJECT_DEVELOPER ||
+          user.role != Role.Admin
+        ) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.notAuthorizedProjectParticipant",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        if (user.companyId != internationalTransferRequest.senderId) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.notOwnRetirementRequest",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+      }
+
+      if (transferAction.action == RetirementACtionEnum.ACCEPT) {
+        // Tier 3 (report Section 5.2, step 2): the DNA cannot accept
+        // until Registry Authority Primary + Secondary have both
+        // confirmed the net transfer volume.
+        const gateStatus = await this.approvalGateService.getStatus(
+          ApprovalGateTargetType.INTERNATIONAL_TRANSFER,
+          transferAction.transactionId
+        );
+        if (!gateStatus.ready) {
+          throw new HttpException(
+            "This international transfer requires Registry Authority Primary and Secondary sign-off (Tier 3) before it can be accepted.",
+            HttpStatus.BAD_REQUEST
+          );
+        }
+
+        // Tier 4 (report Section 5.2, steps 3-4): CA/ring-fence check —
+        // runs BEFORE the real ledger write below, so a breach genuinely
+        // blocks the accept rather than being recorded afterward.
+        await this.caService.evaluateAndRegisterCaDebit(
+          internationalTransferRequest.projectRefId,
+          undefined,
+          internationalTransferRequest.creditBlockId,
+          internationalTransferRequest.amount,
+          internationalTransferRequest.country,
+          senderCompany,
+          internationalTransferRequest.organizationName,
+          user
+        );
+      }
+
+      await this.programmeLedgerService.internationalTransferRequestAction(
+        internationalTransferRequest,
+        transferAction,
+        user
+      );
+
+      const auditLogTypes: Record<RetirementACtionEnum, ProjectAuditLogType> = {
+        [RetirementACtionEnum.ACCEPT]:
+          ProjectAuditLogType.INTERNATIONAL_TRANSFER_APPROVED,
+        [RetirementACtionEnum.REJECT]:
+          ProjectAuditLogType.INTERNATIONAL_TRANSFER_REJECTED,
+        [RetirementACtionEnum.CANCEL]:
+          ProjectAuditLogType.INTERNATIONAL_TRANSFER_CANCELLED,
+      };
+
+      const logType = auditLogTypes[transferAction.action];
+
+      await this.documentManagementService.logProjectStage(
+        internationalTransferRequest.projectRefId,
+        logType,
+        user.id,
+        undefined,
+        {
+          amount: internationalTransferRequest.amount,
+          remarks: transferAction.remarks,
+          country: internationalTransferRequest.country,
+          organizationName: internationalTransferRequest.organizationName,
+          fromCompanyId: internationalTransferRequest.senderId,
+        }
+      );
+      return new DataResponseMessageDto(
+        HttpStatus.OK,
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.internationalTransferReqAction",
+          [transferAction.action.toLowerCase()]
+        ),
+        {
+          amount: internationalTransferRequest.amount,
+        }
+      );
+    } catch (error) {
+      throw new HttpException(error.message, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  public async queryInternationalTransfers(
+    query: QueryDto,
+    abilityCondition: string,
+    user: User
+  ): Promise<DataListResponseDto> {
+    if (user.companyRole == CompanyRole.PROJECT_DEVELOPER) {
+      const onlyOwn: FilterEntry = {
+        key: "senderId",
+        value: user.companyId,
+        operation: "=",
+      };
+      query.filterAnd
+        ? query.filterAnd.push(onlyOwn)
+        : (query.filterAnd = [onlyOwn]);
+    } else if (user.companyRole == CompanyRole.INDEPENDENT_CERTIFIER) {
+      throw new HttpException(
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.unauthorized",
+          []
+        ),
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    const resp = await this.creditBlockInternationalTransfersViewEntityRepository
+      .createQueryBuilder("creditTx")
+      .where(this.helperService.generateWhereSQL(query, abilityCondition))
+      .orderBy(
+        query?.sort?.key && query.sort.key == "status"
+          ? `"${query.sort.key}"::text`
+          : `"${query.sort.key}"`,
+        query?.sort?.order,
+        query?.sort?.nullFirst !== undefined
+          ? query?.sort?.nullFirst === true
+            ? "NULLS FIRST"
+            : "NULLS LAST"
+          : undefined
+      )
+      .skip(query.size * query.page - query.size)
+      .take(query.size)
+      .getManyAndCount();
+    return new DataListResponseDto(
+      resp.length > 0 ? resp[0] : undefined,
+      resp.length > 1 ? resp[1] : undefined
+    );
+  }
+
   public async handleTransactionRecords(
     creditBlock: CreditBlocksEntity,
     em: EntityManager
@@ -491,6 +809,54 @@ export class CreditTransactionsManagementService {
       } else {
         updatedTranferRecord = plainToClass(CreditTransactionsEntity, {
           status: retireRequestRecord.status,
+        });
+      }
+      await em.update(
+        CreditTransactionsEntity,
+        { id: txData.transactionId },
+        updatedTranferRecord
+      );
+    } else if (creditBlock.txType == TxType.TRANSFER_INTL_REQ) {
+      const newTransferReq =
+        creditBlock.transactionRecords[
+          creditBlock.transactionRecords.length - 1
+        ];
+      const txData: CreditInternationalTransferRequestDto =
+        creditBlock.txData;
+      const newTranferRecord = plainToClass(CreditTransactionsEntity, {
+        id: newTransferReq.id,
+        senderId: creditBlock.ownerCompanyId,
+        recieverId: 0,
+        type: CreditTransactionTypesEnum.INTERNATIONAL_TRANSFER,
+        status: CreditTransactionStatusEnum.PENDING,
+        creditBlockId: creditBlock.creditBlockId,
+        serialNumber: creditBlock.serialNumber,
+        amount: txData.amount,
+        projectRefId: creditBlock.projectRefId,
+        remarks: txData.remarks,
+        country: txData.country,
+        organizationName: txData.organizationName,
+      });
+      await em.save(CreditTransactionsEntity, newTranferRecord);
+    } else if (creditBlock.txType == TxType.TRANSFER_INTL) {
+      const txData: CreditInternationalTransferActionDto = creditBlock.txData;
+      const transactionRecordIndex = creditBlock.transactionRecords.findIndex(
+        (e) => e.id == txData.transactionId
+      );
+      const transferRequestRecord =
+        creditBlock.transactionRecords[transactionRecordIndex];
+      let updatedTranferRecord: CreditTransactionsEntity;
+      if (
+        transferRequestRecord.status == CreditTransactionStatusEnum.COMPLETED
+      ) {
+        updatedTranferRecord = plainToClass(CreditTransactionsEntity, {
+          status: transferRequestRecord.status,
+          creditBlockId: creditBlock.creditBlockId,
+          serialNumber: creditBlock.serialNumber,
+        });
+      } else {
+        updatedTranferRecord = plainToClass(CreditTransactionsEntity, {
+          status: transferRequestRecord.status,
         });
       }
       await em.update(

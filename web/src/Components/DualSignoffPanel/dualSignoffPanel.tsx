@@ -12,7 +12,10 @@ import './dualSignoffPanel.scss';
 // documentManagement/verify or creditTransactionsManagement/transfer
 // call — the parent component should only enable its own approve/
 // transfer action once `onReadyChange` reports true.
-export type ApprovalGateTargetType = 'VERIFICATION_ISSUE' | 'CREDIT_TRANSFER';
+export type ApprovalGateTargetType =
+  | 'VERIFICATION_ISSUE'
+  | 'CREDIT_TRANSFER'
+  | 'INTERNATIONAL_TRANSFER';
 
 export interface DualSignoffPanelProps {
   targetType: ApprovalGateTargetType;

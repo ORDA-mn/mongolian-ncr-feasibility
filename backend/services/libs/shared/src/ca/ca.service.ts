@@ -17,12 +17,13 @@ import { User } from "../entities/user.entity";
 import { Designation } from "../enum/designation.enum";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module (feasibility
-// report Section 5) — see PLAN.md Phase 2. Implements the report's
+// report Section 5) — see PLAN.md Phase 2/3. Implements the report's
 // non-bypassable ring-fence blocking exception (Draft Climate Law Art.
 // 14.1/14.2): evaluateAndRegisterCaDebit is called synchronously from
-// CreditTransactionsManagementService.transferCredits, BEFORE the real
-// ledger write, so a breach genuinely blocks the transfer rather than
-// being recorded as a best-effort side effect afterward.
+// CreditTransactionsManagementService.internationalTransferAction's
+// ACCEPT path, BEFORE the real ledger write, so a breach genuinely
+// blocks the accept rather than being recorded as a best-effort side
+// effect afterward.
 //
 // Tier 4 dual-signature confirmation reuses Phase 1's ApprovalGateService
 // (targetType CA_ENTRY) rather than adding a second sign-off mechanism.
@@ -119,7 +120,7 @@ export class CaService {
       caDirection: entry.caDirection,
       receivingPartyIso: entry.receivingPartyIso,
       fromCompanyName: entry.fromCompanyName,
-      toCompanyName: entry.toCompanyName,
+      organizationName: entry.organizationName,
       status: entry.status,
       caTimestamp: entry.caTimestamp,
     }));
@@ -163,10 +164,11 @@ export class CaService {
     return this.toHeadroomResponse(headroom);
   }
 
-  // Called synchronously from transferCredits BEFORE the real ledger
-  // write. Throws (blocking the transfer) if the ring-fence would be
-  // breached; otherwise creates the PENDING_APPROVAL ca_register entry
-  // and registers its Tier 4 approval gate.
+  // Called synchronously from internationalTransferAction's ACCEPT path,
+  // BEFORE the real ledger write. Throws (blocking the accept) if the
+  // ring-fence would be breached; otherwise creates the
+  // PENDING_APPROVAL ca_register entry and registers its Tier 4
+  // approval gate.
   async evaluateAndRegisterCaDebit(
     projectRefId: string,
     projectName: string,
@@ -174,7 +176,7 @@ export class CaService {
     amount: number,
     receivingPartyIso: string,
     fromCompany: Company,
-    toCompany: Company,
+    organizationName: string,
     initiatorUser: User
   ) {
     const headroom = await this.getOrCreateHeadroom();
@@ -203,8 +205,7 @@ export class CaService {
       receivingPartyIso,
       fromCompanyId: fromCompany.companyId,
       fromCompanyName: fromCompany.name,
-      toCompanyId: toCompany.companyId,
-      toCompanyName: toCompany.name,
+      organizationName,
       status: CaEntryStatus.PENDING_APPROVAL,
     });
     await this.caRegisterRepo.save(entry);
@@ -215,7 +216,7 @@ export class CaService {
       {
         project: projectName,
         fromCompany: fromCompany.name,
-        toCompany: toCompany.name,
+        organizationName,
         receivingParty: receivingPartyIso,
         quantity: `${amount} tCO2e`,
         creditBlockId,

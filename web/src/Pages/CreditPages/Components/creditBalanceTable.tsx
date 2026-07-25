@@ -26,6 +26,7 @@ import "../creditPageStyles.scss";
 import { IssuedOrReceivedOptions } from "../Enums/creditEventEnum";
 import { CreditActionType } from "../Enums/creditActionType.enum";
 import { CreditActionModal } from "./creditActionModal";
+import { InternationalTransferRequestModal } from "./internationalTransferRequestModal";
 import { CompanyRole } from "../../../Definitions/Enums/company.role.enum";
 import { HttpStatusCode } from "axios";
 import { ActionResponseModal } from "../../../Components/Models/actionResponseModal";
@@ -95,6 +96,12 @@ export const CreditBalanceTableComponent = (props: any) => {
     data: CreditBalanceInterface;
     proceedAction: CreditRetirementProceedAction;
   }>();
+  const [internationalTransferModalVisible, setInternationalTransferModalVisible] =
+    useState<boolean>(false);
+  const [internationalTransferLoading, setInternationalTransferLoading] =
+    useState<boolean>(false);
+  const [internationalTransferData, setInternationalTransferData] =
+    useState<CreditBalanceInterface>();
   const [modalResponseVisible, setModalResponseVisible] =
     useState<boolean>(false);
   const [modalResponseData, setModalResponseData] = useState<{
@@ -221,6 +228,14 @@ export const CreditBalanceTableComponent = (props: any) => {
                 data: record,
               });
               setModalActionVisible(true);
+            },
+          },
+          {
+            text: t("internationalTransfer"),
+            icon: <Icon.Globe2 color={COLOR_CONFIGS.PRIMARY_THEME_COLOR} />,
+            click: () => {
+              setInternationalTransferData(record);
+              setInternationalTransferModalVisible(true);
             },
           },
         ]}
@@ -425,8 +440,7 @@ export const CreditBalanceTableComponent = (props: any) => {
     blockId: any,
     creditAmount: number,
     remark?: string,
-    retirementType?: CreditRetirementTypeEmnum,
-    receivingPartyIso?: string
+    retirementType?: CreditRetirementTypeEmnum
   ) => {
     try {
       let response: any;
@@ -438,7 +452,6 @@ export const CreditBalanceTableComponent = (props: any) => {
           blockId: blockId,
           amount: Number(creditAmount),
           remarks: remark,
-          ...(receivingPartyIso ? { receivingPartyIso } : {}),
         });
       } else {
         response = await post(API_PATHS.CREDIT_RETIREMENT_REQUEST, {
@@ -498,6 +511,63 @@ export const CreditBalanceTableComponent = (props: any) => {
       setModalResponseVisible(true);
       setModalActionLoading(false);
       setModalActionVisible(false);
+    }
+  };
+
+  const onSubmitInternationalTransfer = async (values: {
+    blockId: number;
+    amount: number;
+    country: string;
+    organizationName: string;
+    remarks?: string;
+  }) => {
+    try {
+      setInternationalTransferLoading(true);
+      const response: any = await post(
+        API_PATHS.INTERNATIONAL_TRANSFER_REQUEST,
+        {
+          blockId: values.blockId,
+          amount: values.amount,
+          country: values.country,
+          organizationName: values.organizationName,
+          remarks: values.remarks,
+        }
+      );
+      if (response.status === HttpStatusCode.Created) {
+        setModalResponseData({
+          type: ActionResponseType.SUCCESS,
+          icon: (
+            <Icon.CheckCircle color={COLOR_CONFIGS.SUCCESS_RESPONSE_COLOR} />
+          ),
+          title: t("internationalTransferSubmitted"),
+          buttonText: t("okay"),
+        });
+      } else {
+        setModalResponseData({
+          type: ActionResponseType.FAILED,
+          icon: (
+            <ExclamationCircleOutlined
+              color={COLOR_CONFIGS.FAILED_RESPONSE_COLOR}
+            />
+          ),
+          title: t("internationalTransferSubmittedFailed"),
+          buttonText: t("okay"),
+        });
+      }
+    } catch (error: any) {
+      message.error(error.message || t("somethingWentWrong"));
+      setModalResponseData({
+        type: ActionResponseType.FAILED,
+        icon: (
+          <Icon.ExclamationCircle color={COLOR_CONFIGS.FAILED_RESPONSE_COLOR} />
+        ),
+        title: t("somethingWentWrong"),
+        buttonText: t("okay"),
+      });
+    } finally {
+      setModalResponseVisible(true);
+      setInternationalTransferLoading(false);
+      setInternationalTransferModalVisible(false);
     }
   };
 
@@ -594,6 +664,14 @@ export const CreditBalanceTableComponent = (props: any) => {
         remarkRequired={modalActionData?.remarkRequired}
         proceedAction={modalActionData?.proceedAction}
         data={modalActionData?.data}
+      />
+      <InternationalTransferRequestModal
+        open={internationalTransferModalVisible}
+        loading={internationalTransferLoading}
+        data={internationalTransferData}
+        onCancel={() => setInternationalTransferModalVisible(false)}
+        onSubmit={onSubmitInternationalTransfer}
+        t={t}
       />
       <ActionResponseModal
         type={modalResponseData?.type}

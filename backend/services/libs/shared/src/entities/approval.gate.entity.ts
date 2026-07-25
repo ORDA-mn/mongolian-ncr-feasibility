@@ -13,6 +13,11 @@ export enum ApprovalGateTargetType {
   // PLAN.md Phase 2. Reuses this same gate rather than a parallel
   // sign-off mechanism.
   CA_ENTRY = "CA_ENTRY",
+  // Tier 3 net-transfer-volume confirmation for cross-border ITMO
+  // transfers (feasibility report Section 5.2, step 2) — gates the
+  // DNA's Accept action on a pending international transfer request,
+  // separate from the Tier 4 CA_ENTRY gate that fires afterward.
+  INTERNATIONAL_TRANSFER = "INTERNATIONAL_TRANSFER",
 }
 
 @Entity()

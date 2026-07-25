@@ -52,6 +52,13 @@ export const API_PATHS = {
   CREDIT_RETIREMENT_PERFROM:
     "national/creditTransactionsManagement/performRetireAction",
   CREDIT_TRANSFER_REQUEST: "national/creditTransactionsManagement/transfer",
+  //INTERNATIONAL TRANSFER (Mongolia NCR demo: cross-border ITMO transfer)
+  INTERNATIONAL_TRANSFER_QUERY:
+    "national/creditTransactionsManagement/queryInternationalTransfers",
+  INTERNATIONAL_TRANSFER_REQUEST:
+    "national/creditTransactionsManagement/internationalTransferRequest",
+  INTERNATIONAL_TRANSFER_PERFORM:
+    "national/creditTransactionsManagement/performInternationalTransferAction",
   //LOCATION
   PROVINCES: "national/location/province",
   DISTRICTS: "national/location/district",

@@ -7,5 +7,7 @@
   "noTransferPermission": "You do not have permission to transfer credits.",
   "noRetirePermission": "You do not have permission to retire credits.",
   "noRetireActionPermission": "You do not have permission to approve or reject credit retirement requests.",
-  "creditRetirementReqAction": "Credit retirement request {}ed"
+  "creditRetirementReqAction": "Credit retirement request {}ed",
+  "internationalTransferReqCreated": "International ITMO transfer request created.",
+  "internationalTransferReqAction": "International ITMO transfer request {}ed"
 }
