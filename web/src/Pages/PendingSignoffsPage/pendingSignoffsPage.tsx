@@ -26,6 +26,8 @@ const targetTypeLabel = (targetType: string) => {
       return 'Credit Transfer';
     case 'VERIFICATION_ISSUE':
       return 'Verification Issuance';
+    case 'CA_ENTRY':
+      return 'Corresponding Adjustment Entry';
     default:
       return targetType;
   }

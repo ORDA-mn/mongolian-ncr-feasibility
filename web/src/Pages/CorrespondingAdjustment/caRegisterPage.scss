@@ -1,0 +1,22 @@
+.ca-register {
+  .ca-register-title-bar {
+    margin-bottom: 16px;
+
+    .body-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+  }
+
+  .ca-headroom-card {
+    margin-bottom: 16px;
+  }
+
+  .ca-headroom-stats {
+    margin-top: 16px;
+
+    > div {
+      font-weight: 500;
+    }
+  }
+}

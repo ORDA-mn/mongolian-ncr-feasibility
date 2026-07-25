@@ -250,10 +250,34 @@ TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$PD1_TOKEN" '
 echo "$TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Transfer failed: $TRANSFER_RESP"
 log "Transfer completed."
 
+# --- 8. Corresponding Adjustment (CA) demo — see PLAN.md Phase 2 ---
+# Root needs the AUTHORITY_PRIMARY designation to sign off Tier 3/4
+# dual-signature gates (Phase 1's approval-gate mockup); no seed-script
+# support exists yet for assigning designations through the API (see
+# README_feasibility.md), so this is set directly via psql, same as the
+# manual step documented there.
+log "Granting root the AUTHORITY_PRIMARY designation (for CA/dual-sig demo)..."
+docker exec db psql -U root -d carbondev -c \
+  "UPDATE \"user\" SET designation = 'AUTHORITY_PRIMARY' WHERE email = '$ROOT_EMAIL'" \
+  >/dev/null || die "Failed to set root's designation"
+
+log "Requesting an international ITMO transfer (500 credits) to Japan (JCM)..."
+CA_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$PD1_TOKEN" '{
+  "receiverOrgId": '"$PD2_ID"',
+  "blockId": "CA0NNN-MN-XX-1-1",
+  "amount": 500,
+  "receivingPartyIso": "JP"
+}')
+echo "$CA_TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "ITMO transfer failed: $CA_TRANSFER_RESP"
+log "ITMO transfer completed — a PENDING_APPROVAL CA register entry now exists."
+log "(Left pending intentionally: no Ministry/AUTHORITY_SECONDARY user is created by this"
+log " script — see README_feasibility.md. Sign off live via the Pending Sign-offs page as"
+log " both root (Primary) and the Ministry user (Secondary) to confirm it.)"
+
 log ""
 log "=== Seed complete ==="
 log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
 log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn / $PD1_PW"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn / $PD2_PW"
 log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn / $IC_PW"
-log "Credit balance: Erdenet Solar 3500, Khangai Energy 1000"
+log "Credit balance: Erdenet Solar 3000, Khangai Energy 1500"

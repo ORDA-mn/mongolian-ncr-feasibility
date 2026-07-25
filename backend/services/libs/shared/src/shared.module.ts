@@ -26,6 +26,7 @@ import { AnalyticsModule } from "./analytics/analytics.module";
 import { CreditTransactionsManagementModule } from "./credit-transactions-management/credit-transactions-management.module";
 import { AefReportManagementModule } from "./aef-report-management/aef-report-management.module";
 import { ApprovalGateModule } from "./approval-gate/approval-gate.module";
+import { CaModule } from "./ca/ca.module";
 
 @Module({
   imports: [
@@ -55,6 +56,7 @@ import { ApprovalGateModule } from "./approval-gate/approval-gate.module";
     CreditTransactionsManagementModule,
     AefReportManagementModule,
     ApprovalGateModule,
+    CaModule,
   ],
   providers: [SharedService],
   exports: [
@@ -85,6 +87,7 @@ import { ApprovalGateModule } from "./approval-gate/approval-gate.module";
     CreditTransactionsManagementModule,
     AefReportManagementModule,
     ApprovalGateModule,
+    CaModule,
   ],
 })
 export class SharedModule {}

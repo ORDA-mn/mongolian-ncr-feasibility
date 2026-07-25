@@ -45,6 +45,7 @@ import { CreditBalancePage } from "./Pages/CreditPages/creditBalancePage";
 import { CreditTransfersPage } from "./Pages/CreditPages/creditTransfersPage";
 import { CreditRetirementsPage } from "./Pages/CreditPages/creditRetirementsPage";
 import { PendingSignoffsPage } from "./Pages/PendingSignoffsPage/pendingSignoffsPage";
+import { CARegisterPage } from "./Pages/CorrespondingAdjustment/caRegisterPage";
 import Reports from "./Pages/Reports/Reports";
 
 const App = () => {
@@ -195,6 +196,14 @@ const App = () => {
                     element={<CustomLayout selectedKey="pendingSignoffs" />}
                   >
                     <Route path="" element={<PendingSignoffsPage />} />
+                  </Route>
+                  <Route
+                    path="/correspondingAdjustment"
+                    element={
+                      <CustomLayout selectedKey="correspondingAdjustment" />
+                    }
+                  >
+                    <Route path="" element={<CARegisterPage />} />
                   </Route>
                   <Route
                     path="/companyProfile"

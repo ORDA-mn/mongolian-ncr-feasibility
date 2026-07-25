@@ -9,6 +9,10 @@ import { Column, Entity, PrimaryGeneratedColumn, BeforeInsert } from "typeorm";
 export enum ApprovalGateTargetType {
   VERIFICATION_ISSUE = "VERIFICATION_ISSUE",
   CREDIT_TRANSFER = "CREDIT_TRANSFER",
+  // Tier 4 CA Entry Confirmation (feasibility report Section 5.2) — see
+  // PLAN.md Phase 2. Reuses this same gate rather than a parallel
+  // sign-off mechanism.
+  CA_ENTRY = "CA_ENTRY",
 }
 
 @Entity()

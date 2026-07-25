@@ -1,0 +1,228 @@
+import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+import {
+  CaRegisterEntity,
+  CaEntryStatus,
+  CaDirection,
+} from "../entities/ca-register.entity";
+import {
+  NdcHeadroomRegisterEntity,
+  NDC_HEADROOM_SINGLETON_PERIOD_ID,
+} from "../entities/ndc-headroom-register.entity";
+import { ApprovalGateService } from "../approval-gate/approval-gate.service";
+import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
+import { Company } from "../entities/company.entity";
+import { User } from "../entities/user.entity";
+import { Designation } from "../enum/designation.enum";
+
+// Mongolia NCR demo: Corresponding Adjustment (CA) module (feasibility
+// report Section 5) — see PLAN.md Phase 2. Implements the report's
+// non-bypassable ring-fence blocking exception (Draft Climate Law Art.
+// 14.1/14.2): evaluateAndRegisterCaDebit is called synchronously from
+// CreditTransactionsManagementService.transferCredits, BEFORE the real
+// ledger write, so a breach genuinely blocks the transfer rather than
+// being recorded as a best-effort side effect afterward.
+//
+// Tier 4 dual-signature confirmation reuses Phase 1's ApprovalGateService
+// (targetType CA_ENTRY) rather than adding a second sign-off mechanism.
+// Since ApprovalGateService has no completion callback, confirmation is
+// reconciled lazily on read: every PENDING_APPROVAL entry's gate status
+// is checked each time the register/headroom is listed, and flipped to
+// CONFIRMED (crediting the headroom debit) the moment both signatures are
+// in. This keeps Phase 1's approval-gate code completely untouched.
+const DEFAULT_NDC_TARGET_TCO2E = 56_600_000; // NDC 3.0, single-year 2035 target (report Sec. 5.1) — prototype configuration parameter
+const DEFAULT_RING_FENCE_TCO2E = 24_700_000; // Unconditional NDC pool (report Sec. 8.1/Table 9.1) — prototype configuration parameter
+
+@Injectable()
+export class CaService {
+  constructor(
+    @InjectRepository(CaRegisterEntity)
+    private readonly caRegisterRepo: Repository<CaRegisterEntity>,
+    @InjectRepository(NdcHeadroomRegisterEntity)
+    private readonly headroomRepo: Repository<NdcHeadroomRegisterEntity>,
+    private readonly approvalGateService: ApprovalGateService
+  ) {}
+
+  private async getOrCreateHeadroom(): Promise<NdcHeadroomRegisterEntity> {
+    let headroom = await this.headroomRepo.findOneBy({
+      periodId: NDC_HEADROOM_SINGLETON_PERIOD_ID,
+    });
+    if (!headroom) {
+      headroom = this.headroomRepo.create({
+        periodId: NDC_HEADROOM_SINGLETON_PERIOD_ID,
+        ndcTargetTco2e: DEFAULT_NDC_TARGET_TCO2E,
+        domesticReserveRingFenceTco2e: DEFAULT_RING_FENCE_TCO2E,
+        totalCaDebitsTco2e: 0,
+      });
+      await this.headroomRepo.save(headroom);
+    }
+    return headroom;
+  }
+
+  private toHeadroomResponse(headroom: NdcHeadroomRegisterEntity) {
+    const remaining =
+      Number(headroom.ndcTargetTco2e) - Number(headroom.totalCaDebitsTco2e);
+    return {
+      periodId: headroom.periodId,
+      ndcTargetTco2e: Number(headroom.ndcTargetTco2e),
+      domesticReserveRingFenceTco2e: Number(
+        headroom.domesticReserveRingFenceTco2e
+      ),
+      totalCaDebitsTco2e: Number(headroom.totalCaDebitsTco2e),
+      remainingHeadroomTco2e: remaining,
+      availableForTransferTco2e:
+        remaining - Number(headroom.domesticReserveRingFenceTco2e),
+      lastUpdatedTimestamp: headroom.lastUpdatedTimestamp,
+    };
+  }
+
+  // Reconciles a single PENDING_APPROVAL entry against its approval gate,
+  // flipping it to CONFIRMED (and crediting the headroom debit) if both
+  // signatures are in. Returns the (possibly updated) entry.
+  private async reconcileEntry(
+    entry: CaRegisterEntity,
+    headroom: NdcHeadroomRegisterEntity
+  ): Promise<CaRegisterEntity> {
+    if (entry.status !== CaEntryStatus.PENDING_APPROVAL) {
+      return entry;
+    }
+    const gateStatus = await this.approvalGateService.getStatus(
+      ApprovalGateTargetType.CA_ENTRY,
+      entry.caEventId
+    );
+    if (gateStatus.ready) {
+      entry.status = CaEntryStatus.CONFIRMED;
+      await this.caRegisterRepo.save(entry);
+      headroom.totalCaDebitsTco2e =
+        Number(headroom.totalCaDebitsTco2e) + Number(entry.caQuantityTco2e);
+      await this.headroomRepo.save(headroom);
+    }
+    return entry;
+  }
+
+  async listRegister() {
+    const headroom = await this.getOrCreateHeadroom();
+    const entries = await this.caRegisterRepo.find({
+      order: { caTimestamp: "DESC" },
+    });
+    const reconciled = [];
+    for (const entry of entries) {
+      reconciled.push(await this.reconcileEntry(entry, headroom));
+    }
+    return reconciled.map((entry) => ({
+      caEventId: entry.caEventId,
+      projectRefId: entry.projectRefId,
+      projectName: entry.projectName,
+      creditBlockId: entry.creditBlockId,
+      caQuantityTco2e: Number(entry.caQuantityTco2e),
+      caDirection: entry.caDirection,
+      receivingPartyIso: entry.receivingPartyIso,
+      fromCompanyName: entry.fromCompanyName,
+      toCompanyName: entry.toCompanyName,
+      status: entry.status,
+      caTimestamp: entry.caTimestamp,
+    }));
+  }
+
+  async getHeadroom() {
+    const headroom = await this.getOrCreateHeadroom();
+    // Reconcile any pending entries first so the figures shown are current.
+    const pending = await this.caRegisterRepo.find({
+      where: { status: CaEntryStatus.PENDING_APPROVAL },
+    });
+    for (const entry of pending) {
+      await this.reconcileEntry(entry, headroom);
+    }
+    const refreshed = await this.getOrCreateHeadroom();
+    return this.toHeadroomResponse(refreshed);
+  }
+
+  async updateHeadroom(
+    user: User,
+    ndcTargetTco2e?: number,
+    domesticReserveRingFenceTco2e?: number
+  ) {
+    if (
+      user.designation !== Designation.AUTHORITY_PRIMARY &&
+      user.designation !== Designation.AUTHORITY_SECONDARY
+    ) {
+      throw new HttpException(
+        "Only Registry Authority (Primary/Secondary) users can update the NDC headroom configuration",
+        HttpStatus.FORBIDDEN
+      );
+    }
+    const headroom = await this.getOrCreateHeadroom();
+    if (ndcTargetTco2e !== undefined) {
+      headroom.ndcTargetTco2e = ndcTargetTco2e;
+    }
+    if (domesticReserveRingFenceTco2e !== undefined) {
+      headroom.domesticReserveRingFenceTco2e = domesticReserveRingFenceTco2e;
+    }
+    await this.headroomRepo.save(headroom);
+    return this.toHeadroomResponse(headroom);
+  }
+
+  // Called synchronously from transferCredits BEFORE the real ledger
+  // write. Throws (blocking the transfer) if the ring-fence would be
+  // breached; otherwise creates the PENDING_APPROVAL ca_register entry
+  // and registers its Tier 4 approval gate.
+  async evaluateAndRegisterCaDebit(
+    projectRefId: string,
+    projectName: string,
+    creditBlockId: string,
+    amount: number,
+    receivingPartyIso: string,
+    fromCompany: Company,
+    toCompany: Company,
+    initiatorUser: User
+  ) {
+    const headroom = await this.getOrCreateHeadroom();
+    const remaining =
+      Number(headroom.ndcTargetTco2e) - Number(headroom.totalCaDebitsTco2e);
+    const available = remaining - Number(headroom.domesticReserveRingFenceTco2e);
+    if (amount > available) {
+      throw new HttpException(
+        `Corresponding Adjustment blocked: transferring ${amount} tCO2e to ${receivingPartyIso} would breach Mongolia's NDC domestic reserve ring-fence. Available headroom for transfer: ${available} tCO2e (NDC target ${Number(
+          headroom.ndcTargetTco2e
+        )} tCO2e − confirmed debits ${Number(
+          headroom.totalCaDebitsTco2e
+        )} tCO2e − domestic reserve ring-fence ${Number(
+          headroom.domesticReserveRingFenceTco2e
+        )} tCO2e).`,
+        HttpStatus.BAD_REQUEST
+      );
+    }
+
+    const entry = this.caRegisterRepo.create({
+      projectRefId,
+      projectName,
+      creditBlockId,
+      caQuantityTco2e: amount,
+      caDirection: CaDirection.DEBIT,
+      receivingPartyIso,
+      fromCompanyId: fromCompany.companyId,
+      fromCompanyName: fromCompany.name,
+      toCompanyId: toCompany.companyId,
+      toCompanyName: toCompany.name,
+      status: CaEntryStatus.PENDING_APPROVAL,
+    });
+    await this.caRegisterRepo.save(entry);
+
+    await this.approvalGateService.register(
+      ApprovalGateTargetType.CA_ENTRY,
+      entry.caEventId,
+      {
+        project: projectName,
+        fromCompany: fromCompany.name,
+        toCompany: toCompany.name,
+        receivingParty: receivingPartyIso,
+        quantity: `${amount} tCO2e`,
+        creditBlockId,
+      },
+      initiatorUser
+    );
+
+    return entry;
+  }
+}

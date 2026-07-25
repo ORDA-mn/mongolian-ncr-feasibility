@@ -12,6 +12,7 @@ import { CreditBlockTransfersViewEntity } from "../view-entities/credit.block.tr
 import { CreditBlockRetirementsViewEntity } from "../view-entities/credit.block.retirements.view.entity";
 import { DocumentManagementModule } from "../document-management/document-management.module";
 import { AefReportManagementModule } from "../aef-report-management/aef-report-management.module";
+import { CaModule } from "../ca/ca.module";
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { AefReportManagementModule } from "../aef-report-management/aef-report-m
     ]),
     DocumentManagementModule,
     AefReportManagementModule,
+    CaModule,
   ],
   providers: [CreditTransactionsManagementService],
   exports: [CreditTransactionsManagementService],

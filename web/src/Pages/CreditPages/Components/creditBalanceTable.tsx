@@ -425,7 +425,8 @@ export const CreditBalanceTableComponent = (props: any) => {
     blockId: any,
     creditAmount: number,
     remark?: string,
-    retirementType?: CreditRetirementTypeEmnum
+    retirementType?: CreditRetirementTypeEmnum,
+    receivingPartyIso?: string
   ) => {
     try {
       let response: any;
@@ -437,6 +438,7 @@ export const CreditBalanceTableComponent = (props: any) => {
           blockId: blockId,
           amount: Number(creditAmount),
           remarks: remark,
+          ...(receivingPartyIso ? { receivingPartyIso } : {}),
         });
       } else {
         response = await post(API_PATHS.CREDIT_RETIREMENT_REQUEST, {

@@ -32,6 +32,7 @@ import { BasicResponseDto } from "../dto/basic.response.dto";
 import { AefReportManagementService } from "../aef-report-management/aef-report-management.service";
 import { Role } from "../casl/role.enum";
 import { CompanyState } from "../enum/company.state.enum";
+import { CaService } from "../ca/ca.service";
 
 @Injectable()
 export class CreditTransactionsManagementService {
@@ -51,7 +52,8 @@ export class CreditTransactionsManagementService {
     private creditBlockTransfersViewEntityRepository: Repository<CreditBlockTransfersViewEntity>,
     @InjectRepository(CreditBlockRetirementsViewEntity)
     private creditBlockRetirementsViewEntityRepository: Repository<CreditBlockRetirementsViewEntity>,
-    private readonly aefReportManagementService: AefReportManagementService
+    private readonly aefReportManagementService: AefReportManagementService,
+    private readonly caService: CaService
   ) {}
 
   public async transferCredits(
@@ -143,6 +145,22 @@ export class CreditTransactionsManagementService {
             []
           ),
           HttpStatus.BAD_REQUEST
+        );
+      }
+      if (creditTransferDto.receivingPartyIso) {
+        // Mongolia NCR demo: Corresponding Adjustment (CA) ring-fence
+        // check — see PLAN.md Phase 2. Runs BEFORE the real ledger write
+        // below, so a breach genuinely blocks the transfer rather than
+        // being recorded as a best-effort side effect afterward.
+        await this.caService.evaluateAndRegisterCaDebit(
+          creditBlock.projectRefId,
+          undefined,
+          creditBlock.creditBlockId,
+          creditTransferDto.amount,
+          creditTransferDto.receivingPartyIso,
+          company,
+          recieverCompany,
+          user
         );
       }
       await this.programmeLedgerService.transferCredits(

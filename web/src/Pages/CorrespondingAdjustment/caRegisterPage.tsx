@@ -1,0 +1,285 @@
+import { useEffect, useState } from 'react';
+import {
+  Button,
+  Card,
+  Col,
+  Empty,
+  Form,
+  InputNumber,
+  Progress,
+  Row,
+  Space,
+  Table,
+  Tag,
+  Tooltip,
+  Typography,
+} from 'antd';
+import { CheckCircleFilled, ClockCircleOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { useConnection } from '../../Context/ConnectionContext/connectionContext';
+import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
+import { API_PATHS } from '../../Config/apiConfig';
+import './caRegisterPage.scss';
+
+// Mongolia NCR demo: Corresponding Adjustment (CA) module mockup
+// (feasibility report Section 5 / 9.4.3) — see PLAN.md Phase 2. Displays
+// the NDC headroom register and the CA register table. Sign-off for
+// PENDING_APPROVAL entries happens on the existing Pending Sign-offs page
+// (reused as-is, targetType CA_ENTRY) — this page is read-only for the
+// register itself, plus an Authority-only control to edit the headroom
+// configuration (also the mechanism for demoing the ring-fence block at
+// realistic demo credit scale — see README_feasibility.md).
+interface CaEntry {
+  caEventId: string;
+  projectRefId: string;
+  projectName?: string;
+  creditBlockId: string;
+  caQuantityTco2e: number;
+  caDirection: string;
+  receivingPartyIso: string;
+  fromCompanyName?: string;
+  toCompanyName?: string;
+  status: 'PENDING_APPROVAL' | 'CONFIRMED';
+  caTimestamp: number;
+}
+
+interface Headroom {
+  periodId: string;
+  ndcTargetTco2e: number;
+  domesticReserveRingFenceTco2e: number;
+  totalCaDebitsTco2e: number;
+  remainingHeadroomTco2e: number;
+  availableForTransferTco2e: number;
+  lastUpdatedTimestamp: number;
+}
+
+const partyLabel = (iso: string) => {
+  switch (iso) {
+    case 'JP':
+      return 'Japan (JCM)';
+    case 'SG':
+      return 'Singapore';
+    case 'CH':
+      return 'Switzerland';
+    default:
+      return iso;
+  }
+};
+
+const formatTco2e = (value?: number) =>
+  value === undefined ? '-' : `${value.toLocaleString()} tCO2e`;
+
+export const CARegisterPage = () => {
+  const { post } = useConnection();
+  const { userInfoState } = useUserContext();
+  const [entries, setEntries] = useState<CaEntry[]>([]);
+  const [headroom, setHeadroom] = useState<Headroom | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form] = Form.useForm();
+
+  const isAuthority =
+    userInfoState?.designation === 'AUTHORITY_PRIMARY' ||
+    userInfoState?.designation === 'AUTHORITY_SECONDARY';
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const [registerResponse, headroomResponse]: any[] = await Promise.all([
+        post(API_PATHS.CA_REGISTER, {}),
+        post(API_PATHS.CA_HEADROOM, {}),
+      ]);
+      setEntries(registerResponse?.data ?? []);
+      setHeadroom(headroomResponse?.data ?? null);
+    } catch (error) {
+      console.error('Failed to fetch CA register/headroom', error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const startEditing = () => {
+    form.setFieldsValue({
+      ndcTargetTco2e: headroom?.ndcTargetTco2e,
+      domesticReserveRingFenceTco2e: headroom?.domesticReserveRingFenceTco2e,
+    });
+    setEditing(true);
+  };
+
+  const saveHeadroom = async () => {
+    try {
+      const values = await form.validateFields();
+      setSaving(true);
+      const response: any = await post(API_PATHS.CA_HEADROOM_UPDATE, values);
+      setHeadroom(response?.data ?? null);
+      setEditing(false);
+    } catch (error) {
+      console.error('Failed to update NDC headroom configuration', error);
+    }
+    setSaving(false);
+  };
+
+  const usedPercent = headroom
+    ? Math.min(
+        100,
+        (headroom.totalCaDebitsTco2e / headroom.ndcTargetTco2e) * 100
+      )
+    : 0;
+  const ringFencePercent = headroom
+    ? Math.min(
+        100,
+        (headroom.domesticReserveRingFenceTco2e / headroom.ndcTargetTco2e) * 100
+      )
+    : 0;
+
+  const columns = [
+    {
+      title: 'Status',
+      dataIndex: 'status',
+      key: 'status',
+      render: (status: string) =>
+        status === 'CONFIRMED' ? (
+          <Tag icon={<CheckCircleFilled />} color="success">
+            Confirmed
+          </Tag>
+        ) : (
+          <Tag icon={<ClockCircleOutlined />} color="default">
+            Pending Approval
+          </Tag>
+        ),
+    },
+    { title: 'Project', dataIndex: 'projectRefId', key: 'projectRefId' },
+    {
+      title: 'From',
+      dataIndex: 'fromCompanyName',
+      key: 'fromCompanyName',
+    },
+    { title: 'To', dataIndex: 'toCompanyName', key: 'toCompanyName' },
+    {
+      title: 'Receiving Party',
+      dataIndex: 'receivingPartyIso',
+      key: 'receivingPartyIso',
+      render: (iso: string) => partyLabel(iso),
+    },
+    {
+      title: 'CA Quantity',
+      dataIndex: 'caQuantityTco2e',
+      key: 'caQuantityTco2e',
+      render: (value: number) => formatTco2e(value),
+    },
+    {
+      title: 'Timestamp',
+      dataIndex: 'caTimestamp',
+      key: 'caTimestamp',
+      render: (value: number) => new Date(Number(value)).toLocaleString(),
+    },
+  ];
+
+  return (
+    <div className="content-container ca-register">
+      <div className="ca-register-title-bar">
+        <div className="body-title">Corresponding Adjustment Register</div>
+      </div>
+
+      <Card
+        size="small"
+        className="ca-headroom-card"
+        title={
+          <Space>
+            NDC Headroom
+            <Tooltip title="Prototype Configuration Parameter — NDC 3.0, Government Resolution No. 91 (10 September 2025). Not a final legal value; subject to subsidiary instruments.">
+              <InfoCircleOutlined />
+            </Tooltip>
+          </Space>
+        }
+        extra={
+          isAuthority &&
+          !editing && (
+            <Button size="small" onClick={startEditing}>
+              Edit configuration
+            </Button>
+          )
+        }
+      >
+        {headroom ? (
+          editing ? (
+            <Form form={form} layout="vertical">
+              <Row gutter={16}>
+                <Col span={12}>
+                  <Form.Item
+                    label="NDC target (tCO2e)"
+                    name="ndcTargetTco2e"
+                    rules={[{ required: true }]}
+                  >
+                    <InputNumber style={{ width: '100%' }} min={1} />
+                  </Form.Item>
+                </Col>
+                <Col span={12}>
+                  <Form.Item
+                    label="Domestic reserve ring-fence (tCO2e)"
+                    name="domesticReserveRingFenceTco2e"
+                    rules={[{ required: true }]}
+                  >
+                    <InputNumber style={{ width: '100%' }} min={1} />
+                  </Form.Item>
+                </Col>
+              </Row>
+              <Space>
+                <Button type="primary" loading={saving} onClick={saveHeadroom}>
+                  Save
+                </Button>
+                <Button onClick={() => setEditing(false)}>Cancel</Button>
+              </Space>
+            </Form>
+          ) : (
+            <>
+              <Progress
+                percent={usedPercent}
+                success={{ percent: ringFencePercent }}
+                status="normal"
+                format={() => `${usedPercent.toFixed(4)}% debited`}
+              />
+              <Row gutter={16} className="ca-headroom-stats">
+                <Col span={6}>
+                  <Typography.Text type="secondary">NDC Target</Typography.Text>
+                  <div>{formatTco2e(headroom.ndcTargetTco2e)}</div>
+                </Col>
+                <Col span={6}>
+                  <Typography.Text type="secondary">Confirmed Debits</Typography.Text>
+                  <div>{formatTco2e(headroom.totalCaDebitsTco2e)}</div>
+                </Col>
+                <Col span={6}>
+                  <Typography.Text type="secondary">Domestic Reserve Ring-fence</Typography.Text>
+                  <div>{formatTco2e(headroom.domesticReserveRingFenceTco2e)}</div>
+                </Col>
+                <Col span={6}>
+                  <Typography.Text type="secondary">Available for Transfer</Typography.Text>
+                  <div>{formatTco2e(headroom.availableForTransferTco2e)}</div>
+                </Col>
+              </Row>
+            </>
+          )
+        ) : (
+          <Empty description="No headroom data" />
+        )}
+      </Card>
+
+      <Card size="small" className="ca-register-table-card" title="CA Register">
+        <Table
+          rowKey="caEventId"
+          loading={loading}
+          columns={columns}
+          dataSource={entries}
+          pagination={{ pageSize: 10 }}
+          locale={{ emptyText: <Empty description="No Corresponding Adjustment entries yet" /> }}
+        />
+      </Card>
+    </div>
+  );
+};
+
+export default CARegisterPage;

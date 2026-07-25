@@ -78,6 +78,10 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
   );
   const creditAmountRef = useRef<number | undefined>(undefined);
   const recivePartyRef = useRef<any>(undefined);
+  // Mongolia NCR demo: Corresponding Adjustment (CA) module — see PLAN.md
+  // Phase 2. When set, this transfer is treated as a first ITMO transfer
+  // to a bilateral partner, triggering the CA ring-fence check.
+  const receivingPartyRef = useRef<string | undefined>(undefined);
   const remarkRef = useRef<string>("");
   const checkedRef = useRef<boolean>(type === CreditActionType.TRANSFER);
   const [actionDisable, setActionDisable] = useState<boolean>(true);
@@ -155,6 +159,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
 
     remarkRef.current = allValues.comment || "";
     checkedRef.current = allValues.confirm || false;
+    receivingPartyRef.current = allValues.receivingPartyIso || undefined;
 
     let valid = true;
     if (allValues.retirementType) {
@@ -247,7 +252,8 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
         data?.id,
         creditAmountRef.current,
         remarkRef.current,
-        undefined
+        undefined,
+        receivingPartyRef.current
       );
     } else if (type === CreditActionType.RETIREMENT) {
       const retType =
@@ -300,6 +306,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
       remarkRef.current = "";
       creditAmountRef.current = undefined;
       recivePartyRef.current = undefined;
+      receivingPartyRef.current = undefined;
       checkedRef.current = type === CreditActionType.TRANSFER ? true : false;
 
       setRetirementType(retirementTypeRef);
@@ -399,6 +406,30 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                         value: item.value,
                       }))}
                       disabled={isProceed}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            )}
+
+            {type === CreditActionType.TRANSFER && (
+              <Row>
+                <Col span={24}>
+                  <Form.Item
+                    className="credit-action-receiving-party-select"
+                    label={t("receivingPartyItmoTransfer")}
+                    name="receivingPartyIso"
+                    tooltip={t("receivingPartyItmoTransferTooltip")}
+                  >
+                    <Select
+                      allowClear
+                      placeholder={t("domesticTransferNoCa")}
+                      disabled={isProceed}
+                      options={[
+                        { label: "Japan (JCM)", value: "JP" },
+                        { label: "Singapore", value: "SG" },
+                        { label: "Switzerland", value: "CH" },
+                      ]}
                     />
                   </Form.Item>
                 </Col>

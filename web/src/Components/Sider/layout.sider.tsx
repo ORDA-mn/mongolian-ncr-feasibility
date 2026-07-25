@@ -73,6 +73,13 @@ const LayoutSider = (props: LayoutSiderProps) => {
         <SafetyCertificateOutlined />
       )
     );
+    items.push(
+      getItem(
+        t("nav:correspondingAdjustment"),
+        "correspondingAdjustment",
+        <SwapOutlined />
+      )
+    );
   }
 
   items.push(
