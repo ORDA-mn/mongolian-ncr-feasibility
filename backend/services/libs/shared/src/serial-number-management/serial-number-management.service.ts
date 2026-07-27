@@ -1,6 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { HelperService } from "../util/helpers.service";
+import { CreditSerialUseCode } from "../enum/credit.serial.use.code.enum";
 
 @Injectable()
 export class SerialNumberManagementService {
@@ -37,7 +38,8 @@ export class SerialNumberManagementService {
     serialNumberPrefix: string,
     creditAmount: number,
     vintage: string,
-    alreadyIssuedCreditAmount?: number
+    alreadyIssuedCreditAmount?: number,
+    useCode: CreditSerialUseCode = CreditSerialUseCode.DOMESTIC
   ): string {
     const blockStart = alreadyIssuedCreditAmount
       ? alreadyIssuedCreditAmount + 1
@@ -46,7 +48,7 @@ export class SerialNumberManagementService {
     const sep = this.configService.get("serialNumber.seperator");
     return (
       serialNumberPrefix +
-      `${sep}${blockStart}${sep}${blockEnd}${sep}${vintage}`
+      `${sep}${blockStart}${sep}${blockEnd}${sep}${vintage}${sep}${useCode}`
     );
   }
 
@@ -75,14 +77,39 @@ export class SerialNumberManagementService {
     const projectSerialNumberPrefix =
       this.getProjectSerailNumberPerfix(serialNumber);
     const sep = this.configService.get("serialNumber.seperator");
+    // A split describes the block's size/range changing, not a disposition
+    // event — both halves carry the use code forward unchanged. Callers
+    // that split as part of a disposition (transfer/retirement accept)
+    // should rewrite the disposed half's use code via withUseCode.
+    const useCode = this.getUseCode(serialNumber);
+    const useCodeSuffix = useCode ? `${sep}${useCode}` : "";
     return {
       firstSerialNumber:
         projectSerialNumberPrefix +
-        `${sep}${firstBlocStart}${sep}${firstBlockEnd}${sep}${vintage}`,
+        `${sep}${firstBlocStart}${sep}${firstBlockEnd}${sep}${vintage}${useCodeSuffix}`,
       secondSerialNumber:
         projectSerialNumberPrefix +
-        `${sep}${secondBlockStart}${sep}${secondBlockEnd}${sep}${vintage}`,
+        `${sep}${secondBlockStart}${sep}${secondBlockEnd}${sep}${vintage}${useCodeSuffix}`,
     };
+  }
+
+  public getUseCode(serialNumber: string): CreditSerialUseCode | undefined {
+    const sep = this.configService.get("serialNumber.seperator");
+    return serialNumber.split(sep)[7] as CreditSerialUseCode | undefined;
+  }
+
+  // Rewrites (or adds, for legacy 7-component serials) the 8th use-code
+  // component only — components 1-7 (identifiers, block range, vintage)
+  // are left untouched. Used at disposition time (transfer/retirement
+  // accept), not at issuance.
+  public withUseCode(
+    serialNumber: string,
+    useCode: CreditSerialUseCode
+  ): string {
+    const sep = this.configService.get("serialNumber.seperator");
+    const parts = serialNumber.split(sep);
+    parts[7] = useCode;
+    return parts.slice(0, 8).join(sep);
   }
 
   private getBlockStart(serailNumber: string): number {

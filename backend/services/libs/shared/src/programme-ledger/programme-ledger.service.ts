@@ -36,6 +36,7 @@ import { CreditRetireRequestDto } from "../dto/credit.retire.request.dto";
 import { CreditTransactionTypesEnum } from "../enum/credit.transaction.types.enum";
 import { CreditTransactionStatusEnum } from "../enum/credit.transaction.status.enum";
 import { CreditRetirementTypeEnum } from "../enum/credit.retirement.type.enum";
+import { CreditSerialUseCode } from "../enum/credit.serial.use.code.enum";
 import { CreditTransactionsEntity } from "../entities/credit.transactions.entity";
 import { CreditRetireActionDto } from "../dto/credit.retire.action.dto";
 import { RetirementACtionEnum } from "../enum/retirement.action.enum";
@@ -804,6 +805,11 @@ export class ProgrammeLedgerService {
         let updateWhereMap = {};
         let insertMap = {};
         if (retirementAction.action == RetirementACtionEnum.ACCEPT) {
+          const retireUseCode =
+            retireRequestRecord.type ===
+            CreditTransactionTypesEnum.VOLUNTARY_CANCELLATION
+              ? CreditSerialUseCode.VOLUNTARY
+              : CreditSerialUseCode.DOMESTIC;
           if (
             creditBlock.reservedCreditAmount == retireRequestRecord.amount &&
             creditBlock.creditAmount == retireRequestRecord.amount
@@ -822,6 +828,10 @@ export class ProgrammeLedgerService {
               ownerCompanyId: 0,
               isNotTransferred: false,
               reservedCreditAmount: 0,
+              serialNumber: this.serialNumberManagementService.withUseCode(
+                creditBlock.serialNumber,
+                retireUseCode
+              ),
               transactionRecords: creditBlock.transactionRecords,
             };
           } else {
@@ -866,7 +876,10 @@ export class ProgrammeLedgerService {
                 previousOwnerCompanyId: creditBlock.ownerCompanyId,
                 ownerCompanyId: 0,
                 projectRefId: creditBlock.projectRefId,
-                serialNumber: secondSerialNumber,
+                serialNumber: this.serialNumberManagementService.withUseCode(
+                  secondSerialNumber,
+                  retireUseCode
+                ),
                 vintage: creditBlock.vintage,
                 creditAmount: retireRequestRecord.amount,
                 reservedCreditAmount: 0,
@@ -1128,6 +1141,10 @@ export class ProgrammeLedgerService {
               ownerCompanyId: 0,
               isNotTransferred: false,
               reservedCreditAmount: 0,
+              serialNumber: this.serialNumberManagementService.withUseCode(
+                creditBlock.serialNumber,
+                CreditSerialUseCode.ARTICLE_6_2
+              ),
               transactionRecords: creditBlock.transactionRecords,
             };
           } else {
@@ -1173,7 +1190,10 @@ export class ProgrammeLedgerService {
                 previousOwnerCompanyId: creditBlock.ownerCompanyId,
                 ownerCompanyId: 0,
                 projectRefId: creditBlock.projectRefId,
-                serialNumber: secondSerialNumber,
+                serialNumber: this.serialNumberManagementService.withUseCode(
+                  secondSerialNumber,
+                  CreditSerialUseCode.ARTICLE_6_2
+                ),
                 vintage: creditBlock.vintage,
                 creditAmount: transferRequestRecord.amount,
                 reservedCreditAmount: 0,

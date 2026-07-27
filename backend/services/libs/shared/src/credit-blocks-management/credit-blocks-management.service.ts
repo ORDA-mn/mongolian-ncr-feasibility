@@ -1,6 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { HelperService } from "../util/helpers.service";
 import { CreditBlocksEntity } from "../entities/credit.blocks.entity";
+import { CreditSerialUseCode } from "../enum/credit.serial.use.code.enum";
 import { TxType } from "../enum/txtype.enum";
 import { User } from "../entities/user.entity";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
@@ -194,7 +195,8 @@ export class CreditBlocksManagementService {
         project.serialNumber,
         creditAmount,
         vintage,
-        alreadyIssuedCredits
+        alreadyIssuedCredits,
+        CreditSerialUseCode.DOMESTIC
       );
     const creditBlockId =
       this.serialNumberManagementService.getCreditBlockId(serialNumber);
