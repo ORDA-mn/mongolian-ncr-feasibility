@@ -33,6 +33,7 @@ import { Role } from "../casl/role.enum";
 import { DataResponseMessageDto } from "../dto/data.response.message";
 import { ActivityViewEntity } from "../view-entities/activity.view.entity";
 import { FilterEntry } from "../dto/filter.entry";
+import { deriveProjectLifecycleStatus } from "./project-lifecycle-status.util";
 
 @Injectable()
 export class ProjectManagementService {
@@ -214,6 +215,7 @@ export class ProjectManagementService {
       ...infContent,
       documents,
       independentCertifiers,
+      projectLifecycleStatus: deriveProjectLifecycleStatus(project, activities),
     };
 
     return projectDetails;

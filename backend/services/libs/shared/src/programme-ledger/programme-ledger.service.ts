@@ -1191,6 +1191,10 @@ export class ProgrammeLedgerService {
               creditTransferred: project.creditTransferred
                 ? project.creditTransferred + transferRequestRecord.amount
                 : transferRequestRecord.amount,
+              creditInternationallyTransferred: project.creditInternationallyTransferred
+                ? project.creditInternationallyTransferred +
+                  transferRequestRecord.amount
+                : transferRequestRecord.amount,
               txTime: txTime,
               txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
                 TxType.TRANSFER_INTL,

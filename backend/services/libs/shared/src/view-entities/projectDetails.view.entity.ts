@@ -15,6 +15,8 @@ import { ActivityEntity } from "../entities/activity.entity";
       p."creditBalance",
       p."creditRetired",
       p."creditTransferred",
+      p."creditInternationallyTransferred",
+      p."creditIssued",
       p."independentCertifiers" as "certifierId",
       p."noObjectionLetterUrl",
       jsonb_build_object(
@@ -56,6 +58,12 @@ export class ProjectDetailsViewEntity {
 
   @ViewColumn()
   creditTransferred: number;
+
+  @ViewColumn()
+  creditInternationallyTransferred: number;
+
+  @ViewColumn()
+  creditIssued: number;
 
   @ViewColumn()
   certifierId: number[];

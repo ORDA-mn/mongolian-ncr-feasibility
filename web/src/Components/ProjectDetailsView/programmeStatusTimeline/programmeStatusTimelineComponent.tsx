@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { Steps } from 'antd';
+import { Steps, Tag } from 'antd';
 import {
   CloseCircleFilled,
   NotificationOutlined,
@@ -16,7 +16,11 @@ import {
 import './programmeStatusTimelineComponent.scss';
 import * as Icon from 'react-bootstrap-icons';
 import { getProjectProposalStageEnumVal } from '../../../Definitions/Definitions/programme.definitions';
-import { ProjectProposalStage } from '../../../Definitions/Enums/programmeStage.enum';
+import {
+  ProjectProposalStage,
+  ProjectLifecycleStatus,
+} from '../../../Definitions/Enums/programmeStage.enum';
+import MockupBadge from '../../MockupBadge/mockupBadge';
 
 interface ProgrammeStatusTimelineComponentProps {
   programmeDetails: any;
@@ -248,6 +252,58 @@ const getValidationContent = (stage: ProjectProposalStage, t: any) => {
   }
 };
 
+const POST_AUTH_LABELS: Partial<Record<ProjectLifecycleStatus, string>> = {
+  [ProjectLifecycleStatus.AUTHORISED]: 'Awaiting Monitoring Report',
+  [ProjectLifecycleStatus.MONITORING_REPORT_SUBMITTED]: 'Monitoring Report Submitted',
+  [ProjectLifecycleStatus.MONITORING_REPORT_REJECTED]: 'Monitoring Report Rejected',
+  [ProjectLifecycleStatus.MONITORING_REPORT_APPROVED]: 'Monitoring Report Approved',
+  [ProjectLifecycleStatus.VERIFICATION_REPORT_SUBMITTED]: 'Verification Report Submitted',
+  [ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED]: 'Verification Report Rejected',
+  [ProjectLifecycleStatus.VERIFICATION_REPORT_APPROVED]: 'Verification Report Approved',
+  [ProjectLifecycleStatus.CREDITS_ISSUED]: 'Credits Issued',
+  [ProjectLifecycleStatus.CREDIT_TRANSFERED]: 'Credits Transferred',
+  [ProjectLifecycleStatus.CREDIT_INTERNATIONALLY_TRANSFERRED]:
+    'Credits Transferred Internationally',
+  [ProjectLifecycleStatus.CREDIT_RETIRED]: 'Credits Retired',
+  [ProjectLifecycleStatus.PROJECT_CLOSED]: 'Project Closed',
+};
+
+const POST_AUTH_TAG_COLORS: Partial<Record<ProjectLifecycleStatus, string>> = {
+  [ProjectLifecycleStatus.AUTHORISED]: 'default',
+  [ProjectLifecycleStatus.MONITORING_REPORT_SUBMITTED]: 'processing',
+  [ProjectLifecycleStatus.MONITORING_REPORT_REJECTED]: 'error',
+  [ProjectLifecycleStatus.MONITORING_REPORT_APPROVED]: 'green',
+  [ProjectLifecycleStatus.VERIFICATION_REPORT_SUBMITTED]: 'processing',
+  [ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED]: 'error',
+  [ProjectLifecycleStatus.VERIFICATION_REPORT_APPROVED]: 'green',
+  [ProjectLifecycleStatus.CREDITS_ISSUED]: 'gold',
+  [ProjectLifecycleStatus.CREDIT_TRANSFERED]: 'cyan',
+  [ProjectLifecycleStatus.CREDIT_INTERNATIONALLY_TRANSFERRED]: 'blue',
+  [ProjectLifecycleStatus.CREDIT_RETIRED]: 'purple',
+  [ProjectLifecycleStatus.PROJECT_CLOSED]: 'default',
+};
+
+const isPostAuthorisationStage = (status?: ProjectLifecycleStatus) =>
+  !!status &&
+  status !== ProjectLifecycleStatus.PENDING &&
+  status !== ProjectLifecycleStatus.REJECTED;
+
+const getPostAuthorisationStepStatus = (status?: ProjectLifecycleStatus) => {
+  if (!isPostAuthorisationStage(status)) {
+    return 'wait';
+  }
+  if (
+    status === ProjectLifecycleStatus.MONITORING_REPORT_REJECTED ||
+    status === ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED
+  ) {
+    return 'error';
+  }
+  if (status === ProjectLifecycleStatus.AUTHORISED) {
+    return 'process';
+  }
+  return 'finish';
+};
+
 const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponentProps> = ({
   programmeDetails,
   translator,
@@ -263,9 +319,20 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
   const pddContent = getPDDContent(programmeDetails.projectProposalStage, t); // need to update
   const validationContent = getValidationContent(programmeDetails.projectProposalStage, t); // need to update
 
+  const projectLifecycleStatus: ProjectLifecycleStatus | undefined =
+    programmeDetails.projectLifecycleStatus;
+  const postAuthReached = isPostAuthorisationStage(projectLifecycleStatus);
+  const postAuthStepStatus = getPostAuthorisationStepStatus(projectLifecycleStatus);
+  const postAuthLabel =
+    (projectLifecycleStatus && POST_AUTH_LABELS[projectLifecycleStatus]) ||
+    'Pending Authorisation';
+  const postAuthTagColor =
+    (projectLifecycleStatus && POST_AUTH_TAG_COLORS[projectLifecycleStatus]) || 'default';
+  const effectiveCurrentStep = postAuthReached ? 5 : currentStep;
+
   return (
     <Steps
-      current={currentStep}
+      current={effectiveCurrentStep}
       items={[
         {
           title: t('slcfRoadmapTimeline:infTitle'),
@@ -607,6 +674,23 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
             </div>
           ),
           status: currentStep === 3 ? 'process' : currentStep > 3 ? 'finish' : 'wait',
+        },
+        {
+          title: 'Post-Authorisation',
+          description: (
+            <MockupBadge label="Post-Authorisation Lifecycle Status">
+              <div className="item-description">
+                <Tag color={postAuthTagColor}>{postAuthLabel}</Tag>
+              </div>
+            </MockupBadge>
+          ),
+          subTitle: postAuthLabel,
+          icon: (
+            <div className="timeline-icon">
+              <LikeOutlined />
+            </div>
+          ),
+          status: postAuthStepStatus,
         },
       ]}
     />
