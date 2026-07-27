@@ -35,6 +35,7 @@ import { CreditTransferDto } from "../dto/credit.transfer.dto";
 import { CreditRetireRequestDto } from "../dto/credit.retire.request.dto";
 import { CreditTransactionTypesEnum } from "../enum/credit.transaction.types.enum";
 import { CreditTransactionStatusEnum } from "../enum/credit.transaction.status.enum";
+import { CreditRetirementTypeEnum } from "../enum/credit.retirement.type.enum";
 import { CreditTransactionsEntity } from "../entities/credit.transactions.entity";
 import { CreditRetireActionDto } from "../dto/credit.retire.action.dto";
 import { RetirementACtionEnum } from "../enum/retirement.action.enum";
@@ -695,7 +696,11 @@ export class ProgrammeLedgerService {
             ...creditBlock.transactionRecords,
             {
               id: newRetireId,
-              type: CreditTransactionTypesEnum.RETIRED,
+              type:
+                creditRetireReqDto.retirementType ===
+                CreditRetirementTypeEnum.VOLUNTARY_CANCELLATIONS
+                  ? CreditTransactionTypesEnum.VOLUNTARY_CANCELLATION
+                  : CreditTransactionTypesEnum.RETIRED,
               status: CreditTransactionStatusEnum.PENDING,
               amount: creditRetireReqDto.amount,
             },
@@ -868,7 +873,7 @@ export class ProgrammeLedgerService {
                 transactionRecords: [
                   {
                     id: retireRequestRecord.id,
-                    type: CreditTransactionTypesEnum.RETIRED,
+                    type: retireRequestRecord.type,
                     status: CreditTransactionStatusEnum.COMPLETED,
                     amount: retireRequestRecord.amount,
                   },

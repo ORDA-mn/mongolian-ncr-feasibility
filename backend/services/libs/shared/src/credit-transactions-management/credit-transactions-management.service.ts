@@ -12,6 +12,7 @@ import { TxType } from "../enum/txtype.enum";
 import { plainToClass } from "class-transformer";
 import { CreditTransactionsEntity } from "../entities/credit.transactions.entity";
 import { CreditTransactionTypesEnum } from "../enum/credit.transaction.types.enum";
+import { CreditRetirementTypeEnum } from "../enum/credit.retirement.type.enum";
 import { CreditTransactionStatusEnum } from "../enum/credit.transaction.status.enum";
 import { CreditRetireRequestDto } from "../dto/credit.retire.request.dto";
 import { CounterService } from "../util/counter.service";
@@ -780,7 +781,10 @@ export class CreditTransactionsManagementService {
         id: newRetireReq.id,
         senderId: creditBlock.ownerCompanyId,
         recieverId: 0,
-        type: CreditTransactionTypesEnum.RETIRED,
+        type:
+          txData.retirementType === CreditRetirementTypeEnum.VOLUNTARY_CANCELLATIONS
+            ? CreditTransactionTypesEnum.VOLUNTARY_CANCELLATION
+            : CreditTransactionTypesEnum.RETIRED,
         status: CreditTransactionStatusEnum.PENDING,
         creditBlockId: creditBlock.creditBlockId,
         serialNumber: creditBlock.serialNumber,
