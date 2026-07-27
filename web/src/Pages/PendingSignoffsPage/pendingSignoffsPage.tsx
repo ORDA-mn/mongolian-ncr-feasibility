@@ -4,7 +4,7 @@ import { CheckCircleFilled, ClockCircleOutlined } from '@ant-design/icons';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
-import { MockupRibbon } from '../../Components/MockupRibbon/mockupRibbon';
+import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
 import './pendingSignoffsPage.scss';
 
 // Mongolia NCR demo: lets an AUTHORITY_PRIMARY/AUTHORITY_SECONDARY user act
@@ -98,19 +98,19 @@ export const PendingSignoffsPage = () => {
 
   if (!isPrimary && !isSecondary) {
     return (
-      <MockupRibbon label="Pending Sign-offs" placement="start">
+      <MockupBadge label="Pending Sign-offs" placement="start">
         <div className="content-container pending-signoffs">
           <div className="pending-signoffs-title-bar">
             <div className="body-title">Pending Sign-offs</div>
           </div>
           <Empty description="Only Registry Authority (Primary/Secondary) users can view pending sign-offs" />
         </div>
-      </MockupRibbon>
+      </MockupBadge>
     );
   }
 
   return (
-    <MockupRibbon label="Pending Sign-offs" placement="start">
+    <MockupBadge label="Pending Sign-offs" placement="start">
       <div className="content-container pending-signoffs">
         <div className="pending-signoffs-title-bar">
           <div className="body-title">Pending Sign-offs</div>
@@ -170,7 +170,7 @@ export const PendingSignoffsPage = () => {
         })}
         </Space>
       </div>
-    </MockupRibbon>
+    </MockupBadge>
   );
 };
 

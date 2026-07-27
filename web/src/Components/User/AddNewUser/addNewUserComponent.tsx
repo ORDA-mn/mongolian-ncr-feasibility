@@ -21,7 +21,7 @@ import { Role } from '../../../Definitions/Enums/role.enum';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../../Config/apiConfig';
-import { MockupRibbon } from '../../MockupRibbon/mockupRibbon';
+import { MockupBadge } from '../../MockupBadge/mockupBadge';
 
 export const AddNewUserComponent = (props: any) => {
   const {
@@ -372,7 +372,7 @@ export const AddNewUserComponent = (props: any) => {
                 </Form.Item>
 
                 <div style={{ position: 'relative' }}>
-                  <MockupRibbon label="Designation (RBAC)">
+                  <MockupBadge label="Designation (RBAC)">
                     <Form.Item
                       label="Designation (demo: eight-role RBAC mockup)"
                       initialValue={state?.record?.designation}
@@ -394,7 +394,7 @@ export const AddNewUserComponent = (props: any) => {
                         ]}
                       />
                     </Form.Item>
-                  </MockupRibbon>
+                  </MockupBadge>
                 </div>
 
                 <Form.Item

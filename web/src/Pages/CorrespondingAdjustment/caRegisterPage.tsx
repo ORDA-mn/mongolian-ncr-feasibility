@@ -18,7 +18,7 @@ import { CheckCircleFilled, ClockCircleOutlined, InfoCircleOutlined } from '@ant
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
-import { MockupRibbon } from '../../Components/MockupRibbon/mockupRibbon';
+import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
 import './caRegisterPage.scss';
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module mockup
@@ -188,13 +188,13 @@ export const CARegisterPage = () => {
   ];
 
   return (
-    <MockupRibbon label="Corresponding Adjustment" placement="start">
+    <MockupBadge label="Corresponding Adjustment" placement="start">
     <div className="content-container ca-register">
       <div className="ca-register-title-bar">
         <div className="body-title">Corresponding Adjustment Register</div>
       </div>
 
-      <MockupRibbon label="NDC Headroom">
+      <MockupBadge label="NDC Headroom">
       <Card
         size="small"
         className="ca-headroom-card"
@@ -277,7 +277,7 @@ export const CARegisterPage = () => {
           <Empty description="No headroom data" />
         )}
       </Card>
-      </MockupRibbon>
+      </MockupBadge>
 
       <Card size="small" className="ca-register-table-card" title="CA Register">
         <Table
@@ -290,7 +290,7 @@ export const CARegisterPage = () => {
         />
       </Card>
     </div>
-    </MockupRibbon>
+    </MockupBadge>
   );
 };
 

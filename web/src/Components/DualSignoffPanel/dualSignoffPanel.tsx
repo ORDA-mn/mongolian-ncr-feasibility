@@ -4,7 +4,7 @@ import { CheckCircleFilled, ClockCircleOutlined } from '@ant-design/icons';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
-import { MockupRibbon } from '../MockupRibbon/mockupRibbon';
+import { MockupBadge } from '../MockupBadge/mockupBadge';
 import './dualSignoffPanel.scss';
 
 // Mongolia NCR demo: four-tier dual-signature mockup (feasibility report
@@ -112,7 +112,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
     );
 
   return (
-    <MockupRibbon label="Dual Sign-off">
+    <MockupBadge label="Dual Sign-off">
       <Card size="small" className="dual-signoff-panel" title="Dual Sign-off (Registry Authority)">
         <Space direction="vertical" style={{ width: '100%' }}>
           <div className="dual-signoff-row">
@@ -138,7 +138,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
           )}
         </Space>
       </Card>
-    </MockupRibbon>
+    </MockupBadge>
   );
 };
 

@@ -1,11 +1,11 @@
 import { FC, ReactNode } from 'react';
 import { Tooltip } from 'antd';
-import './mockupRibbon.scss';
+import './mockupBadge.scss';
 
 // Marks a Phase 1/2/... custom mockup surface built on top of the real
 // platform for the Mongolia NCR feasibility demo — see PLAN.md. Toggle
 // with VITE_APP_ENABLE_MOCKUP_BADGES (default on).
-export interface MockupRibbonProps {
+export interface MockupBadgeProps {
   label: string;
   children: ReactNode;
   // 'start' (left) suits full-width page containers whose own title
@@ -17,7 +17,7 @@ export interface MockupRibbonProps {
 
 const PILL_COLOR = 'rgba(114, 46, 209, 0.4)';
 
-export const MockupRibbon: FC<MockupRibbonProps> = ({ label, children, placement = 'end' }) => {
+export const MockupBadge: FC<MockupBadgeProps> = ({ label, children, placement = 'end' }) => {
   const enabled = import.meta.env.VITE_APP_ENABLE_MOCKUP_BADGES !== 'false';
   if (!enabled) {
     return <>{children}</>;
@@ -25,7 +25,7 @@ export const MockupRibbon: FC<MockupRibbonProps> = ({ label, children, placement
   return (
     <div style={{ position: 'relative' }}>
       {children}
-      <Tooltip title={`Simulated Custom Build: ${label}`} overlayClassName="mockup-ribbon-tooltip">
+      <Tooltip title={`Simulated Custom Build: ${label}`} overlayClassName="mockup-badge-tooltip">
         <span
           style={{
             position: 'absolute',
@@ -49,4 +49,4 @@ export const MockupRibbon: FC<MockupRibbonProps> = ({ label, children, placement
   );
 };
 
-export default MockupRibbon;
+export default MockupBadge;
