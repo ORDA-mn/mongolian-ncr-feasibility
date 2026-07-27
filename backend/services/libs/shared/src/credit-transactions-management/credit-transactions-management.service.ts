@@ -38,6 +38,7 @@ import { CreditInternationalTransferRequestDto } from "../dto/credit.internation
 import { CreditInternationalTransferActionDto } from "../dto/credit.international.transfer.action.dto";
 import { CreditBlockInternationalTransfersViewEntity } from "../view-entities/credit.block.international.transfers.view.entity";
 import { ApprovalGateService } from "../approval-gate/approval-gate.service";
+import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
 import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
 
 @Injectable()
@@ -754,6 +755,11 @@ export class CreditTransactionsManagementService {
         projectRefId: creditBlock.projectRefId,
       });
       await em.save(CreditTransactionsEntity, newIssueRecord);
+      await em.update(
+        CreditBlocksEntity,
+        { creditBlockId: creditBlock.creditBlockId },
+        { creditLifecycleStatus: CreditLifecycleStatus.ISSUED }
+      );
     } else if (creditBlock.txType == TxType.TRANSFER) {
       const id = await this.counterService.incrementCount(
         CounterType.CREDIT_TRANSACTIONS,
@@ -771,6 +777,11 @@ export class CreditTransactionsManagementService {
         projectRefId: creditBlock.projectRefId,
       });
       await em.save(CreditTransactionsEntity, newTranferRecord);
+      await em.update(
+        CreditBlocksEntity,
+        { creditBlockId: creditBlock.creditBlockId },
+        { creditLifecycleStatus: CreditLifecycleStatus.TRANSFERRED }
+      );
     } else if (creditBlock.txType == TxType.RETIRE_REQ) {
       const newRetireReq =
         creditBlock.transactionRecords[
@@ -796,6 +807,11 @@ export class CreditTransactionsManagementService {
         organizationName: txData.organizationName,
       });
       await em.save(CreditTransactionsEntity, newTranferRecord);
+      await em.update(
+        CreditBlocksEntity,
+        { creditBlockId: creditBlock.creditBlockId },
+        { creditLifecycleStatus: CreditLifecycleStatus.RETIREMENT_REQUESTED }
+      );
     } else if (creditBlock.txType == TxType.RETIRE) {
       const txData: CreditRetireActionDto = creditBlock.txData;
       const transactionRecordIndex = creditBlock.transactionRecords.findIndex(
@@ -820,6 +836,28 @@ export class CreditTransactionsManagementService {
         { id: txData.transactionId },
         updatedTranferRecord
       );
+      const isVoluntaryCancellation =
+        retireRequestRecord.type === CreditTransactionTypesEnum.VOLUNTARY_CANCELLATION;
+      const retireLifecycleStatusMap: Partial<
+        Record<CreditTransactionStatusEnum, CreditLifecycleStatus>
+      > = {
+        [CreditTransactionStatusEnum.COMPLETED]: isVoluntaryCancellation
+          ? CreditLifecycleStatus.CANCELLED
+          : CreditLifecycleStatus.RETIRED,
+        [CreditTransactionStatusEnum.REJECTED]:
+          CreditLifecycleStatus.RETIREMENT_REJECTED,
+        [CreditTransactionStatusEnum.CANCELLED]:
+          CreditLifecycleStatus.RETIREMENT_CANCELLED,
+      };
+      const retireLifecycleStatus =
+        retireLifecycleStatusMap[retireRequestRecord.status];
+      if (retireLifecycleStatus) {
+        await em.update(
+          CreditBlocksEntity,
+          { creditBlockId: creditBlock.creditBlockId },
+          { creditLifecycleStatus: retireLifecycleStatus }
+        );
+      }
     } else if (creditBlock.txType == TxType.TRANSFER_INTL_REQ) {
       const newTransferReq =
         creditBlock.transactionRecords[
@@ -842,6 +880,14 @@ export class CreditTransactionsManagementService {
         organizationName: txData.organizationName,
       });
       await em.save(CreditTransactionsEntity, newTranferRecord);
+      await em.update(
+        CreditBlocksEntity,
+        { creditBlockId: creditBlock.creditBlockId },
+        {
+          creditLifecycleStatus:
+            CreditLifecycleStatus.INTERNATIONAL_TRANSFER_REQUESTED,
+        }
+      );
     } else if (creditBlock.txType == TxType.TRANSFER_INTL) {
       const txData: CreditInternationalTransferActionDto = creditBlock.txData;
       const transactionRecordIndex = creditBlock.transactionRecords.findIndex(
@@ -867,6 +913,31 @@ export class CreditTransactionsManagementService {
         CreditTransactionsEntity,
         { id: txData.transactionId },
         updatedTranferRecord
+      );
+      const internationalTransferLifecycleStatusMap: Partial<
+        Record<CreditTransactionStatusEnum, CreditLifecycleStatus>
+      > = {
+        [CreditTransactionStatusEnum.COMPLETED]:
+          CreditLifecycleStatus.INTERNATIONALLY_TRANSFERRED,
+        [CreditTransactionStatusEnum.REJECTED]:
+          CreditLifecycleStatus.INTERNATIONAL_TRANSFER_REJECTED,
+        [CreditTransactionStatusEnum.CANCELLED]:
+          CreditLifecycleStatus.INTERNATIONAL_TRANSFER_CANCELLED,
+      };
+      const internationalTransferLifecycleStatus =
+        internationalTransferLifecycleStatusMap[transferRequestRecord.status];
+      if (internationalTransferLifecycleStatus) {
+        await em.update(
+          CreditBlocksEntity,
+          { creditBlockId: creditBlock.creditBlockId },
+          { creditLifecycleStatus: internationalTransferLifecycleStatus }
+        );
+      }
+    } else if (creditBlock.txType == TxType.CREDIT_BLOCK_SPLIT) {
+      await em.update(
+        CreditBlocksEntity,
+        { creditBlockId: creditBlock.creditBlockId },
+        { creditLifecycleStatus: CreditLifecycleStatus.SPLIT }
       );
     }
     await this.aefReportManagementService.handleAefRecord(creditBlock, em);

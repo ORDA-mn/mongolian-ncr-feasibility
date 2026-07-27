@@ -1,6 +1,7 @@
 import { BeforeInsert, Column, Entity, PrimaryColumn } from "typeorm";
 import { TxType } from "../enum/txtype.enum";
 import { CreditTransactionLedgerRecordDto } from "../dto/credit.transaction.ledger.record.dto";
+import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
 
 @Entity()
 export class CreditBlocksEntity {
@@ -52,6 +53,13 @@ export class CreditBlocksEntity {
 
   @Column({ type: "bigint" })
   createTime: number;
+
+  @Column({
+    type: "enum",
+    enum: CreditLifecycleStatus,
+    nullable: true,
+  })
+  creditLifecycleStatus?: CreditLifecycleStatus;
 
   @BeforeInsert()
   async timestampAtInsert() {
