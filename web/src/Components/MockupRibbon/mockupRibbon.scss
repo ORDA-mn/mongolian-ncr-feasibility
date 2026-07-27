@@ -1,0 +1,12 @@
+// Overrides the app-wide .ant-tooltip-inner !important rule (see
+// Styles/app.scss) for this component only, via extra selector
+// specificity — that global rule intentionally sets every other
+// tooltip's color and must stay untouched.
+.mockup-ribbon-tooltip .ant-tooltip-inner {
+  background-color: rgba(114, 46, 209, 0.55) !important;
+  backdrop-filter: blur(2px);
+}
+
+.mockup-ribbon-tooltip .ant-tooltip-arrow-content {
+  --antd-arrow-background-color: rgba(114, 46, 209, 0.55) !important;
+}

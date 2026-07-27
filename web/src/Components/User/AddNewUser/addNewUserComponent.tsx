@@ -21,6 +21,7 @@ import { Role } from '../../../Definitions/Enums/role.enum';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../../Config/apiConfig';
+import { MockupRibbon } from '../../MockupRibbon/mockupRibbon';
 
 export const AddNewUserComponent = (props: any) => {
   const {
@@ -370,27 +371,31 @@ export const AddNewUserComponent = (props: any) => {
                   </Radio.Group>
                 </Form.Item>
 
-                <Form.Item
-                  label="Designation (demo: eight-role RBAC mockup)"
-                  initialValue={state?.record?.designation}
-                  name="designation"
-                >
-                  <Select
-                    size="large"
-                    allowClear
-                    placeholder="None"
-                    options={[
-                      { value: 'REGISTRY_ADMIN', label: 'Registry Administrator' },
-                      { value: 'A6_COMPLIANCE_OFFICER', label: 'Article 6 Compliance Officer' },
-                      { value: 'DATA_REPORTING_OFFICER', label: 'Data & Reporting Officer' },
-                      { value: 'IT_SECURITY_OFFICER', label: 'IT Security Officer' },
-                      { value: 'AUTHORITY_PRIMARY', label: 'Registry Authority — Primary' },
-                      { value: 'AUTHORITY_SECONDARY', label: 'Registry Authority — Secondary' },
-                      { value: 'PROJECT_PARTICIPANT', label: 'Project Participant' },
-                      { value: 'VERIFIER', label: 'Third-Party Verifier' },
-                    ]}
-                  />
-                </Form.Item>
+                <div style={{ position: 'relative' }}>
+                  <MockupRibbon label="Designation (RBAC)">
+                    <Form.Item
+                      label="Designation (demo: eight-role RBAC mockup)"
+                      initialValue={state?.record?.designation}
+                      name="designation"
+                    >
+                      <Select
+                        size="large"
+                        allowClear
+                        placeholder="None"
+                        options={[
+                          { value: 'REGISTRY_ADMIN', label: 'Registry Administrator' },
+                          { value: 'A6_COMPLIANCE_OFFICER', label: 'Article 6 Compliance Officer' },
+                          { value: 'DATA_REPORTING_OFFICER', label: 'Data & Reporting Officer' },
+                          { value: 'IT_SECURITY_OFFICER', label: 'IT Security Officer' },
+                          { value: 'AUTHORITY_PRIMARY', label: 'Registry Authority — Primary' },
+                          { value: 'AUTHORITY_SECONDARY', label: 'Registry Authority — Secondary' },
+                          { value: 'PROJECT_PARTICIPANT', label: 'Project Participant' },
+                          { value: 'VERIFIER', label: 'Third-Party Verifier' },
+                        ]}
+                      />
+                    </Form.Item>
+                  </MockupRibbon>
+                </div>
 
                 <Form.Item
                   name="phoneNo"

@@ -4,6 +4,7 @@ import { CheckCircleFilled, ClockCircleOutlined } from '@ant-design/icons';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
+import { MockupRibbon } from '../../Components/MockupRibbon/mockupRibbon';
 import './pendingSignoffsPage.scss';
 
 // Mongolia NCR demo: lets an AUTHORITY_PRIMARY/AUTHORITY_SECONDARY user act
@@ -97,25 +98,28 @@ export const PendingSignoffsPage = () => {
 
   if (!isPrimary && !isSecondary) {
     return (
-      <div className="content-container pending-signoffs">
-        <div className="pending-signoffs-title-bar">
-          <div className="body-title">Pending Sign-offs</div>
+      <MockupRibbon label="Pending Sign-offs" placement="start">
+        <div className="content-container pending-signoffs">
+          <div className="pending-signoffs-title-bar">
+            <div className="body-title">Pending Sign-offs</div>
+          </div>
+          <Empty description="Only Registry Authority (Primary/Secondary) users can view pending sign-offs" />
         </div>
-        <Empty description="Only Registry Authority (Primary/Secondary) users can view pending sign-offs" />
-      </div>
+      </MockupRibbon>
     );
   }
 
   return (
-    <div className="content-container pending-signoffs">
-      <div className="pending-signoffs-title-bar">
-        <div className="body-title">Pending Sign-offs</div>
-      </div>
-      {gates.length === 0 && !loading && (
-        <Empty description="No pending sign-offs" />
-      )}
-      <Space direction="vertical" style={{ width: '100%' }} size="middle">
-        {gates.map((gate) => {
+    <MockupRibbon label="Pending Sign-offs" placement="start">
+      <div className="content-container pending-signoffs">
+        <div className="pending-signoffs-title-bar">
+          <div className="body-title">Pending Sign-offs</div>
+        </div>
+        {gates.length === 0 && !loading && (
+          <Empty description="No pending sign-offs" />
+        )}
+        <Space direction="vertical" style={{ width: '100%' }} size="middle">
+          {gates.map((gate) => {
           const key = `${gate.targetType}:${gate.targetRef}`;
           return (
             <Card
@@ -164,8 +168,9 @@ export const PendingSignoffsPage = () => {
             </Card>
           );
         })}
-      </Space>
-    </div>
+        </Space>
+      </div>
+    </MockupRibbon>
   );
 };
 

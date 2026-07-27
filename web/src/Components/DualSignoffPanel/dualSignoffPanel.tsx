@@ -4,6 +4,7 @@ import { CheckCircleFilled, ClockCircleOutlined } from '@ant-design/icons';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
+import { MockupRibbon } from '../MockupRibbon/mockupRibbon';
 import './dualSignoffPanel.scss';
 
 // Mongolia NCR demo: four-tier dual-signature mockup (feasibility report
@@ -111,31 +112,33 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
     );
 
   return (
-    <Card size="small" className="dual-signoff-panel" title="Dual Sign-off (Registry Authority)">
-      <Space direction="vertical" style={{ width: '100%' }}>
-        <div className="dual-signoff-row">
-          <span>Primary {signoffTag(status?.primarySigned)}</span>
-          {canSignPrimary && (
-            <Button size="small" type="primary" loading={loading} onClick={() => signoff('PRIMARY')}>
-              Sign as Primary
-            </Button>
+    <MockupRibbon label="Dual Sign-off">
+      <Card size="small" className="dual-signoff-panel" title="Dual Sign-off (Registry Authority)">
+        <Space direction="vertical" style={{ width: '100%' }}>
+          <div className="dual-signoff-row">
+            <span>Primary {signoffTag(status?.primarySigned)}</span>
+            {canSignPrimary && (
+              <Button size="small" type="primary" loading={loading} onClick={() => signoff('PRIMARY')}>
+                Sign as Primary
+              </Button>
+            )}
+          </div>
+          <div className="dual-signoff-row">
+            <span>Secondary {signoffTag(status?.secondarySigned)}</span>
+            {canSignSecondary && (
+              <Button size="small" type="primary" loading={loading} onClick={() => signoff('SECONDARY')}>
+                Sign as Secondary
+              </Button>
+            )}
+          </div>
+          {status?.ready && (
+            <Tag icon={<CheckCircleFilled />} color="success">
+              Both signatures collected — action may proceed
+            </Tag>
           )}
-        </div>
-        <div className="dual-signoff-row">
-          <span>Secondary {signoffTag(status?.secondarySigned)}</span>
-          {canSignSecondary && (
-            <Button size="small" type="primary" loading={loading} onClick={() => signoff('SECONDARY')}>
-              Sign as Secondary
-            </Button>
-          )}
-        </div>
-        {status?.ready && (
-          <Tag icon={<CheckCircleFilled />} color="success">
-            Both signatures collected — action may proceed
-          </Tag>
-        )}
-      </Space>
-    </Card>
+        </Space>
+      </Card>
+    </MockupRibbon>
   );
 };
 
