@@ -14,7 +14,13 @@ import {
   Tooltip,
   Typography,
 } from 'antd';
-import { CheckCircleFilled, ClockCircleOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import {
+  CheckCircleFilled,
+  ClockCircleOutlined,
+  CloseCircleFilled,
+  InfoCircleOutlined,
+  ReloadOutlined,
+} from '@ant-design/icons';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
@@ -44,6 +50,8 @@ interface CaEntry {
   organizationName?: string;
   status: 'PENDING_APPROVAL' | 'CONFIRMED';
   caTimestamp: number;
+  cadTrustSyncStatus?: 'PENDING' | 'SYNCED' | 'FAILED';
+  cadTrustSyncedAt?: number;
 }
 
 interface Headroom {
@@ -80,6 +88,7 @@ export const CARegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [retryingId, setRetryingId] = useState<string | null>(null);
   const [form] = Form.useForm();
 
   const isAuthority =
@@ -125,6 +134,17 @@ export const CARegisterPage = () => {
       console.error('Failed to update NDC headroom configuration', error);
     }
     setSaving(false);
+  };
+
+  const retryCadTrustSync = async (caEventId: string) => {
+    setRetryingId(caEventId);
+    try {
+      await post(`${API_PATHS.CA_RETRY_CADTRUST_SYNC}/${caEventId}/retryCadTrustSync`, {});
+      await fetchData();
+    } catch (error) {
+      console.error('Failed to retry CAD Trust sync', error);
+    }
+    setRetryingId(null);
   };
 
   const usedPercent = headroom
@@ -184,6 +204,60 @@ export const CARegisterPage = () => {
       dataIndex: 'caTimestamp',
       key: 'caTimestamp',
       render: (value: number) => new Date(Number(value)).toLocaleString(),
+    },
+    {
+      title: (
+        <Space>
+          CAD Trust Sync
+          <Tooltip title="Cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2). Fires automatically once a CA entry is Confirmed; a failure never reopens the entry itself — the report documents no fallback procedure for this case (Section 9.4.1 Open Risk), demoed here via the Retry Sync action.">
+            <InfoCircleOutlined />
+          </Tooltip>
+        </Space>
+      ),
+      dataIndex: 'cadTrustSyncStatus',
+      key: 'cadTrustSyncStatus',
+      render: (syncStatus: string | undefined, record: CaEntry) => {
+        if (record.status !== 'CONFIRMED') {
+          return <Tag color="default">—</Tag>;
+        }
+        if (syncStatus === 'SYNCED') {
+          return (
+            <Tooltip
+              title={
+                record.cadTrustSyncedAt
+                  ? `Synced ${new Date(Number(record.cadTrustSyncedAt)).toLocaleString()}`
+                  : undefined
+              }
+            >
+              <Tag icon={<CheckCircleFilled />} color="success">
+                Synced
+              </Tag>
+            </Tooltip>
+          );
+        }
+        if (syncStatus === 'FAILED') {
+          return (
+            <Space>
+              <Tag icon={<CloseCircleFilled />} color="error">
+                Failed
+              </Tag>
+              <Button
+                size="small"
+                icon={<ReloadOutlined />}
+                loading={retryingId === record.caEventId}
+                onClick={() => retryCadTrustSync(record.caEventId)}
+              >
+                Retry Sync
+              </Button>
+            </Space>
+          );
+        }
+        return (
+          <Tag icon={<ClockCircleOutlined />} color="default">
+            Pending
+          </Tag>
+        );
+      },
     },
   ];
 

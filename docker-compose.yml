@@ -33,6 +33,7 @@ services:
       DB_USER: root
       DB_PASSWORD: "<ANY PASSOWORD>"
       RUN_MODULE: national-api
+      FAKE_EXTERNAL_URL: "http://fake-external:3200/fake-external"
       rootEmail: root@localhost.test
       cfAdminEmail: cf-admin@localhost.test
       exComAdminEmail: excom-admin@localhost.test
@@ -120,6 +121,22 @@ services:
       BACKEND_HOST: "http://192.168.1.16:3000"
     volumes:
       - filestore:/app/backend/services/public
+  fake-external:
+    build:
+      context: .
+      dockerfile: ./backend/services/Dockerfile
+    ports:
+      - "3200:3200"
+    depends_on:
+      - db
+      - national
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: "<ANY PASSOWORD>"
+      RUN_PORT: 3200
+      RUN_MODULE: fake-external-systems
+      DOMAIN_MAP: "true"
   # async-operations-handler:
   #   build:
   #     context: .

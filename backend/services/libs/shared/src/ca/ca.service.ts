@@ -6,6 +6,7 @@ import {
   CaEntryStatus,
   CaDirection,
 } from "../entities/ca-register.entity";
+import { CadTrustSyncService } from "../cadt/cadtrust-sync.service";
 import {
   NdcHeadroomRegisterEntity,
   NDC_HEADROOM_SINGLETON_PERIOD_ID,
@@ -42,7 +43,8 @@ export class CaService {
     private readonly caRegisterRepo: Repository<CaRegisterEntity>,
     @InjectRepository(NdcHeadroomRegisterEntity)
     private readonly headroomRepo: Repository<NdcHeadroomRegisterEntity>,
-    private readonly approvalGateService: ApprovalGateService
+    private readonly approvalGateService: ApprovalGateService,
+    private readonly cadTrustSyncService: CadTrustSyncService
   ) {}
 
   private async getOrCreateHeadroom(): Promise<NdcHeadroomRegisterEntity> {
@@ -98,7 +100,35 @@ export class CaService {
       headroom.totalCaDebitsTco2e =
         Number(headroom.totalCaDebitsTco2e) + Number(entry.caQuantityTco2e);
       await this.headroomRepo.save(headroom);
+      // Fire-and-log CAD Trust sync — never blocks or reverses the CA
+      // entry that has just become final. See cadtrust-sync.service.ts.
+      await this.syncToCadTrust(entry);
     }
+    return entry;
+  }
+
+  private async syncToCadTrust(entry: CaRegisterEntity): Promise<void> {
+    const result = await this.cadTrustSyncService.syncUnitEvent({
+      eventType: "TRANSFER",
+      serialNumber: entry.creditBlockId,
+      projectRefId: entry.projectRefId,
+      quantityTco2e: Number(entry.caQuantityTco2e),
+    });
+    entry.cadTrustSyncStatus = result.status;
+    entry.cadTrustSyncedAt = result.syncedAt;
+    await this.caRegisterRepo.save(entry);
+  }
+
+  // Backs the CA Register page's "Retry Sync" action on FAILED rows.
+  async retryCadTrustSync(caEventId: string) {
+    const entry = await this.caRegisterRepo.findOneBy({ caEventId });
+    if (!entry || entry.status !== CaEntryStatus.CONFIRMED) {
+      throw new HttpException(
+        "Only a CONFIRMED CA entry can be re-synced to CAD Trust",
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    await this.syncToCadTrust(entry);
     return entry;
   }
 
@@ -123,6 +153,8 @@ export class CaService {
       organizationName: entry.organizationName,
       status: entry.status,
       caTimestamp: entry.caTimestamp,
+      cadTrustSyncStatus: entry.cadTrustSyncStatus,
+      cadTrustSyncedAt: entry.cadTrustSyncedAt,
     }));
   }
 

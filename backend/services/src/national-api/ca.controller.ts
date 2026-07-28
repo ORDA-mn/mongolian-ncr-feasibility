@@ -1,7 +1,14 @@
 import { JwtAuthGuard } from "@app/shared/auth/guards/jwt-auth.guard";
 import { CaService } from "@app/shared/ca/ca.service";
 import { CaHeadroomUpdateDto } from "@app/shared/dto/ca.headroom.update.dto";
-import { Body, Controller, Post, Request, UseGuards } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Param,
+  Post,
+  Request,
+  UseGuards,
+} from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module — see PLAN.md
@@ -35,5 +42,16 @@ export class CaController {
       dto.ndcTargetTco2e,
       dto.domesticReserveRingFenceTco2e
     );
+  }
+
+  // Phase 4.1: retries the CAD Trust sync for a CONFIRMED entry whose
+  // last sync attempt was FAILED — demos the report's own documented open
+  // risk (Section 9.4.1: no fallback procedure defined for a CAD Trust
+  // sync failure) with a real recovery action.
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post("register/:caEventId/retryCadTrustSync")
+  async retryCadTrustSync(@Param("caEventId") caEventId: string) {
+    return this.caService.retryCadTrustSync(caEventId);
   }
 }

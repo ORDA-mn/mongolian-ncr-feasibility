@@ -99,6 +99,20 @@ export default () => ({
     enable: process.env.CADTRUST_ENABLE === "true" ? true : false,
     endpoint: process.env.CADTRUST_ENDPOINT || "http://44.212.139.61:31310/",
   },
+  // Mongolia NCR demo Phase 4: fake responders standing in for external
+  // systems Mongolia doesn't have real credentials for yet (JCM/JCMA, CAD
+  // Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) — see PLAN.md
+  // Phase 4. All point at the fake-external-systems container by default;
+  // each sub-system has its own enable flag so it can be individually
+  // toggled off without touching the others.
+  fakeExternal: {
+    baseUrl: process.env.FAKE_EXTERNAL_URL || "http://fake-external:3200/fake-external",
+    cadTrustEnable: process.env.FAKE_CADTRUST_ENABLE !== "false",
+    jcmEnable: process.env.FAKE_JCM_ENABLE !== "false",
+    ndcGhgEnable: process.env.FAKE_NDC_GHG_ENABLE !== "false",
+    kycEnable: process.env.FAKE_KYC_ENABLE !== "false",
+    mrvEnable: process.env.FAKE_MRV_ENABLE !== "false",
+  },
   systemType: process.env.SYSTEM_TYPE || "CARBON_UNIFIED_SYSTEM",
   systemName: process.env.SYSTEM_NAME || "SystemX",
   environmentalManagementActHyperlink:

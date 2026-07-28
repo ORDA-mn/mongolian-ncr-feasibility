@@ -21,6 +21,16 @@ export enum CaDirection {
   DEBIT = "DEBIT",
 }
 
+// Mongolia NCR demo Phase 4.1: CAD Trust sync status, set by
+// CadTrustSyncService after a CA entry is CONFIRMED. Fire-and-log against
+// the fake CAD Trust responder — a sync failure never reopens or reverses
+// an already-CONFIRMED CA entry (see cadtrust-sync.service.ts).
+export enum CadTrustSyncStatus {
+  PENDING = "PENDING",
+  SYNCED = "SYNCED",
+  FAILED = "FAILED",
+}
+
 @Entity()
 export class CaRegisterEntity {
   @PrimaryGeneratedColumn("uuid")
@@ -66,6 +76,16 @@ export class CaRegisterEntity {
 
   @Column({ type: "bigint" })
   caTimestamp: number;
+
+  @Column({
+    type: "enum",
+    enum: CadTrustSyncStatus,
+    nullable: true,
+  })
+  cadTrustSyncStatus?: CadTrustSyncStatus;
+
+  @Column({ type: "bigint", nullable: true })
+  cadTrustSyncedAt?: number;
 
   @BeforeInsert()
   setCaTimestamp() {
