@@ -17,6 +17,7 @@ import { DocumentManagementModule } from "../document-management/document-manage
 import { AefReportManagementModule } from "../aef-report-management/aef-report-management.module";
 import { CaModule } from "../ca/ca.module";
 import { ApprovalGateModule } from "../approval-gate/approval-gate.module";
+import { JcmModule } from "../jcm/jcm.module";
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { ApprovalGateModule } from "../approval-gate/approval-gate.module";
     AefReportManagementModule,
     CaModule,
     ApprovalGateModule,
+    JcmModule,
   ],
   providers: [CreditTransactionsManagementService],
   exports: [CreditTransactionsManagementService],

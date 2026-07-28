@@ -150,6 +150,18 @@ export class CreditTransactionsManagementController {
   @CheckPolicies((ability: AppAbility) =>
     ability.can(Action.Read, ProjectEntity)
   )
+  @Post("jcmSyncStatus")
+  async jcmSyncStatus(@Body() body: { transactionId: string }) {
+    return this.creditTransactionsManagementService.getJcmSyncStatus(
+      body.transactionId
+    );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Read, ProjectEntity)
+  )
   @Post("queryInternationalTransfers")
   async queryInternationalTransfers(
     @Body() queryDto: QueryDto,

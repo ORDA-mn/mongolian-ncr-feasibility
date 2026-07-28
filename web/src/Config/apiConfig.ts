@@ -60,6 +60,8 @@ export const API_PATHS = {
     "national/creditTransactionsManagement/internationalTransferRequest",
   INTERNATIONAL_TRANSFER_PERFORM:
     "national/creditTransactionsManagement/performInternationalTransferAction",
+  INTERNATIONAL_TRANSFER_JCM_SYNC_STATUS:
+    "national/creditTransactionsManagement/jcmSyncStatus",
   //Mongolia NCR demo: Phase 3 lifecycle-expansion mockup surfaces
   CREDIT_TRANSACTIONS_QUERY:
     "national/creditTransactionsManagement/queryCreditTransactions",

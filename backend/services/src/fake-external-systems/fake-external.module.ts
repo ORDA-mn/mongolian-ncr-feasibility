@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { SharedModule } from "@app/shared";
 import { CoreModule } from "@app/core";
 import { FakeCadTrustController } from "./cadtrust.controller";
+import { FakeJcmController } from "./jcm.controller";
 
 // Mongolia NCR demo Phase 4: a single container standing in for every
 // external system gated on real credentials Mongolia doesn't have yet
@@ -13,6 +14,6 @@ import { FakeCadTrustController } from "./cadtrust.controller";
 // controllers touch the national registry's own database.
 @Module({
   imports: [CoreModule, SharedModule],
-  controllers: [FakeCadTrustController],
+  controllers: [FakeCadTrustController, FakeJcmController],
 })
 export class FakeExternalModule {}

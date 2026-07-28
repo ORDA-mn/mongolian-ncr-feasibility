@@ -42,6 +42,7 @@ import { CreditBlockStatusViewEntity } from "../view-entities/credit.block.statu
 import { ApprovalGateService } from "../approval-gate/approval-gate.service";
 import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
 import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
+import { JcmApiService } from "../jcm/jcm-api.service";
 
 @Injectable()
 export class CreditTransactionsManagementService {
@@ -69,7 +70,8 @@ export class CreditTransactionsManagementService {
     private creditBlockStatusViewEntityRepository: Repository<CreditBlockStatusViewEntity>,
     private readonly aefReportManagementService: AefReportManagementService,
     private readonly caService: CaService,
-    private readonly approvalGateService: ApprovalGateService
+    private readonly approvalGateService: ApprovalGateService,
+    private readonly jcmApiService: JcmApiService
   ) {}
 
   public async transferCredits(
@@ -647,6 +649,19 @@ export class CreditTransactionsManagementService {
           internationalTransferRequest.organizationName,
           user
         );
+
+        // JCM/JCMA bilateral connector (report Section 6.1): "no ITMO
+        // transfer is recorded as complete... until the JCM API endpoint
+        // returns a 2xx confirmation response" -- but per the report's
+        // own fallback, a JCM failure does NOT block the sovereign ledger
+        // write below; it only marks the sync PENDING_BILATERAL_
+        // CONFIRMATION for manual reconciliation (see jcm-api.service.ts).
+        await this.jcmApiService.recordTransfer({
+          transactionId: internationalTransferRequest.id,
+          projectRefId: internationalTransferRequest.projectRefId,
+          creditBlockId: internationalTransferRequest.creditBlockId,
+          quantityTco2e: internationalTransferRequest.amount,
+        });
       }
 
       await this.programmeLedgerService.internationalTransferRequestAction(
@@ -692,6 +707,13 @@ export class CreditTransactionsManagementService {
     } catch (error) {
       throw new HttpException(error.message, HttpStatus.BAD_REQUEST);
     }
+  }
+
+  // Phase 4.2: backs the "JCM Secretariat Response" panel on the
+  // International Transfers page — read-only lookup of the sync record
+  // written by jcmApiService.recordTransfer during ACCEPT.
+  public async getJcmSyncStatus(transactionId: string) {
+    return this.jcmApiService.getByTransactionId(transactionId);
   }
 
   public async queryInternationalTransfers(

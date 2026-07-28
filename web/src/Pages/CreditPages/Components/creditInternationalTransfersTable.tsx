@@ -32,6 +32,7 @@ import {
 import { ActionResponseModal } from "../../../Components/Models/actionResponseModal";
 import { HttpStatusCode } from "axios";
 import { InternationalTransferInterface } from "../Interfaces/internationalTransfer.interface";
+import { JcmSyncTag } from "./jcmSyncTag";
 import moment from "moment";
 import { addCommSep } from "../../../Definitions/Definitions/programme.definitions";
 import { Role } from "../../../Definitions/Enums/role.enum";
@@ -52,6 +53,7 @@ enum InternationalTransfersColumns {
   DATE = "date",
   CREDITS = "credits",
   STATUS = "status",
+  JCM_SYNC = "jcmSync",
   ACTION = "action",
 }
 
@@ -341,6 +343,14 @@ export const CreditInternationalTransfersTableComponent = (props: any) => {
       align: "center" as const,
       render: (item: InternationalTransferInterface) => {
         return <Tag color={getStatusColor(item.status)}>{item.status}</Tag>;
+      },
+    },
+    {
+      title: "JCM Sync",
+      key: InternationalTransfersColumns.JCM_SYNC,
+      align: "center" as const,
+      render: (item: InternationalTransferInterface) => {
+        return <JcmSyncTag transactionId={item.id} status={item.status} />;
       },
     },
     {
