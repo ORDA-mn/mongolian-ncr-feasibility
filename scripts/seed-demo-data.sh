@@ -11,7 +11,9 @@
 #
 # Populates: two Project Developer orgs, one Independent Certifier org,
 # one project carried through the full real approval chain to issued
-# credits, and one completed domestic transfer between the two developers.
+# credits, one completed domestic transfer between the two developers, and
+# a Ministry (AUTHORITY_SECONDARY) user on root's DNA company for the
+# Tier 3 dual-sig demo.
 # Verified end-to-end (manually, step by step) to correctly populate the
 # Dashboard, Project Details, Credits, and AEF Reports pages via the
 # ledger -> background-replicator -> Postgres pipeline.
@@ -268,6 +270,23 @@ docker exec db psql -U root -d carbondev -c \
 ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
 [ -n "$ROOT_TOKEN" ] || die "Root re-login (post-designation) failed"
 
+# --- 8b. Ministry (AUTHORITY_SECONDARY) user, for the Tier 3 dual-sig demo
+# — no second DNA org can be registered (root's company already fills the
+# DNA slot), so the Ministry user is added as a second user on that same
+# company via `user/add` with designation: AUTHORITY_SECONDARY.
+MECC_EMAIL="d.narantsetseg@mecc.gov.mn"
+log "Adding Ministry of Environment and Climate Change user (AUTHORITY_SECONDARY)..."
+MECC_RESP=$(api POST "/user/add" "$ROOT_TOKEN" '{
+  "email": "'"$MECC_EMAIL"'",
+  "role": "Admin",
+  "name": "D. Narantsetseg",
+  "phoneNo": "+97611000010",
+  "designation": "AUTHORITY_SECONDARY"
+}')
+echo "$MECC_RESP" | jq -e '.statusCode == 201' >/dev/null || die "Ministry user creation failed: $MECC_RESP"
+MECC_PW=$(extract_temp_password "$MECC_EMAIL")
+log "Ministry user created: $MECC_EMAIL / $MECC_PW"
+
 log "Requesting a cross-border ITMO transfer (500 credits) to Japan (JCM)..."
 INTL_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/internationalTransferRequest" "$PD1_TOKEN" '{
   "blockId": "CA0NNN-MN-XX-1-1",
@@ -286,10 +305,10 @@ SIGNOFF_RESP=$(api POST "/approvalGate/signoff" "$ROOT_TOKEN" '{
   "signoffRole": "PRIMARY"
 }')
 echo "$SIGNOFF_RESP" | jq -e '.primarySigned == true' >/dev/null || die "Tier 3 Primary signoff failed: $SIGNOFF_RESP"
-log "(Left PENDING intentionally: no Ministry/AUTHORITY_SECONDARY user is created by this"
-log " script — see README_feasibility.md. Complete live via DEMO_GUIDE.md: sign Tier 3 as"
-log " Secondary too, then the DNA can Accept — which is what fires the Tier 4 CA/ring-fence"
-log " check and creates the Corresponding Adjustment register entry.)"
+log "(Left PENDING intentionally: complete live via DEMO_GUIDE.md — log in as"
+log " $MECC_EMAIL and sign Tier 3 as Secondary too, then the DNA can Accept — which is"
+log " what fires the Tier 4 CA/ring-fence check and creates the Corresponding Adjustment"
+log " register entry.)"
 
 log ""
 log "=== Seed complete ==="
@@ -297,4 +316,5 @@ log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
 log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn / $PD1_PW"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn / $PD2_PW"
 log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn / $IC_PW"
+log "Ministry of Environment and Climate Change (AUTHORITY_SECONDARY): $MECC_EMAIL / $MECC_PW"
 log "Credit balance: Erdenet Solar 3500 (500 reserved pending international transfer), Khangai Energy 1000"
