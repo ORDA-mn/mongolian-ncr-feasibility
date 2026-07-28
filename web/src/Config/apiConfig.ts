@@ -24,6 +24,7 @@ export const API_PATHS = {
   CA_REGISTER: "national/ca/register",
   CA_HEADROOM: "national/ca/headroom",
   CA_HEADROOM_UPDATE: "national/ca/headroom/update",
+  CA_HEADROOM_SYNC_NDC: "national/ca/headroom/syncFromNdcTracking",
   CA_RETRY_CADTRUST_SYNC: "national/ca/register",
   //PROJECT
   PROJECT_CREATE: "national/projectManagement/create",

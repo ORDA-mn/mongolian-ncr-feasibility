@@ -36,6 +36,16 @@ export class NdcHeadroomRegisterEntity {
   @Column({ type: "bigint" })
   lastUpdatedTimestamp: number;
 
+  // Phase 4.3: distinct from lastUpdatedTimestamp (which also updates on
+  // manual Authority edits) — set only when ndcTargetTco2e/
+  // domesticReserveRingFenceTco2e were populated from the fake NDC
+  // tracking/GHG inventory responder, so the UI can show provenance.
+  @Column({ type: "bigint", nullable: true })
+  lastSyncedAt?: number;
+
+  @Column({ type: "text", nullable: true })
+  syncSource?: string;
+
   @BeforeInsert()
   @BeforeUpdate()
   setLastUpdatedTimestamp() {

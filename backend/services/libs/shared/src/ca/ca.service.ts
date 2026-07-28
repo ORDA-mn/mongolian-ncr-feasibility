@@ -1,6 +1,8 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
+import axios from "axios";
 import {
   CaRegisterEntity,
   CaEntryStatus,
@@ -44,7 +46,8 @@ export class CaService {
     @InjectRepository(NdcHeadroomRegisterEntity)
     private readonly headroomRepo: Repository<NdcHeadroomRegisterEntity>,
     private readonly approvalGateService: ApprovalGateService,
-    private readonly cadTrustSyncService: CadTrustSyncService
+    private readonly cadTrustSyncService: CadTrustSyncService,
+    private readonly configService: ConfigService
   ) {}
 
   private async getOrCreateHeadroom(): Promise<NdcHeadroomRegisterEntity> {
@@ -77,6 +80,8 @@ export class CaService {
       availableForTransferTco2e:
         remaining - Number(headroom.domesticReserveRingFenceTco2e),
       lastUpdatedTimestamp: headroom.lastUpdatedTimestamp,
+      lastSyncedAt: headroom.lastSyncedAt,
+      syncSource: headroom.syncSource,
     };
   }
 
@@ -192,6 +197,34 @@ export class CaService {
     if (domesticReserveRingFenceTco2e !== undefined) {
       headroom.domesticReserveRingFenceTco2e = domesticReserveRingFenceTco2e;
     }
+    await this.headroomRepo.save(headroom);
+    return this.toHeadroomResponse(headroom);
+  }
+
+  // Phase 4.3: fetches NDC 3.0 sectoral targets from the fake NDC
+  // tracking/GHG inventory responder and populates the same fields
+  // updateHeadroom edits manually — a second provenance for the same
+  // config, not a parallel data model. The manual editor stays available
+  // (still the only way to demo the ring-fence block at realistic demo
+  // credit scale — see Phase 2).
+  async syncFromNdcTracking(user: User) {
+    if (
+      user.designation !== Designation.AUTHORITY_PRIMARY &&
+      user.designation !== Designation.AUTHORITY_SECONDARY
+    ) {
+      throw new HttpException(
+        "Only Registry Authority (Primary/Secondary) users can sync the NDC headroom configuration",
+        HttpStatus.FORBIDDEN
+      );
+    }
+    const baseUrl = this.configService.get("fakeExternal.baseUrl");
+    const resp = await axios.get(`${baseUrl}/ndc-ghg/ndc-sectoral-targets`);
+    const headroom = await this.getOrCreateHeadroom();
+    headroom.ndcTargetTco2e = resp.data.ndcTargetTco2e;
+    headroom.domesticReserveRingFenceTco2e =
+      resp.data.domesticReserveRingFenceTco2e;
+    headroom.lastSyncedAt = Date.now();
+    headroom.syncSource = resp.data.source;
     await this.headroomRepo.save(headroom);
     return this.toHeadroomResponse(headroom);
   }

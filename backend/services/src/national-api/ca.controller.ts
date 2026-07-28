@@ -44,6 +44,15 @@ export class CaController {
     );
   }
 
+  // Phase 4.3: syncs the NDC target/ring-fence configuration from the
+  // fake NDC tracking system, alongside the existing manual editor above.
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post("headroom/syncFromNdcTracking")
+  async syncFromNdcTracking(@Request() req) {
+    return this.caService.syncFromNdcTracking(req.user);
+  }
+
   // Phase 4.1: retries the CAD Trust sync for a CONFIRMED entry whose
   // last sync attempt was FAILED — demos the report's own documented open
   // risk (Section 9.4.1: no fallback procedure defined for a CAD Trust

@@ -62,6 +62,8 @@ interface Headroom {
   remainingHeadroomTco2e: number;
   availableForTransferTco2e: number;
   lastUpdatedTimestamp: number;
+  lastSyncedAt?: number;
+  syncSource?: string;
 }
 
 const partyLabel = (iso: string) => {
@@ -89,6 +91,7 @@ export const CARegisterPage = () => {
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [retryingId, setRetryingId] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
   const [form] = Form.useForm();
 
   const isAuthority =
@@ -134,6 +137,17 @@ export const CARegisterPage = () => {
       console.error('Failed to update NDC headroom configuration', error);
     }
     setSaving(false);
+  };
+
+  const syncFromNdcTracking = async () => {
+    setSyncing(true);
+    try {
+      const response: any = await post(API_PATHS.CA_HEADROOM_SYNC_NDC, {});
+      setHeadroom(response?.data ?? null);
+    } catch (error) {
+      console.error('Failed to sync from NDC tracking system', error);
+    }
+    setSyncing(false);
   };
 
   const retryCadTrustSync = async (caEventId: string) => {
@@ -283,9 +297,14 @@ export const CARegisterPage = () => {
         extra={
           isAuthority &&
           !editing && (
-            <Button size="small" onClick={startEditing}>
-              Edit configuration
-            </Button>
+            <Space>
+              <Button size="small" loading={syncing} onClick={syncFromNdcTracking}>
+                Sync from NDC Tracking System
+              </Button>
+              <Button size="small" onClick={startEditing}>
+                Edit configuration
+              </Button>
+            </Space>
           )
         }
       >
@@ -345,6 +364,12 @@ export const CARegisterPage = () => {
                   <div>{formatTco2e(headroom.availableForTransferTco2e)}</div>
                 </Col>
               </Row>
+              {headroom.lastSyncedAt && (
+                <Typography.Text type="secondary" style={{ display: 'block', marginTop: 8 }}>
+                  Last synced: {new Date(Number(headroom.lastSyncedAt)).toLocaleString()} · source:{' '}
+                  {headroom.syncSource}
+                </Typography.Text>
+              )}
             </>
           )
         ) : (
