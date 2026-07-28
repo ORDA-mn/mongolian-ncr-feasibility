@@ -61,6 +61,7 @@ import { HttpUtilService } from "../util/http.util.service";
 import { SYSTEM_TYPE } from "../enum/system.names.enum";
 import { GovDepartment, ministryOrgs } from "../enum/govDep.enum";
 import { Ministry } from "../enum/ministry.enum";
+import { KycScreeningService } from "../kyc/kyc-screening.service";
 
 @Injectable()
 export class UserService {
@@ -81,7 +82,8 @@ export class UserService {
     private locationService: LocationInterface,
     private passwordHashService: PasswordHashService,
     private dataExportService: DataExportService,
-    private httpUtilService: HttpUtilService
+    private httpUtilService: HttpUtilService,
+    private kycScreeningService: KycScreeningService
   ) {}
 
   private async generateApiKey(email) {
@@ -888,6 +890,13 @@ export class UserService {
             return [...response];
           });
       }
+
+      // Phase 4.4: KYC sanctions screening (report Module 1 KYC layer) —
+      // screened once at registration, recorded for display, never blocks
+      // registration itself.
+      const kycResult = await this.kycScreeningService.screen(company.name);
+      company.kycStatus = kycResult.kycStatus;
+      company.kycScreenedAt = kycResult.kycScreenedAt;
     }
 
     if (isRegistrationValue) {

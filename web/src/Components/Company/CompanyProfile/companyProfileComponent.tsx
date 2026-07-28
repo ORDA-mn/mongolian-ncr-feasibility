@@ -17,6 +17,7 @@ import UserActionConfirmationModel from '../../Models/userActionConfirmationMode
 import './companyProfileComponent.scss';
 import * as Icon from 'react-bootstrap-icons';
 import { OrganisationStatus } from '../../OrganisationStatus/organisationStatus';
+import { KycStatusBadge } from '../../IconComponents/KycStatusBadge/kycStatusBadge';
 import { CompanyDetailsComponent } from '../CompanyDetails/companyDetailsComponent';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import {
@@ -477,6 +478,12 @@ export const CompanyProfileComponent = (props: any) => {
                       t={t}
                       organisationStatus={parseInt(companyDetails.state)}
                     ></OrganisationStatus>
+                  </Row>
+                  <Row justify="center" className="padding-top-1">
+                    <KycStatusBadge
+                      kycStatus={companyDetails.kycStatus}
+                      kycScreenedAt={companyDetails.kycScreenedAt}
+                    ></KycStatusBadge>
                   </Row>
                 </Skeleton>
               </Card>

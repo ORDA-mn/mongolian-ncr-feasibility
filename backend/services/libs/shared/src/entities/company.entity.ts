@@ -6,6 +6,16 @@ import { SectoralScope } from "@undp/serial-number-gen";
 import { Ministry } from "../enum/ministry.enum";
 import { GovDepartment } from "../enum/govDep.enum";
 
+// Mongolia NCR demo Phase 4.4: KYC sanctions screening result (report
+// Module 1 KYC layer / §7.3 GASR legal-entity-register data source) — see
+// kyc-screening.service.ts. Screened once at registration, never blocks
+// registration itself — this is a demo-scale screening surface, not a
+// blocking KYC gate.
+export enum KycStatus {
+  CLEAR = "CLEAR",
+  FLAGGED = "FLAGGED",
+}
+
 @Entity()
 export class Company implements EntitySubject {
   @PrimaryColumn()
@@ -128,6 +138,16 @@ export class Company implements EntitySubject {
     array: false,
   })
   govDep: GovDepartment;
+
+  @Column({
+    nullable: true,
+    type: "enum",
+    enum: KycStatus,
+  })
+  kycStatus?: KycStatus;
+
+  @Column({ type: "bigint", nullable: true })
+  kycScreenedAt?: number;
 
   @BeforeInsert()
   setDefaultState() {

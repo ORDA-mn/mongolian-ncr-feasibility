@@ -18,6 +18,7 @@ import { SectoralScope } from "@undp/serial-number-gen";
 import { CompanyState } from "../enum/company.state.enum";
 import { GovDepartment } from "../enum/govDep.enum";
 import { Ministry } from "../enum/ministry.enum";
+import { KycStatus } from "../entities/company.entity";
 import { IsValidProvince } from "../decorators/validProvince.decorator";
 
 export class OrganisationDto {
@@ -186,6 +187,13 @@ export class OrganisationDto {
   createdTime: number;
 
   geographicalLocationCordintes?: any;
+
+  // Phase 4.4: set server-side by UserService.create from
+  // KycScreeningService, never client-supplied — same pattern as
+  // createdTime/geographicalLocationCordintes above.
+  kycStatus?: KycStatus;
+
+  kycScreenedAt?: number;
 
   @IsOptional()
   @IsEnum(CompanyState, {
