@@ -37,6 +37,8 @@ import { CaService } from "../ca/ca.service";
 import { CreditInternationalTransferRequestDto } from "../dto/credit.international.transfer.request.dto";
 import { CreditInternationalTransferActionDto } from "../dto/credit.international.transfer.action.dto";
 import { CreditBlockInternationalTransfersViewEntity } from "../view-entities/credit.block.international.transfers.view.entity";
+import { CreditTransactionsListViewEntity } from "../view-entities/credit.transactions.list.view.entity";
+import { CreditBlockStatusViewEntity } from "../view-entities/credit.block.status.view.entity";
 import { ApprovalGateService } from "../approval-gate/approval-gate.service";
 import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
 import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
@@ -61,6 +63,10 @@ export class CreditTransactionsManagementService {
     private creditBlockRetirementsViewEntityRepository: Repository<CreditBlockRetirementsViewEntity>,
     @InjectRepository(CreditBlockInternationalTransfersViewEntity)
     private creditBlockInternationalTransfersViewEntityRepository: Repository<CreditBlockInternationalTransfersViewEntity>,
+    @InjectRepository(CreditTransactionsListViewEntity)
+    private creditTransactionsListViewEntityRepository: Repository<CreditTransactionsListViewEntity>,
+    @InjectRepository(CreditBlockStatusViewEntity)
+    private creditBlockStatusViewEntityRepository: Repository<CreditBlockStatusViewEntity>,
     private readonly aefReportManagementService: AefReportManagementService,
     private readonly caService: CaService,
     private readonly approvalGateService: ApprovalGateService
@@ -718,6 +724,85 @@ export class CreditTransactionsManagementService {
         query?.sort?.key && query.sort.key == "status"
           ? `"${query.sort.key}"::text`
           : `"${query.sort.key}"`,
+        query?.sort?.order,
+        query?.sort?.nullFirst !== undefined
+          ? query?.sort?.nullFirst === true
+            ? "NULLS FIRST"
+            : "NULLS LAST"
+          : undefined
+      )
+      .skip(query.size * query.page - query.size)
+      .take(query.size)
+      .getManyAndCount();
+    return new DataListResponseDto(
+      resp.length > 0 ? resp[0] : undefined,
+      resp.length > 1 ? resp[1] : undefined
+    );
+  }
+
+  // Mongolia NCR demo (Phase 3.2): unfiltered credit-transaction list —
+  // surfaces all 10 CreditTransactionTypesEnum values in one place,
+  // modeled on queryInternationalTransfers above.
+  public async queryCreditTransactions(
+    query: QueryDto,
+    abilityCondition: string,
+    user: User
+  ): Promise<DataListResponseDto> {
+    if (user.companyRole == CompanyRole.PROJECT_DEVELOPER) {
+      const onlyOwn: FilterEntry = {
+        key: "senderId",
+        value: user.companyId,
+        operation: "=",
+      };
+      query.filterAnd
+        ? query.filterAnd.push(onlyOwn)
+        : (query.filterAnd = [onlyOwn]);
+    } else if (user.companyRole == CompanyRole.INDEPENDENT_CERTIFIER) {
+      throw new HttpException(
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.unauthorized",
+          []
+        ),
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    const resp = await this.creditTransactionsListViewEntityRepository
+      .createQueryBuilder("creditTx")
+      .where(this.helperService.generateWhereSQL(query, abilityCondition))
+      .orderBy(
+        query?.sort?.key && query.sort.key == "status"
+          ? `"${query.sort.key}"::text`
+          : `"${query.sort.key}"`,
+        query?.sort?.order,
+        query?.sort?.nullFirst !== undefined
+          ? query?.sort?.nullFirst === true
+            ? "NULLS FIRST"
+            : "NULLS LAST"
+          : undefined
+      )
+      .skip(query.size * query.page - query.size)
+      .take(query.size)
+      .getManyAndCount();
+    return new DataListResponseDto(
+      resp.length > 0 ? resp[0] : undefined,
+      resp.length > 1 ? resp[1] : undefined
+    );
+  }
+
+  // Mongolia NCR demo (Phase 3.3): read-only credit-block lifecycle
+  // list. No PROJECT_DEVELOPER/IC ownership restriction is applied here
+  // (unlike the transaction-list queries above) — a credit block's
+  // lifecycle status is a registry-wide audit view, not a company-scoped
+  // transaction list, so it relies purely on abilityCondition (CASL).
+  public async queryCreditBlockStatuses(
+    query: QueryDto,
+    abilityCondition: string
+  ): Promise<DataListResponseDto> {
+    const resp = await this.creditBlockStatusViewEntityRepository
+      .createQueryBuilder("creditBlock")
+      .where(this.helperService.generateWhereSQL(query, abilityCondition))
+      .orderBy(
+        query?.sort?.key && `"${query?.sort?.key}"`,
         query?.sort?.order,
         query?.sort?.nullFirst !== undefined
           ? query?.sort?.nullFirst === true

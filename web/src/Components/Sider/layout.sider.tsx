@@ -108,6 +108,16 @@ const LayoutSider = (props: LayoutSiderProps) => {
           "credits/internationalTransfers",
           <Icon.Globe2 />
         ),
+        getItem(
+          t("nav:creditTransactions"),
+          "credits/transactions",
+          <Icon.CardList />
+        ),
+        getItem(
+          t("nav:creditBlockStatuses"),
+          "credits/blockStatuses",
+          <Icon.BoxSeam />
+        ),
       ])
     );
   }

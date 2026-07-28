@@ -11,6 +11,8 @@ import { CreditBlockBalancesViewEntity } from "../view-entities/credit.block.bal
 import { CreditBlockTransfersViewEntity } from "../view-entities/credit.block.transfers.view.entity";
 import { CreditBlockRetirementsViewEntity } from "../view-entities/credit.block.retirements.view.entity";
 import { CreditBlockInternationalTransfersViewEntity } from "../view-entities/credit.block.international.transfers.view.entity";
+import { CreditTransactionsListViewEntity } from "../view-entities/credit.transactions.list.view.entity";
+import { CreditBlockStatusViewEntity } from "../view-entities/credit.block.status.view.entity";
 import { DocumentManagementModule } from "../document-management/document-management.module";
 import { AefReportManagementModule } from "../aef-report-management/aef-report-management.module";
 import { CaModule } from "../ca/ca.module";
@@ -28,6 +30,8 @@ import { ApprovalGateModule } from "../approval-gate/approval-gate.module";
       CreditBlockTransfersViewEntity,
       CreditBlockRetirementsViewEntity,
       CreditBlockInternationalTransfersViewEntity,
+      CreditTransactionsListViewEntity,
+      CreditBlockStatusViewEntity,
     ]),
     DocumentManagementModule,
     AefReportManagementModule,

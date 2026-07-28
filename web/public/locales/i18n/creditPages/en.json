@@ -234,11 +234,17 @@
     "creditRetireCancelledSuccessfully": "The credit retire request has been cancelled successfully",
     "country": "Country",
     "shouldBeInterger": "Credit Amount Should be Interger Value",
-    "invalidOrganizationName":"Invalid organization name",
+    "invalidOrganizationName": "Invalid organization name",
     "internationalTransfers": "International Transfers",
     "acceptInternationalTransferRequest": "Accept International Transfer Request",
     "internationalTransferAcceptedSuccessfully": "The international transfer request, acceptance has been initiated",
     "internationalTransferRejectedSuccessfully": "The international transfer request has been rejected successfully",
     "internationalTransferCancelledSuccessfully": "The international transfer request has been cancelled successfully",
-    "noInternationalTransfers": "No International Transfers"
+    "noInternationalTransfers": "No International Transfers",
+    "noCreditTransactions": "No Credit Transactions",
+    "creditTransactions": "Credit Transactions",
+    "noCreditBlocks": "No Credit Blocks",
+    "creditBlockStatuses": "Credit Block Lifecycle",
+    "lifecycleStatus": "Lifecycle Status",
+    "vintage": "Vintage"
 }

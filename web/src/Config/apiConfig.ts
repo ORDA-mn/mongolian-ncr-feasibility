@@ -59,6 +59,11 @@ export const API_PATHS = {
     "national/creditTransactionsManagement/internationalTransferRequest",
   INTERNATIONAL_TRANSFER_PERFORM:
     "national/creditTransactionsManagement/performInternationalTransferAction",
+  //Mongolia NCR demo: Phase 3 lifecycle-expansion mockup surfaces
+  CREDIT_TRANSACTIONS_QUERY:
+    "national/creditTransactionsManagement/queryCreditTransactions",
+  CREDIT_BLOCK_STATUSES_QUERY:
+    "national/creditTransactionsManagement/queryCreditBlockStatuses",
   //LOCATION
   PROVINCES: "national/location/province",
   DISTRICTS: "national/location/district",
