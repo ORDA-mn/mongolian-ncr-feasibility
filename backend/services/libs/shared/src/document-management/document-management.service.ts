@@ -46,6 +46,7 @@ import { PositiveIntegerValidationDto } from "../dto/positive.integer.validation
 import { ActivityVintageCreditsArrayDto } from "../dto/activty.vintage.credits.array.dto";
 import { SECTOR_TO_SCOPES_MAP } from "../constants/inf.sector.sectoralScope.mapping.const";
 import { CompanyState } from "../enum/company.state.enum";
+import { MrvGatewayService } from "../mrv/mrv-gateway.service";
 
 @Injectable()
 export class DocumentManagementService {
@@ -69,7 +70,8 @@ export class DocumentManagementService {
     private entityManager: EntityManager,
     private readonly serialNumberManagementService: SerialNumberManagementService,
     private readonly counterService: CounterService,
-    private readonly noObjectionLetterGenerateService: NoObjectionLetterGenerateService
+    private readonly noObjectionLetterGenerateService: NoObjectionLetterGenerateService,
+    private readonly mrvGatewayService: MrvGatewayService
   ) {}
 
   async addDocument(addDocumentDto: BaseDocumentDto, user: User) {
@@ -539,6 +541,23 @@ export class DocumentManagementService {
               HttpStatus.BAD_REQUEST
             );
           }
+          // Phase 4.5: One-Way Cryptographic MRV Ingestion Gateway
+          // (report §7.1) — only fires when the submitter flags this
+          // report as ADB-MRV-sourced; verification result is attached to
+          // the report's content for display, not a new approval gate.
+          if (newDoc.content?.mrvSourced) {
+            newDoc.content.mrvGatewayVerification =
+              await this.mrvGatewayService.verifyMonitoringReport(
+                JSON.stringify(newDoc.content.calcEmissionReductions)
+              );
+          } else {
+            newDoc.content.mrvGatewayVerification = {
+              verified: null,
+              source: null,
+              checkedAt: null,
+            };
+          }
+
           await this.createMonitoringReport(newDoc.content, projectRefId);
           let savedDoc: DocumentEntity;
           await this.entityManager

@@ -16,8 +16,13 @@ export interface CustomStepsProps {
   disableFields?: boolean;
   formMode?: FormMode;
   handleLoading?: (val: boolean) => void;
-  documentId?: string; 
+  documentId?: string;
   maxNetGHGReduction?: number;
+  mrvGatewayVerification?: {
+    verified: boolean | null;
+    source: string | null;
+    checkedAt: number | null;
+  };
   // countries?: string[];
   // projectCategory?: string;
   // existingFormValues?: any;

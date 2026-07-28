@@ -1,4 +1,4 @@
-import { Button, Col, Form, message, Row, Upload } from "antd";
+import { Button, Checkbox, Col, Form, message, Row, Tag, Tooltip, Upload } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import {
   CheckCircleOutlined,
@@ -30,6 +30,7 @@ export const AnnexureStep = (props: CustomStepsProps) => {
     disableFields,
     documentId,
     handleLoading,
+    mrvGatewayVerification,
   } = props;
 
   const { post } = useConnection();
@@ -51,8 +52,42 @@ export const AnnexureStep = (props: CustomStepsProps) => {
     const appendixFormValues: any = {
       appendix: values?.a_appendix,
       a_uploadDoc: await fileUploadValueExtract(values, "a_uploadDoc"),
+      mrvSourced: values?.mrvSourced,
     };
     handleValuesUpdate(appendixFormValues);
+  };
+
+  // Phase 4.5: MRV Gateway Verification indicator, read from the loaded
+  // document's content in VIEW/VERIFY mode (set server-side by
+  // MrvGatewayService — see document-management.service.ts's MONITORING
+  // branch). Not editable here; only the "sourced from ADB MRV" checkbox
+  // below is submitter-controlled. Passed down as a prop rather than read
+  // via Form.useWatch, since that hook doesn't reliably pick up a value
+  // that's never associated with a rendered Form.Item.
+  const renderMrvGatewayBadge = () => {
+    if (!mrvGatewayVerification || mrvGatewayVerification.verified === null) {
+      return <Tag color="default">N/A</Tag>;
+    }
+    if (mrvGatewayVerification.verified) {
+      return (
+        <Tooltip
+          title={`${mrvGatewayVerification.source} — checked ${new Date(
+            Number(mrvGatewayVerification.checkedAt)
+          ).toLocaleString()}`}
+        >
+          <Tag icon={<CheckCircleOutlined />} color="success">
+            Verified
+          </Tag>
+        </Tooltip>
+      );
+    }
+    return (
+      <Tooltip title="Signature did not match — see MrvGatewayService for reconciliation.">
+        <Tag icon={<CloseCircleOutlined />} color="error">
+          Failed
+        </Tag>
+      </Tooltip>
+    );
   };
 
   const [showDialog, setShowDialog] = useState<boolean>(false);
@@ -292,6 +327,24 @@ export const AnnexureStep = (props: CustomStepsProps) => {
                       </Upload>
                     </Form.Item>
                   </div>
+                </Col>
+              </Row>
+              <Row className="row" gutter={[40, 16]}>
+                <Col xl={24} md={24}>
+                  {(state?.mode === FormMode.CREATE ||
+                    state?.mode === FormMode.EDIT) && (
+                    <Form.Item name="mrvSourced" valuePropName="checked">
+                      <Checkbox disabled={disableFields}>
+                        Sourced from ADB MRV Framework (cryptographically
+                        signed)
+                      </Checkbox>
+                    </Form.Item>
+                  )}
+                  {state?.mode !== FormMode.CREATE && (
+                    <div className="custom-label-monitoring">
+                      MRV Gateway Verification: {renderMrvGatewayBadge()}
+                    </div>
+                  )}
                 </Col>
               </Row>
               <Row justify={"end"} className="step-actions-end">

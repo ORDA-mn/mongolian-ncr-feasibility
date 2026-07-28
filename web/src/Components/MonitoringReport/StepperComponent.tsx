@@ -67,6 +67,13 @@ const StepperComponent = (props: CustomStepsProps) => {
 
   const [disableFields, setDisableFields] = useState<boolean>(false);
 
+  // Phase 4.5: MRV Gateway Verification result, loaded from the
+  // document's content in VIEW/VERIFY mode. Deliberately kept as
+  // component state rather than a Form field — Form.useWatch does not
+  // reliably pick up a value that was never associated with a rendered
+  // Form.Item anywhere in the form (see AppendixStep.tsx).
+  const [mrvGatewayVerification, setMrvGatewayVerification] = useState<any>();
+
   const [values, setValues] = useState({
     projectRefId: id,
     name: "monitoringReport",
@@ -319,6 +326,8 @@ const StepperComponent = (props: CustomStepsProps) => {
 
             const appendix = AnnexureMapDataToFields(data.data.appendix);
             annexuresForm.setFieldsValue(appendix);
+            annexuresForm.setFieldsValue({ mrvSourced: data.data.mrvSourced });
+            setMrvGatewayVerification(data.data.mrvGatewayVerification);
           }
         } catch (error: any) {
           console.log("-------error--------", error);
@@ -546,6 +555,7 @@ const StepperComponent = (props: CustomStepsProps) => {
           handleValuesUpdate={submitForm}
           documentId={documentId}
           handleLoading={handleLoading}
+          mrvGatewayVerification={mrvGatewayVerification}
         />
       ),
     },

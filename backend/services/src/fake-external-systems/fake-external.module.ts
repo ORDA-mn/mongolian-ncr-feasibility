@@ -5,6 +5,7 @@ import { FakeCadTrustController } from "./cadtrust.controller";
 import { FakeJcmController } from "./jcm.controller";
 import { FakeNdcGhgController } from "./ndc-ghg.controller";
 import { FakeKycController } from "./kyc.controller";
+import { FakeMrvGatewayController } from "./mrv.controller";
 
 // Mongolia NCR demo Phase 4: a single container standing in for every
 // external system gated on real credentials Mongolia doesn't have yet
@@ -21,6 +22,7 @@ import { FakeKycController } from "./kyc.controller";
     FakeJcmController,
     FakeNdcGhgController,
     FakeKycController,
+    FakeMrvGatewayController,
   ],
 })
 export class FakeExternalModule {}
