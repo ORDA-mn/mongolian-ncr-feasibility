@@ -56,7 +56,7 @@
         }
         .role-group {
           .certifier-radio-container {
-            width: 30%;
+            width: 45%;
             .ant-radio-button-wrapper-checked:not(
                 .ant-radio-button-wrapper-disabled
               ) {
@@ -73,7 +73,7 @@
             }
           }
           .dev-radio-container {
-            width: 35%;
+            width: 45%;
             .ant-radio-button-wrapper-checked:not(
                 .ant-radio-button-wrapper-disabled
               ) {
@@ -179,6 +179,14 @@
           }
           .ant-radio-button-wrapper {
             border: 1px solid variables.$common-form-input-border;
+            height: auto;
+            min-height: 40px;
+            line-height: 1.3;
+            padding: 8px 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: normal;
           }
 
           .anticon {
