@@ -532,7 +532,7 @@ export const BasicInformationStep = (props: CustomStepsProps) => {
                         placeholder={t('monitoringReport:pd_telephone')}
                         international
                         value={formatPhoneNumberIntl(contactNoInput)}
-                        defaultCountry="LK"
+                        defaultCountry="MN"
                         countryCallingCodeEditable={false}
                         onChange={(v) => {}}
                         countries={countries}

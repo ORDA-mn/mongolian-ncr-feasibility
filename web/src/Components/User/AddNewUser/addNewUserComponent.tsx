@@ -431,7 +431,7 @@ export const AddNewUserComponent = (props: any) => {
                     placeholder={t('addUser:phoneNo')}
                     international
                     // value={contactNoInput}
-                    defaultCountry="LK"
+                    defaultCountry="MN"
                     countryCallingCodeEditable={false}
                     onChange={(v) => {}}
                     countries={countries}
