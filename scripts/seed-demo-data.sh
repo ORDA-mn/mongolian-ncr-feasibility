@@ -38,12 +38,25 @@ set -euo pipefail
 
 BASE="http://localhost:3000/national"
 CONTAINER="mongolian-national-carbon-registry-national-1"
+REPLICATOR_CONTAINER="mongolian-national-carbon-registry-replicator-1"
 
 ROOT_EMAIL="root@localhost.test"
 ROOT_PASSWORD="${ROOT_PASSWORD:?Set ROOT_PASSWORD to the current root temp password (see: docker logs $CONTAINER | grep 'Temporary Password')}"
 
 log() { echo "[seed] $*" >&2; }
 die() { echo "[seed] ERROR: $*" >&2; exit 1; }
+
+# Known flake (see README_feasibility.md): the replicator container can
+# start querying the ledger DB before `national` has finished creating
+# its tables, hits repeated "relation ... does not exist" errors, and its
+# replication loop dies while the container itself stays "Up" — silently
+# starving every read (project/document state) this script depends on.
+# Unconditionally restarting it here costs a few seconds but has proven
+# to reliably clear the flake, so every run pays that cost instead of
+# only the runs that happen to hit it.
+log "Restarting replicator container to clear the known startup-ordering flake..."
+docker restart "$REPLICATOR_CONTAINER" >/dev/null
+sleep 5
 
 login() {
   curl -s -X POST "$BASE/auth/login" \
