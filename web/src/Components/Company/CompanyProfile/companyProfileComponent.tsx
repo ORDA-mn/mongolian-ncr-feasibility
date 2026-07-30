@@ -18,6 +18,7 @@ import './companyProfileComponent.scss';
 import * as Icon from 'react-bootstrap-icons';
 import { OrganisationStatus } from '../../OrganisationStatus/organisationStatus';
 import { KycStatusBadge } from '../../IconComponents/KycStatusBadge/kycStatusBadge';
+import { MockupBadge } from '../../MockupBadge/mockupBadge';
 import { CompanyDetailsComponent } from '../CompanyDetails/companyDetailsComponent';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import {
@@ -480,10 +481,12 @@ export const CompanyProfileComponent = (props: any) => {
                     ></OrganisationStatus>
                   </Row>
                   <Row justify="center" className="padding-top-1">
-                    <KycStatusBadge
-                      kycStatus={companyDetails.kycStatus}
-                      kycScreenedAt={companyDetails.kycScreenedAt}
-                    ></KycStatusBadge>
+                    <MockupBadge label="KYC Sanctions Screening">
+                      <KycStatusBadge
+                        kycStatus={companyDetails.kycStatus}
+                        kycScreenedAt={companyDetails.kycScreenedAt}
+                      ></KycStatusBadge>
+                    </MockupBadge>
                   </Row>
                 </Skeleton>
               </Card>
