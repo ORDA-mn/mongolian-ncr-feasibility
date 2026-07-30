@@ -32,6 +32,8 @@ import { ROUTES } from "../../Config/uiRoutingConfig";
 import { OverallMineButtons } from "../../Definitions/Enums/overallMineButton.enum";
 import { ProjectEntityResponse } from "../../Definitions/InterfacesAndType/dashboard.interface";
 import { ProjectSectorEnum } from "../../Definitions/Enums/projectSector.enum";
+import { CompanyTableDataType } from "../../Definitions/Definitions/companyManagement.definitions";
+import { CompanyState } from "../../Definitions/Enums/company.state.enum";
 import {
   PendingActionsComponent,
   PendingApprovalGateItem,
@@ -56,12 +58,17 @@ export const DashboardComponent = (props: any) => {
   const isAuthoritySignoff =
     userInfoState?.designation === "AUTHORITY_PRIMARY" ||
     userInfoState?.designation === "AUTHORITY_SECONDARY";
+  const isDna =
+    userInfoState?.companyRole === CompanyRole.DESIGNATED_NATIONAL_AUTHORITY;
 
   // Dashboard Endpoint Data
   const [pendingActions, setPendingActions] =
     useState<ProjectEntityResponse[]>();
   const [approvalGatePending, setApprovalGatePending] = useState<
     PendingApprovalGateItem[]
+  >([]);
+  const [pendingOrganisations, setPendingOrganisations] = useState<
+    CompanyTableDataType[]
   >([]);
   const [projectSummary, setProjectSummary] = useState<{
     total_pending_projects: number;
@@ -257,6 +264,29 @@ export const DashboardComponent = (props: any) => {
       );
     } catch (error) {
       console.error("Failed to fetch pending sign-offs", error);
+    }
+  };
+
+  const getPendingOrganisations = async () => {
+    if (!isDna) {
+      return;
+    }
+    try {
+      const response: any = await post(API_PATHS.ORGANIZATION_DETAILS, {
+        page: 1,
+        size: 50,
+        filterAnd: [
+          {
+            key: "state",
+            operation: "=",
+            value: String(CompanyState.PENDING),
+          },
+        ],
+        sort: { key: "companyId", order: "DESC" },
+      });
+      setPendingOrganisations(response?.data ?? []);
+    } catch (error) {
+      console.error("Failed to fetch pending organisations", error);
     }
   };
 
@@ -1074,6 +1104,7 @@ export const DashboardComponent = (props: any) => {
   useEffect(() => {
     getPendingActions();
     getApprovalGatePending();
+    getPendingOrganisations();
     getProjectSummary();
   }, []);
 
@@ -1164,6 +1195,7 @@ export const DashboardComponent = (props: any) => {
                 <PendingActionsComponent
                   pendingActionData={pendingActions}
                   approvalGatePending={approvalGatePending}
+                  pendingOrganisations={pendingOrganisations}
                   loading={loadingPendingActions}
                   toolTipText={t("pendingTaskTooltip")}
                   t={t}

@@ -14,6 +14,7 @@ import {
 } from '../../Definitions/InterfacesAndType/dashboard.interface';
 import { ProjectProposalStage } from '../../Definitions/Enums/projectProposalStage.enum';
 import { ActivityStateEnum } from '../../Definitions/Enums/activityStatus.enum';
+import { CompanyTableDataType } from '../../Definitions/Definitions/companyManagement.definitions';
 import { ROUTES } from '../../Config/uiRoutingConfig';
 import { useNavigate } from 'react-router-dom';
 
@@ -31,6 +32,7 @@ export interface PendingApprovalGateItem {
 export interface PendingActionsCardItemProps {
   pendingActionData?: ProjectEntityResponse[];
   approvalGatePending?: PendingApprovalGateItem[];
+  pendingOrganisations?: CompanyTableDataType[];
   loading: boolean;
   toolTipText: string;
   t: any;
@@ -41,6 +43,7 @@ const patchCheckColor = 'rgba(24, 144, 255, 1)';
 const clipBoardColor = 'rgba(133, 54, 255, 1)';
 const shieldPlusColor = 'rgba(223, 197, 0, 1)';
 const arrowRepeatColor = 'rgba(24, 144, 255, 1)';
+const orgApprovalColor = 'rgba(114, 46, 209, 1)';
 
 export function getNextTaskForProjectProposalStage(stage: ProjectProposalStage): {
   icon: JSX.Element;
@@ -133,6 +136,7 @@ export function getNextTaskForActivity(status: ActivityStateEnum): {
 export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
   pendingActionData,
   approvalGatePending,
+  pendingOrganisations,
   loading,
   toolTipText,
   t,
@@ -151,8 +155,13 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
   }
 
   const hasApprovalGateItems = !!approvalGatePending && approvalGatePending.length > 0;
+  const hasPendingOrgItems = !!pendingOrganisations && pendingOrganisations.length > 0;
 
-  if ((!pendingActionData || pendingActionData.length === 0) && !hasApprovalGateItems) {
+  if (
+    (!pendingActionData || pendingActionData.length === 0) &&
+    !hasApprovalGateItems &&
+    !hasPendingOrgItems
+  ) {
     return (
       <div className="statistics-and-pie-card height-pie-rem">
         <div className="pending-task-section">
@@ -181,6 +190,7 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
     icon: JSX.Element;
     nextTask: string;
     route?: string;
+    navState?: Record<string, unknown>;
   }> = [];
 
   (pendingActionData ?? []).forEach((project) => {
@@ -218,6 +228,17 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
       icon: <PatchCheck color={patchCheckColor} />,
       nextTask: `Sign as ${gate.signAs}`,
       route: ROUTES.PENDING_SIGNOFFS,
+    });
+  });
+
+  (pendingOrganisations ?? []).forEach((org) => {
+    flattenedData.push({
+      id: `org:${org.companyId}`,
+      projectTitle: org.name ?? `Organisation #${org.companyId}`,
+      icon: <PatchCheck color={orgApprovalColor} />,
+      nextTask: 'Approve/Reject Organisation',
+      route: ROUTES.VIEW_ORGANIZATION_PROFILE,
+      navState: { record: org },
     });
   });
 
@@ -284,7 +305,8 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
                       }
                       onClick={() => {
                         navigate(
-                          item.route ?? ROUTES.PROGRAMME_DETAILS_BY_ID(String(item.id))
+                          item.route ?? ROUTES.PROGRAMME_DETAILS_BY_ID(String(item.id)),
+                          item.navState ? { state: item.navState } : undefined
                         );
                       }}
                     />
