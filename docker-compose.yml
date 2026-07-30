@@ -55,7 +55,7 @@ services:
       DOMAIN_MAP: "true"
       EXPIRES_IN: "7200"
       REFRESH_TOKEN_EXPIRES_IN: "12h"
-      BACKEND_HOST: "http://192.168.1.16:3000"
+      BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
       CONTACT_EMAIL: "[registry-contact@example.mn]"
       MINISTER_NAME_AND_DESIGNATION: "\n[Minister Name - TBD]\nMinister\nMinistry of Environment and Climate Change"
       CACHE_PROJECT_TTL: 60000
@@ -117,7 +117,7 @@ services:
       MRV_ENDPOINT: "http://192.168.123.20:9000"
       SYNC_ENABLE: false
       MRV_API_TOKEN: ""
-      BACKEND_HOST: "http://192.168.1.16:3000"
+      BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
     volumes:
       - filestore:/app/backend/services/public
   fake-external:
