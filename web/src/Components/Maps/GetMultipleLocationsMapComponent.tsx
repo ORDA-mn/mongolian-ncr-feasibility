@@ -76,7 +76,7 @@ const GetMultipleLocationsMapComponent = (
   }, [existingCoordinate]);
 
   useEffect(() => {
-    setProjectLocationMapCenter(center ? center : [80.7718, 7.8731]);
+    setProjectLocationMapCenter(center ? center : [103.8467, 46.8625]);
 
     const tempMapSource: any = [];
     const tempLocationLayer: any = [];

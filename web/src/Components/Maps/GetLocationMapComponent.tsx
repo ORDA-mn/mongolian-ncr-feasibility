@@ -67,7 +67,7 @@ const GetLocationMapComponent = (props: CMAMapComponentProps) => {
     setProjectLocationMapCenter(
       projectLocation?.length > 0
         ? getCenter(projectLocation)
-        : [80.7718, 7.8731]
+        : [103.8467, 46.8625]
     );
 
     const mapSource: MapSourceData = {
