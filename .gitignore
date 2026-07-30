@@ -6,6 +6,7 @@ backend/services/.env.local
 backend/services/.env
 **/yarn-error.log
 **/coverage
+.env
 .env.local
 ./data/*
 !./data/README.md
