@@ -1,5 +1,25 @@
 .programme-status-timeline {
   .info-view {
+    // antd's default .ant-steps-item-content is inline-block with
+    // white-space: nowrap, which sizes the column to fit its unwrapped
+    // description text (e.g. "Submission by Project Developer") instead
+    // of wrapping it - the overflowing text then gets clipped by
+    // .ant-steps-item's own overflow: hidden (needed for the connector
+    // line). Force it to wrap within its column instead.
+    .ant-steps-item-content {
+      display: block;
+      width: 100%;
+      white-space: normal;
+    }
+
+    // The last step has no outgoing connector line, so unlike earlier
+    // items it doesn't need overflow: hidden to contain one - safe to
+    // let its content (e.g. the "Pending Authorisation" tag) render at
+    // its natural width instead of getting clipped a few px short.
+    .ant-steps-item:last-child {
+      overflow: visible;
+    }
+
     .ant-steps-item-icon {
       width: 26px;
       height: 26px;
@@ -152,6 +172,14 @@
     //   margin-left: -14px;
     // }
 
+
+    // Gives the MockupBadge "Custom Build" pill (positioned top: -18px
+    // relative to this wrapper) room to sit above the Tag without
+    // overlapping the step's own subTitle text ("Pending Authorisation")
+    // directly above it.
+    .post-auth-badge-wrap {
+      margin-top: 20px;
+    }
 
     .pdd-title {
       line-height: 1.5;

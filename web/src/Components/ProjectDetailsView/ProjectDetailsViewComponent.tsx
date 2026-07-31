@@ -312,13 +312,44 @@ const ProjectDetailsViewComponent = (props: any) => {
     return dt;
   };
 
+  const collectCoordinatePoints = (value: any, points: number[][]) => {
+    if (!Array.isArray(value)) return;
+    if (
+      value.length === 2 &&
+      typeof value[0] === "number" &&
+      typeof value[1] === "number"
+    ) {
+      points.push(value);
+      return;
+    }
+    value.forEach((item: any) => collectCoordinatePoints(item, points));
+  };
+
+  const getMapCenterFromCoordinates = (
+    geographicalLocationCoordinates: any[]
+  ): [number, number] => {
+    const points: number[][] = [];
+    collectCoordinatePoints(geographicalLocationCoordinates, points);
+    if (points.length === 0) {
+      // Falls back to Mongolia's center when no coordinates are present.
+      return [103.8467, 46.8625];
+    }
+    const [lngSum, latSum] = points.reduce(
+      ([lng, lat], point) => [lng + point[0], lat + point[1]],
+      [0, 0]
+    );
+    return [lngSum / points.length, latSum / points.length];
+  };
+
   const drawMap = () => {
     setTimeout(async () => {
       if (
         data?.geographicalLocationCoordinates &&
         data.geographicalLocationCoordinates.length > 0
       ) {
-        setProjectLocationMapCenter([80.7718, 7.8731]);
+        setProjectLocationMapCenter(
+          getMapCenterFromCoordinates(data.geographicalLocationCoordinates)
+        );
         const tempMapSource: any = [];
         const tempLocationLayer: any = [];
         const tempOutlineLayer: any = [];

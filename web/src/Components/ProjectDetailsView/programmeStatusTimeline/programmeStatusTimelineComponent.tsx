@@ -679,7 +679,7 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
           title: 'Post-Authorisation',
           description: (
             <MockupBadge label="Post-Authorisation Lifecycle Status">
-              <div className="item-description">
+              <div className="item-description post-auth-badge-wrap">
                 <Tag color={postAuthTagColor}>{postAuthLabel}</Tag>
               </div>
             </MockupBadge>
