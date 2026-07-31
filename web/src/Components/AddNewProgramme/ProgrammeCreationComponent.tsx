@@ -446,7 +446,10 @@ export const ProgrammeCreationComponent = (props: any) => {
       additionalDocuments: base64Docs,
       contactName: values?.contactName,
       projectParticipant: values?.projectParticipant,
-      contactFax: formatPhoneNumberIntl(values?.contactFax),
+      contactFax:
+        values?.contactFax && String(values.contactFax).length > 4
+          ? formatPhoneNumberIntl(values.contactFax)
+          : undefined,
       contactAddress: values?.contactAddress,
       contactWebsite: values?.contactWebsite,
       contactEmail: values?.contactEmail,
@@ -1296,12 +1299,6 @@ export const ProgrammeCreationComponent = (props: any) => {
                                   name="contactFax"
                                   label={t("addProgramme:fax")}
                                   rules={[
-                                    {
-                                      required: true,
-                                      message: `${t("addProgramme:fax")} ${t(
-                                        "isRequired"
-                                      )}`,
-                                    },
                                     {
                                       validator: async (
                                         rule: any,
