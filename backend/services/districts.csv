@@ -1,26 +1,141 @@
 Name,Country,Province,Latitude,Longitude,Language
-Ampara,LK,Eastern,7.291418,81.636696,en
-Anuradhapura,LK,North Central,8.311351,80.403650,en
-Badulla,LK,Uva,6.9934,81.0550,en
-Batticaloa,LK,Eastern,7.7310,81.6747,en
-Colombo,LK,Western,6.927079,79.861243,en
-Galle,LK,Southern,6.053519,80.220977,en
-Gampaha,LK,Western,7.0873,79.9999,en
-Hambantota,LK,Southern,6.1429,81.1212,en
-Jaffna,LK,Northern,9.6615,80.0255,en
-Kalutara,LK,Western,6.5854,79.9607,en
-Kandy,LK,Central,7.2906,80.6337,en
-Kegalle,LK,Sabaragamuwa,7.2513,80.3464,en
-Kilinochchi,LK,Northern,9.3961,80.3982,en
-Kurunegala,LK,North Western,7.4863,80.3623,en
-Mannar,LK,Northern,8.9779,79.9093,en
-Matale,LK,Central,7.4675,80.6234,en
-Matara,LK,Southern,5.9485,80.5353,en
-Monaragala,LK,Uva,6.8710,81.3487,en
-Mullaitivu,LK,Northern,9.2671,80.8142,en
-Nuwara Eliya,LK,Central,6.9708,80.7829,en
-Polonnaruwa,LK,North Central,7.9403,81.0188,en
-Puttalam,LK,North Western,8.0330,79.8264,en
-Ratnapura,LK,Sabaragamuwa,6.6828,80.3991,en
-Trincomalee,LK,Eastern,8.5874,81.2152,en
-Vavuniya,LK,Northern,8.7542,80.4982,en
+Baganuur,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Bagakhangai,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Bayangol (Ulaanbaatar),MN,Ulaanbaatar,47.9184676,106.9177016,en
+Bayanzurkh,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Chingeltei,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Khan-Uul,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Nalaikh,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Songinokhairkhan,MN,Ulaanbaatar,47.9184676,106.9177016,en
+Sukhbaatar (Ulaanbaatar),MN,Ulaanbaatar,47.9184676,106.9177016,en
+Bayan-Ondor,MN,Orkhon,49.0333,104.05,en
+Jargalant (Orkhon),MN,Orkhon,49.0333,104.05,en
+Darkhan (Darkhan-Uul),MN,Darkhan-Uul,49.4867,105.9228,en
+Khongor,MN,Darkhan-Uul,49.4867,105.9228,en
+Orkhon (Darkhan-Uul),MN,Darkhan-Uul,49.4867,105.9228,en
+Sharyngol,MN,Darkhan-Uul,49.4867,105.9228,en
+Altanbulag (Selenge),MN,Selenge,49.9,106.0,en
+Baruunburen,MN,Selenge,49.9,106.0,en
+Bayangol (Selenge),MN,Selenge,49.9,106.0,en
+Javkhlant,MN,Selenge,49.9,106.0,en
+Khuder,MN,Selenge,49.9,106.0,en
+Khushaat,MN,Selenge,49.9,106.0,en
+Mandal,MN,Selenge,49.9,106.0,en
+Orkhon (Selenge),MN,Selenge,49.9,106.0,en
+Orkhontuul,MN,Selenge,49.9,106.0,en
+Sant,MN,Selenge,49.9,106.0,en
+Saikhan (Selenge),MN,Selenge,49.9,106.0,en
+Shaamar,MN,Selenge,49.9,106.0,en
+Sukhbaatar (Selenge),MN,Selenge,49.9,106.0,en
+Tsagaannuur,MN,Selenge,49.9,106.0,en
+Tushig,MN,Selenge,49.9,106.0,en
+Yeroo,MN,Selenge,49.9,106.0,en
+Zuunburen,MN,Selenge,49.9,106.0,en
+Altanbulag (Tuv),MN,Tuv,47.75,105.0,en
+Argalant,MN,Tuv,47.75,105.0,en
+Arkhust,MN,Tuv,47.75,105.0,en
+Batsumber,MN,Tuv,47.75,105.0,en
+Bayan,MN,Tuv,47.75,105.0,en
+Bayan-Onjuul,MN,Tuv,47.75,105.0,en
+Bayanchandmani,MN,Tuv,47.75,105.0,en
+Bayandelger,MN,Tuv,47.75,105.0,en
+Bayanjargalan,MN,Tuv,47.75,105.0,en
+Bayankhangai,MN,Tuv,47.75,105.0,en
+Bayantsagaan,MN,Tuv,47.75,105.0,en
+Bayantsogt,MN,Tuv,47.75,105.0,en
+Bornuur,MN,Tuv,47.75,105.0,en
+Buren,MN,Tuv,47.75,105.0,en
+Delgerkhaan (Tuv),MN,Tuv,47.75,105.0,en
+Erdene (Tuv),MN,Tuv,47.75,105.0,en
+Erdenesant,MN,Tuv,47.75,105.0,en
+Jargalant (Tuv),MN,Tuv,47.75,105.0,en
+Lun,MN,Tuv,47.75,105.0,en
+Mongonmort,MN,Tuv,47.75,105.0,en
+Ondorshireet,MN,Tuv,47.75,105.0,en
+Sergelen,MN,Tuv,47.75,105.0,en
+Sumber,MN,Tuv,47.75,105.0,en
+Tseel,MN,Tuv,47.75,105.0,en
+Ugtaal,MN,Tuv,47.75,105.0,en
+Zaamar,MN,Tuv,47.75,105.0,en
+Zuunmod,MN,Tuv,47.75,105.0,en
+Altanshiree,MN,Dornogovi,43.5833,109.5,en
+Airag,MN,Dornogovi,43.5833,109.5,en
+Dalanjargalan,MN,Dornogovi,43.5833,109.5,en
+Delgerekh,MN,Dornogovi,43.5833,109.5,en
+Erdene (Dornogovi),MN,Dornogovi,43.5833,109.5,en
+Khatanbulag,MN,Dornogovi,43.5833,109.5,en
+Khuvsgul,MN,Dornogovi,43.5833,109.5,en
+Ikhkhet,MN,Dornogovi,43.5833,109.5,en
+Mandakh,MN,Dornogovi,43.5833,109.5,en
+Urgun,MN,Dornogovi,43.5833,109.5,en
+Saikhandulaan,MN,Dornogovi,43.5833,109.5,en
+Sainshand,MN,Dornogovi,43.5833,109.5,en
+Ulaanbadrakh,MN,Dornogovi,43.5833,109.5,en
+Zamyn-Uud,MN,Dornogovi,43.5833,109.5,en
+Bayan-Ovoo (Umnugovi),MN,Umnugovi,43.15,104.4667,en
+Bayandalai,MN,Umnugovi,43.15,104.4667,en
+Bulgan (Umnugovi),MN,Umnugovi,43.15,104.4667,en
+Dalanzadgad,MN,Umnugovi,43.15,104.4667,en
+Gurvantes,MN,Umnugovi,43.15,104.4667,en
+Khanbogd,MN,Umnugovi,43.15,104.4667,en
+Khankhongor,MN,Umnugovi,43.15,104.4667,en
+Khurmen,MN,Umnugovi,43.15,104.4667,en
+Mandal-Ovoo,MN,Umnugovi,43.15,104.4667,en
+Manlai,MN,Umnugovi,43.15,104.4667,en
+Nomgon,MN,Umnugovi,43.15,104.4667,en
+Noyon,MN,Umnugovi,43.15,104.4667,en
+Sevrei,MN,Umnugovi,43.15,104.4667,en
+Tsogt-Ovoo,MN,Umnugovi,43.15,104.4667,en
+Tsogttsetsii,MN,Umnugovi,43.15,104.4667,en
+Batnorov,MN,Khentii,47.2,110.65,en
+Bayan-Adarga,MN,Khentii,47.2,110.65,en
+Bayankhutag,MN,Khentii,47.2,110.65,en
+Bayanmonkh,MN,Khentii,47.2,110.65,en
+Bayan-Ovoo (Khentii),MN,Khentii,47.2,110.65,en
+Binder,MN,Khentii,47.2,110.65,en
+Dadal,MN,Khentii,47.2,110.65,en
+Darkhan (Khentii),MN,Khentii,47.2,110.65,en
+Delgerkhaan (Khentii),MN,Khentii,47.2,110.65,en
+Eg,MN,Khentii,47.2,110.65,en
+Galshar,MN,Khentii,47.2,110.65,en
+Kherlen,MN,Khentii,47.2,110.65,en
+Jargaltkhaan,MN,Khentii,47.2,110.65,en
+Murun,MN,Khentii,47.2,110.65,en
+Norovlin,MN,Khentii,47.2,110.65,en
+Omnodelger,MN,Khentii,47.2,110.65,en
+Tsenkhermandal,MN,Khentii,47.2,110.65,en
+Bayan-Agt,MN,Bulgan,48.8125,103.5347,en
+Bayannuur,MN,Bulgan,48.8125,103.5347,en
+Bugat,MN,Bulgan,48.8125,103.5347,en
+Bulgan (Bulgan),MN,Bulgan,48.8125,103.5347,en
+Buregkhangai,MN,Bulgan,48.8125,103.5347,en
+Dashinchilen,MN,Bulgan,48.8125,103.5347,en
+Gurvanbulag,MN,Bulgan,48.8125,103.5347,en
+Khangal,MN,Bulgan,48.8125,103.5347,en
+Khishig-Ondor,MN,Bulgan,48.8125,103.5347,en
+Khutag-Ondor,MN,Bulgan,48.8125,103.5347,en
+Mogod,MN,Bulgan,48.8125,103.5347,en
+Orkhon (Bulgan),MN,Bulgan,48.8125,103.5347,en
+Rashaant,MN,Bulgan,48.8125,103.5347,en
+Saikhan (Bulgan),MN,Bulgan,48.8125,103.5347,en
+Selenge,MN,Bulgan,48.8125,103.5347,en
+Teshig,MN,Bulgan,48.8125,103.5347,en
+Battsengel,MN,Arkhangai,47.5,101.45,en
+Bulgan (Arkhangai),MN,Arkhangai,47.5,101.45,en
+Chuluut,MN,Arkhangai,47.5,101.45,en
+Erdenebulgan,MN,Arkhangai,47.5,101.45,en
+Erdenemandal,MN,Arkhangai,47.5,101.45,en
+Ikh-Tamir,MN,Arkhangai,47.5,101.45,en
+Jargalant (Arkhangai),MN,Arkhangai,47.5,101.45,en
+Khangai,MN,Arkhangai,47.5,101.45,en
+Khashaat,MN,Arkhangai,47.5,101.45,en
+Khairkhan,MN,Arkhangai,47.5,101.45,en
+Khotont,MN,Arkhangai,47.5,101.45,en
+Ogiinuur,MN,Arkhangai,47.5,101.45,en
+Olziit,MN,Arkhangai,47.5,101.45,en
+Ondor-Ulaan,MN,Arkhangai,47.5,101.45,en
+Tariat,MN,Arkhangai,47.5,101.45,en
+Tsakhir,MN,Arkhangai,47.5,101.45,en
+Tsenkher,MN,Arkhangai,47.5,101.45,en
+Tsetserleg,MN,Arkhangai,47.5,101.45,en
+Tuvshruulekh,MN,Arkhangai,47.5,101.45,en
