@@ -91,7 +91,7 @@ export default () => ({
       process.env.MINISTER_NAME_AND_DESIGNATION ||
       "\nHonorable Minister X\nMinister\nMinistry of Environment, Forestry & Tourism",
     ministryName: "Ministry of Environment, Forestry & Tourism",
-    countryCapital: process.env.COUNTRY_CAPITAL || "Capital X",
+    countryCapital: process.env.COUNTRY_CAPITAL || "Ulaanbaatar",
     contactEmailForQuestions:
       process.env.CONTACT_EMAIL || "contactus@email.com",
   },
