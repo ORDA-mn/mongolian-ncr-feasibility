@@ -431,7 +431,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          {/* <div className="step-count">01</div> */}
+          <div className="step-count">01</div>
           <div className="title">{t("validationReport:form02Title")}</div>
         </div>
       ),
@@ -452,7 +452,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">01</div>
+          <div className="step-count">02</div>
           <div className="title">{t("validationReport:form03Title")}</div>
         </div>
       ),
@@ -472,7 +472,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">02</div>
+          <div className="step-count">03</div>
           <div className="title">{t("validationReport:form04Title")}</div>
         </div>
       ),
@@ -492,7 +492,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">03</div>
+          <div className="step-count">04</div>
           <div className="title">{t("validationReport:form05Title")}</div>
         </div>
       ),
@@ -513,7 +513,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">04</div>
+          <div className="step-count">05</div>
           <div className="title">{t("validationReport:form06Title")}</div>
         </div>
       ),
@@ -534,7 +534,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">05</div>
+          <div className="step-count">06</div>
           <div className="title">{t("validationReport:form07Title")}</div>
         </div>
       ),
@@ -554,7 +554,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">06</div>
+          <div className="step-count">07</div>
           <div className="title">{t("validationReport:form08Title")}</div>
         </div>
       ),
@@ -574,7 +574,7 @@ const StepperComponent = (props: any) => {
     {
       title: (
         <div className="stepper-title-container">
-          <div className="step-count">07</div>
+          <div className="step-count">08</div>
           <div className="title">{t("validationReport:form09Title")}</div>
         </div>
       ),
