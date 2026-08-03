@@ -155,7 +155,7 @@ const BasicInformation = (props: ValidationStepsProps) => {
           district: values?.district,
           // dsDivision: values?.dsDivision,
           city: values?.city,
-          community: values?.community,
+          // community: values?.community,
           geographicalLocationCoordinates:
             values?.geographicalLocationCoordinates,
           additionalDocuments: await (async function () {
@@ -187,7 +187,7 @@ const BasicInformation = (props: ValidationStepsProps) => {
               district: item?.district,
               // dsDivision: item?.dsDivision,
               city: item?.city,
-              community: item?.community,
+              // community: item?.community,
               geographicalLocationCoordinates:
                 item?.geographicalLocationCoordinates,
               additionalDocuments: await (async function () {
@@ -816,34 +816,6 @@ const BasicInformation = (props: ValidationStepsProps) => {
                           ))}
                         </Select>
                       </Form.Item>
-                      <Form.Item
-                        label={t("validationReport:community")}
-                        name="community"
-                        rules={[
-                          {
-                            required: false,
-                            message: ``,
-                          },
-                          {
-                            validator: async (rule, value) => {
-                              if (
-                                String(value).trim() === "" ||
-                                String(value).trim() === undefined ||
-                                value === null ||
-                                value === undefined
-                              ) {
-                                throw new Error(
-                                  `${t("validationReport:community")} ${t(
-                                    "isRequired"
-                                  )}`
-                                );
-                              }
-                            },
-                          },
-                        ]}
-                      >
-                        <Input size="large" disabled />
-                      </Form.Item>
                     </Col>
 
                     <Col xl={12} md={24}>
@@ -1217,34 +1189,6 @@ const BasicInformation = (props: ValidationStepsProps) => {
                                       )
                                     )}
                                   </Select>
-                                </Form.Item>
-                                <Form.Item
-                                  label={t("validationReport:community")}
-                                  name={[name, "community"]}
-                                  rules={[
-                                    {
-                                      required: true,
-                                      message: ``,
-                                    },
-                                    {
-                                      validator: async (rule, value) => {
-                                        if (
-                                          String(value).trim() === "" ||
-                                          String(value).trim() === undefined ||
-                                          value === null ||
-                                          value === undefined
-                                        ) {
-                                          throw new Error(
-                                            `${t(
-                                              "validationReport:community"
-                                            )} ${t("isRequired")}`
-                                          );
-                                        }
-                                      },
-                                    },
-                                  ]}
-                                >
-                                  <Input size="large" disabled />
                                 </Form.Item>
                               </Col>
 
