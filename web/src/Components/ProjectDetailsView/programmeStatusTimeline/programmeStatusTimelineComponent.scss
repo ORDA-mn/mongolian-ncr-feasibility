@@ -176,9 +176,14 @@
     // Gives the MockupBadge "Custom Build" pill (positioned top: -18px
     // relative to this wrapper) room to sit above the Tag without
     // overlapping the step's own subTitle text ("Pending Authorisation")
-    // directly above it.
+    // directly above it. Also overrides .item-description's 200px width
+    // below (same div carries both classes) — the cycle accordion needs
+    // more room than the plain single-Tag layout did, and without this
+    // override the accordion silently overflows its 200px-wide parent and
+    // gets visually clipped by the neighboring Verification Phase card.
     .post-auth-badge-wrap {
       margin-top: 20px;
+      width: 300px;
     }
 
     .pdd-title {
@@ -388,6 +393,123 @@
       line-height: 1.8;
     }
 
-    
+    // Monitoring/Verification/Issuance cycle accordion — one panel per
+    // ActivityEntity (a project accumulates one per monitoring period, so
+    // this is a repeating group rather than fixed steps).
+    .cycle-accordion {
+      width: 100%;
+
+      // antd's vertical Steps gives every item after the first a 16px
+      // padding-left (confirmed via computed styles) to compensate for its
+      // own default icon sizing — our fixed 22x22 custom icons don't need
+      // that compensation, so left uncorrected the first icon (Monitoring
+      // Report) renders 16px left of the other two, breaking x-axis
+      // alignment. Zero it out uniformly across all items instead.
+      .ant-steps-item {
+        padding-left: 0 !important;
+      }
+
+      // Cycle title + status tag don't always fit on one line at this
+      // column's width — wrap rather than letting the tag overflow the
+      // panel and bleed into the neighboring card. antd's own
+      // .ant-collapse-header is `display: flex`, and antd wraps our
+      // `header` prop content in its own `.ant-collapse-header-text` span
+      // — THAT span, not .cycle-panel-header itself, is the direct flex
+      // item, and it defaults to `min-width: auto`, which refuses to
+      // shrink below the Tag's full intrinsic text width and overflows the
+      // header instead of wrapping (confirmed via computed-style chain
+      // walk). min-width: 0 here is required for flex-wrap below to
+      // actually engage.
+      .ant-collapse-header-text {
+        min-width: 0;
+      }
+
+      .cycle-panel-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .cycle-panel-title {
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      // antd's Tag defaults to white-space: nowrap, so a long status label
+      // ("Monitoring Report Submitted") is wider than this column even on
+      // its own line and would still overflow — let it wrap onto a second
+      // line inside the pill instead of spilling past the panel edge.
+      .cycle-panel-header .ant-tag {
+        white-space: normal;
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .ant-collapse-header {
+        padding-right: 12px !important;
+      }
+
+      .ant-collapse-content-box {
+        padding: 12px !important;
+      }
+
+      .ant-steps-item-title {
+        font-size: 0.72rem;
+      }
+
+      // Fixed-size flex boxes (rather than padding around each icon glyph)
+      // so all four status icons share one bounding box and stay centered
+      // on the same x-axis regardless of the underlying glyph's own size.
+      .step-icon-completed,
+      .step-icon-pending,
+      .step-icon-submitted,
+      .step-icon-rejected {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        font-size: 0.8rem;
+        border-radius: 100%;
+        box-sizing: border-box;
+      }
+      .step-icon-completed {
+        color: white;
+        background-color: #5dc380;
+      }
+      .step-icon-pending {
+        color: #bfbfbf;
+        border: 1px solid #bfbfbf;
+        background-color: white;
+      }
+      .step-icon-submitted {
+        color: #cfa42f;
+        background-color: #ffeec0;
+      }
+      .step-icon-rejected {
+        color: white;
+        background-color: #ff4618;
+      }
+    }
+
+    .disposition-summary {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+
+      .disposition-summary-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.65);
+        margin-right: 2px;
+      }
+    }
   }
 }

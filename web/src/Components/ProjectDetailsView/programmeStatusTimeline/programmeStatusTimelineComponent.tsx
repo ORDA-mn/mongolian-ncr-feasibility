@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { Steps, Tag } from 'antd';
+import { Collapse, Steps, Tag } from 'antd';
 import {
   CloseCircleFilled,
   NotificationOutlined,
@@ -21,6 +21,12 @@ import {
   ProjectLifecycleStatus,
 } from '../../../Definitions/Enums/programmeStage.enum';
 import MockupBadge from '../../MockupBadge/mockupBadge';
+import {
+  getCycleCurrentStep,
+  getMonitoringStepIcon,
+  getVerificationStepIcon,
+  isCycleCreditIssued,
+} from '../activityCycleSteps.util';
 
 interface ProgrammeStatusTimelineComponentProps {
   programmeDetails: any;
@@ -304,6 +310,95 @@ const getPostAuthorisationStepStatus = (status?: ProjectLifecycleStatus) => {
   return 'finish';
 };
 
+// One monitoring/verification/issuance cycle per ActivityEntity — a project can
+// accumulate many of these over its life (one per monitoring period), so this
+// renders as a repeating group rather than as fixed steps.
+const getCycleVintageYear = (activity: any): string | undefined =>
+  activity?.creditIssued?.[0]?.vintage;
+
+const getCycleTag = (activity: any): { color: string; label: string } => {
+  switch (activity?.stage) {
+    case 'MONITORING_REPORT_UPLOADED':
+      return { color: 'processing', label: 'Monitoring Report Submitted' };
+    case 'MONITORING_REPORT_REJECTED':
+      return { color: 'error', label: 'Monitoring Report Rejected' };
+    case 'MONITORING_REPORT_VERIFIED':
+      return { color: 'green', label: 'Monitoring Report Approved' };
+    case 'VERIFICATION_REPORT_UPLOADED':
+      return { color: 'processing', label: 'Verification Report Submitted' };
+    case 'VERIFICATION_REPORT_REJECTED':
+      return { color: 'error', label: 'Verification Report Rejected' };
+    case 'VERIFICATION_REPORT_VERIFIED':
+      return { color: 'gold', label: 'Credits Issued' };
+    default:
+      return { color: 'default', label: 'In Progress' };
+  }
+};
+
+const buildCycleSteps = (activity: any) => {
+  const monitoringIcon = getMonitoringStepIcon(activity.stage);
+  const verificationIcon = getVerificationStepIcon(activity.stage);
+  return [
+    {
+      title: 'Monitoring Report',
+      icon: <span className={monitoringIcon.className}>{monitoringIcon.icon}</span>,
+    },
+    {
+      title: 'Verification Report',
+      icon: <span className={verificationIcon.className}>{verificationIcon.icon}</span>,
+    },
+    {
+      title: 'Credit Issuance',
+      icon: (
+        <span
+          className={isCycleCreditIssued(activity.stage) ? 'step-icon-completed' : 'step-icon-pending'}
+        >
+          {isCycleCreditIssued(activity.stage) ? <CheckOutlined /> : <Icon.Hourglass />}
+        </span>
+      ),
+    },
+  ];
+};
+
+// Non-repeating disposition against the cumulative credit pool, derived client-side
+// from the same raw fields deriveProjectLifecycleStatus uses on the backend — this
+// keeps the per-cycle accordion above from being confused by the single
+// projectLifecycleStatus enum going stale once any credits have ever been issued
+// (backend/services/libs/shared/src/project-management/project-lifecycle-status.util.ts:64-83).
+const getDispositionTags = (
+  programmeDetails: any
+): { color: string; label: string }[] => {
+  const creditIssued = Number(programmeDetails?.creditIssued) || 0;
+  if (creditIssued <= 0) {
+    return [];
+  }
+  const creditRetired = Number(programmeDetails?.creditRetired) || 0;
+  const creditTransferred = Number(programmeDetails?.creditTransferred) || 0;
+  const creditInternationallyTransferred =
+    Number(programmeDetails?.creditInternationallyTransferred) || 0;
+  const totalDisposed = creditRetired + creditTransferred + creditInternationallyTransferred;
+
+  const tags: { color: string; label: string }[] = [
+    { color: 'gold', label: `Credits Issued (${creditIssued})` },
+  ];
+  if (creditTransferred > 0) {
+    tags.push({ color: 'cyan', label: `Credits Transferred (${creditTransferred})` });
+  }
+  if (creditInternationallyTransferred > 0) {
+    tags.push({
+      color: 'blue',
+      label: `Credits Transferred Internationally (${creditInternationallyTransferred})`,
+    });
+  }
+  if (creditRetired > 0) {
+    tags.push({ color: 'purple', label: `Credits Retired (${creditRetired})` });
+  }
+  if (totalDisposed >= creditIssued) {
+    tags.push({ color: 'default', label: 'Project Closed' });
+  }
+  return tags;
+};
+
 const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponentProps> = ({
   programmeDetails,
   translator,
@@ -329,6 +424,22 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
   const postAuthTagColor =
     (projectLifecycleStatus && POST_AUTH_TAG_COLORS[projectLifecycleStatus]) || 'default';
   const effectiveCurrentStep = postAuthReached ? 5 : currentStep;
+
+  const activities: any[] = programmeDetails.activities || [];
+  const cyclesMostRecentFirst = [...activities].sort(
+    (a, b) => Number(b.activityLastUpdatedDate || 0) - Number(a.activityLastUpdatedDate || 0)
+  );
+  const dispositionTags = getDispositionTags(programmeDetails);
+
+  // projectLifecycleStatus (and postAuthLabel derived from it) goes stale once a
+  // later cycle starts after credits have ever been issued (see TODO.md) — while
+  // the latest cycle is still in progress, prefer its own real status over the
+  // stale enum so the step subtitle doesn't contradict the accordion below it.
+  const latestCycle = cyclesMostRecentFirst[0];
+  const effectivePostAuthSubTitle =
+    latestCycle && !isCycleCreditIssued(latestCycle.stage)
+      ? getCycleTag(latestCycle).label
+      : postAuthLabel;
 
   return (
     <Steps
@@ -676,15 +787,61 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
           status: currentStep === 3 ? 'process' : currentStep > 3 ? 'finish' : 'wait',
         },
         {
-          title: 'Post-Authorisation',
+          title: 'Monitoring, Verification & Issuance',
           description: (
-            <MockupBadge label="Post-Authorisation Lifecycle Status">
+            <MockupBadge label="Monitoring, Verification, Issuance & Disposition Timeline">
               <div className="item-description post-auth-badge-wrap">
-                <Tag color={postAuthTagColor}>{postAuthLabel}</Tag>
+                {postAuthReached && cyclesMostRecentFirst.length > 0 ? (
+                  <>
+                    <Collapse
+                      className="cycle-accordion"
+                      defaultActiveKey={[cyclesMostRecentFirst[0].refId || '0']}
+                    >
+                      {cyclesMostRecentFirst.map((activity, index) => {
+                        const cycleNumber = cyclesMostRecentFirst.length - index;
+                        const vintage = getCycleVintageYear(activity);
+                        const cycleTag = getCycleTag(activity);
+                        return (
+                          <Collapse.Panel
+                            key={activity.refId || String(index)}
+                            header={
+                              <span className="cycle-panel-header">
+                                <span className="cycle-panel-title">
+                                  Cycle {cycleNumber}
+                                  {vintage ? ` — Vintage ${vintage}` : ''}
+                                </span>
+                                <Tag color={cycleTag.color}>{cycleTag.label}</Tag>
+                              </span>
+                            }
+                          >
+                            <Steps
+                              size="small"
+                              direction="vertical"
+                              current={getCycleCurrentStep(activity.stage)}
+                              items={buildCycleSteps(activity)}
+                            />
+                          </Collapse.Panel>
+                        );
+                      })}
+                    </Collapse>
+                    {dispositionTags.length > 0 && (
+                      <div className="disposition-summary">
+                        <span className="disposition-summary-label">Credit Disposition:</span>
+                        {dispositionTags.map((tag) => (
+                          <Tag color={tag.color} key={tag.label}>
+                            {tag.label}
+                          </Tag>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Tag color={postAuthTagColor}>{postAuthLabel}</Tag>
+                )}
               </div>
             </MockupBadge>
           ),
-          subTitle: postAuthLabel,
+          subTitle: effectivePostAuthSubTitle,
           icon: (
             <div className="timeline-icon">
               <LikeOutlined />
