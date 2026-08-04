@@ -2113,15 +2113,7 @@ const MeansOfValidation = (props: ValidationStepsProps) => {
 
                   <Row>
                     <Col xl={15} className="col col-1">
-                      <Form.Item
-                        name="clarificationOthers"
-                        rules={[
-                          {
-                            required: true,
-                            message: "",
-                          },
-                        ]}
-                      >
+                      <Form.Item name="clarificationOthers">
                         <Input
                           placeholder={t("validationReport:others")}
                           disabled={disableFields}
