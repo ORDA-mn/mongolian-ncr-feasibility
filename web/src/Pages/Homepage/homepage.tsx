@@ -150,11 +150,11 @@ const Homepage = () => {
                   <div>
                     <div style={{ display: "flex" }}>
                       <div className="title">
-                        {"National Carbon Registry"}
+                        {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
                       </div>
                     </div>
                     <div className="country-name">
-                      {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
+                      {"National Carbon Registry"}
                     </div>
                   </div>
                 </div>

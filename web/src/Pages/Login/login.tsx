@@ -139,9 +139,10 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
                       />
                     </div>
                     <div className="login-country-name">
-                      <div className="title">{"NATIONAL CARBON"}</div>
-                      <div className="title-sub">{"REGISTRY"}</div>
-                      <span className="country-name">{countryName}</span>
+                      <div className="title">{countryName}</div>
+                      <span className="country-name">
+                        {"National Carbon Registry"}
+                      </span>
                     </div>
                   </Col>
                 </Row>

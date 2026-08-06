@@ -188,15 +188,10 @@ const LayoutSider = (props: LayoutSiderProps) => {
           </div>
           {!collapsed && (
             <div>
-              <div>
-                <div className="title">{collapsed ? "" : "NATIONAL CARBON"}</div>
-                <div className="title-sub">
-                  {collapsed ? "" : "REGISTRY"}
-                </div>
-              </div>
-              <div className="country-name">
+              <div className="title">
                 {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
               </div>
+              <div className="country-name">{"National Carbon Registry"}</div>
             </div>
           )}
           {collapsed && (
