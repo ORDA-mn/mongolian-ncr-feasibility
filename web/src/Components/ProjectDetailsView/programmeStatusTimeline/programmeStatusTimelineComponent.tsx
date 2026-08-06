@@ -258,53 +258,40 @@ const getValidationContent = (stage: ProjectProposalStage, t: any) => {
   }
 };
 
+// Labels/colors for the 10 of 14 Art. 8.7.2 statuses the backend deriver can
+// currently return (AUTHORIZATION_REQUESTED, REGISTERED, SUSPENDED, and
+// CANCELLED_OR_INVALIDATED have no backing data yet — see TODO.md).
 const POST_AUTH_LABELS: Partial<Record<ProjectLifecycleStatus, string>> = {
-  [ProjectLifecycleStatus.AUTHORISED]: 'Awaiting Monitoring Report',
-  [ProjectLifecycleStatus.MONITORING_REPORT_SUBMITTED]: 'Monitoring Report Submitted',
-  [ProjectLifecycleStatus.MONITORING_REPORT_REJECTED]: 'Monitoring Report Rejected',
-  [ProjectLifecycleStatus.MONITORING_REPORT_APPROVED]: 'Monitoring Report Approved',
-  [ProjectLifecycleStatus.VERIFICATION_REPORT_SUBMITTED]: 'Verification Report Submitted',
-  [ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED]: 'Verification Report Rejected',
-  [ProjectLifecycleStatus.VERIFICATION_REPORT_APPROVED]: 'Verification Report Approved',
-  [ProjectLifecycleStatus.CREDITS_ISSUED]: 'Credits Issued',
-  [ProjectLifecycleStatus.CREDIT_TRANSFERED]: 'Credits Transferred',
-  [ProjectLifecycleStatus.CREDIT_INTERNATIONALLY_TRANSFERRED]:
-    'Credits Transferred Internationally',
-  [ProjectLifecycleStatus.CREDIT_RETIRED]: 'Credits Retired',
-  [ProjectLifecycleStatus.PROJECT_CLOSED]: 'Project Closed',
+  [ProjectLifecycleStatus.AUTHORIZED]: 'Awaiting Monitoring Report',
+  [ProjectLifecycleStatus.IMPLEMENTING]: 'Implementing',
+  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'Verification Completed',
+  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'Credit Issuance In Progress',
+  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'Transfer In Progress',
+  [ProjectLifecycleStatus.CLOSED]: 'Closed',
 };
 
 const POST_AUTH_TAG_COLORS: Partial<Record<ProjectLifecycleStatus, string>> = {
-  [ProjectLifecycleStatus.AUTHORISED]: 'default',
-  [ProjectLifecycleStatus.MONITORING_REPORT_SUBMITTED]: 'processing',
-  [ProjectLifecycleStatus.MONITORING_REPORT_REJECTED]: 'error',
-  [ProjectLifecycleStatus.MONITORING_REPORT_APPROVED]: 'green',
-  [ProjectLifecycleStatus.VERIFICATION_REPORT_SUBMITTED]: 'processing',
-  [ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED]: 'error',
-  [ProjectLifecycleStatus.VERIFICATION_REPORT_APPROVED]: 'green',
-  [ProjectLifecycleStatus.CREDITS_ISSUED]: 'gold',
-  [ProjectLifecycleStatus.CREDIT_TRANSFERED]: 'cyan',
-  [ProjectLifecycleStatus.CREDIT_INTERNATIONALLY_TRANSFERRED]: 'blue',
-  [ProjectLifecycleStatus.CREDIT_RETIRED]: 'purple',
-  [ProjectLifecycleStatus.PROJECT_CLOSED]: 'default',
+  [ProjectLifecycleStatus.AUTHORIZED]: 'default',
+  [ProjectLifecycleStatus.IMPLEMENTING]: 'processing',
+  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'green',
+  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'gold',
+  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'cyan',
+  [ProjectLifecycleStatus.CLOSED]: 'default',
 };
 
 const isPostAuthorisationStage = (status?: ProjectLifecycleStatus) =>
   !!status &&
-  status !== ProjectLifecycleStatus.PENDING &&
-  status !== ProjectLifecycleStatus.REJECTED;
+  status !== ProjectLifecycleStatus.PROPOSED &&
+  status !== ProjectLifecycleStatus.NO_OBJECTION_LETTER_ISSUED &&
+  status !== ProjectLifecycleStatus.UNDER_VALIDATION &&
+  status !== ProjectLifecycleStatus.VALIDATION_COMPLETED &&
+  status !== ProjectLifecycleStatus.AUTHORIZATION_REQUESTED;
 
 const getPostAuthorisationStepStatus = (status?: ProjectLifecycleStatus) => {
   if (!isPostAuthorisationStage(status)) {
     return 'wait';
   }
-  if (
-    status === ProjectLifecycleStatus.MONITORING_REPORT_REJECTED ||
-    status === ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED
-  ) {
-    return 'error';
-  }
-  if (status === ProjectLifecycleStatus.AUTHORISED) {
+  if (status === ProjectLifecycleStatus.AUTHORIZED) {
     return 'process';
   }
   return 'finish';

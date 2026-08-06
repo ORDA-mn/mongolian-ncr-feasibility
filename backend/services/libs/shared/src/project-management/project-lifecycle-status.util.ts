@@ -7,19 +7,60 @@ const AUTHORISED_STAGES = [
   ProjectProposalStage.AUTHORIZED,
 ];
 
+// projectProposalStage -> Art. 8.7.2 pre-authorization status. Rejections
+// (REJECTED_*, VALIDATION_DNA_REJECTED, PDD_REJECTED_*) are not distinct
+// Art. 8.7.2 statuses - they loop back for resubmission rather than
+// terminating the lifecycle, so they map to the status the project was at
+// before the rejection.
+const PROPOSED_STAGES = [
+  ProjectProposalStage.SUBMITTED_INF,
+  ProjectProposalStage.REJECTED_INF,
+  ProjectProposalStage.SUBMITTED_PROPOSAL,
+  ProjectProposalStage.REJECTED_PROPOSAL,
+  ProjectProposalStage.PENDING,
+  ProjectProposalStage.REJECTED,
+];
+
+const NO_OBJECTION_LETTER_ISSUED_STAGES = [
+  ProjectProposalStage.APPROVED_INF,
+  ProjectProposalStage.SUBMITTED_COST_QUOTATION,
+  ProjectProposalStage.SUBMITTED_VALIDATION_AGREEMENT,
+  ProjectProposalStage.ACCEPTED_PROPOSAL,
+  ProjectProposalStage.SUBMITTED_CMA,
+  ProjectProposalStage.REJECTED_CMA,
+  ProjectProposalStage.APPROVED_CMA,
+  ProjectProposalStage.APPROVED,
+  ProjectProposalStage.PDD_SUBMITTED,
+  ProjectProposalStage.PDD_REJECTED_BY_CERTIFIER,
+  ProjectProposalStage.PDD_APPROVED_BY_CERTIFIER,
+  ProjectProposalStage.PDD_REJECTED_BY_DNA,
+];
+
+const UNDER_VALIDATION_STAGES = [
+  ProjectProposalStage.VALIDATION_PENDING,
+  ProjectProposalStage.REJECTED_VALIDATION,
+  ProjectProposalStage.VALIDATION_REPORT_SUBMITTED,
+  ProjectProposalStage.VALIDATION_DNA_REJECTED,
+];
+
+const VALIDATION_COMPLETED_STAGES = [
+  ProjectProposalStage.PDD_APPROVED_BY_DNA,
+  ProjectProposalStage.VALIDATION_DNA_APPROVED,
+];
+
 const ACTIVITY_STAGE_MAP: Record<ActivityStateEnum, ProjectLifecycleStatus> = {
   [ActivityStateEnum.MONITORING_REPORT_UPLOADED]:
-    ProjectLifecycleStatus.MONITORING_REPORT_SUBMITTED,
+    ProjectLifecycleStatus.IMPLEMENTING,
   [ActivityStateEnum.MONITORING_REPORT_VERIFIED]:
-    ProjectLifecycleStatus.MONITORING_REPORT_APPROVED,
+    ProjectLifecycleStatus.IMPLEMENTING,
   [ActivityStateEnum.MONITORING_REPORT_REJECTED]:
-    ProjectLifecycleStatus.MONITORING_REPORT_REJECTED,
+    ProjectLifecycleStatus.IMPLEMENTING,
   [ActivityStateEnum.VERIFICATION_REPORT_UPLOADED]:
-    ProjectLifecycleStatus.VERIFICATION_REPORT_SUBMITTED,
+    ProjectLifecycleStatus.IMPLEMENTING,
   [ActivityStateEnum.VERIFICATION_REPORT_VERIFIED]:
-    ProjectLifecycleStatus.VERIFICATION_REPORT_APPROVED,
+    ProjectLifecycleStatus.VERIFICATION_COMPLETED,
   [ActivityStateEnum.VERIFICATION_REPORT_REJECTED]:
-    ProjectLifecycleStatus.VERIFICATION_REPORT_REJECTED,
+    ProjectLifecycleStatus.IMPLEMENTING,
 };
 
 export interface ProjectLifecycleStatusProjectInput {
@@ -35,6 +76,33 @@ export interface ProjectLifecycleStatusActivityInput {
   activityLastUpdatedDate?: number;
 }
 
+function derivePreAuthorisationStatus(
+  projectProposalStage: ProjectProposalStage | string
+): ProjectLifecycleStatus {
+  if (VALIDATION_COMPLETED_STAGES.includes(projectProposalStage as ProjectProposalStage)) {
+    return ProjectLifecycleStatus.VALIDATION_COMPLETED;
+  }
+  if (UNDER_VALIDATION_STAGES.includes(projectProposalStage as ProjectProposalStage)) {
+    return ProjectLifecycleStatus.UNDER_VALIDATION;
+  }
+  if (NO_OBJECTION_LETTER_ISSUED_STAGES.includes(projectProposalStage as ProjectProposalStage)) {
+    return ProjectLifecycleStatus.NO_OBJECTION_LETTER_ISSUED;
+  }
+  return ProjectLifecycleStatus.PROPOSED;
+}
+
+// Computed on read from projectProposalStage, activities[], and cumulative
+// credit fields - not a stored/gated field. Covers 10 of the 14 Art. 8.7.2
+// statuses; AUTHORIZATION_REQUESTED, REGISTERED, SUSPENDED, and
+// CANCELLED_OR_INVALIDATED have no backing data yet (see the TODOs on
+// ProjectLifecycleStatus and TODO.md) so this function never returns them.
+//
+// Known limitation carried over from the prior version of this function:
+// once project.creditIssued > 0 (true forever after the *first* cycle ever
+// issues credits), this permanently takes the credit-disposition branch and
+// never re-inspects activities[] again. So IMPLEMENTING/VERIFICATION_COMPLETED
+// for a second monitoring/verification cycle that starts after the first
+// credit issuance will not be reflected here - see TODO.md.
 export function deriveProjectLifecycleStatus(
   project: ProjectLifecycleStatusProjectInput,
   activities: ProjectLifecycleStatusActivityInput[] = []
@@ -44,9 +112,7 @@ export function deriveProjectLifecycleStatus(
   );
 
   if (!isAuthorised) {
-    return String(project.projectProposalStage).includes("REJECTED")
-      ? ProjectLifecycleStatus.REJECTED
-      : ProjectLifecycleStatus.PENDING;
+    return derivePreAuthorisationStatus(project.projectProposalStage);
   }
 
   const creditIssued = project.creditIssued || 0;
@@ -58,7 +124,7 @@ export function deriveProjectLifecycleStatus(
     if (latestActivity && ACTIVITY_STAGE_MAP[latestActivity.stage as ActivityStateEnum]) {
       return ACTIVITY_STAGE_MAP[latestActivity.stage as ActivityStateEnum];
     }
-    return ProjectLifecycleStatus.AUTHORISED;
+    return ProjectLifecycleStatus.AUTHORIZED;
   }
 
   const creditRetired = project.creditRetired || 0;
@@ -69,16 +135,10 @@ export function deriveProjectLifecycleStatus(
     creditRetired + creditTransferred + creditInternationallyTransferred;
 
   if (totalDisposed >= creditIssued) {
-    return ProjectLifecycleStatus.PROJECT_CLOSED;
+    return ProjectLifecycleStatus.CLOSED;
   }
-  if (creditInternationallyTransferred > 0) {
-    return ProjectLifecycleStatus.CREDIT_INTERNATIONALLY_TRANSFERRED;
+  if (totalDisposed > 0) {
+    return ProjectLifecycleStatus.TRANSFER_IN_PROGRESS;
   }
-  if (creditTransferred > 0) {
-    return ProjectLifecycleStatus.CREDIT_TRANSFERED;
-  }
-  if (creditRetired > 0) {
-    return ProjectLifecycleStatus.CREDIT_RETIRED;
-  }
-  return ProjectLifecycleStatus.CREDITS_ISSUED;
+  return ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS;
 }
