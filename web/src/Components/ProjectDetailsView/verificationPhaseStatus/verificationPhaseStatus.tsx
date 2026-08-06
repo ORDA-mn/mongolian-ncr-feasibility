@@ -1,106 +1,73 @@
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { CheckOutlined } from '@ant-design/icons';
 import UploadingSVG from '../../../Assets/Images/uploading.svg';
-import { ActivityStateEnum } from '../../../Definitions/Enums/programmeStage.enum';
-import { Iactivity } from '../projectForms/VerificationPhaseForms';
+import { ProjectLifecycleStatus } from '../../../Definitions/Enums/programmeStage.enum';
+import { STATUS_TITLES, STATUS_ORDER } from '../postAuthorisationStatus.util';
 import './verificationPhaseStatus.scss';
-import { RefObject, useEffect, useState } from 'react';
 
 interface IVerificationPhaseStatus {
-  activity: Iactivity;
-  timelineRef: RefObject<HTMLDivElement>;
+  programmeDetails: any;
 }
+
 const VerificationPhaseStatus = (props: IVerificationPhaseStatus) => {
-  const { activity, timelineRef } = props;
+  const { programmeDetails } = props;
 
-  const [height, setHeight] = useState<number>(0);
-
-  useEffect(() => {
-    if (timelineRef && timelineRef.current !== null) {
-      setHeight(timelineRef.current.offsetHeight);
-    }
-  }, [timelineRef]);
+  const projectLifecycleStatus: ProjectLifecycleStatus | undefined =
+    programmeDetails?.projectLifecycleStatus;
+  const currentIndex = projectLifecycleStatus ? STATUS_ORDER.indexOf(projectLifecycleStatus) : -1;
 
   return (
-    <div
-      className="verification-phase-section"
-      style={{ height: height ? `${height}px` : 'fit-content' }}
-    >
+    <div className="verification-phase-section">
       <div className="verification-title-section">
         <UploadingSVG className="uploading-icon" />
-        <p className="title">Verification Phase</p>
+        <p className="title">Lifecycle Status</p>
       </div>
       <div className="verification-activities">
-        {activity.stage === ActivityStateEnum.MONITORING_REPORT_UPLOADED && (
-          <ul className="list">
-            <li className="style-disk active next">Monitoring Report</li>
-            <li className="style-disk disable">Verification Report</li>
-          </ul>
-        )}
-        {activity.stage === ActivityStateEnum.MONITORING_REPORT_REJECTED && (
-          <ul className="list">
-            <li className="style-none active">
-              <span className="rejected-icon">
-                <CloseOutlined />
-              </span>
-              Monitoring Report
-            </li>
-            <li className="style-disk disable">Verification Report</li>
-          </ul>
-        )}
-        {activity.stage === ActivityStateEnum.MONITORING_REPORT_VERIFIED && (
-          <ul className="list">
-            <li className="style-none active">
-              <span className="verified-icon">
-                <CheckOutlined />
-              </span>
-              Monitoring Report
-            </li>
-            <li className="style-disk next">Verification Report</li>
-          </ul>
-        )}
-        {activity.stage === ActivityStateEnum.VERIFICATION_REPORT_UPLOADED && (
-          <ul className="list">
-            <li className="style-none active">
-              <span className="verified-icon">
-                <CheckOutlined />
-              </span>
-              Monitoring Report
-            </li>
-            <li className="style-disk active">Verification Report</li>
-          </ul>
-        )}
-        {activity.stage === ActivityStateEnum.VERIFICATION_REPORT_REJECTED && (
-          <ul className="list">
-            <li className="style-none active">
-              <span className="verified-icon">
-                <CheckOutlined />
-              </span>
-              Monitoring Report
-            </li>
-            <li className="style-none active">
-              <span className="rejected-icon">
-                <CloseOutlined />
-              </span>
-              Verification Report
-            </li>
-          </ul>
-        )}
-        {activity.stage === ActivityStateEnum.VERIFICATION_REPORT_VERIFIED && (
-          <ul className="list">
-            <li className="style-none active">
-              <span className="verified-icon">
-                <CheckOutlined />
-              </span>
-              Monitoring Report
-            </li>
-            <li className="style-none active">
-              <span className="verified-icon">
-                <CheckOutlined />
-              </span>
-              Verification Report
-            </li>
-          </ul>
-        )}
+        <div className="lifecycle-status-scroll">
+          <div className="lifecycle-status-track">
+            {STATUS_ORDER.map((status, index) => {
+              const isCurrent = index === currentIndex;
+              const isDone = !isCurrent && currentIndex >= 0 && index < currentIndex;
+              const isFirst = index === 0;
+              const isLast = index === STATUS_ORDER.length - 1;
+              // Segment to the left of this icon mirrors the previous
+              // item's own "done" state (it's the same physical line, so
+              // e.g. the line leading into the current step is colored if
+              // the step before it was completed); hidden rather than
+              // omitted at the ends so both sides stay equal width and the
+              // icon stays centered over its title.
+              const leftDone = !isFirst && currentIndex >= 0 && index - 1 < currentIndex;
+
+              return (
+                <div className="lifecycle-status-item" key={status}>
+                  <div className="lifecycle-status-node">
+                    <span
+                      className={`status-connector${leftDone ? ' status-connector-done' : ''}${
+                        isFirst ? ' status-connector-hidden' : ''
+                      }`}
+                    />
+                    <span
+                      className={
+                        isCurrent
+                          ? 'status-icon status-icon-current'
+                          : isDone
+                          ? 'status-icon status-icon-done'
+                          : 'status-icon status-icon-pending'
+                      }
+                    >
+                      {isDone ? <CheckOutlined /> : index + 1}
+                    </span>
+                    <span
+                      className={`status-connector${isDone ? ' status-connector-done' : ''}${
+                        isLast ? ' status-connector-hidden' : ''
+                      }`}
+                    />
+                  </div>
+                  <div className="lifecycle-status-title">{STATUS_TITLES[status]}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );

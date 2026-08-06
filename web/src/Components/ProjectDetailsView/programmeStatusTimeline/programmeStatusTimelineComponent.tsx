@@ -22,11 +22,17 @@ import {
 } from '../../../Definitions/Enums/programmeStage.enum';
 import MockupBadge from '../../MockupBadge/mockupBadge';
 import {
+  STATUS_LABELS,
+  STATUS_TAG_COLORS,
+  isPostAuthorisationStage,
+  getPostAuthorisationStepStatus,
   getCycleCurrentStep,
-  getMonitoringStepIcon,
-  getVerificationStepIcon,
+  getCycleTag,
+  getCycleVintageYear,
+  buildCycleSteps,
+  getDispositionTags,
   isCycleCreditIssued,
-} from '../activityCycleSteps.util';
+} from '../postAuthorisationStatus.util';
 
 interface ProgrammeStatusTimelineComponentProps {
   programmeDetails: any;
@@ -258,146 +264,6 @@ const getValidationContent = (stage: ProjectProposalStage, t: any) => {
   }
 };
 
-// Labels/colors for the 10 of 14 Art. 8.7.2 statuses the backend deriver can
-// currently return (AUTHORIZATION_REQUESTED, REGISTERED, SUSPENDED, and
-// CANCELLED_OR_INVALIDATED have no backing data yet — see TODO.md).
-const POST_AUTH_LABELS: Partial<Record<ProjectLifecycleStatus, string>> = {
-  [ProjectLifecycleStatus.AUTHORIZED]: 'Awaiting Monitoring Report',
-  [ProjectLifecycleStatus.IMPLEMENTING]: 'Implementing',
-  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'Verification Completed',
-  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'Credit Issuance In Progress',
-  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'Transfer In Progress',
-  [ProjectLifecycleStatus.CLOSED]: 'Closed',
-};
-
-const POST_AUTH_TAG_COLORS: Partial<Record<ProjectLifecycleStatus, string>> = {
-  [ProjectLifecycleStatus.AUTHORIZED]: 'default',
-  [ProjectLifecycleStatus.IMPLEMENTING]: 'processing',
-  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'green',
-  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'gold',
-  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'cyan',
-  [ProjectLifecycleStatus.CLOSED]: 'default',
-};
-
-const isPostAuthorisationStage = (status?: ProjectLifecycleStatus) =>
-  !!status &&
-  status !== ProjectLifecycleStatus.PROPOSED &&
-  status !== ProjectLifecycleStatus.NO_OBJECTION_LETTER_ISSUED &&
-  status !== ProjectLifecycleStatus.UNDER_VALIDATION &&
-  status !== ProjectLifecycleStatus.VALIDATION_COMPLETED &&
-  status !== ProjectLifecycleStatus.AUTHORIZATION_REQUESTED;
-
-const getPostAuthorisationStepStatus = (status?: ProjectLifecycleStatus) => {
-  if (!isPostAuthorisationStage(status)) {
-    return 'wait';
-  }
-  if (status === ProjectLifecycleStatus.AUTHORIZED) {
-    return 'process';
-  }
-  return 'finish';
-};
-
-// One monitoring/verification/issuance cycle per ActivityEntity — a project can
-// accumulate many of these over its life (one per monitoring period), so this
-// renders as a repeating group rather than as fixed steps.
-const getCycleVintageYear = (activity: any): string | undefined =>
-  activity?.creditIssued?.[0]?.vintage;
-
-// Same pattern as getDispositionTags' project-level "Credits Issued (N)"
-// total below, just summed over this cycle's own creditIssued array
-// instead of the project-wide aggregate.
-const getCycleCreditAmount = (activity: any): number =>
-  (activity?.creditIssued || []).reduce(
-    (sum: number, c: any) => sum + (Number(c.creditAmount) || 0),
-    0
-  );
-
-const getCycleTag = (activity: any): { color: string; label: string } => {
-  switch (activity?.stage) {
-    case 'MONITORING_REPORT_UPLOADED':
-      return { color: 'processing', label: 'Monitoring Report Submitted' };
-    case 'MONITORING_REPORT_REJECTED':
-      return { color: 'error', label: 'Monitoring Report Rejected' };
-    case 'MONITORING_REPORT_VERIFIED':
-      return { color: 'green', label: 'Monitoring Report Approved' };
-    case 'VERIFICATION_REPORT_UPLOADED':
-      return { color: 'processing', label: 'Verification Report Submitted' };
-    case 'VERIFICATION_REPORT_REJECTED':
-      return { color: 'error', label: 'Verification Report Rejected' };
-    case 'VERIFICATION_REPORT_VERIFIED':
-      return {
-        color: 'gold',
-        label: `Credits Issued (${getCycleCreditAmount(activity)})`,
-      };
-    default:
-      return { color: 'default', label: 'In Progress' };
-  }
-};
-
-const buildCycleSteps = (activity: any) => {
-  const monitoringIcon = getMonitoringStepIcon(activity.stage);
-  const verificationIcon = getVerificationStepIcon(activity.stage);
-  return [
-    {
-      title: 'Monitoring Report',
-      icon: <span className={monitoringIcon.className}>{monitoringIcon.icon}</span>,
-    },
-    {
-      title: 'Verification Report',
-      icon: <span className={verificationIcon.className}>{verificationIcon.icon}</span>,
-    },
-    {
-      title: 'Credit Issuance',
-      icon: (
-        <span
-          className={isCycleCreditIssued(activity.stage) ? 'step-icon-completed' : 'step-icon-pending'}
-        >
-          {isCycleCreditIssued(activity.stage) ? <CheckOutlined /> : <Icon.Hourglass />}
-        </span>
-      ),
-    },
-  ];
-};
-
-// Non-repeating disposition against the cumulative credit pool, derived client-side
-// from the same raw fields deriveProjectLifecycleStatus uses on the backend — this
-// keeps the per-cycle accordion above from being confused by the single
-// projectLifecycleStatus enum going stale once any credits have ever been issued
-// (backend/services/libs/shared/src/project-management/project-lifecycle-status.util.ts:64-83).
-const getDispositionTags = (
-  programmeDetails: any
-): { color: string; label: string }[] => {
-  const creditIssued = Number(programmeDetails?.creditIssued) || 0;
-  if (creditIssued <= 0) {
-    return [];
-  }
-  const creditRetired = Number(programmeDetails?.creditRetired) || 0;
-  const creditTransferred = Number(programmeDetails?.creditTransferred) || 0;
-  const creditInternationallyTransferred =
-    Number(programmeDetails?.creditInternationallyTransferred) || 0;
-  const totalDisposed = creditRetired + creditTransferred + creditInternationallyTransferred;
-
-  const tags: { color: string; label: string }[] = [
-    { color: 'gold', label: `Credits Issued (${creditIssued})` },
-  ];
-  if (creditTransferred > 0) {
-    tags.push({ color: 'cyan', label: `Credits Transferred (${creditTransferred})` });
-  }
-  if (creditInternationallyTransferred > 0) {
-    tags.push({
-      color: 'blue',
-      label: `Credits Transferred Internationally (${creditInternationallyTransferred})`,
-    });
-  }
-  if (creditRetired > 0) {
-    tags.push({ color: 'purple', label: `Credits Retired (${creditRetired})` });
-  }
-  if (totalDisposed >= creditIssued) {
-    tags.push({ color: 'default', label: 'Project Closed' });
-  }
-  return tags;
-};
-
 const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponentProps> = ({
   programmeDetails,
   translator,
@@ -418,10 +284,10 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
   const postAuthReached = isPostAuthorisationStage(projectLifecycleStatus);
   const postAuthStepStatus = getPostAuthorisationStepStatus(projectLifecycleStatus);
   const postAuthLabel =
-    (projectLifecycleStatus && POST_AUTH_LABELS[projectLifecycleStatus]) ||
+    (projectLifecycleStatus && STATUS_LABELS[projectLifecycleStatus]) ||
     'Pending Authorisation';
   const postAuthTagColor =
-    (projectLifecycleStatus && POST_AUTH_TAG_COLORS[projectLifecycleStatus]) || 'default';
+    (projectLifecycleStatus && STATUS_TAG_COLORS[projectLifecycleStatus]) || 'default';
   const effectiveCurrentStep = postAuthReached ? 5 : currentStep;
 
   const activities: any[] = programmeDetails.activities || [];

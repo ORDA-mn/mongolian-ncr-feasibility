@@ -1136,7 +1136,7 @@ const ProjectDetailsViewComponent = (props: any) => {
           gutter={20}
           align={"stretch"}
         >
-          <Col xl={data.activities && data.activities.length > 0 ? 19 : 24}>
+          <Col xl={24}>
             <Card className="card-container">
               <div className="info-view" ref={projectTimelineRef}>
                 <ProgrammeStatusTimelineComponent
@@ -1146,18 +1146,15 @@ const ProjectDetailsViewComponent = (props: any) => {
               </div>
             </Card>
           </Col>
-          {data.activities && data.activities.length > 0 && (
-            <Col xl={5}>
-              <Card className="card-container">
-                <div className="info-view">
-                  <VerificationPhaseStatus
-                    activity={data.activities[data.activities.length - 1]}
-                    timelineRef={projectTimelineRef}
-                  />
-                </div>
-              </Card>
-            </Col>
-          )}
+        </Row>
+        <Row className="lifecycle-status-row" gutter={20}>
+          <Col xl={24}>
+            <Card className="card-container">
+              <div className="info-view">
+                <VerificationPhaseStatus programmeDetails={data} />
+              </div>
+            </Card>
+          </Col>
         </Row>
         <Row gutter={16}>
           <Col md={24} lg={10}>
