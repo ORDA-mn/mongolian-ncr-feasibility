@@ -1,0 +1,203 @@
+                                                                  JCM_MN_F_SDCP_ver01.0
+
+
+
+                    JCM Sustainable Development Contribution Plan Form
+
+
+A. Project description
+ A.1. Title of the JCM project
+Introduction of 15MW Solar Power System near New Airport
+
+
+ A.2. Contact information
+Name of the focal point entity (ies):   Sharp Energy Solutions Corporation
+Name of authorized signatory            Mr.                 Ms.
+Last name: Fukahori                     First name: Shoko
+Title:                                  Supervisor,
+                                        Global New Business Promotion Division,
+                                        Project Business Unit
+
+
+
+
+                                              1
+                                                                                                                                          JCM_MN_F_SDCP_ver01.0
+
+ B. Prevention of Negative Impacts and Possible Contribution to Sustainable Development
+B.1 Plan for prevention of negative impacts and for possible contribution to SD
+ No.           Items                                  Questions                      Yes/No                  If answer is Yes, please describe the action plans.
+                              Does the proposed project fail to align with current
+  1      Policy alignment     domestic policies or programs that are relevant to its  No
+                              sector, technology, and/or geographical area?
+       Environmental Impact Does the proposed project require official/legal process of            The project has passed the requirements for EIA under the Law on
+  2                                                                                          Yes
+        Assessment (EIA)    EIA?                                                                   Environmental Impact Assessment of Mongolia in 2015.
+  3                           Does the proposed project emit air pollutants?                 No
+                              Does the proposed project discharge water pollutants or
+  4                                                                                          No
+                              substances which influence BOD, COD or pH, etc.?
+         Pollution Control
+                              Does the proposed project generate waste, including
+  5                           electronic waste and refrigerants? (If answer is yes, please   No
+            (No need to
+                              include waste management plan as an action plan)
+          answer if EIA is
+                              Does the proposed project increase noise and/or vibration
+  6          required)                                                                       No
+                              from the current level?
+  7                           Does the proposed project cause ground subsidence?             No
+  8                           Does the proposed project cause odor?                          No
+                              Does the proposed project create hazardous condition for
+  9      Safety and health    local communities as well as individuals involved in the       No
+                              project, during either its construction or its operation?
+                              Is the proposed project site located in protected areas
+  10                          designated by national laws or international treaties and      No
+                              conventions?
+                              Does the proposed project change land use of the
+                              community and protected habitats for endangered species
+  11                                                                                         No
+                              designated by national laws or international treaties and
+        Natural Environment   conventions?
+  12      and biodiversity    Does the proposed project bring foreign species?               No
+                              Does the proposed project include construction activities
+                              considered to affect natural environment and biodiversity
+  13                                                                                         No
+                              (e.g., noise, vibrations, turbid water, dust, exhaust gases,
+                              and wastes)?
+                              Does the proposed project use surface water, ground water
+  14                                                                                         No
+                              and/or deep ground water?
+  15         Economy          Does the proposed project have negative impact on local        No
+                                                                                     2
+                                                                                                                               JCM_MN_F_SDCP_ver01.0
+
+No.         Items                                   Questions                            Yes/No   If answer is Yes, please describe the action plans.
+                           workforce capacity?
+                           Does the proposed project have negative impact on local
+16                                                                                        No
+                           community’s welfare?
+                           Does the proposed project cause any resettlement or other
+17                                                                                        No
+                           types of conflict?
+                           Does the proposed project fail to involve activities to
+                           respond to, and follow up, comments and complaints that
+18    Social Environment                                                                  No
+                           can be received from local communities, particularly from
+       and Community
+                           the public consultation?
+         Participation
+                           Do the project participants violate any laws and/or
+                           ordinances associated with the labor and working
+19                                                                                        No
+                           conditions of local communities which the project
+                           participants should observe in the project?
+                           Does the proposed project fail to involve activities to build
+                           capacity of human resources directly involved in the
+20                                                                                        No
+                           project operation on operation and maintenance through
+                           technology transfer, trainings, and technical assistance?
+                           Does the proposed project fail to provide information of
+                           technology used in the project that consists of technology
+21       Technology        specification, manual book, and ways to overcome               No
+                           problems that can occur when being operated on the site,
+                           in English and in Mongolian language?
+                           Does the proposed project fail to plan the activities to
+                           develop human resources abilities for the local community
+22                                                                                        No
+                           involved in the preparation stage of the project, including
+                           construction and installation of technology?
+
+
+
+
+                                                                                3
+                                                                                                                                                  JCM_MN_F_SDCP_ver01.0
+
+ C. Potential contribution to Sustainable Development Goals
+C.1 Identified potential contribution to SDGs
+                                                               Potential
+ SDG      Which of the SDG(s) below can the project
+                                                             contribution                         If identified, please describe the potential contribution.
+ No.      identify itself as potentially contributing to?
+                                                              identified
+  1    End poverty in all its forms everywhere
+       End hunger, achieve food security and improved
+  2
+       nutrition and promote sustainable agriculture
+                                                                            By introducing solar power to replace fossil fuel based electricity, and reducing air pollutants from
+       Ensure healthy lives and promote well-being for all
+  3                                                                         fossil fuel combustion, the project promotes healthy living and well-being for the community.
+       at all ages
+                                                                            (effective for Target3.9)
+       Ensure inclusive and equitable quality education
+  4
+       and promote lifelong learning opportunities for all
+       Achieve gender equality and empower all women                        SPC for this project has one female employee. She is following the accounting work and has
+  5
+       and girls                                                            important responsibility for company’s management.
+                                                                            The water demand associated with power generation by solar PV system is significantly smaller
+       Ensure availability and sustainable management of                    than the water demand for thermal power generation. As such, the project enhances the efficiency
+  6
+       water and sanitation for all                                         improvement of the valuable freshwater resources utilization within the country.
+                                                                            (effective for Target 6.4)
+                                                                            By introduction of the renewable energy into Mongolia, the project contributes to (1) the
+       Ensure access to affordable, reliable, sustainable                   improvement of the energy portfolio (2) decreasing of the fossil fuel dependency of the country
+  7
+       and modern energy for all                                            and (3) reduction of the CO2 emission.
+                                                                            (effective for Target7.2, Target7.3, and Target7.a)
+       Promote sustained, inclusive and sustainable
+  8    economic growth, full and productive employment
+       and decent work for all
+                                                                            The project contributes to the sustainable development of Mongolia, through increased
+       Build resilient infrastructure, promote inclusive
+                                                                            resource-use efficiency, and adoption of clean and environmentally sound technology.
+  9    and sustainable industrialization and foster
+                                                                            (effective for Target 9.4)
+       innovation
+  10   Reduce inequality within and among countries
+                                                                            By substituting part of fossil fuel based power in the country, the project reduces the adverse
+       Make cities and human settlements inclusive, safe,
+  11                                                                        environmental impact of cities, including air quality.
+       resilient and sustainable
+                                                                            (effective for Target 11.6)
+       Ensure sustainable consumption and production                        The project contributes to reducing fossil fuel consumption.
+  12
+       patterns                                                             (effective for Target 12.2)
+  13   Take urgent action to combat climate change and                      The project reduces GHG emissions in Mongolia by substituting fossil fuel based electricity
+                                                                                       4
+                                                                                                                                               JCM_MN_F_SDCP_ver01.0
+
+                                                              Potential
+SDG      Which of the SDG(s) below can the project
+                                                            contribution                       If identified, please describe the potential contribution.
+No.      identify itself as potentially contributing to?
+                                                             identified
+      its impacts                                                          generation. In addition, providing know-how for operation of renewable power generation, the
+                                                                           project contributes to the improvement on human and institutional capacity on climate change
+                                                                           mitigation.
+                                                                           (effective for Target13.3)
+      Conserve and sustainably use the oceans, seas and
+14
+      marine resources for sustainable development
+      Protect, restore and promote sustainable use of
+      terrestrial ecosystems, sustainably manage forests,
+15
+      combat desertification, and halt and reverse land
+      degradation and halt biodiversity loss
+      Promote peaceful and inclusive societies for
+      sustainable development, provide access to justice
+16
+      for all and build effective, accountable and
+      inclusive institutions at all levels
+      Strengthen the means of implementation and                           The project promotes the transfer, dissemination and diffusion of environmentally sound
+17    revitalize the Global Partnership for Sustainable                    technologies in Mongolia.
+      Development                                                          (effective for Target17.7)
+
+References
+
+
+
+
+                                                                                     5
+

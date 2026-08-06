@@ -1,0 +1,275 @@
+                                                                                                                                                                                                  Monitoring Spreadsheet: JCM_MN_AM001_ver01.0
+                                                                                                                                                                                                                           Reference Number: MN005
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)         (b)         (c)            (d)            (e)                    (f)      (g)            (h)                                                    (i)                                                  (j)                (k)
+   Monitoring Monitoring                                  Monitored                       Monitoring     Source of                                                                                                  Monitoring
+                           Parameters Description of data                         Units                                                        Measurement methods and procedures                                                   Other comments
+     period    point No.                                   Values                          option          data                                                                                                     frequency
+
+
+                                                                                                                      - Type of electrical power meter: Three-phase four-wire system electrical power meter
+
+                                                                                                                      - Specification:
+                                                                                                                      Electrical power meter is applied for measurement of electrical power loss. Measurement
+                                                                                                                      items of the electrical power meter are as follows
+                                                                                                                         1) electric energy 2) electric current 3) voltage 4) power factor
+
+                                                                                                                      - Measuring method:
+                                                                                                                        1) An electrical power meter is connected to the secondary side of an instrument
+                                                                                                                      transformer. Method for connection of the electrical power meter is determined carefully.
+                                                                                                                        2) The electrical power meters are connected both of power transmission end and power
+                                            Power sent from the
+                                                                                                                      reception end. Recording medium is provided to record the amount of electric power.
+    2/12/2017                               point of origin/supply                                     Electrical
+                      1    EL,send,y                                        78.6 MWh/y    Option C                      3) Time synchronization of power transmission end and power reception end is            Continuous
+   -31/12/2017                              to the transmission                                        power meter
+                                                                                                                      considered to record the amount of electric power.
+                                            line L in year y
+                                                                                                                        4) The transmitted electric power and electric power loss are analyzed.
+
+                                                                                                                      - Calibration:
+                                                                                                                        1) During the installation of equipment
+                                                                                                                        Certified precise electric power measurement equipment is provided, and the date of the
+                                                                                                                      calibration of the meter is;
+                                                                                                                         - Product No.140311542：13/2/2017
+                                                                                                                        2) Every year after the installation
+                                                                                                                        Same method which applied before installation of the electrical power meter will be
+                                                                                                                      applied every year after the installation.
+                                                                                                                        The accuracy level of electric meters is 0.5 (±0.5%.accuracy).
+
+
+
+
+                                                                                                                      - Type of electrical power meter: Three-phase four-wire system electrical power meter
+
+                                                                                                                      - Specification:
+                                                                                                                      Electrical power meter is applied for measurement of electrical power loss. Measurement
+                                                                                                                      items of the electrical power meter are as follows
+                                                                                                                        1) electric energy 2) electric current 3) voltage 4) power factor
+
+                                                                                                                      - Measuring method:
+                                                                                                                        1) An electrical power meter is connected to the secondary side of an instrument
+                                                                                                                      transformer. Method for connection of the electrical power meter is determined carefully.
+                                                                                                                        2) The electrical power meters are connected both of power transmission end and power
+                                            Power received at the
+                                                                                                                      reception end. Recording mediums are provided to record the amount of electric power.
+    2/12/2017                               point of receipt of the                                    Electrical
+                      2    EL,receive,y                                     77.5 MWh/y    Option C                      3) Time synchronization of power transmission end and power reception end is            Continuous
+   -31/12/2017                              transmission line L in                                     power meter
+                                                                                                                      considered to record the amount of electric power.
+                                            year y
+                                                                                                                        4) The transmitted electric power and electric power loss are analyzed.
+
+                                                                                                                      - Calibration:
+                                                                                                                        1) During the installation of equipment
+                                                                                                                        Certified precise electric power measurement equipment is provided, and the date of the
+                                                                                                                      calibration of the meter is;
+                                                                                                                         - Product No.140311545：13/2/2017
+                                                                                                                        2) Every year after the installation
+                                                                                                                        Same method which applied before installation of the electrical power meter will be
+                                                                                                                      applied every year after the installation.
+                                                                                                                        The accuracy level of electric meters is 0.5 (±0.5%.accuracy).
+
+
+                                                                                                       Value as
+    2/12/2017                               CO2 emission factor                                        published by   Emission factor for the corresponding year is used. If such data is not available, the most
+                      3    EFGrid,y                                         0.86 tCO2/MWh Option A                                                                                                                  Annually
+   -31/12/2017                              of the grid in year y                                      the            recent data available at the time of submission of the monitoring report is used.
+                                                                                                       government
+
+Table 2: Project-specific parameters fixed ex ante
+              (a)                           (b)                           (c)      (d)                                                              (e)                                                                              (f)
+                                                                      Estimated
+         Parameters                    Description of data                        Units                                                      Source of data                                                                    Other comments
+                                                                       Values
+                           Direct current resistance of
+  RdcRF,L                  transmission line L using currently           0.0718 Ω/km      As per the methodology
+                           used transmission conductors
+                           Direct current resistance of
+  RdcPJ,L                  transmission line L using LL-                 0.0640 Ω/km      Measured according to IEC 60468 (Method of measurement of resistivity of metallic materials).
+                           ACSR/SA conductors (@20 deg. C)
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period          CO2 emission reductions                  Units
+    2/12/2017-31/12/2017                                             0 tCO2/y
+
+
+[Monitoring option]
+  Option A                 Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                 Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                 Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM001_ver01.0
+                                                                                                 Reference Number: MN005
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                 Fuel type       Value        Units    Parameter
+    Emission reductions during the period of year y                        N/A                0.1 tCO2/y          ERy
+2. Selected default values, etc.
+    Direct current resistance of transmission line L using currently
+                                                                           N/A            0.0718 Ω/km           RdcRF,L
+    used transmission conductors (@20 deg. C)
+
+    Direct current resistance of transmission line L using LL-
+                                                                           N/A            0.0640 Ω/km           RdcPJ,L
+    ACSR/SA conductors (@20 deg. C)
+    CO2 emission factor of the grid in year y                              N/A               0.86 tCO2/MWh      EFGrid,y
+3. Calculations for reference emissions
+    Reference emissions during the period of year y                        N/A                1.1 tCO2/y          REy
+        Reference transmission loss at transmission line L in year y       N/A                1.3 MWh/y       LOSSRF,L,y
+4. Calculations of the project emissions
+    Project emissions during the period of year y                          N/A                1.0 tCO2/y          PEy
+        Project transmission loss at transmission line L in year y         N/A                1.1 MWh/y       LOSSPJ,L,y
+            Power sent from the point of origin/supply to the
+                                                                           N/A               78.6 MWh/y         EL,send,y
+            transmission line L in year y
+
+            Power received at the point of receipt of the
+                                                                           N/A               77.5 MWh/y        EL,receive,y
+            transmission line L in year y
+
+
+                [List of Default Values]
+                Direct current resistance of transmission line L using currently used transmission
+                conductors (@20 deg. C)
+                    LL-ACSR/SA 279/20mm2                                    0.1158 Ω/km
+                                             2
+                    LL-ACSR/SA 337/27mm                                     0.0939 Ω/km
+                    LL-ACSR/SA 445/36mm2                                    0.0718 Ω/km
+                                                                                                                                                                                                  Monitoring Spreadsheet: JCM_MN_AM001_ver01.0
+                                                                                                                                                                                                                           Reference Number: MN005
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)         (b)         (c)            (d)            (e)                    (f)      (g)            (h)                                                    (i)                                                  (j)                (k)
+   Monitoring Monitoring                                  Monitored                       Monitoring     Source of                                                                                                  Monitoring
+                           Parameters Description of data                         Units                                                        Measurement methods and procedures                                                   Other comments
+     period    point No.                                   Values                          option          data                                                                                                     frequency
+
+
+
+
+                                                                                                                      - Type of electrical power meter: Three-phase four-wire system electrical power meter
+                                                                                                                      - Specification:
+                                                                                                                      Electrical power meter is applied for measurement of electrical power loss. Measurement
+                                                                                                                      items of the electrical power meter are as follows
+                                                                                                                         1) electric energy 2) electric current 3) voltage 4) power factor
+                                                                                                                      - Measuring method:
+                                                                                                                        1) An electrical power meter is connected to the secondary side of an instrument
+                                                                                                                      transformer. Method for connection of the electrical power meter is determined carefully.
+                                                                                                                        2) The electrical power meters are connected both of power transmission end and power
+                                            Power sent from the
+                                                                                                                      reception end. Recording medium is provided to record the amount of electric power.
+     1/1/2018                               point of origin/supply                                     Electrical
+                      1    EL,send,y                                      568.2 MWh/y     Option C                      3) Time synchronization of power transmission end and power reception end is            Continuous
+   -31/12/2018                              to the transmission                                        power meter
+                                                                                                                      considered to record the amount of electric power.
+                                            line L in year y
+                                                                                                                        4) The transmitted electric power and electric power loss are analyzed.
+                                                                                                                      - Calibration:
+                                                                                                                      Power meter calibrated and the date of the calibration is;
+                                                                                                                            Product No.140311542：13/2/2017, 3/1/2019
+                                                                                                                            The accuracy level of electric meters is 0.5 (±0.5%.accuracy).
+                                                                                                                      - QA/QC
+                                                                                                                      QA/QC is based on the following manual;
+                                                                                                                            "Manual for quantification, monitoring and reporting of greenhouse gas emission
+                                                                                                                      reductions" (ver1.0)
+
+
+
+
+                                                                                                                      - Type of electrical power meter: Three-phase four-wire system electrical power meter
+                                                                                                                      - Specification:
+                                                                                                                      Electrical power meter is applied for measurement of electrical power loss. Measurement
+                                                                                                                      items of the electrical power meter are as follows
+                                                                                                                        1) electric energy 2) electric current 3) voltage 4) power factor
+                                                                                                                      - Measuring method:
+                                                                                                                        1) An electrical power meter is connected to the secondary side of an instrument
+                                                                                                                      transformer. Method for connection of the electrical power meter is determined carefully.
+                                                                                                                        2) The electrical power meters are connected both of power transmission end and power
+                                            Power received at the
+                                                                                                                      reception end. Recording mediums are provided to record the amount of electric power.
+     1/1/2018                               point of receipt of the                                    Electrical
+                      2    EL,receive,y                                   557.1 MWh/y     Option C                      3) Time synchronization of power transmission end and power reception end is            Continuous
+   -31/12/2018                              transmission line L in                                     power meter
+                                                                                                                      considered to record the amount of electric power.
+                                            year y
+                                                                                                                        4) The transmitted electric power and electric power loss are analyzed.
+                                                                                                                      - Calibration:
+                                                                                                                      Power meter calibrated and the date of the calibration is;
+                                                                                                                            Product No.140311545：13/2/2017, 3/1/2019
+                                                                                                                      The accuracy level of electric meters is 0.5 (±0.5%.accuracy).
+                                                                                                                      - QA/QC
+                                                                                                                      QA/QC is based on the following manual;
+                                                                                                                            "Manual for quantification, monitoring and reporting of greenhouse gas emission
+                                                                                                                      reductions" (ver1.0)
+
+
+
+
+                                                                                                       Value as
+     1/1/2018                               CO2 emission factor                                        published by   Emission factor for the corresponding year is used. If such data is not available, the most
+                      3    EFGrid,y                                         0.86 tCO2/MWh Option A                                                                                                                  Annually
+   -31/12/2018                              of the grid in year y                                      the            recent data available at the time of submission of the monitoring report is used.
+                                                                                                       government
+
+Table 2: Project-specific parameters fixed ex ante
+              (a)                           (b)                           (c)      (d)                                                              (e)                                                                              (f)
+                                                                      Estimated
+         Parameters                    Description of data                        Units                                                      Source of data                                                                    Other comments
+                                                                       Values
+                           Direct current resistance of
+  RdcRF,L                  transmission line L using currently           0.0718 Ω/km      As per the methodology
+                           used transmission conductors
+                           Direct current resistance of
+  RdcPJ,L                  transmission line L using LL-                 0.0640 Ω/km      Measured according to IEC 60468 (Method of measurement of resistivity of metallic materials).
+                           ACSR/SA conductors (@20 deg. C)
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period          CO2 emission reductions                  Units
+     1/1/2018-31/12/2018                                             1 tCO2/y
+
+
+[Monitoring option]
+  Option A                 Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                 Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                 Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM001_ver01.0
+                                                                                                 Reference Number: MN005
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                 Fuel type       Value        Units    Parameter
+    Emission reductions during the period of year y                        N/A                1.2 tCO2/y          ERy
+2. Selected default values, etc.
+    Direct current resistance of transmission line L using currently
+                                                                           N/A            0.0718 Ω/km           RdcRF,L
+    used transmission conductors (@20 deg. C)
+
+    Direct current resistance of transmission line L using LL-
+                                                                           N/A            0.0640 Ω/km           RdcPJ,L
+    ACSR/SA conductors (@20 deg. C)
+    CO2 emission factor of the grid in year y                              N/A               0.86 tCO2/MWh      EFGrid,y
+3. Calculations for reference emissions
+    Reference emissions during the period of year y                        N/A               10.7 tCO2/y          REy
+        Reference transmission loss at transmission line L in year y       N/A               12.4 MWh/y       LOSSRF,L,y
+4. Calculations of the project emissions
+    Project emissions during the period of year y                          N/A                9.5 tCO2/y          PEy
+        Project transmission loss at transmission line L in year y         N/A               11.1 MWh/y       LOSSPJ,L,y
+            Power sent from the point of origin/supply to the
+                                                                           N/A             568.2 MWh/y          EL,send,y
+            transmission line L in year y
+
+            Power received at the point of receipt of the
+                                                                           N/A             557.1 MWh/y         EL,receive,y
+            transmission line L in year y
+
+
+                [List of Default Values]
+                Direct current resistance of transmission line L using currently used transmission
+                conductors (@20 deg. C)
+                    LL-ACSR/SA 279/20mm2                                    0.1158 Ω/km
+                                             2
+                    LL-ACSR/SA 337/27mm                                     0.0939 Ω/km
+                    LL-ACSR/SA 445/36mm2                                    0.0718 Ω/km
+

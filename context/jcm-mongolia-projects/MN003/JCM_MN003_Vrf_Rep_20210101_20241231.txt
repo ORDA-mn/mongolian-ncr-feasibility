@@ -1,0 +1,531 @@
+                                                                    JCM_MN_F_Vrf_Rep_ver02.1
+
+
+                                JCM Verification Report Form
+
+A. Summary of verification
+A.1. General Information
+Title of the project                            Installation of 12.7 MW Solar Power Plant for
+                                                Power Supply In Ulaanbaatar Suburb
+Reference number                                MN003
+Monitoring period                               01/01/2021 - 31/12/2024
+Date of completion of the monitoring report     27/01/2026
+Third-party entity (TPE)                        TPE-MN-010-KBS Certification Services Ltd.
+Project participant contracting the TPE         FARMDO CORPORATION
+Date of completion of this report               02/03/2026
+
+A.2 Conclusion of verification and level of assurance
+Overall verification opinion         ☒ Positive
+                                     ☐ Negative
+☒ Unqualified opinion                Based on the process and procedure conducted, KBS
+                                     Certification Services Ltd (TPE’s name) provides
+                                     reasonable assurance that the emission reductions for
+                                     Installation of 12.7 MW Solar Power Plant for Power
+                                     Supply In Ulaanbaatar Suburb (project name)
+                                     ✔ Are free of material errors and are a fair representation
+                                          of the GHG data and information, and
+                                     ✔ Are prepared in line with the related JCM rules,
+                                          procedure, guidelines, forms and other relevant
+                                          documents
+(If overall verification opinion is <State the reasons>
+negative, please check below and Not Applicable
+state its reasons.)
+☐ Qualified Opinion
+☐ Adverse opinion
+☐ Disclaimer
+
+A.3. Overview of the verification results
+        Item                          Verification requirements                      No CAR or CL
+                                                                                       remaining
+The              project The TPE determines the conformity of the actual
+     implementation          project and its operation with the eligibility
+     with             the    criteria of the applied methodology.
+                                                                                          ☒
+     eligibility criteria
+     of the applied
+     methodology
+The              project The TPE assesses the status of the actual project and its
+implementation               operation with the registered/validated PDD or
+against the registered       any approved revised PDD.                                    ☒
+PDD or any approved
+revised PDD
+Calibration frequency If monitoring Option C is selected, the TPE determines
+and correction of            whether the measuring equipments have been
+                                                                                          ☒
+measured values with         properly calibrated in line with the monitoring
+related requirements         plan and whether measured values are properly
+
+                                                 1
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+        Item                          Verification requirements                   No CAR or CL
+                                                                                    remaining
+                             corrected, where necessary, to calculate emission
+                             reductions in line with the PDD and Monitoring
+                             Guidelines.
+Data and calculation The TPE assesses the data and calculations of GHG
+of GHG emission              emission reductions achieved by/resulting from
+                                                                                       ☒
+reductions                   the project by the application of the selected
+                             approved methodology.
+Avoidance of double The TPE determines whether the project is not
+registration                 registered under other international climate              ☒
+                             mitigation mechanisms.
+Post        registration The TPE determines whether there are post registration
+changes                      changes from the registered PDD and/or
+                                                                                       ☒
+                             methodology which prevent the use of the applied
+                             methodology.
+
+ Authorised signatory:                                 Mr. ☒          Ms. ☐
+ Last name: N URS                                      First name: Praveen
+ Title: Director – Climate Change & Sustainability
+ Specimen signature:                                                       Date: 17/03/2026
+
+
+
+
+                                                2
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+B. Verification team and other experts
+
+                                                                                          On-
+                                                         Scheme          Technical
+           Name           Company         Function*                                       site
+                                                         competence*     competence*
+                                                                                          visit
+                          KBS
+Mr. ☒      Rishabh                        Team
+                          Certification                     ☒          Yes              ☐
+Ms. ☐      Madan
+                          Services Ltd
+                                          Leader
+                          KBS
+Mr. ☐      Nupur
+                          Certification Verifier            ☒          No               ☐
+Ms. ☒      Bansal
+                          Srvices Ltd
+                          KBS
+Mr. ☒      Batbayar                       Local
+                          Certification                     ☐          No               ☐
+Ms. ☐      Sainzaya
+                          Services Ltd
+                                          expert
+                          KBS
+Mr. ☒      Ashish                         Technical
+                          Certification                     ☒          Yes              ☐
+Ms. ☐      Yadav
+                          Services Ltd
+                                          Reviewer
+Please specify the following for each item.
+* Function: Indicate the role of the personnel in the validation activity such as team leader,
+   team member, technical expert, or internal reviewer.
+* Scheme competence: Check the boxes if the personnel have sufficient knowledge on the JCM.
+* Technical competence: Indicate if the personnel have sufficient technical competence related
+   to the project under validation.
+
+
+C. Means of verification, findings and conclusions based on reporting requirements
+C.1. Compliance of the project implementation and operation with the eligibility criteria of the
+applied methodology
+<Means of verification>
+The project was registered as a JCM project on 26/05/2017 which applied the JCM approved
+methodology MN_AM003 ver 02.0. This was confirmed by checking the project website in JCM
+(https://www.jcm.go.jp/mn-jp/projects/21). The purpose of the project activity is to reduce CO2e
+emissions, mitigate air pollution and stabilize power supply by installing a 12.1 MW solar power
+plant for power supply in Ulaanbaatar Suburb. The project is led by Bridge LLC, Everyday Farm
+LLC, Farmdo Corporation. The electricity generated won't rely on the existing power grid,
+reducing greenhouse gas emissions overall. The solar power plant of the proposed project is
+connected to the national grid and replaces some parts of power generation from coal fired power
+plants of the national grid by renewable energy. To help build Mongolias' green energy sector,
+Japan's Ministry of the Environment partially funded this project through their JCM Model
+Projects program. This program offers financial aid (less than half the initial investment) to
+projects that qualify for JCM credits, a system that rewards greenhouse gas emission reductions.
+By providing Japanese engineers and development of telemeter system such as automatic record
+of the monitoring data and supporting the project's implementation, Japan is also facilitating the
+MRV activities to Mongolia project. The JCM project webpage states that the start date of the
+project operation is 26/08/2017 with expected operational lifetime of project being 20 years. The
+monitoring period for this verification is 01/01/2021 to 31/12/2024 (including both the dates).This
+is confirmed through the review of relevant documents, remote-site assessment and the interview
+with the PPs. KBS has assessed whether the project implementation and operation during the
+monitoring period complies with the eligibility criteria of the applied methodology. After desk
+review, a remote-site assessment was conducted on 27/01/2026. KBS conducted a remote
+inspection and interviewed with the PPs listed in Section F of this verification report.
+<Findings>
+
+                                                3
+                                                                    JCM_MN_F_Vrf_Rep_ver02.1
+
+
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No CAR, CL or FAR were raised for this section.
+Criterion 1- The project newly installs solar PV system(s).
+Through the review of relevant documents, remote-site inspection and the interview with the PPs,
+the project information of Criterion 1 in the PDD is confirmed as follows:
+The project started operations in August 2017 with 2.3 MW and in November with 12.7MW
+finally. The as built drawings and the specifications of the system viz., inverters, solar panel
+boards, were in line with the registered PDD as per the observations during the remote site
+assessment.Thus the eligibility criterion 1 of the approved methodology has been fulfilled and
+TPE concludes the same.
+Criterion 2-The PV modules obtained a certification of design qualifications (IEC 61215,
+IEC 61646 or IEC 62108) and safety qualification (IEC 61730-1 and IEC61730-2).
+The name plate reading of the PV modules were cross checked and was found to be consistent
+with the specifications mentioned in registered PDD ie., design qualification (IEC 61215) and
+safety qualification (IEC 61730-1 and IEC61730-2).Thus the criterion 2 was also fulfilled.
+Criterion 3-The equipment used to monitor output power of the solar PV system(s) and irradiance
+is installed at the project site.
+During the remote site assessment, TPE cross checked the presence of Pyranometer and
+Electricity meter as per the specifications mentioned in registered PDD.
+Thus the criterion 3 was also fulfilled as per the methodology. Hence the TPE concludes that the
+project activity fulfills all the 3 eligibility criteria of the approved methodology, No findings were
+raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+KBS concludes that the implementation and the operation of the proposed project are in
+compliance with three eligibility criteria of the applied methodology MN_AM003 during this
+monitoring period.
+
+C.2. Assessment of the project implementation against the registered PDD or any approved
+revised PDD
+<Means of verification>
+KBS has assessed the status of the project implementation against the registered PDD through
+the review of the relevant documents, remote site inspection and interviews with the PPs. The
+project is implemented by the project participants of Bridge LLC, Everyday Farm LLC, Mongolia
+and Farmdo Corporation (Japan).
+The assessment results are summarized as follows;
+[Physical features of the project] The project participants of Bridge LLC, Everyday Farm LLC
+(Mongolia), Farmdo Corporation (Japan) implemented 12.7 MW solar power plant in
+Ulaanbaatar Suburb at project coordinates:
+Point A: N48°2'10" , E106°31'1"
+Point B: N48°1'58" , E106°30'38"
+Point C: N48°1'44" , E106°30'46"
+Point D: N48°1'58", E106°31'13"
+The purpose of the project activity is to reduce CO2e emission by providing energy to the grid
+using the solar power plants. The total capacity of the plant is 12.7 MW supplying the power to
+the national grid.
+[Monitoring Points]:One monitoring parameter described below is measured by the meter in
+accordance with the monitoring plan
+(i) EGi,p - Quantity of the electricity generated by the project solar PV system i during the period
+p.
+It is confirmed through the remote-site inspection and interview with the PPs that the meters are
+located at the plant boundary and grid interface. The measured amount is recorded through scada
+
+
+                                                  4
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+system. The data is double-checked by a responsible staff on a monthly basis to prevent the
+missing of data. Detailed information on the monitoring data of these parameters is described in
+Section C.4.
+The project is installed and is operating as per the description in the registered PDD. This is
+confirmed by KBS through field records and the field observations and interviews with the plant
+staffs.
+[Monitoring structure]
+The monitoring structure has been established and the roles and responsibilities of the personnel
+are consistent with the description in Monitoring Structure Sheet. It is confirmed through the
+review of relevant documents (as stated in the section F.2 of this report and the interview with
+the PPs that the monitoring activity has been appropriately implemented during the monitoring
+period,in line with the monitoring plan of the registered PDD.
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No CARs, CLs or FARs were raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+KBS concludes that the project has been implemented in accordance with the registered PDD
+during the monitoring period, and no changes are found from the description of the registered
+PDD.
+
+C.3. Compliance of calibration frequency and correction of measured values with related
+requirements
+<Means of verification>
+The measured AC output of the inverters is used to determine the amount of net electricity
+generation by the solar PV system.The reading is taken from an electricity meter. The calibration
+frequency of the electricity meter is 10 years which has been confirmed from the meter
+installation record. The data monitored and required for verification and issuance be kept and
+archived electronically for two years after the final issuance of credits
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No CARs, CLs or FARs were raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team concluded that the calibration frequency was in compliance with related
+requirements. Therefore, no correction of the measured value was required
+
+C.4. Assessment of data and calculation of GHG emission reductions
+<Means of verification>
+The verification team assessed the data and calculation of GHG emission reductions achieved by
+the project as below;
+(a) Through reviewing the monitoring report for the project, titled as "Monitoring Report and ER
+spreadsheet.pdf", it was confirmed that the appropriate Monitoring Report Sheet of applied
+methodology has been used.
+(b) A complete set of data for the monitoring period for the lone monitoring parameters monitored
+ex post is provided viz., Quantity of electricity generated by the project solar PV system i during
+the period p. Through the desk review and interview with the project participants, it was
+confirmed that the monitoring system was in place.
+(c ) The verification team also cross checked the data mentioned in the MR and the data used to
+determine the ERs. It was found that there is no misrepresentation or errors in data between the
+values mentioned in monitoring report and monitoring report sheet. The input values in the
+monitoring report files was checked with the monthly generation records. Thus the verification
+
+
+                                                5
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+found the values used in the MR to be correct and appropriate and as per the registered PDD and
+validation report.
+Through reviewing the monitoring plan sheet attached to the registered PDD and observation
+during remote assessment, it was confirmed that the assumptions, emission factors and default
+values were appropriately applied in the calculations of emission reductions in the monitoring
+report for this monitoring period.
+
+
+ Parameters    Monitored values    Method to check values in the monitoring report with sources
+ EGi,p         18,835 MWh/p        The verification team checked the monthly meter reading
+               (2021)              value against “Monitoring Sheet” and the formulae and
+                                   result of calculation of the total electricity supplied to the
+               19,723 MWh/p        grid by the project during the monitoring period in “Copy of
+               (2022)              Monthly generation reports for the current monitoring
+                                   period.pdf”, "Monitoring Report". The values in the invoice
+               18,261    MWh/p     viz., the prices were also cross checked with the PPA
+               (2023)              towards consistency check. The duration of the monitoring
+                                   period was cross checked by checking the commissioning
+               18,176    MWh/p
+               (2024)              date in "Commissioning certificate of the project
+                                   activity.pdf". The reliability of the measuring device viz.,
+                                   energy meters was cross checked with the consistency of the
+                                   calibration certifcate. It was found that there was no delay in
+                                   the calibration and hence no error factor needed to be applied
+                                   for the energy measurements.
+ EFRE,i        0.797               The reference emission factor based on the applied
+               tCO2e/MWh           methodology.This is a default value found consistent with
+                                   the registered PDD.
+
+
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No CARs, CLs, or FARs were raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team concluded through assessment of data and calculation of GHG emission
+reductions that the reported values in the monitoring report were verified in an accepted manner.
+
+C.5. Assessment of avoidance of double registration
+<Means of verification>
+It was confirmed that a written confirmation from project participants regarding the registration
+under other international climate mitigation mechanisms were provided in the JCM Modalities of
+Communication Statement. In addition, through the interview with the PO, it was confirmed that
+the project has not been registered under any other mechanisms. According to a form of
+declaration for avoidance of double registration in the JCM Modalities of Communication
+Statement, the declaration letter signed by the project developer’s representative was submitted
+to the Joint Committee at the validation stage, and it was also cross-checked at the verification
+stage. The PP further provided the extract from the MoC containing declaration of double
+counting in "No4Declaration Letter by PP regarding not availing any other form of Environ-.pdf"
+reitrating the same. In addition, through search on the website of the CDM, GCC, ICR,
+CERcarbano, Verra, GS4GG and JI, it was confirmed that no project with similar technology and
+location had been registered in Mongolia.
+<Findings>
+
+                                                6
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No CARs, CLs or FARs were raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team concludes that the project had not been registered under other international
+climate mitigation mechanisms.
+
+C.6. Post registration changes
+<Means of verification>
+It was confirmed through the review of documents and the remote assessment that the project had
+not been changed from the registered PDD and/or methodology
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No outstanding issue was raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team concluded that the project had not been changed from the registered PDD
+and/or methodology.
+
+
+D. Assessment of response to remaining issues
+An assessment of response to the remaining issues including FARs from the validation and/or
+previous verification period, if appropriate
+No remaining issues including FARs from the validation, and this is the third verification period,
+therefore this item is not applicable.No FAR from the validation stage was raised, hence this
+section is not applicable for the present monitoring period
+
+
+
+
+                                                7
+                                                                JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+
+E. Verified amount of emission reductions achieved
+
+Year      Verified       Reference Verified          Project Verified       Emission
+          Emissions (tCO2e)        Emissions (tCO2e)         Reductions (tCO2e)
+2013
+2014
+2015
+2016
+2017
+2018
+2019
+2020
+2021                           15011                             0                      15011
+2022                           15719                             0                      15719
+2023                           14554                             0                      14554
+2024                           14486                             0                      14486
+2025
+2026
+2027
+2028
+2029
+2030
+Total (tCO2e)                                                                           59,770
+
+
+F. List of interviewees and documents received
+F.1. List of interviewees
+1. Munkhbayasgalan Enkhtuvshin-Vice President-Everyday Farm LLC
+2. Sondor Ulziisaikhan- Communications manager Administration and Finance Department-
+Everyday Farm LLC
+3. Andrades Fernandez Laura-Overseas Business Department- Farmdo Corporation
+4. Tomita Kenji-Consultant-Nippon Koel Co.,Ltd
+
+
+
+F.2. List of documents received
+1. Monitoring report for Year 2021, 2022, 2023 and 2024
+2. Technical specification of Inverter
+3. Technical Specification of PV modules and specification of MV power station 2000SC
+4. Single Line Diagram
+5. Specification of electrical power meter and pyranometer
+6. Electrical Power Purchase agreement between The National Dispatching Center LLC and
+Everyday Farm LLC Joint-Stock Company
+7. Organization Structure of Everyday Farm LLC
+8. Jinko Solar-Global Limited Warranty Non Linear Document
+9. Certification copy by National Dispatching Center to start commercial operations of the solar
+power plant of Everyday Farm
+10. Special Permit issued by Mongolian Energy Regulatory Commission, 2017
+11. Special Permir renewed by Mongolian Energy Regulatory Commission, 2022
+12. PV Module test report
+13. Records of irradiance
+
+                                               8
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+14. Records of electricity meter and Daily energy distribution report
+15. Quarterly act with NDC
+16. Photographs of Monitoring equipment
+17. Calibration of Monitoring equipment
+18. Employee Training Records
+19. Waste Agreement
+
+
+
+
+                                                9
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+Annex Certificates or curricula vitae of TPE’s verification team members, technical experts
+and internal technical reviewers
+
+Please attach certificates or curricula vitae of TPE’s validation team members, technical experts
+and internal technical reviewers.
+
+  Personnel Name
+                         Mr. Rishabh Madan
+  Schemes ☒              ☒ GCC      ☒ GS     ☒         ☒        ☒Other GHG Schemes
+          CDM                                VCS       A6.4     (Cercarbono, UCR, ISO 14064,
+                                                                ISO 14067, SDVista, JCM)
+                                      Qualified to work as
+  Team Leader                                ☒ Technical Expert                            ☒
+  Validator/Verifier                         ☒ Financial Expert                            ☐
+  Technical Reviewer                         ☐    Local Expert (India)                     ☒
+                                  Area(s) of Technical Expertise
+               Sectoral Scope                                  Technical Area
+           SS 1: Energy industries                          TA 1.2. Renewables
+    (renewable/non-renewable sources
+               SS 7: Transport                                TA 7.1. Transport
+    SS 10: Fugitive emissions from fuels        TA 10.1. Fugitive emissions from oil and gas
+             (solid, oil and gas)
+       Approved by (Manager C &T)                         Mr. Dushyant Parashar
+               Approval date                                     27/12/2024
+
+
+  Personnel Name         Nupur Bansal
+  Schemes ☒              ☒ GCC      ☐ GS     ☒         ☒ A6.4       ☒Other GHG Schemes
+          CDM                                VCS                    (Cercarbono, VCS CCB, ISO
+                                                                    14064, ISO 14067, ISO
+                                                                    17029, ISO17065, SD Vista)
+                                      Qualified to work as
+  Team Leader                                ☐      Technical Expert                        ☐
+  Validator/Verifier                         ☒      Financial Expert                        ☐
+  Technical Reviewer                         ☐      Local Expert                            ☐
+                                 Area(s) of Technical Expertise
+               Sectoral Scope                                 Technical Area
+                     -                                                 -
+   Approved by (Manager Competence &                       Mr. Dushyant Parashar
+                Training)
+             Approval date                                         31.10.2024
+
+
+
+
+                                               10
+                                                            JCM_MN_F_Vrf_Rep_ver02.1
+
+
+Personnel Name       Batbayar Sainzaya
+Schemes ☐            ☐ GCC ☐ GS ☐             ☐Other GHG Schemes (mention here)
+          CDM                         VCS
+                               Qualified to work as
+Team Leader                           ☐ Technical Expert                    ☐
+Validator/Verifier                    ☐ Financial Expert                    ☐
+Technical Reviewer                    ☐ Local Expert (Mongolia)             ☒
+                          Area(s) of Technical Expertise
+           Sectoral Scope                           Technical Area
+                   -                                      -
+
+
+Approved by (Manager Competence                          Dushyant Parashar
+          & Training)
+        Approval date                                       21-01-2026
+
+
+Personnel Name        Mr. Ashish Yadav
+Schemes ☒ CDM         ☒ GCC        ☒ GS        ☒ VCS     ☒A6.4    ☒Other GHG Schemes
+                                                                  (Cercarbono, SDvista,
+                                                                  VCS CCB)
+                                  Qualified to work as
+Team Leader                          ☒ Technical Expert                              ☒
+Validator/Verifier                   ☒ Financial Expert                              ☐
+Technical Reviewer                   ☒ Local Expert (India)                          ☒
+                               Area(s) of Technical Expertise
+           Sectoral Scope                                 Technical Area
+       SS: 1 Energy Industries                  TA 1.1 Thermal Energy Generation
+    (Renewable/non- renewable)                          TA 1.2. Renewables
+        SS: 3 Energy demand                            TA 3.1 Energy demand
+ SS 13: Waste handling and disposal            TA 13.1. Solid waste and wastewater
+    Approved by (Manager C&T)                         Mr. Dushyant Parashar
+            Approval date                                   08-07-2025
+
+
+
+
+                                          11
+

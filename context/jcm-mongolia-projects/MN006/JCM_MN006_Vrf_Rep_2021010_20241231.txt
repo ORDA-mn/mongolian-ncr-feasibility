@@ -1,0 +1,530 @@
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+                                JCM Verification Report Form
+
+
+ A. Summary of verification
+A.1. General Information
+ Title of the project                            Introduction of 15MW Solar Power System near
+                                                 New Airport
+ Reference number                                MN006
+ Monitoring period                               1 January 2021 – 31 December 2024
+ Date of completion of the monitoring report     30 January 2026
+ Third-party entity (TPE)                        Japan Management Association (JMA)
+ Project participant contracting the TPE         Sharp Energy Solutions Corporation
+ Date of completion of this report               4 March 2026
+
+
+A.2 Conclusion of verification and level of assurance
+ Overall verification opinion               Positive
+                                            Negative
+     Unqualified opinion              Based on the process and procedure conducted, Japan
+                                      Management        Association    (TPE’s     name)    provides
+                                      reasonable assurance that the emission reductions for
+                                      Introduction of 15MW Solar Power System near New
+                                      Airport (project name)
+                                            Are free of material errors and are a fair representation
+                                            of the GHG data and information, and
+                                            Are prepared in line with the related JCM rules,
+                                            procedure, guidelines, forms and other relevant
+                                            documents
+ (If overall verification opinion is <State the reasons>
+ negative, please check below and
+ state its reasons.)
+      Qualified Opinion
+     Adverse opinion
+     Disclaimer
+
+
+A.3. Overview of the verification results
+         Item                          Verification requirements                    No CAR or CL
+                                                                                      remaining
+The           project The TPE determines the conformity of the actual
+implementation with project and its operation with the eligibility criteria of
+
+                                                 1
+                                                                      JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ B. Verification team and other experts
+
+
+                                                                                            On-
+                                                           Scheme           Technical
+            Name           Company            Function*                                     site
+                                                           competence*      competence*
+                                                                                            visit
+                                                                            Technical
+ Mr.        Masao                             Team
+                           JMA                                              competence
+ Ms.        Tomizawa                          Leader
+                                                                            qualified
+                                                                            Technical
+ Mr.        Saori                             Team
+                           JMA                                              competence
+ Ms.        Iwasaki                           Member
+                                                                            not qualified
+                                                                            Technical
+ Mr.        Kenji                             Internal
+                           JMA                                              competence
+ Ms.        Suzaki                            Reviewer
+                                                                            qualified
+ Mr.
+ Ms.
+Please specify the following for each item.
+* Function: Indicate the role of the personnel in the validation activity such as team leader, team
+   member, technical expert, or internal reviewer.
+* Scheme competence: Check the boxes if the personnel have sufficient knowledge on the JCM.
+* Technical competence: Indicate if the personnel have sufficient technical competence related
+   to the project under validation.
+
+
+
+ C. Means of verification, findings and conclusions based on reporting requirements
+C.1. Compliance of the project implementation and operation with the eligibility criteria of the
+applied methodology
+ <Means of verification>
+ Approved methodology “Installation of Solar PV System, Ver. 2.0 (Ref. 2)” was applied to the
+ JCM project. Verification team assessed the compliance of the project implementation and
+ operation with the eligibility criteria of the applied methodology.
+ Verification team conducted the assessment of the project implementation and operation for
+ the monitoring period (from 1 January 2021 to 31 December 2024) to confirm the compliance
+ with the eligibility criteria of the applied methodology (Ref. 2).
+ - Document review was conducted using the checklist based on the “JCM Guidelines for
+ Validation and Verification (Ref. 13)”.
+ - Follow-up interviews were conducted on 22 December 2025 and 23 January 2026 without
+ on-site visit because the information required for verification was verified by alternative
+ methods such as documents and photo reviews, interviews via internet and e-mail.
+ Each criterion in the registered PDD was checked as follows by document review and
+ interviews.
+
+                                                  3
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+
+Criterion 1:
+-Description specified in the methodology: “The project newly installs solar PV system(s).”
+-Assessment for Criterion 1:
+The equipment for solar PV system described in the registered PDD (Ref. 1) was confirmed by
+checking “Specification of solar PV system (Ref. 3-6-1)” and interviews with project
+participants (PPs).
+According to the interview with PPs, any panels were not replaced after the previous
+verification.
+Verification team confirmed that the solar PV system was kept installing at the project site
+during the monitoring period without any change and the project satisfied the eligibility
+criterion 1.
+
+
+Criterion 2:
+-Description specified in the methodology: “The PV modules obtained a certification of design
+qualifications (IEC 61215, IEC 61646 or IEC 62108) and safety qualification (IEC 61730-1
+and IEC 61730-2).”
+-Assessment for Criterion 2:
+Criterion 2 was checked with “Specification of solar PV system (Ref. 3-6-1)” and “Certificate
+for design qualifications (IEC 61215) and safety qualification (IEC 61730-1 and IEC 61730-2)
+(Ref. 3-7)”.
+Verification team confirmed that the solar PV modules installed have obtained design
+qualifications (IEC 61215) and safety qualification (IEC 61730-1 and IEC 61730-2), and the
+project satisfied the eligibility criterion 2.
+
+
+Criterion 3:
+-Description specified in the methodology: “The equipment used to monitor output power of
+the solar PV system(s) and irradiance is installed at the project site.”
+-Assessment for Criterion 3:
+The equipment to monitor the output power of solar PV system and irradiance was confirmed
+by the output records of each equipment and interviews with PPs. An electrical power meter of
+solar PV system was checked by “Specification of output power meter of the solar PV system,
+Energy Meter Certification (Ref. 3-8-1)”. Also, a pyranometer was checked by “Specification
+of pyranometer (Ref. 3-8-2)”.
+Verification team confirmed that the equipment to monitor output power of the solar PV system
+and irradiance was installed at the project site during the monitoring period without any change.
+The project satisfied the eligibility criterion 3..
+
+                                                  4
+                                                                    JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No CAR, CL, or FAR was raised for this section.
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ Verification team assessed the application of approved methodology of the JCM project with
+ the supporting documents and alternative means to on-site visit such as interviews.
+ Verification team confirmed the compliance of the project implementation and operation with
+ the eligibility criteria of the applied methodology.
+
+
+C.2. Assessment of the project implementation against the registered PDD or any approved
+revised PDD
+ <Means of verification>
+ Verification team assessed the project implementation against the registered PDD (Ref. 1) by
+ means of review of documents and interviews with PPs.
+ Verification team checked that physical features of the project in the registered PDD (Ref. 1)
+ were in place and that the PPs operated the project for the monitoring period as per the
+ registered PDD (Ref. 1).
+
+
+ During desk review, Monitoring Report (Ref. 9-1) provided by the PPs with following
+ references were checked:
+ - The registered PDD (Ref. 1) including Monitoring Plan Sheet and Monitoring Structure Sheet,
+ - Final version of the validation report (Ref. 17), the previous verification report and,
+ - Approved methodology.
+
+
+ The physical features of the project in the registered PDD (Ref. 1) were checked by desk review
+ and interviews with PPs with following references:
+ - Reference of Location of project (Ref. 3-2 and Ref. 6),
+ - Specification of solar PV system (Ref. 3-6-1),
+ - Certificate for design qualifications and safety qualification (Ref. 3-7),
+ - Specification of output power meter of the solar PV system, Energy Meter Certification (Ref.
+ 3-8-1),
+ - Specification of pyranometer (Ref. 3-8-2),
+ - Reference of "Expected operational lifetime of project" (Ref. 3-4),
+ - Reference of "Starting date of project operation" (Ref. 3-3)
+ - Reference regarding grid connection (Power Purchase Agreement) (Ref. 3-6-2)
+ Also, project operation as per the registered PDD was checked by interviews with following
+
+                                                 5
+                                                                JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ references:
+ - Monitoring Structure Sheet of the registered PDD,
+ - Monitoring procedure (Ref. 12),
+ - Local stakeholder consultation Meeting memo (2 October 2018) (Ref. 5), and
+ - JCM Modalities of Communications Statement Form (MoC) (Ref. 8-1).
+ During the monitoring period, there was no additional comment from local stakeholders
+ specified in the registered PDD.
+ As the information described in the MoC was changed, CL1 was raised to request PP to submit
+ the revised MoC.
+
+
+ Monitoring structure was checked by interviews of the following responsible personnel
+ described in the Monitoring Structure Sheet of the registered PDD.
+ -Project Manager and Operator
+ -Representative Participant
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ CL1
+ As PP informed that the signatory of MoC had changed, verification team requested PP to
+ provide the revised MoC (Ref. 8-1).
+ ⇒Summary of Response and Verification team Conclusion:
+ PP provided the revised MoC. Verification team confirmed that the revised MoC was
+ appropriate.
+ CL1 was closed.
+
+
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ Verification team confirmed that there was no change during the monitoring period. In
+ addition, it was confirmed that operational and management structure described in the
+ Monitoring Structure Sheet of the registered PDD was conducted during the monitoring period.
+ The monitoring has been carried out in accordance with the monitoring plan contained in the
+ registered PDD.
+ Verification team confirmed that the project was operated during the monitoring period in
+ accordance with the registered PDD.
+
+
+C.3. Compliance of calibration frequency and correction of measured values with related
+requirements
+ <Means of verification>
+
+                                              6
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ Compliance of calibration frequency of the electrical power meter was checked against the
+ applied methodology and the registered PDD.
+
+
+ Verification team confirmed with the Energy meter Certification (Ref. 11) that the electricity
+ meter was certified and valid for 8 years, and fully covers this monitoring period.
+
+
+ Verification team confirmed that electrical power meter was not changed and the calibration
+ or replacement of electricity meter was not required during this monitoring period, in
+ accordance with the monitoring plan of the registered PDD.
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No CAR, CL, or FAR was raised for this section.
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ Verification team confirmed that the electricity meter for monitoring point No.(1) was valid
+ and calibration or replacement was not required during this monitoring period in accordance
+ with the monitoring plan of the registered PDD.
+
+
+C.4. Assessment of data and calculation of GHG emission reductions
+ <Means of verification>
+ Monitoring Report was checked as follows through document review to confirm the data and
+ calculation of GHG emission reductions. Monitoring Report was checked against the
+ description of Monitoring Plan Sheet, the registered PDD and the applied methodology.
+
+
+ Parameters used for calculations were checked as follows:
+ ・Project specific parameters fixed ex ante (Table 2 of Monitoring Report Sheet) :
+ CO2 emission factor used for the calculation was checked with the registered PDD and the
+ approved methodology.
+ ・Parameters monitored ex post (Table 1 of Monitoring Report Sheet):
+ Monitored values of electrical power meter (Monitoring point No. (1)) were checked with the
+ following table.
+
+
+ As errors were identified in the calculation of power generation figures for 2022 and 2023,
+ CAR1 was raised to request a correction of the figures.
+ After CAR1 was closed, verification team verified the reported emission reductions of
+ “Monitoring Report (Ref. 9-1) by comparing the source data (Ref. 9-2 and 9-3). The
+ comparison of actual CO2 emission reductions with estimated emission reductions in the
+
+                                                7
+                                                                      JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+registered PDD (Ref. 1) was checked by verification team. The results of data check are shown:
+
+
+Monitoring       Estimated emission          Actual emission        Ratio of actual emission
+period(Year) :   reductions (t-CO2) /       reductions (t-CO2)     / reductions to estimates
+2021:        18,438.5               /    22,483                /   122%
+2022:        18,438.5               /    23,705                /   129%
+2023:        18,438.5               /    22,862                /   124%
+2024:        18,438.5               /    21,815                /   118%
+
+
+Verification team confirmed that the actual emission reductions were higher than the expected
+value in all four years.
+PPs explained that this was due to the actual solar radiation being higher than the expected
+amount, and the temperature at the site being lower than the expected value. After reviewing
+“Check data between pyranometer and power generation (Ref. 9-4)”, comparing the solar
+radiation and average temperature data with the power generation volume, verification team
+accepted the explanation.
+
+
+
+ Parameters      Monitored values       Method to check values in the monitoring report with sources
+ ΣEGi,p          28,210 MWh             The data used was taken from the electrical power meter,
+                  (Year 2021)           which was connected with the SCADA system at the project
+                 29,744 MWh             site (Ref. 9-2).
+                 (Year 2022)
+                 28,686 MWh
+                 (Year 2023)
+                 27,372 MWh
+                 (Year 2024)
+
+
+
+
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+CAR1:
+Verification team found that there were errors in the calculation of power generation in years
+2022 and 2023. Verification team requested PPs to correct the figures.
+
+
+⇒Summary of Response and Verification team Conclusion:
+
+                                                    8
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ PPs corrected calculation of power generation in years of 2022 and 2023. Verification team
+ confirmed that the result of recalculation was correct.
+ CAR1 was closed.
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ Verification team confirmed that the appropriate Monitoring Report Sheet of the applied
+ methodology was used for Monitoring Report.
+ A complete set of source data of Monitoring point No. (1) (measured data of electrical power
+ meter) for the monitoring period was prepared by PPs and checked by verification team. Also,
+ it was confirmed that the appropriate emission factor (0.797 tCO2/MWh for the reference CO2
+ emission factor) was used in accordance with the approved methodology.
+ Verification team confirmed that the calculation of CO2 emission reductions was conducted
+ appropriately in accordance with the approved methodology.
+
+
+C.5. Assessment of avoidance of double registration
+ <Means of verification>
+ The following websites of CDM, and VCS were checked whether the projects with similar
+ technology and location had been registered.
+ 1) Website of UNFCCC (Project Search for CDM Projects)
+ 2) Website of Institute for Global Environmental Strategies (IGES) (IGES CDM Project
+ Database, IGES JI Project Database)
+ 3) Website of Verified Carbon Standard
+ Verification team confirmed in the interview that the registration status had not changed since
+ then.
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No CAR, CL, or FAR was raised for this section.
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ Verification team confirmed that the project was not registered under other international
+ climate mitigation mechanisms.
+
+
+C.6. Post registration changes
+ <Means of verification>
+ There was no post registration change from the registered PDD and/or methodology which
+ prevented the use of the applied methodology.
+ <Findings>
+
+                                                 9
+                                                                JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No CAR, CL, or FAR was raised for this section.
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ Verification team confirmed that there was no post registration change during the monitoring
+ period.
+
+
+
+
+ D. Assessment of response to remaining issues
+An assessment of response to the remaining issues including FARs from the validation and/or
+previous verification period, if appropriate
+ There is no remaining issue.
+
+
+
+
+                                               10
+                                                           JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+
+ E. Verified amount of emission reductions achieved
+
+ Year       Verified       Reference Verified Project Emissions Verified       Emission
+            Emissions (tCO2e)        (tCO2e)                    Reductions (tCO2e)
+ 2013
+ 2014
+ 2015
+ 2016
+ 2017
+ 2018
+ 2019
+ 2020
+ 2021                        22483.37                       0                   22,483
+ 2022                       23705.968                       0                   23,705
+ 2023                       22862.742                       0                   22,862
+ 2024                       21815.484                       0                   21,815
+ 2025
+ 2026
+ 2027
+ 2028
+ 2029
+ 2030
+ Total (tCO2e)                                                                  90,865
+
+
+
+ F. List of interviewees and documents received
+F.1. List of interviewees
+ Sharp Energy Solutions Corporation
+ Mr. Hirofumi Mitsuoka
+ Mr. Hideki Noda
+ Mr. Nobuyuki Kobayashi
+
+
+ Tenuun Gerel Construction LLC
+ Mr. Odbaatar Sukhbaatar
+ Mr. Bat-Orshikh Batsugir
+
+
+
+
+                                           11
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ Nippon Koei Co.,Ltd.
+ Mr. Masaru Ishikawa
+ Ms. Sae Ishiyama
+
+
+
+
+F.2. List of documents received
+ Ref. 1: Project Design Document for JCM project " Introduction of 15MW Solar Power System
+ near New Airport "
+ Ref. 2: Approved Methodology "Installation of Solar PV System, Ver. 2.0"
+ Ref. 3-2 ： Reference of Location of project which was submitted by Land department of
+ region/province, issued on 16 Apr.2019
+ Ref. 3-3：Reference of "Starting date of project operation"
+ ・ COD(Commercial Operation Date) certificate (6 Jul.2019, National Dispatching Center
+ LLC)
+ ・Monitoring data of electricity generation on 6 Jul.2019 (Data via SCADA)
+ Ref. 3-4 ： Reference of "Expected operational lifetime of project" (Japanese legal durable
+ years for equipment of the electrical industry)
+ Ref. 3-6-1: Specification of solar PV system
+ Ref. 3-6-2：Reference regarding grid connection (Power Purchase Agreement)
+ Ref. 3-7 ： Certificate for design qualifications (IEC 61215) and safety qualification (IEC
+ 61730-1 and IEC 61730-2)
+ Ref. 3-8-1 ： Specification of output power meter of the solar PV system, Energy Meter
+ Certification (26 Oct.2018, Mongolian Agency for Standard and Metrology)
+ Ref. 3-8-2：Specification of pyranometer
+ Ref. 5：Local stakeholder consultation (2 October 2018) Meeting memo
+ Ref. 6：Map of project location
+ Ref. 8-1: JCM Modalities of Communications Statement Form (Date of signature: 27
+ December 2023)
+ Ref. 8-2: Written confirmation from Sharp Energy Solutions Corporation (Declaration from
+ Mr. Anzawa Osamu on 13/01/2026)
+ Ref. 9-1: Monitoring Report Sheet
+ Ref. 9-2: Data of SCADA
+ Ref. 9-3: Meter reading data
+ Ref. 9-4: Check data between pyranometer and power generation
+ Ref. 11: Energy meter Certification and Test report of electricity meters of monitoring points
+ Ref. 12: Monitoring procedure issued on 23 Jan. 2019
+
+                                                12
+                                                            JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+Ref. 13: Joint Crediting Mechanism Guidelines for Validation and Verification
+(JCM_MN_GL_VV_ver01.0)
+Ref. 14: Joint Crediting Mechanism Guidelines for Developing Project Design Document and
+Monitoring Report (JCM_MN_GL_PDD_MR_ver04.0)
+Ref. 15: Joint Crediting Mechanism Project Cycle Procedure (JCM_MN_PCP_ver07.0)
+Ref. 16: Joint Crediting Mechanism Glossary of Terms   (JCM_MN_Glossary_ver02.0)
+Ref. 17: Validation Report "Introduction of 15MW Solar Power System near New Airport"
+
+
+
+
+                                           13
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+
+ Annex Certificates or curricula vitae of TPE’s verification team members, technical
+ experts and internal technical reviewers
+
+
+Please attach certificates or curricula vitae of TPE’s validation team members, technical experts
+and internal technical reviewers.
+Certificate of verification team and technical review team are attached to this report.
+
+
+
+
+                                                14
+
