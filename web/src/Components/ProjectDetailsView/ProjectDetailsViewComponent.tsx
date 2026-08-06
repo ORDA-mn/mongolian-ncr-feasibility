@@ -1061,7 +1061,7 @@ const ProjectDetailsViewComponent = (props: any) => {
             </span>
           );
         } else if (k === "projectGeography") {
-          generalInfo[text] = t("projectDetailsView:" + v);
+          generalInfo[text] = v ? t("projectDetailsView:" + v) : "-";
         } else if (k === "estimatedProjectCost") {
           generalInfo[text] = `${v} USD`;
         } else if (k === "independentCertifier") {
