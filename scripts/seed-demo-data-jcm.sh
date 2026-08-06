@@ -13,29 +13,38 @@
 # untouched. Run this script AFTER that one, against the same live stack.
 #
 # Built progressively, one real JCM project at a time, validated end-to-end
-# after each addition. Seeds all 6 of the older JCM Mongolia projects, in
-# this order (MN005 first, as the proof-of-concept — the simplest project,
-# with a single monitoring period and one small credit issuance):
+# after each addition. Seeds all 6 of the older JCM Mongolia projects, each
+# carried through its FULL real, multi-cycle issuance history (repeat
+# MONITORING -> IC approval -> VERIFICATION -> DNA approval/issuance
+# cycles, one per real JCM monitoring period on record — the platform
+# supports this natively once a project is AUTHORISED, see the
+# "Post-authorisation repeat cycles" section below), not just a single
+# monitoring period:
 #   1. MN005 — A High Efficiency and Low Loss Power Transmission and
-#      Distribution System in Mongolia (1 tCO2e issued)
+#      Distribution System in Mongolia (1 tCO2e issued, 1 cycle — the
+#      simplest project, used as the initial proof-of-concept)
 #   2. MN001 — Installation of high-efficiency Heat Only Boilers in 118th
-#      School of Ulaanbaatar City Project (50 tCO2e issued)
+#      School of Ulaanbaatar City Project (307 tCO2e issued, 3 cycles:
+#      50 + 118 + 139)
 #   3. MN002 — Centralization of heat supply system by installation of
-#      high-efficiency Heat Only Boilers in Bornuur soum Project (107 tCO2e
-#      issued; reuses MN001's PD/IC orgs — same real companies in both
-#      filings)
+#      high-efficiency Heat Only Boilers in Bornuur soum Project (637
+#      tCO2e issued, 3 cycles: 107 + 208 + 322; reuses MN001's PD/IC
+#      orgs — same real companies in both filings)
 #   4. MN003 — Installation of 12.7 MW Solar Power Plant for Power Supply
-#      In Ulaanbaatar Suburb (8,880 tCO2e issued)
-#   5. MN004 — 10MW Solar Power Project in Darkhan City (8,947 tCO2e
-#      issued; reuses MN005's IC org, Lloyd's Register Quality Assurance
-#      Limited — same real TPE validated both projects)
+#      In Ulaanbaatar Suburb (104,069 tCO2e issued, 3 cycles: 8,880 +
+#      35,419 + 59,770)
+#   5. MN004 — 10MW Solar Power Project in Darkhan City (106,622 tCO2e
+#      issued, 3 cycles: 8,947 + 44,817 + 52,858; reuses MN005's IC org,
+#      Lloyd's Register Quality Assurance Limited — same real TPE
+#      validated both projects)
 #   6. MN006 — Introduction of 15MW Solar Power System near New Airport
-#      (30,312 tCO2e issued; reuses MN003's IC org, Japan Management
-#      Association — same real TPE validated both projects)
+#      (121,177 tCO2e issued, 2 cycles: 30,312 + 90,865; reuses MN003's
+#      IC org, Japan Management Association — same real TPE validated
+#      both projects)
 #
-# Each project's chain ends at credit issuance — no domestic/international
-# transfers are replayed per-project (that's already demonstrated on the
-# fictional Erdenet Solar project in scripts/seed-demo-data.sh).
+# No domestic/international transfers are replayed per-project (that's
+# already demonstrated on the fictional Erdenet Solar project in
+# scripts/seed-demo-data.sh).
 #
 # MN007 (the newest JCM Mongolia project) is deliberately NOT seeded here
 # — it's used only as the real-data worked example in
@@ -6268,3 +6277,3595 @@ log "=== MN006 seed complete ==="
 log "Project: refId=$MN006_PROJECT_REF_ID (Introduction of 15MW Solar Power System near New Airport)"
 log "Tenuun Gerel Construction LLC (PD, id=$MN006_PD_ID): admin o.munkhbat@tenuungerel.mn / $MN006_PD_PW"
 log "Credit balance: Tenuun Gerel Construction LLC 30312 tCO2e"
+log ""
+log "=== Post-authorisation repeat cycles (real, additional JCM monitoring/verification periods) ==="
+
+log "--- MN001 cycle 2: 20 September 2016 - 15 May 2018, 118 tCO2e ---"
+MN001_C2_MON_START=$(epoch "2016-09-20")
+MN001_C2_MON_END=$(epoch "2018-05-15")
+log "Submitting monitoring report (cycle 2)..."
+MN001_C2_MON_ID=$(add_and_capture_direct_id "$MN001_PD_TOKEN" '{
+  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2018-07-01)',
+      "bi_duration": "20 September 2016 - 15 May 2018",
+      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "bi_achievedGHGReductions": "118 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "2",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 2 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "ANU-SERVICE CO.,LTD."
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2014-10-01)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
+          "siteNo": "MN001-01",
+          "province": "Ulaanbaatar",
+          "district": "Khan-Uul",
+          "city": "8th Khoroo",
+          "geographicalLocationCoordinates": "47.8618,106.7954",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
+      "dp_dataUnit": "GJ/period and hours/period",
+      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
+      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
+      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
+      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
+      "dp_purposeOfData": "Calculation of reference and project emissions",
+      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
+      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 2 (20 September 2016 - 15 May 2018): 213 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 2.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN001_C2_MON_END * 1000))"',
+            "baselineEmissionReductions": 213,
+            "projectEmissionReductions": 95,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 118
+          }
+        ],
+        "totalBaselineEmissionReductions": 213,
+        "totalProjectEmissionReductions": 95,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 118,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 213,
+        "avgProjectEmissionReductions": 95,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 118
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
+      "actualValues": "118 tCO2e (actual, monitoring period 2, 20 September 2016 - 15 May 2018)",
+      "ce_remarks": "Monitoring period 2 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN001_C2_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN001_C2_MON_ID" "$MN001_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 2)"
+sleep 3
+log "Submitting verification report (cycle 2, 118 tCO2e)..."
+MN001_C2_VER_ID=$(add_and_capture_direct_id "$MN001_IC_TOKEN" '{
+  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "20 September 2016 - 15 May 2018",
+      "b_completionDate": '$(epoch 2018-10-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "2",
+      "b_creditingPeriod": "6 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
+      "b_certfiedGHGReductions": 118
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN001_C2_MON_END * 1000))"',
+          "baselineEmissionReductions": 213,
+          "projectEmissionReductions": 95,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 118
+        }
+      ],
+      "totalBaselineEmissionReductions": 213,
+      "totalProjectEmissionReductions": 95,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 118,
+      "avgBaselineEmissionReductions": 213,
+      "avgProjectEmissionReductions": 95,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 118
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for period 2 (20 September 2016 - 15 May 2018), confirming net emission reductions of 118 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Bold",
+          "firstName": "G.",
+          "affliation": "National Renewable Energy Center",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sarnai",
+          "firstName": "B.",
+          "affliation": "National Renewable Energy Center"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
+          "riskLevel": "Low",
+          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
+          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2018-10-01)',
+      "siteInspectionDurationEnd": '$(epoch 2018-10-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 2 data",
+          "siteLocation": "118th School of Ulaanbaatar City",
+          "teamMember": "G. Bold",
+          "activityPerformedDate": '$(epoch 2018-10-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Batbold",
+          "firstName": "D.",
+          "affliationName": "ANU-SERVICE CO.,LTD.",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "G. Bold",
+          "date": '$(epoch 2018-10-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 118 tCO2e of emission reductions for monitoring period 2 (20 September 2016 - 15 May 2018)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "ANU-SERVICE CO.,LTD.",
+        "title": "Monitoring Report - Monitoring Period 2",
+        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2018-10-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2018-10-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2018-10-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN001_C2_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 118 credits, cycle 2)..."
+verify_doc "$MN001_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
+sleep 4
+
+log "--- MN001 cycle 3: 15 September 2018 - 31 December 2020, 139 tCO2e ---"
+MN001_C3_MON_START=$(epoch "2018-09-15")
+MN001_C3_MON_END=$(epoch "2020-12-31")
+log "Submitting monitoring report (cycle 3)..."
+MN001_C3_MON_ID=$(add_and_capture_direct_id "$MN001_PD_TOKEN" '{
+  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2021-02-01)',
+      "bi_duration": "15 September 2018 - 31 December 2020",
+      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "bi_achievedGHGReductions": "139 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "3",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 3 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "ANU-SERVICE CO.,LTD."
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2014-10-01)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
+          "siteNo": "MN001-01",
+          "province": "Ulaanbaatar",
+          "district": "Khan-Uul",
+          "city": "8th Khoroo",
+          "geographicalLocationCoordinates": "47.8618,106.7954",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
+      "dp_dataUnit": "GJ/period and hours/period",
+      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
+      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
+      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
+      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
+      "dp_purposeOfData": "Calculation of reference and project emissions",
+      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
+      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 3 (15 September 2018 - 31 December 2020): 251 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 3.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN001_C3_MON_END * 1000))"',
+            "baselineEmissionReductions": 251,
+            "projectEmissionReductions": 112,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 139
+          }
+        ],
+        "totalBaselineEmissionReductions": 251,
+        "totalProjectEmissionReductions": 112,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 139,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 251,
+        "avgProjectEmissionReductions": 112,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 139
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
+      "actualValues": "139 tCO2e (actual, monitoring period 3, 15 September 2018 - 31 December 2020)",
+      "ce_remarks": "Monitoring period 3 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN001_C3_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN001_C3_MON_ID" "$MN001_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 3)"
+sleep 3
+log "Submitting verification report (cycle 3, 139 tCO2e)..."
+MN001_C3_VER_ID=$(add_and_capture_direct_id "$MN001_IC_TOKEN" '{
+  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "15 September 2018 - 31 December 2020",
+      "b_completionDate": '$(epoch 2021-04-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "3",
+      "b_creditingPeriod": "6 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
+      "b_certfiedGHGReductions": 139
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN001_C3_MON_END * 1000))"',
+          "baselineEmissionReductions": 251,
+          "projectEmissionReductions": 112,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 139
+        }
+      ],
+      "totalBaselineEmissionReductions": 251,
+      "totalProjectEmissionReductions": 112,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 139,
+      "avgBaselineEmissionReductions": 251,
+      "avgProjectEmissionReductions": 112,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 139
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for period 3 (15 September 2018 - 31 December 2020), confirming net emission reductions of 139 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Bold",
+          "firstName": "G.",
+          "affliation": "National Renewable Energy Center",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sarnai",
+          "firstName": "B.",
+          "affliation": "National Renewable Energy Center"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
+          "riskLevel": "Low",
+          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
+          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2021-04-01)',
+      "siteInspectionDurationEnd": '$(epoch 2021-04-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 3 data",
+          "siteLocation": "118th School of Ulaanbaatar City",
+          "teamMember": "G. Bold",
+          "activityPerformedDate": '$(epoch 2021-04-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Batbold",
+          "firstName": "D.",
+          "affliationName": "ANU-SERVICE CO.,LTD.",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "G. Bold",
+          "date": '$(epoch 2021-04-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 139 tCO2e of emission reductions for monitoring period 3 (15 September 2018 - 31 December 2020)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "ANU-SERVICE CO.,LTD.",
+        "title": "Monitoring Report - Monitoring Period 3",
+        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2021-04-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2021-04-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2021-04-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN001_C3_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 139 credits, cycle 3)..."
+verify_doc "$MN001_C3_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 3)"
+sleep 4
+
+log "--- MN002 cycle 2: 19 September 2016 - 15 May 2018, 208 tCO2e ---"
+MN002_C2_MON_START=$(epoch "2016-09-19")
+MN002_C2_MON_END=$(epoch "2018-05-15")
+log "Submitting monitoring report (cycle 2)..."
+MN002_C2_MON_ID=$(add_and_capture_direct_id "$MN002_PD_TOKEN" '{
+  "projectRefId": "'"$MN002_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2018-07-01)',
+      "bi_duration": "19 September 2016 - 15 May 2018",
+      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "bi_achievedGHGReductions": "208 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "2",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "206 tCO2e/year (1,236 tCO2e total over the 6-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 2 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "ANU-SERVICE CO.,LTD."
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2014-09-27)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "Bornuur soum heat supply system",
+          "siteNo": "MN002-01",
+          "province": "Tuv",
+          "district": "Bornuur",
+          "city": "Bornuur soum",
+          "geographicalLocationCoordinates": "48.4647,106.2572",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
+      "dp_dataUnit": "GJ/period and hours/period",
+      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
+      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
+      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
+      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
+      "dp_purposeOfData": "Calculation of reference and project emissions",
+      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
+      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 2 (19 September 2016 - 15 May 2018): 375 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 2.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN002_C2_MON_END * 1000))"',
+            "baselineEmissionReductions": 375,
+            "projectEmissionReductions": 167,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 208
+          }
+        ],
+        "totalBaselineEmissionReductions": 375,
+        "totalProjectEmissionReductions": 167,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 208,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 375,
+        "avgProjectEmissionReductions": 167,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 208
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "206 tCO2e/year (1,236 tCO2e total over the 6-year crediting period)",
+      "actualValues": "208 tCO2e (actual, monitoring period 2, 19 September 2016 - 15 May 2018)",
+      "ce_remarks": "Monitoring period 2 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN002_C2_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN002_C2_MON_ID" "$MN002_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 2)"
+sleep 3
+log "Submitting verification report (cycle 2, 208 tCO2e)..."
+MN002_C2_VER_ID=$(add_and_capture_direct_id "$MN002_IC_TOKEN" '{
+  "projectRefId": "'"$MN002_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "19 September 2016 - 15 May 2018",
+      "b_completionDate": '$(epoch 2018-10-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "2",
+      "b_creditingPeriod": "6 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "206 tCO2e/year (1,236 tCO2e total over the 6-year crediting period)",
+      "b_certfiedGHGReductions": 208
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN002_C2_MON_END * 1000))"',
+          "baselineEmissionReductions": 375,
+          "projectEmissionReductions": 167,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 208
+        }
+      ],
+      "totalBaselineEmissionReductions": 375,
+      "totalProjectEmissionReductions": 167,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 208,
+      "avgBaselineEmissionReductions": 375,
+      "avgProjectEmissionReductions": 167,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 208
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for period 2 (19 September 2016 - 15 May 2018), confirming net emission reductions of 208 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Bold",
+          "firstName": "G.",
+          "affliation": "National Renewable Energy Center",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sarnai",
+          "firstName": "B.",
+          "affliation": "National Renewable Energy Center"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
+          "riskLevel": "Low",
+          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
+          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2018-10-01)',
+      "siteInspectionDurationEnd": '$(epoch 2018-10-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 2 data",
+          "siteLocation": "Bornuur soum heat supply system",
+          "teamMember": "G. Bold",
+          "activityPerformedDate": '$(epoch 2018-10-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Batbold",
+          "firstName": "D.",
+          "affliationName": "ANU-SERVICE CO.,LTD.",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "G. Bold",
+          "date": '$(epoch 2018-10-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 208 tCO2e of emission reductions for monitoring period 2 (19 September 2016 - 15 May 2018)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "ANU-SERVICE CO.,LTD.",
+        "title": "Monitoring Report - Monitoring Period 2",
+        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2018-10-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2018-10-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2018-10-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN002_C2_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 208 credits, cycle 2)..."
+verify_doc "$MN002_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
+sleep 4
+
+log "--- MN002 cycle 3: 15 September 2018 - 31 December 2020, 322 tCO2e ---"
+MN002_C3_MON_START=$(epoch "2018-09-15")
+MN002_C3_MON_END=$(epoch "2020-12-31")
+log "Submitting monitoring report (cycle 3)..."
+MN002_C3_MON_ID=$(add_and_capture_direct_id "$MN002_PD_TOKEN" '{
+  "projectRefId": "'"$MN002_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2021-02-01)',
+      "bi_duration": "15 September 2018 - 31 December 2020",
+      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "bi_achievedGHGReductions": "322 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "3",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "206 tCO2e/year (1,236 tCO2e total over the 6-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 3 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "ANU-SERVICE CO.,LTD."
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2014-09-27)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "Bornuur soum heat supply system",
+          "siteNo": "MN002-01",
+          "province": "Tuv",
+          "district": "Bornuur",
+          "city": "Bornuur soum",
+          "geographicalLocationCoordinates": "48.4647,106.2572",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
+      "dp_dataUnit": "GJ/period and hours/period",
+      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
+      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
+      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
+      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
+      "dp_purposeOfData": "Calculation of reference and project emissions",
+      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
+      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 3 (15 September 2018 - 31 December 2020): 580 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 3.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN002_C3_MON_END * 1000))"',
+            "baselineEmissionReductions": 580,
+            "projectEmissionReductions": 258,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 322
+          }
+        ],
+        "totalBaselineEmissionReductions": 580,
+        "totalProjectEmissionReductions": 258,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 322,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 580,
+        "avgProjectEmissionReductions": 258,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 322
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "206 tCO2e/year (1,236 tCO2e total over the 6-year crediting period)",
+      "actualValues": "322 tCO2e (actual, monitoring period 3, 15 September 2018 - 31 December 2020)",
+      "ce_remarks": "Monitoring period 3 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN002_C3_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN002_C3_MON_ID" "$MN002_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 3)"
+sleep 3
+log "Submitting verification report (cycle 3, 322 tCO2e)..."
+MN002_C3_VER_ID=$(add_and_capture_direct_id "$MN002_IC_TOKEN" '{
+  "projectRefId": "'"$MN002_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "15 September 2018 - 31 December 2020",
+      "b_completionDate": '$(epoch 2021-04-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
+      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "3",
+      "b_creditingPeriod": "6 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "206 tCO2e/year (1,236 tCO2e total over the 6-year crediting period)",
+      "b_certfiedGHGReductions": 322
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN002_C3_MON_END * 1000))"',
+          "baselineEmissionReductions": 580,
+          "projectEmissionReductions": 258,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 322
+        }
+      ],
+      "totalBaselineEmissionReductions": 580,
+      "totalProjectEmissionReductions": 258,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 322,
+      "avgBaselineEmissionReductions": 580,
+      "avgProjectEmissionReductions": 258,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 322
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for period 3 (15 September 2018 - 31 December 2020), confirming net emission reductions of 322 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Bold",
+          "firstName": "G.",
+          "affliation": "National Renewable Energy Center",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sarnai",
+          "firstName": "B.",
+          "affliation": "National Renewable Energy Center"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
+          "riskLevel": "Low",
+          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
+          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2021-04-01)',
+      "siteInspectionDurationEnd": '$(epoch 2021-04-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 3 data",
+          "siteLocation": "Bornuur soum heat supply system",
+          "teamMember": "G. Bold",
+          "activityPerformedDate": '$(epoch 2021-04-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Batbold",
+          "firstName": "D.",
+          "affliationName": "ANU-SERVICE CO.,LTD.",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "G. Bold",
+          "date": '$(epoch 2021-04-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 322 tCO2e of emission reductions for monitoring period 3 (15 September 2018 - 31 December 2020)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "ANU-SERVICE CO.,LTD.",
+        "title": "Monitoring Report - Monitoring Period 3",
+        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2021-04-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2021-04-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2021-04-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN002_C3_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 322 credits, cycle 3)..."
+verify_doc "$MN002_C3_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 3)"
+sleep 4
+
+log "--- MN003 cycle 2: 1 June 2018 - 31 December 2020, 35419 tCO2e ---"
+MN003_C2_MON_START=$(epoch "2018-06-01")
+MN003_C2_MON_END=$(epoch "2020-12-31")
+log "Submitting monitoring report (cycle 2)..."
+MN003_C2_MON_ID=$(add_and_capture_direct_id "$MN003_PD_TOKEN" '{
+  "projectRefId": "'"$MN003_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2021-06-01)',
+      "bi_duration": "1 June 2018 - 31 December 2020",
+      "bi_projectDeveloper": "Bridge LLC",
+      "bi_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "bi_achievedGHGReductions": "35419 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "2",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 2 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "Bridge LLC"
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2017-08-26)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2030-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "12.7MW Solar Power Plant, Ulaanbaatar suburb",
+          "siteNo": "MN003-01",
+          "province": "Ulaanbaatar",
+          "district": "Songinokhairkhan",
+          "city": "West-6 (1/2km west of crossing 361)",
+          "geographicalLocationCoordinates": "48.0361,106.5183",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net electricity generated by the solar PV system is continuously measured via an electricity meter at the project site, with pyranometer monitoring of solar irradiance."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "EGy - net electricity generated by the solar PV system",
+      "dp_dataUnit": "MWh",
+      "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
+      "dp_sourceOfData": "Electricity meter at the project site",
+      "dp_valueApplied": "Approximately 9,388 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
+      "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
+      "dp_purposeOfData": "Calculation of baseline emission reductions",
+      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 2 (1 June 2018 - 31 December 2020): 35419 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 2.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN003_C2_MON_END * 1000))"',
+            "baselineEmissionReductions": 35419,
+            "projectEmissionReductions": 0,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 35419
+          }
+        ],
+        "totalBaselineEmissionReductions": 35419,
+        "totalProjectEmissionReductions": 0,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 35419,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 35419,
+        "avgProjectEmissionReductions": 0,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 35419
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)",
+      "actualValues": "35419 tCO2e (actual, monitoring period 2, 1 June 2018 - 31 December 2020)",
+      "ce_remarks": "Monitoring period 2 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN003_C2_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN003_C2_MON_ID" "$MN003_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 2)"
+sleep 3
+log "Submitting verification report (cycle 2, 35419 tCO2e)..."
+MN003_C2_VER_ID=$(add_and_capture_direct_id "$MN003_IC_TOKEN" '{
+  "projectRefId": "'"$MN003_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "1 June 2018 - 31 December 2020",
+      "b_completionDate": '$(epoch 2022-01-15)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "Bridge LLC",
+      "b_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "2",
+      "b_creditingPeriod": "14 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)",
+      "b_certfiedGHGReductions": 35419
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN003_C2_MON_END * 1000))"',
+          "baselineEmissionReductions": 35419,
+          "projectEmissionReductions": 0,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 35419
+        }
+      ],
+      "totalBaselineEmissionReductions": 35419,
+      "totalProjectEmissionReductions": 0,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 35419,
+      "avgBaselineEmissionReductions": 35419,
+      "avgProjectEmissionReductions": 0,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 35419
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "Japan Management Association performed an independent verification of the monitoring report for period 2 (1 June 2018 - 31 December 2020), confirming net emission reductions of 35419 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Tanaka",
+          "firstName": "K.",
+          "affliation": "Japan Management Association",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sato",
+          "firstName": "M.",
+          "affliation": "Japan Management Association"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Measurement error in monitored data",
+          "riskLevel": "Low",
+          "justification": "Monitoring equipment meets industrial standard accuracy and calibration requirements.",
+          "response": "Cross-checked monitored data during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2022-01-15)',
+      "siteInspectionDurationEnd": '$(epoch 2022-01-15)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 2 data",
+          "siteLocation": "12.7MW Solar Power Plant, Ulaanbaatar suburb",
+          "teamMember": "K. Tanaka",
+          "activityPerformedDate": '$(epoch 2022-01-15)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Erdene",
+          "firstName": "T.",
+          "affliationName": "Bridge LLC",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "K. Tanaka",
+          "date": '$(epoch 2022-01-15)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per Japan Management Association'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, Japan Management Association provides reasonable assurance that the emission reductions for Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb, monitoring period 2, are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "Japan Management Association hereby certifies 35419 tCO2e of emission reductions for monitoring period 2 (1 June 2018 - 31 December 2020)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "Bridge LLC",
+        "title": "Monitoring Report - Monitoring Period 2",
+        "referenceToTheDoc": "MN_AM003 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2022-01-15)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2022-01-15)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2022-01-15)'
+  }
+}')
+log "Verification report submitted (doc id=$MN003_C2_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 35419 credits, cycle 2)..."
+verify_doc "$MN003_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
+sleep 4
+
+log "--- MN003 cycle 3: 1 January 2021 - 31 December 2024, 59770 tCO2e ---"
+MN003_C3_MON_START=$(epoch "2021-01-01")
+MN003_C3_MON_END=$(epoch "2024-12-31")
+log "Submitting monitoring report (cycle 3)..."
+MN003_C3_MON_ID=$(add_and_capture_direct_id "$MN003_PD_TOKEN" '{
+  "projectRefId": "'"$MN003_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2025-06-01)',
+      "bi_duration": "1 January 2021 - 31 December 2024",
+      "bi_projectDeveloper": "Bridge LLC",
+      "bi_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "bi_achievedGHGReductions": "59770 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "3",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 3 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "Bridge LLC"
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2017-08-26)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2030-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "12.7MW Solar Power Plant, Ulaanbaatar suburb",
+          "siteNo": "MN003-01",
+          "province": "Ulaanbaatar",
+          "district": "Songinokhairkhan",
+          "city": "West-6 (1/2km west of crossing 361)",
+          "geographicalLocationCoordinates": "48.0361,106.5183",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net electricity generated by the solar PV system is continuously measured via an electricity meter at the project site, with pyranometer monitoring of solar irradiance."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "EGy - net electricity generated by the solar PV system",
+      "dp_dataUnit": "MWh",
+      "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
+      "dp_sourceOfData": "Electricity meter at the project site",
+      "dp_valueApplied": "Approximately 9,388 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
+      "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
+      "dp_purposeOfData": "Calculation of baseline emission reductions",
+      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 3 (1 January 2021 - 31 December 2024): 59770 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 3.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN003_C3_MON_END * 1000))"',
+            "baselineEmissionReductions": 59770,
+            "projectEmissionReductions": 0,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 59770
+          }
+        ],
+        "totalBaselineEmissionReductions": 59770,
+        "totalProjectEmissionReductions": 0,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 59770,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 59770,
+        "avgProjectEmissionReductions": 0,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 59770
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)",
+      "actualValues": "59770 tCO2e (actual, monitoring period 3, 1 January 2021 - 31 December 2024)",
+      "ce_remarks": "Monitoring period 3 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN003_C3_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN003_C3_MON_ID" "$MN003_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 3)"
+sleep 3
+log "Submitting verification report (cycle 3, 59770 tCO2e)..."
+MN003_C3_VER_ID=$(add_and_capture_direct_id "$MN003_IC_TOKEN" '{
+  "projectRefId": "'"$MN003_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "1 January 2021 - 31 December 2024",
+      "b_completionDate": '$(epoch 2026-04-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "Bridge LLC",
+      "b_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "3",
+      "b_creditingPeriod": "14 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)",
+      "b_certfiedGHGReductions": 59770
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN003_C3_MON_END * 1000))"',
+          "baselineEmissionReductions": 59770,
+          "projectEmissionReductions": 0,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 59770
+        }
+      ],
+      "totalBaselineEmissionReductions": 59770,
+      "totalProjectEmissionReductions": 0,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 59770,
+      "avgBaselineEmissionReductions": 59770,
+      "avgProjectEmissionReductions": 0,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 59770
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "Japan Management Association performed an independent verification of the monitoring report for period 3 (1 January 2021 - 31 December 2024), confirming net emission reductions of 59770 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Tanaka",
+          "firstName": "K.",
+          "affliation": "Japan Management Association",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sato",
+          "firstName": "M.",
+          "affliation": "Japan Management Association"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Measurement error in monitored data",
+          "riskLevel": "Low",
+          "justification": "Monitoring equipment meets industrial standard accuracy and calibration requirements.",
+          "response": "Cross-checked monitored data during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2026-04-01)',
+      "siteInspectionDurationEnd": '$(epoch 2026-04-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 3 data",
+          "siteLocation": "12.7MW Solar Power Plant, Ulaanbaatar suburb",
+          "teamMember": "K. Tanaka",
+          "activityPerformedDate": '$(epoch 2026-04-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Erdene",
+          "firstName": "T.",
+          "affliationName": "Bridge LLC",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "K. Tanaka",
+          "date": '$(epoch 2026-04-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per Japan Management Association'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, Japan Management Association provides reasonable assurance that the emission reductions for Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb, monitoring period 3, are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "Japan Management Association hereby certifies 59770 tCO2e of emission reductions for monitoring period 3 (1 January 2021 - 31 December 2024)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "Bridge LLC",
+        "title": "Monitoring Report - Monitoring Period 3",
+        "referenceToTheDoc": "MN_AM003 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2026-04-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2026-04-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2026-04-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN003_C3_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 59770 credits, cycle 3)..."
+verify_doc "$MN003_C3_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 3)"
+sleep 4
+
+log "--- MN004 cycle 2: 1 August 2017 - 31 December 2020, 44817 tCO2e ---"
+MN004_C2_MON_START=$(epoch "2017-08-01")
+MN004_C2_MON_END=$(epoch "2020-12-31")
+log "Submitting monitoring report (cycle 2)..."
+MN004_C2_MON_ID=$(add_and_capture_direct_id "$MN004_PD_TOKEN" '{
+  "projectRefId": "'"$MN004_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "10MW Solar Power Project in Darkhan City",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2021-06-01)',
+      "bi_duration": "1 August 2017 - 31 December 2020",
+      "bi_projectDeveloper": "Solar Power International LLC",
+      "bi_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "bi_achievedGHGReductions": "44817 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "2",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "11,221 tCO2e/year (approximately 157,094 tCO2e total over the 14-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 2 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "Solar Power International LLC"
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2017-01-01)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2030-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "10MW Solar Power Plant, Darkhan City",
+          "siteNo": "MN004-01",
+          "province": "Darkhan-Uul",
+          "district": "Darkhan",
+          "city": "Darkhan City",
+          "geographicalLocationCoordinates": "49.4020,105.9449",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net electricity generated by the solar PV system is continuously measured via an electricity meter at the project site, with pyranometer monitoring of solar irradiance."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "EGy - net electricity generated by the solar PV system",
+      "dp_dataUnit": "MWh",
+      "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
+      "dp_sourceOfData": "Electricity meter at the project site",
+      "dp_valueApplied": "Approximately 9,455 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
+      "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
+      "dp_purposeOfData": "Calculation of baseline emission reductions",
+      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 2 (1 August 2017 - 31 December 2020): 44817 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 2.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN004_C2_MON_END * 1000))"',
+            "baselineEmissionReductions": 44817,
+            "projectEmissionReductions": 0,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 44817
+          }
+        ],
+        "totalBaselineEmissionReductions": 44817,
+        "totalProjectEmissionReductions": 0,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 44817,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 44817,
+        "avgProjectEmissionReductions": 0,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 44817
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "11,221 tCO2e/year (approximately 157,094 tCO2e total over the 14-year crediting period)",
+      "actualValues": "44817 tCO2e (actual, monitoring period 2, 1 August 2017 - 31 December 2020)",
+      "ce_remarks": "Monitoring period 2 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN004_C2_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN004_C2_MON_ID" "$MN004_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 2)"
+sleep 3
+log "Submitting verification report (cycle 2, 44817 tCO2e)..."
+MN004_C2_VER_ID=$(add_and_capture_direct_id "$MN004_IC_TOKEN" '{
+  "projectRefId": "'"$MN004_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "10MW Solar Power Project in Darkhan City",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "1 August 2017 - 31 December 2020",
+      "b_completionDate": '$(epoch 2025-01-15)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "Solar Power International LLC",
+      "b_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "2",
+      "b_creditingPeriod": "14 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "11,221 tCO2e/year (approximately 157,094 tCO2e total over the 14-year crediting period)",
+      "b_certfiedGHGReductions": 44817
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN004_C2_MON_END * 1000))"',
+          "baselineEmissionReductions": 44817,
+          "projectEmissionReductions": 0,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 44817
+        }
+      ],
+      "totalBaselineEmissionReductions": 44817,
+      "totalProjectEmissionReductions": 0,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 44817,
+      "avgBaselineEmissionReductions": 44817,
+      "avgProjectEmissionReductions": 0,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 44817
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "Lloyd'"'"'s Register Quality Assurance Limited performed an independent verification of the monitoring report for period 2 (1 August 2017 - 31 December 2020), confirming net emission reductions of 44817 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Chiba",
+          "firstName": "Michiaki",
+          "affliation": "Lloyd'"'"'s Register Quality Assurance Limited",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Niu",
+          "firstName": "Stewart",
+          "affliation": "Lloyd'"'"'s Register Quality Assurance Limited"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Measurement error in monitored data",
+          "riskLevel": "Low",
+          "justification": "Monitoring equipment meets industrial standard accuracy and calibration requirements.",
+          "response": "Cross-checked monitored data during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2025-01-15)',
+      "siteInspectionDurationEnd": '$(epoch 2025-01-15)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 2 data",
+          "siteLocation": "10MW Solar Power Plant, Darkhan City",
+          "teamMember": "Michiaki Chiba",
+          "activityPerformedDate": '$(epoch 2025-01-15)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Bayarmaa",
+          "firstName": "N.",
+          "affliationName": "Solar Power International LLC",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "Michiaki Chiba",
+          "date": '$(epoch 2025-01-15)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per Lloyd'"'"'s Register Quality Assurance Limited'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, Lloyd'"'"'s Register Quality Assurance Limited provides reasonable assurance that the emission reductions for 10MW Solar Power Project in Darkhan City, monitoring period 2, are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "Lloyd'"'"'s Register Quality Assurance Limited hereby certifies 44817 tCO2e of emission reductions for monitoring period 2 (1 August 2017 - 31 December 2020)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "Solar Power International LLC",
+        "title": "Monitoring Report - Monitoring Period 2",
+        "referenceToTheDoc": "MN_AM003 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2025-01-15)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2025-01-15)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2025-01-15)'
+  }
+}')
+log "Verification report submitted (doc id=$MN004_C2_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 44817 credits, cycle 2)..."
+verify_doc "$MN004_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
+sleep 4
+
+log "--- MN004 cycle 3: 1 January 2021 - 31 December 2024, 52858 tCO2e ---"
+MN004_C3_MON_START=$(epoch "2021-01-01")
+MN004_C3_MON_END=$(epoch "2024-12-31")
+log "Submitting monitoring report (cycle 3)..."
+MN004_C3_MON_ID=$(add_and_capture_direct_id "$MN004_PD_TOKEN" '{
+  "projectRefId": "'"$MN004_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "10MW Solar Power Project in Darkhan City",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2025-06-01)',
+      "bi_duration": "1 January 2021 - 31 December 2024",
+      "bi_projectDeveloper": "Solar Power International LLC",
+      "bi_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "bi_achievedGHGReductions": "52858 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "3",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "11,221 tCO2e/year (approximately 157,094 tCO2e total over the 14-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 3 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "Solar Power International LLC"
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2017-01-01)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2030-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "10MW Solar Power Plant, Darkhan City",
+          "siteNo": "MN004-01",
+          "province": "Darkhan-Uul",
+          "district": "Darkhan",
+          "city": "Darkhan City",
+          "geographicalLocationCoordinates": "49.4020,105.9449",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net electricity generated by the solar PV system is continuously measured via an electricity meter at the project site, with pyranometer monitoring of solar irradiance."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "EGy - net electricity generated by the solar PV system",
+      "dp_dataUnit": "MWh",
+      "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
+      "dp_sourceOfData": "Electricity meter at the project site",
+      "dp_valueApplied": "Approximately 9,455 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
+      "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
+      "dp_purposeOfData": "Calculation of baseline emission reductions",
+      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 3 (1 January 2021 - 31 December 2024): 52858 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 3.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN004_C3_MON_END * 1000))"',
+            "baselineEmissionReductions": 52858,
+            "projectEmissionReductions": 0,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 52858
+          }
+        ],
+        "totalBaselineEmissionReductions": 52858,
+        "totalProjectEmissionReductions": 0,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 52858,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 52858,
+        "avgProjectEmissionReductions": 0,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 52858
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "11,221 tCO2e/year (approximately 157,094 tCO2e total over the 14-year crediting period)",
+      "actualValues": "52858 tCO2e (actual, monitoring period 3, 1 January 2021 - 31 December 2024)",
+      "ce_remarks": "Monitoring period 3 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN004_C3_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN004_C3_MON_ID" "$MN004_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 3)"
+sleep 3
+log "Submitting verification report (cycle 3, 52858 tCO2e)..."
+MN004_C3_VER_ID=$(add_and_capture_direct_id "$MN004_IC_TOKEN" '{
+  "projectRefId": "'"$MN004_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "10MW Solar Power Project in Darkhan City",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "1 January 2021 - 31 December 2024",
+      "b_completionDate": '$(epoch 2026-04-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "Solar Power International LLC",
+      "b_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "3",
+      "b_creditingPeriod": "14 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "11,221 tCO2e/year (approximately 157,094 tCO2e total over the 14-year crediting period)",
+      "b_certfiedGHGReductions": 52858
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN004_C3_MON_END * 1000))"',
+          "baselineEmissionReductions": 52858,
+          "projectEmissionReductions": 0,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 52858
+        }
+      ],
+      "totalBaselineEmissionReductions": 52858,
+      "totalProjectEmissionReductions": 0,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 52858,
+      "avgBaselineEmissionReductions": 52858,
+      "avgProjectEmissionReductions": 0,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 52858
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "Lloyd'"'"'s Register Quality Assurance Limited performed an independent verification of the monitoring report for period 3 (1 January 2021 - 31 December 2024), confirming net emission reductions of 52858 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Chiba",
+          "firstName": "Michiaki",
+          "affliation": "Lloyd'"'"'s Register Quality Assurance Limited",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Niu",
+          "firstName": "Stewart",
+          "affliation": "Lloyd'"'"'s Register Quality Assurance Limited"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Measurement error in monitored data",
+          "riskLevel": "Low",
+          "justification": "Monitoring equipment meets industrial standard accuracy and calibration requirements.",
+          "response": "Cross-checked monitored data during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2026-04-01)',
+      "siteInspectionDurationEnd": '$(epoch 2026-04-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 3 data",
+          "siteLocation": "10MW Solar Power Plant, Darkhan City",
+          "teamMember": "Michiaki Chiba",
+          "activityPerformedDate": '$(epoch 2026-04-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Bayarmaa",
+          "firstName": "N.",
+          "affliationName": "Solar Power International LLC",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "Michiaki Chiba",
+          "date": '$(epoch 2026-04-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per Lloyd'"'"'s Register Quality Assurance Limited'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, Lloyd'"'"'s Register Quality Assurance Limited provides reasonable assurance that the emission reductions for 10MW Solar Power Project in Darkhan City, monitoring period 3, are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "Lloyd'"'"'s Register Quality Assurance Limited hereby certifies 52858 tCO2e of emission reductions for monitoring period 3 (1 January 2021 - 31 December 2024)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "Solar Power International LLC",
+        "title": "Monitoring Report - Monitoring Period 3",
+        "referenceToTheDoc": "MN_AM003 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2026-04-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2026-04-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2026-04-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN004_C3_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 52858 credits, cycle 3)..."
+verify_doc "$MN004_C3_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 3)"
+sleep 4
+
+log "--- MN006 cycle 2: 1 January 2021 - 31 December 2024, 90865 tCO2e ---"
+MN006_C2_MON_START=$(epoch "2021-01-01")
+MN006_C2_MON_END=$(epoch "2024-12-31")
+log "Submitting monitoring report (cycle 2)..."
+MN006_C2_MON_ID=$(add_and_capture_direct_id "$MN006_PD_TOKEN" '{
+  "projectRefId": "'"$MN006_PROJECT_REF_ID"'",
+  "documentType": "MONITORING",
+  "data": {
+    "projectDetails": {
+      "bi_projectTitle": "Introduction of 15MW Solar Power System near New Airport",
+      "bi_applicablePDDVersionNo": "1.0",
+      "bi_completionDate": '$(epoch 2025-06-01)',
+      "bi_duration": "1 January 2021 - 31 December 2024",
+      "bi_projectDeveloper": "Tenuun Gerel Construction LLC",
+      "bi_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "bi_achievedGHGReductions": "90865 tCO2e",
+      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "bi_versionNoOfMR": "1",
+      "bi_monitoringPeriodNo": "2",
+      "bi_monitoringNoForMonitoringPeriod": "1",
+      "bi_hostParty": "Mongolia",
+      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
+      "bi_projectedGHGReductions": "approximately 17,578 tCO2e/year average (210,933 tCO2e total over the 12-year crediting period)"
+    },
+    "projectActivityDetails": {
+      "pa_monitoringPurpose": "This report covers monitoring period 2 of the project.",
+      "projectParticipants": [
+        {
+          "partiesInvolved": "Mongolia",
+          "projectParticipants": [
+            {
+              "participant": "Tenuun Gerel Construction LLC"
+            }
+          ]
+        }
+      ],
+      "pa_methodology": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "pa_creditingPeriodType": "Fixed crediting period",
+      "pa_projectCreditingPeriod": '$(epoch 2019-07-06)',
+      "pa_projectCreditingPeriodEndDate": '$(epoch 2030-12-31)',
+      "locationDetailsOfProjectActivity": [
+        {
+          "locationOfProjectActivity": "15MW Solar Power System, Khushigiin Khundii near New Ulaanbaatar International Airport",
+          "siteNo": "MN006-01",
+          "province": "Tuv",
+          "district": "Sergelen",
+          "city": "Khushigiin Khundii, 4th bag",
+          "geographicalLocationCoordinates": "47.6211,106.7233",
+          "additionalDocuments": []
+        }
+      ]
+    },
+    "implementationOfProjectActivityDetails": {
+      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
+      "io_postRegistrationChanges": "None.",
+      "io_tempDeviations": "None.",
+      "io_corrections": "None.",
+      "io_changesToTheStartDate": "None.",
+      "io_inclusionOfMP": "Not applicable.",
+      "io_permanantMonitoringPlan": "Not applicable.",
+      "io_changesToProjectDesign": "None.",
+      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
+    },
+    "descriptionOfMonitoringReport": {
+      "do_descriptionOfMonitoringSystem": "Net electricity generated by the solar PV system is continuously measured via an electricity meter at the project site, with pyranometer monitoring of solar irradiance."
+    },
+    "dataAndParameterDetails": {
+      "dp_dataParameter": "EGy - net electricity generated by the solar PV system",
+      "dp_dataUnit": "MWh",
+      "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
+      "dp_sourceOfData": "Electricity meter at the project site",
+      "dp_valueApplied": "Approximately 32,032 MWh (first monitoring period, derived from the 30,312 tCO2e reduction and grid emission factor)",
+      "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
+      "dp_purposeOfData": "Calculation of baseline emission reductions",
+      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
+    },
+    "calcEmissionReductions": {
+      "ce_baselineEmission": "Reference emissions for monitoring period 2 (1 January 2021 - 31 December 2024): 90865 tCO2e.",
+      "ce_documentUpload": [],
+      "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "ce_leakage": "None.",
+      "netGHGEmissionReductions": {
+        "description": "Net GHG emission reductions calculated for monitoring period 2.",
+        "yearlyGHGEmissionReductions": [
+          {
+            "vintage": '"$((MN006_C2_MON_END * 1000))"',
+            "baselineEmissionReductions": 90865,
+            "projectEmissionReductions": 0,
+            "leakageEmissionReductions": 0,
+            "netEmissionReductions": 90865
+          }
+        ],
+        "totalBaselineEmissionReductions": 90865,
+        "totalProjectEmissionReductions": 0,
+        "totalLeakageEmissionReductions": 0,
+        "totalNetEmissionReductions": 90865,
+        "totalNumberOfCreditingYears": 1,
+        "avgBaselineEmissionReductions": 90865,
+        "avgProjectEmissionReductions": 0,
+        "avgLeakageEmissionReductions": 0,
+        "avgNetEmissionReductions": 90865
+      },
+      "item": "Net emission reductions (ERy)",
+      "valueApplied": "approximately 17,578 tCO2e/year average (210,933 tCO2e total over the 12-year crediting period)",
+      "actualValues": "90865 tCO2e (actual, monitoring period 2, 1 January 2021 - 31 December 2024)",
+      "ce_remarks": "Monitoring period 2 of the project'"'"'s real, publicly-filed issuance history."
+    },
+    "appendix": {
+      "appendix": "Supporting calibration/measurement records are attached.",
+      "a_uploadDoc": [],
+      "mrvSourced": false
+    }
+  }
+}')
+log "Monitoring report submitted (doc id=$MN006_C2_MON_ID)"
+sleep 3
+log "Approving monitoring report as IC..."
+verify_doc "$MN006_C2_MON_ID" "$MN006_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 2)"
+sleep 3
+log "Submitting verification report (cycle 2, 90865 tCO2e)..."
+MN006_C2_VER_ID=$(add_and_capture_direct_id "$MN006_IC_TOKEN" '{
+  "projectRefId": "'"$MN006_PROJECT_REF_ID"'",
+  "documentType": "VERIFICATION",
+  "data": {
+    "basicInformation": {
+      "b_projectTitle": "Introduction of 15MW Solar Power System near New Airport",
+      "b_scaleOfProject": "1",
+      "b_monitoringPeriodDuration": "1 January 2021 - 31 December 2024",
+      "b_completionDate": '$(epoch 2026-04-01)',
+      "b_versionNoOfMonitoringReport": "1",
+      "b_projectDeveloper": "Tenuun Gerel Construction LLC",
+      "b_appliedMethodologies": "MN_AM003, Version 2.0, Grid connected solar PV power generation system",
+      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
+      "b_versionNoOfVerificationReport": "1",
+      "b_monitoringPeriodNo": "2",
+      "b_creditingPeriod": "12 years",
+      "b_hostParty": "Mongolia",
+      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
+      "b_estimatedGHGEmissionReduction": "approximately 17,578 tCO2e/year average (210,933 tCO2e total over the 12-year crediting period)",
+      "b_certfiedGHGReductions": 90865
+    },
+    "ghgProjectDescription": {
+      "g_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
+      "g_leakageEmission": "None.",
+      "estimatedNetEmissionReductions": [
+        {
+          "vintage": '"$((MN006_C2_MON_END * 1000))"',
+          "baselineEmissionReductions": 90865,
+          "projectEmissionReductions": 0,
+          "leakageEmissionReductions": 0,
+          "netEmissionReductions": 90865
+        }
+      ],
+      "totalBaselineEmissionReductions": 90865,
+      "totalProjectEmissionReductions": 0,
+      "totalLeakageEmissionReductions": 0,
+      "totalNetEmissionReductions": 90865,
+      "avgBaselineEmissionReductions": 90865,
+      "avgProjectEmissionReductions": 0,
+      "avgLeakageEmissionReductions": 0,
+      "avgNetEmissionReductions": 90865
+    },
+    "executiveSummary": {
+      "e_executiveSummary": "Japan Management Association performed an independent verification of the monitoring report for period 2 (1 January 2021 - 31 December 2024), confirming net emission reductions of 90865 tCO2e."
+    },
+    "verificationTeam": {
+      "verificationTeamMembers": [
+        {
+          "role": "TL",
+          "typeOfResource": "IR",
+          "lastName": "Tanaka",
+          "firstName": "K.",
+          "affliation": "Japan Management Association",
+          "documentReview": true,
+          "onsiteInspections": false,
+          "interviews": false,
+          "verificationFindings": true
+        }
+      ],
+      "technicalReviews": [
+        {
+          "role": "verifier",
+          "typeOfResource": "IR",
+          "lastName": "Sato",
+          "firstName": "M.",
+          "affliation": "Japan Management Association"
+        }
+      ]
+    },
+    "applicationOfMateriality": {
+      "materialityTable": [
+        {
+          "riskThatCouldLead": "Measurement error in monitored data",
+          "riskLevel": "Low",
+          "justification": "Monitoring equipment meets industrial standard accuracy and calibration requirements.",
+          "response": "Cross-checked monitored data during report review."
+        }
+      ],
+      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
+    },
+    "meansOfVerification": {
+      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
+      "siteInspectionDurationStart": '$(epoch 2026-04-01)',
+      "siteInspectionDurationEnd": '$(epoch 2026-04-01)',
+      "onSiteInspection": [
+        {
+          "activity": "Desk-based review of monitoring period 2 data",
+          "siteLocation": "15MW Solar Power System, Khushigiin Khundii near New Ulaanbaatar International Airport",
+          "teamMember": "K. Tanaka",
+          "activityPerformedDate": '$(epoch 2026-04-01)'
+        }
+      ],
+      "interviewees": [
+        {
+          "lastName": "Munkhbat",
+          "firstName": "O.",
+          "affliationName": "Tenuun Gerel Construction LLC",
+          "subject": "Monitoring and measurement procedures",
+          "teamMember": "K. Tanaka",
+          "date": '$(epoch 2026-04-01)'
+        }
+      ],
+      "samplingApproach": "Not applicable - full monitoring data reviewed.",
+      "clarificationOthers": "",
+      "finding-cl-1": 0,
+      "finding-car-1": 0,
+      "finding-far-1": 0,
+      "finding-cl-2": 0,
+      "finding-car-2": 0,
+      "finding-far-2": 0,
+      "finding-cl-3": 0,
+      "finding-car-3": 0,
+      "finding-far-3": 0,
+      "finding-cl-4": 0,
+      "finding-car-4": 0,
+      "finding-far-4": 0,
+      "finding-cl-5": 0,
+      "finding-car-5": 0,
+      "finding-far-5": 0,
+      "finding-cl-6": 0,
+      "finding-car-6": 0,
+      "finding-far-6": 0,
+      "finding-cl-7": 0,
+      "finding-car-7": 0,
+      "finding-far-7": 0,
+      "finding-cl-8": 0,
+      "finding-car-8": 0,
+      "finding-far-8": 0,
+      "finding-cl-9": 0,
+      "finding-car-9": 0,
+      "finding-far-9": 0,
+      "finding-cl-10": 0,
+      "finding-car-10": 0,
+      "finding-far-10": 0,
+      "finding-cl-11": 0,
+      "finding-car-11": 0,
+      "finding-far-11": 0,
+      "finding-cl-12": 0,
+      "finding-car-12": 0,
+      "finding-far-12": 0,
+      "finding-cl-13": 0,
+      "finding-car-13": 0,
+      "finding-far-13": 0,
+      "finding-cl-14": 0,
+      "finding-car-14": 0,
+      "finding-far-14": 0,
+      "finding-cl-15": 0,
+      "finding-car-15": 0,
+      "finding-far-15": 0,
+      "finding-cl-16": 0,
+      "finding-car-16": 0,
+      "finding-far-16": 0,
+      "finding-cl-17": 0,
+      "finding-car-17": 0,
+      "finding-far-17": 0,
+      "finding-cl-18": 0,
+      "finding-car-18": 0,
+      "finding-far-18": 0,
+      "finding-cl-19": 0,
+      "finding-car-19": 0,
+      "finding-far-19": 0,
+      "finding-cl-20": 0,
+      "finding-car-20": 0,
+      "finding-far-20": 0,
+      "cl-total": 0,
+      "car-total": 0,
+      "far-total": 0
+    },
+    "verificationFindings": {
+      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
+      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
+      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
+      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
+      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
+      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
+      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
+      "temporaryDeviations_findings": "No findings; requirement fully met.",
+      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
+      "corrections_meansOfVerification": "No findings; requirement fully met.",
+      "corrections_findings": "No findings; requirement fully met.",
+      "corrections_conclusions": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
+      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
+      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
+      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
+      "changesProjectDesign_findings": "No findings; requirement fully met.",
+      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
+      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
+      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
+      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
+      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
+      "dataParametersMonitored_findings": "No findings; requirement fully met.",
+      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
+      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
+      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
+      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
+      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
+      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
+      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
+      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
+      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
+      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
+      "comparisonGHG_findings": "No findings; requirement fully met.",
+      "comparisonGHG_conclusions": "No findings; requirement fully met.",
+      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
+      "remarkDif_findings": "No findings; requirement fully met.",
+      "remarkDif_conclusions": "No findings; requirement fully met.",
+      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
+      "actualGHG_findings": "No findings; requirement fully met.",
+      "actualGHG_conclusions": "No findings; requirement fully met.",
+      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
+      "assesmentOfReport_findings": "No findings; requirement fully met.",
+      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
+      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
+    },
+    "internalQualityControl": {
+      "iq_internalQuality": "Internal technical review completed per Japan Management Association'"'"'s QMS procedures prior to report issuance."
+    },
+    "verificationOpinion": {
+      "verificationOpinion": "Based on the process and procedure conducted, Japan Management Association provides reasonable assurance that the emission reductions for Introduction of 15MW Solar Power System near New Airport, monitoring period 2, are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
+    },
+    "certificationStatement": {
+      "cs_certificationStatement": "Japan Management Association hereby certifies 90865 tCO2e of emission reductions for monitoring period 2 (1 January 2021 - 31 December 2024)."
+    },
+    "appendix1Comments": "Competence of team members summarized below.",
+    "appendix1Documents": [],
+    "documentsReviewed": [
+      {
+        "author": "Tenuun Gerel Construction LLC",
+        "title": "Monitoring Report - Monitoring Period 2",
+        "referenceToTheDoc": "MN_AM003 Monitoring Spreadsheet",
+        "provider": "Project Developer"
+      }
+    ],
+    "farId": "N/A",
+    "farIdDate": '$(epoch 2026-04-01)',
+    "sectionNo": "N/A",
+    "descriptionOfFAR": "No forward action requests were raised during this verification.",
+    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
+    "responseDate": '$(epoch 2026-04-01)',
+    "documentationProvided": "Not applicable - no finding of this type was raised.",
+    "doeAssesment": "Not applicable - no finding of this type was raised.",
+    "doeDate": '$(epoch 2026-04-01)'
+  }
+}')
+log "Verification report submitted (doc id=$MN006_C2_VER_ID)"
+sleep 3
+log "Approving verification report as DNA (this issues 90865 credits, cycle 2)..."
+verify_doc "$MN006_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
+sleep 4
+log ""
+log "=== JCM real-data seed complete (6 projects, real multi-cycle history) ==="
+log "MN005 total: 1 tCO2e (1 cycle)"
+log "MN001 total: 307 tCO2e (3 cycles: 50 + 118 + 139)"
+log "MN002 total: 637 tCO2e (3 cycles: 107 + 208 + 322)"
+log "MN003 total: 104,069 tCO2e (3 cycles: 8,880 + 35,419 + 59,770)"
+log "MN004 total: 106,622 tCO2e (3 cycles: 8,947 + 44,817 + 52,858)"
+log "MN006 total: 121,177 tCO2e (2 cycles: 30,312 + 90,865)"
