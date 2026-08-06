@@ -215,7 +215,9 @@ INF_RESP=$(api POST "/documentManagement/add" "$MN005_PD_TOKEN" '{
     "title": "A High Efficiency and Low Loss Power Transmission and Distribution System in Mongolia (INF)",
     "independentCertifiers": ['"$MN005_IC_ID"'],
     "sectoralScope": "ENERGY_DISTRIBUTION",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": '"$MN005_PROJECT_START"',
+    "estimatedProjectCost": 5000000
   }
 }')
 echo "$INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "INF submission failed: $INF_RESP"
@@ -1006,7 +1008,9 @@ MN001_INF_RESP=$(api POST "/documentManagement/add" "$MN001_PD_TOKEN" '{
       '"$MN001_IC_ID"'
     ],
     "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": '"$MN001_PROJECT_START"',
+    "estimatedProjectCost": 150000
   }
 }')
 echo "$MN001_INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "MN001 INF submission failed: $MN001_INF_RESP"
@@ -2005,7 +2009,9 @@ MN002_INF_RESP=$(api POST "/documentManagement/add" "$MN002_PD_TOKEN" '{
       '"$MN002_IC_ID"'
     ],
     "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": '"$MN002_PROJECT_START"',
+    "estimatedProjectCost": 400000
   }
 }')
 echo "$MN002_INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "MN002 INF submission failed: $MN002_INF_RESP"
@@ -3019,7 +3025,9 @@ MN003_INF_RESP=$(api POST "/documentManagement/add" "$MN003_PD_TOKEN" '{
       '"$MN003_IC_ID"'
     ],
     "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": '"$MN003_PROJECT_START"',
+    "estimatedProjectCost": 15000000
   }
 }')
 echo "$MN003_INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "MN003 INF submission failed: $MN003_INF_RESP"
@@ -4117,7 +4125,9 @@ MN004_INF_RESP=$(api POST "/documentManagement/add" "$MN004_PD_TOKEN" '{
       '"$MN004_IC_ID"'
     ],
     "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": '"$MN004_PROJECT_START"',
+    "estimatedProjectCost": 12000000
   }
 }')
 echo "$MN004_INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "MN004 INF submission failed: $MN004_INF_RESP"
@@ -5214,7 +5224,9 @@ MN006_INF_RESP=$(api POST "/documentManagement/add" "$MN006_PD_TOKEN" '{
       '"$MN006_IC_ID"'
     ],
     "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": '"$MN006_PROJECT_START"',
+    "estimatedProjectCost": 18000000
   }
 }')
 echo "$MN006_INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "MN006 INF submission failed: $MN006_INF_RESP"

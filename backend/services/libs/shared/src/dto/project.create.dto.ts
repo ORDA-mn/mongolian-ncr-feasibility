@@ -5,6 +5,8 @@ import {
   IsEnum,
   IsInt,
   IsNotEmpty,
+  IsNumber,
+  IsOptional,
   IsString,
 } from "class-validator";
 import { InfSectorEnum } from "../enum/inf.sector.enum";
@@ -32,6 +34,16 @@ export class ProjectCreateDto {
   @IsNotEmpty()
   @IsEnum(InfSectorEnum)
   sector: InfSectorEnum;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsNumber()
+  startDate?: number;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsNumber()
+  estimatedProjectCost?: number;
 
   additionalDocuments?: any[];
 }

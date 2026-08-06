@@ -42,6 +42,12 @@ export class ProjectEntity {
   sectoralScope: string;
 
   @Column({ type: "bigint", nullable: true })
+  startDate?: number;
+
+  @Column({ type: "numeric", nullable: true })
+  estimatedProjectCost?: number;
+
+  @Column({ type: "bigint", nullable: true })
   projectAuthorizationTime?: number;
 
   @Column({ nullable: true })

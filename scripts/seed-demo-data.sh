@@ -157,7 +157,9 @@ INF_RESP=$(api POST "/documentManagement/add" "$PD1_TOKEN" '{
     "title": "Erdenet Solar Power JCM Project (INF)",
     "independentCertifiers": ['"$IC_ID"'],
     "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY"
+    "sector": "ENERGY",
+    "startDate": 1787184000,
+    "estimatedProjectCost": 2500000
   }
 }')
 PROJECT_REF_ID=$(echo "$INF_RESP" | jq -r .data.refId)
