@@ -20,12 +20,19 @@
 #     Phase A step 2 for the field values this mirrors.
 #   - Its first Admin login, A. Duger (the real Managing Director
 #     interviewed in MN007's validation report) — Phase A step 3.
-#   - DNA-approves the org (PENDING -> ACTIVE) — Phase A steps 4-5.
+#   - Japan Quality Assurance Organization (Independent Certifier), the
+#     real TPE (Third-Party Entity) that validated/verified MN007, with
+#     its first Admin login, S. Hashizume (the real Team Leader named
+#     throughout the guide's Validation/Verification Report steps) — see
+#     Phase B step 1's "Select the independent certifiers" row, which
+#     offers registering this exact org as an alternative to picking a
+#     pre-seeded IC.
+#   - DNA-approves both orgs (PENDING -> ACTIVE) — Phase A steps 4-5.
 #
 # Deliberately NOT seeded (left for the live demo, per Phase A step 6):
-#   - The "Add User" invite-form walkthrough. Do that live, on this
-#     already-approved org, to show the Users/Roles model Phase B depends
-#     on — it's a short, low-risk UI moment worth keeping live.
+#   - The "Add User" invite-form walkthrough. Do that live, on the PD org,
+#     to show the Users/Roles model Phase B depends on — it's a short,
+#     low-risk UI moment worth keeping live.
 #
 # Requires: curl, jq, docker (with the compose stack already up, and
 # backend/services/provinces.csv already seeded with Zavkhan — see the
@@ -58,6 +65,17 @@ PD_ORG_PHONE="+97670001122"
 PD_ORG_WEBSITE="https://taishirenergy.mn"
 PD_ORG_ADDRESS="Uliastai, Zavkhan Province, Mongolia"
 PD_ORG_PROVINCE="Zavkhan"
+
+IC_ADMIN_EMAIL="s.hashizume@jqa.jp"
+IC_ADMIN_NAME="S. Hashizume"
+IC_ADMIN_PHONE="+97611000041"
+IC_ORG_NAME="Japan Quality Assurance Organization"
+IC_TAX_ID="5010021"
+IC_PAYMENT_ID="5020021"
+IC_ORG_EMAIL="contact@jqa.jp"
+IC_ORG_PHONE="+97611000040"
+IC_ORG_WEBSITE="https://www.jqa.jp"
+IC_ORG_ADDRESS="Ulaanbaatar, Mongolia"
 
 log() { echo "[seed-phase-a] $*" >&2; }
 die() { echo "[seed-phase-a] ERROR: $*" >&2; exit 1; }
@@ -93,51 +111,94 @@ api() {
     -d "$4"
 }
 
+# register_and_approve ADMIN_EMAIL ADMIN_NAME ADMIN_PHONE ORG_NAME TAX_ID
+#                       PAYMENT_ID ORG_EMAIL ORG_PHONE WEBSITE ADDRESS
+#                       COMPANY_ROLE [PROVINCE]
+# Registers the org + its first Admin user via /user/register (same
+# single-call shortcut scripts/seed-demo-data-jcm.sh uses in place of the
+# public two-step /registerCompany flow), then DNA-approves it. Echoes
+# "companyId tempPassword" on success.
+register_and_approve() {
+  local adminEmail="$1" adminName="$2" adminPhone="$3" orgName="$4" taxId="$5" \
+        paymentId="$6" orgEmail="$7" orgPhone="$8" website="$9" address="${10}" \
+        role="${11}" province="${12:-}"
+
+  log "Registering $orgName ($role)..."
+  local reg_resp company_json
+  if [ -n "$province" ]; then
+    company_json=$(jq -n \
+      --arg taxId "$taxId" --arg paymentId "$paymentId" --arg orgName "$orgName" \
+      --arg orgEmail "$orgEmail" --arg orgPhone "$orgPhone" --arg website "$website" \
+      --arg address "$address" --arg role "$role" --arg province "$province" \
+      '{taxId:$taxId, paymentId:$paymentId, name:$orgName, email:$orgEmail,
+        phoneNo:$orgPhone, website:$website, address:$address, country:"MN",
+        companyRole:$role, provinces:[$province]}')
+  else
+    company_json=$(jq -n \
+      --arg taxId "$taxId" --arg paymentId "$paymentId" --arg orgName "$orgName" \
+      --arg orgEmail "$orgEmail" --arg orgPhone "$orgPhone" --arg website "$website" \
+      --arg address "$address" --arg role "$role" \
+      '{taxId:$taxId, paymentId:$paymentId, name:$orgName, email:$orgEmail,
+        phoneNo:$orgPhone, website:$website, address:$address, country:"MN",
+        companyRole:$role}')
+  fi
+  reg_resp=$(jq -n \
+    --arg email "$adminEmail" --arg name "$adminName" --arg phone "$adminPhone" \
+    --argjson company "$company_json" \
+    '{email:$email, role:"Admin", name:$name, phoneNo:$phone, company:$company}' \
+    | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-)
+  local id
+  id=$(echo "$reg_resp" | jq -r .data.companyId)
+  [ -n "$id" ] && [ "$id" != "null" ] || die "Org registration failed for $orgName (duplicate org from a previous run? reseed the stack first): $reg_resp"
+  log "Registered $orgName, companyId=$id (status: Pending)"
+
+  log "Approving $orgName as DNA..."
+  local approve_resp
+  approve_resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
+  echo "$approve_resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $approve_resp"
+  log "Approved $orgName — status: Active"
+
+  log "Retrieving $adminName's temp password from docker logs..."
+  local pw
+  pw=$(extract_temp_password "$adminEmail")
+
+  echo "$id $pw"
+}
+
 # --- 0. Root login ---
 log "Logging in as root..."
 ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
 [ -n "$ROOT_TOKEN" ] || die "Root login failed — check ROOT_PASSWORD against current docker logs"
 
-# --- 1-3. Register the org + its first Admin user (Phase A steps 1-3) ---
-log "Registering $PD_ORG_NAME (Project Developer)..."
-REG_RESP=$(jq -n \
-  --arg email "$PD_ADMIN_EMAIL" --arg name "$PD_ADMIN_NAME" --arg phone "$PD_ADMIN_PHONE" \
-  --arg orgName "$PD_ORG_NAME" --arg taxId "$PD_TAX_ID" --arg paymentId "$PD_PAYMENT_ID" \
-  --arg orgEmail "$PD_ORG_EMAIL" --arg orgPhone "$PD_ORG_PHONE" --arg website "$PD_ORG_WEBSITE" \
-  --arg address "$PD_ORG_ADDRESS" --arg province "$PD_ORG_PROVINCE" \
-  '{
-    email: $email, role: "Admin", name: $name, phoneNo: $phone,
-    company: {
-      taxId: $taxId, paymentId: $paymentId, name: $orgName, email: $orgEmail,
-      phoneNo: $orgPhone, website: $website, address: $address,
-      country: "MN", companyRole: "PD", provinces: [$province]
-    }
-  }' \
-  | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-)
-PD_ID=$(echo "$REG_RESP" | jq -r .data.companyId)
-[ -n "$PD_ID" ] && [ "$PD_ID" != "null" ] || die "Org registration failed (duplicate org from a previous run? reseed the stack first): $REG_RESP"
-log "Registered, companyId=$PD_ID (status: Pending)"
+# --- 1-5. Register + DNA-approve the PD org (Phase A steps 1-5) ---
+read -r PD_ID PD_ADMIN_PW <<< "$(register_and_approve \
+  "$PD_ADMIN_EMAIL" "$PD_ADMIN_NAME" "$PD_ADMIN_PHONE" "$PD_ORG_NAME" "$PD_TAX_ID" \
+  "$PD_PAYMENT_ID" "$PD_ORG_EMAIL" "$PD_ORG_PHONE" "$PD_ORG_WEBSITE" "$PD_ORG_ADDRESS" \
+  "PD" "$PD_ORG_PROVINCE")"
 
-# --- 4-5. DNA approves the org (Phase A steps 4-5) ---
-log "Approving $PD_ORG_NAME as DNA..."
-APPROVE_RESP=$(api PUT "/organisation/approve?id=$PD_ID" "$ROOT_TOKEN" '{}')
-echo "$APPROVE_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $PD_ID: $APPROVE_RESP"
-log "Approved — status: Active"
-
-log "Retrieving $PD_ADMIN_NAME's temp password from docker logs..."
-PD_ADMIN_PW=$(extract_temp_password "$PD_ADMIN_EMAIL")
+# --- Register + DNA-approve the IC org (Phase B step 1's IC alternative) ---
+read -r IC_ID IC_ADMIN_PW <<< "$(register_and_approve \
+  "$IC_ADMIN_EMAIL" "$IC_ADMIN_NAME" "$IC_ADMIN_PHONE" "$IC_ORG_NAME" "$IC_TAX_ID" \
+  "$IC_PAYMENT_ID" "$IC_ORG_EMAIL" "$IC_ORG_PHONE" "$IC_ORG_WEBSITE" "$IC_ORG_ADDRESS" \
+  "IC")"
 
 cat <<EOF
 
-[seed-phase-a] Done. Phase A steps 1-5 are pre-seeded:
+[seed-phase-a] Done. Phase A steps 1-5 are pre-seeded, both orgs Active:
 
-  Organisation : $PD_ORG_NAME (companyId=$PD_ID, status: Active)
+  Organisation : $PD_ORG_NAME (companyId=$PD_ID)
   Admin login  : $PD_ADMIN_EMAIL
   Temp password: $PD_ADMIN_PW
 
+  Organisation : $IC_ORG_NAME (companyId=$IC_ID)
+  Admin login  : $IC_ADMIN_EMAIL
+  Temp password: $IC_ADMIN_PW
+
 For the ~20 min demo: skip the live /registerCompany walkthrough, narrate
-Phase A steps 1-5 from this already-Active org instead (open it under
+Phase A steps 1-5 from the already-Active PD org instead (open it under
 root -> Companies to show status=Active + the KYC badge), then still do
-step 6 (Users -> Add User) live on it before moving into Phase B.
+step 6 (Users -> Add User) live on it before moving into Phase B. In
+Phase B step 1, pick "$IC_ORG_NAME" from the independent certifiers
+dropdown instead of registering it live.
 
 EOF
