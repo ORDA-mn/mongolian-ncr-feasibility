@@ -9869,3 +9869,16 @@ log "MN002 total: 637 tCO2e (3 cycles: 107 + 208 + 322)"
 log "MN003 total: 104,069 tCO2e (3 cycles: 8,880 + 35,419 + 59,770)"
 log "MN004 total: 106,622 tCO2e (3 cycles: 8,947 + 44,817 + 52,858)"
 log "MN006 total: 121,177 tCO2e (2 cycles: 30,312 + 90,865)"
+
+# documentManagement/add always stamps createdTime/updatedTime as "now"
+# server-side (no override field exists in any request DTO), so every
+# document/activity/audit-log timestamp above just reflects when this
+# script happened to run. Backdate them to real/realistically-estimated
+# historical dates so the Activity Timeline and Verification Phase Forms
+# on the Project Details page show a real project history instead of a
+# single seeding moment — see that script's docstring for real-vs-
+# estimated details.
+log ""
+log "Backdating displayed timestamps to real/estimated historical dates..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+python3 "$SCRIPT_DIR/backdate-jcm-dates.py"
