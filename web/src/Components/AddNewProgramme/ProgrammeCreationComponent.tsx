@@ -436,7 +436,11 @@ export const ProgrammeCreationComponent = (props: any) => {
       street: values?.street,
       geographicalLocationCoordinates: values?.projectLocation,
       projectGeography: values?.projectGeography,
-      estimatedProjectCost: values?.estimatedProjectCost,
+      estimatedProjectCost:
+        values?.estimatedProjectCost !== undefined &&
+        values?.estimatedProjectCost !== ""
+          ? Number(values.estimatedProjectCost)
+          : undefined,
       proposedProjectCapacity: values?.projectCapacity,
       projectStatusDescription: values?.projectStatusDescription,
       speciesPlanted: values?.speciesPlanted,
