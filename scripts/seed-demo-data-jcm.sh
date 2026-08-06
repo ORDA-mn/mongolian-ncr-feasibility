@@ -742,7 +742,7 @@ MON_ID=$(add_and_capture_direct_id "$MN005_PD_TOKEN" '{
         "netGHGEmissionReductions": {
           "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
           "yearlyGHGEmissionReductions": [
-            {"vintage": '"$MN005_MONITORING_END"', "baselineEmissionReductions": 12, "projectEmissionReductions": 11, "leakageEmissionReductions": 0, "netEmissionReductions": 1}
+            {"vintage": '"$((MN005_MONITORING_END * 1000))"', "baselineEmissionReductions": 12, "projectEmissionReductions": 11, "leakageEmissionReductions": 0, "netEmissionReductions": 1}
           ],
           "totalBaselineEmissionReductions": 12,
           "totalProjectEmissionReductions": 11,
@@ -801,7 +801,7 @@ VER_ID=$(add_and_capture_direct_id "$MN005_IC_TOKEN" '{
         "g_projectEmissions": "Transmission loss in the LL-ACSR/SA project transmission line, valued at 10.5 tCO2e for this monitoring period.",
         "g_leakageEmission": "None.",
         "estimatedNetEmissionReductions": [
-          {"vintage": '"$MN005_MONITORING_END"', "baselineEmissionReductions": 12, "projectEmissionReductions": 11, "leakageEmissionReductions": 0, "netEmissionReductions": 1}
+          {"vintage": '"$((MN005_MONITORING_END * 1000))"', "baselineEmissionReductions": 12, "projectEmissionReductions": 11, "leakageEmissionReductions": 0, "netEmissionReductions": 1}
         ],
         "totalBaselineEmissionReductions": 12,
         "totalProjectEmissionReductions": 11,
@@ -1337,7 +1337,7 @@ MN001_VAL_ID=$(add_and_capture_via_txref "$MN001_IC_TOKEN" '{
       "leakageEmission": "Zero - no leakage under MN_AM002.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN001_MON_END"',
+          "vintage": '"$((MN001_MON_END * 1000))"',
           "baselineEmissionReductions": 805,
           "projectEmissionReductions": 713,
           "leakageEmissionReductions": 0,
@@ -1664,7 +1664,7 @@ MN001_MON_ID=$(add_and_capture_direct_id "$MN001_PD_TOKEN" '{
         "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
         "yearlyGHGEmissionReductions": [
           {
-            "vintage": '"$MN001_MON_END"',
+            "vintage": '"$((MN001_MON_END * 1000))"',
             "baselineEmissionReductions": 202,
             "projectEmissionReductions": 183,
             "leakageEmissionReductions": 0,
@@ -1727,7 +1727,7 @@ MN001_VER_ID=$(add_and_capture_direct_id "$MN001_IC_TOKEN" '{
       "g_leakageEmission": "None.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN001_MON_END"',
+          "vintage": '"$((MN001_MON_END * 1000))"',
           "baselineEmissionReductions": 202,
           "projectEmissionReductions": 183,
           "leakageEmissionReductions": 0,
@@ -2336,7 +2336,7 @@ MN002_VAL_ID=$(add_and_capture_via_txref "$MN002_IC_TOKEN" '{
       "leakageEmission": "Zero - no leakage under MN_AM002.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN002_MON_END"',
+          "vintage": '"$((MN002_MON_END * 1000))"',
           "baselineEmissionReductions": 1746,
           "projectEmissionReductions": 1540,
           "leakageEmissionReductions": 0,
@@ -2663,7 +2663,7 @@ MN002_MON_ID=$(add_and_capture_direct_id "$MN002_PD_TOKEN" '{
         "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
         "yearlyGHGEmissionReductions": [
           {
-            "vintage": '"$MN002_MON_END"',
+            "vintage": '"$((MN002_MON_END * 1000))"',
             "baselineEmissionReductions": 192,
             "projectEmissionReductions": 175,
             "leakageEmissionReductions": 0,
@@ -2726,7 +2726,7 @@ MN002_VER_ID=$(add_and_capture_direct_id "$MN002_IC_TOKEN" '{
       "g_leakageEmission": "None.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN002_MON_END"',
+          "vintage": '"$((MN002_MON_END * 1000))"',
           "baselineEmissionReductions": 192,
           "projectEmissionReductions": 175,
           "leakageEmissionReductions": 0,
@@ -3438,7 +3438,7 @@ MN003_VAL_ID=$(add_and_capture_via_txref "$MN003_IC_TOKEN" '{
       "leakageEmission": "Zero - no leakage under MN_AM003.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN003_MON_END"',
+          "vintage": '"$((MN003_MON_END * 1000))"',
           "baselineEmissionReductions": 11224,
           "projectEmissionReductions": 0,
           "leakageEmissionReductions": 0,
@@ -3765,7 +3765,7 @@ MN003_MON_ID=$(add_and_capture_direct_id "$MN003_PD_TOKEN" '{
         "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
         "yearlyGHGEmissionReductions": [
           {
-            "vintage": '"$MN003_MON_END"',
+            "vintage": '"$((MN003_MON_END * 1000))"',
             "baselineEmissionReductions": 8880,
             "projectEmissionReductions": 0,
             "leakageEmissionReductions": 0,
@@ -3828,7 +3828,7 @@ MN003_VER_ID=$(add_and_capture_direct_id "$MN003_IC_TOKEN" '{
       "g_leakageEmission": "None.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN003_MON_END"',
+          "vintage": '"$((MN003_MON_END * 1000))"',
           "baselineEmissionReductions": 8880,
           "projectEmissionReductions": 0,
           "leakageEmissionReductions": 0,
@@ -4536,7 +4536,7 @@ MN004_VAL_ID=$(add_and_capture_via_txref "$MN004_IC_TOKEN" '{
       "leakageEmission": "Zero - no leakage under MN_AM003.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN004_MON_END"',
+          "vintage": '"$((MN004_MON_END * 1000))"',
           "baselineEmissionReductions": 11221,
           "projectEmissionReductions": 0,
           "leakageEmissionReductions": 0,
@@ -4863,7 +4863,7 @@ MN004_MON_ID=$(add_and_capture_direct_id "$MN004_PD_TOKEN" '{
         "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
         "yearlyGHGEmissionReductions": [
           {
-            "vintage": '"$MN004_MON_END"',
+            "vintage": '"$((MN004_MON_END * 1000))"',
             "baselineEmissionReductions": 8947,
             "projectEmissionReductions": 0,
             "leakageEmissionReductions": 0,
@@ -4926,7 +4926,7 @@ MN004_VER_ID=$(add_and_capture_direct_id "$MN004_IC_TOKEN" '{
       "g_leakageEmission": "None.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN004_MON_END"',
+          "vintage": '"$((MN004_MON_END * 1000))"',
           "baselineEmissionReductions": 8947,
           "projectEmissionReductions": 0,
           "leakageEmissionReductions": 0,
@@ -5611,7 +5611,7 @@ MN006_VAL_ID=$(add_and_capture_via_txref "$MN006_IC_TOKEN" '{
       "leakageEmission": "Zero - no leakage under MN_AM003.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN006_MON_END"',
+          "vintage": '"$((MN006_MON_END * 1000))"',
           "baselineEmissionReductions": 17578,
           "projectEmissionReductions": 0,
           "leakageEmissionReductions": 0,
@@ -5938,7 +5938,7 @@ MN006_MON_ID=$(add_and_capture_direct_id "$MN006_PD_TOKEN" '{
         "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
         "yearlyGHGEmissionReductions": [
           {
-            "vintage": '"$MN006_MON_END"',
+            "vintage": '"$((MN006_MON_END * 1000))"',
             "baselineEmissionReductions": 30312,
             "projectEmissionReductions": 0,
             "leakageEmissionReductions": 0,
@@ -6001,7 +6001,7 @@ MN006_VER_ID=$(add_and_capture_direct_id "$MN006_IC_TOKEN" '{
       "g_leakageEmission": "None.",
       "estimatedNetEmissionReductions": [
         {
-          "vintage": '"$MN006_MON_END"',
+          "vintage": '"$((MN006_MON_END * 1000))"',
           "baselineEmissionReductions": 30312,
           "projectEmissionReductions": 0,
           "leakageEmissionReductions": 0,
