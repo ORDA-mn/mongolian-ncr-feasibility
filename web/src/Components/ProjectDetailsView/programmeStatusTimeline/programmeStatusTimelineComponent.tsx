@@ -316,6 +316,15 @@ const getPostAuthorisationStepStatus = (status?: ProjectLifecycleStatus) => {
 const getCycleVintageYear = (activity: any): string | undefined =>
   activity?.creditIssued?.[0]?.vintage;
 
+// Same pattern as getDispositionTags' project-level "Credits Issued (N)"
+// total below, just summed over this cycle's own creditIssued array
+// instead of the project-wide aggregate.
+const getCycleCreditAmount = (activity: any): number =>
+  (activity?.creditIssued || []).reduce(
+    (sum: number, c: any) => sum + (Number(c.creditAmount) || 0),
+    0
+  );
+
 const getCycleTag = (activity: any): { color: string; label: string } => {
   switch (activity?.stage) {
     case 'MONITORING_REPORT_UPLOADED':
@@ -329,7 +338,10 @@ const getCycleTag = (activity: any): { color: string; label: string } => {
     case 'VERIFICATION_REPORT_REJECTED':
       return { color: 'error', label: 'Verification Report Rejected' };
     case 'VERIFICATION_REPORT_VERIFIED':
-      return { color: 'gold', label: 'Credits Issued' };
+      return {
+        color: 'gold',
+        label: `Credits Issued (${getCycleCreditAmount(activity)})`,
+      };
     default:
       return { color: 'default', label: 'In Progress' };
   }
