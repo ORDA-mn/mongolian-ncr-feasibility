@@ -182,7 +182,6 @@ const Homepage = () => {
                     }}
                   />
                 </span>
-                <div className="subhome">{t("homepage:subHeading")}</div>
               </div>
             </Row>
             <Row className="arrow-ctn">
