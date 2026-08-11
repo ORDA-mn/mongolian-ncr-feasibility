@@ -1,12 +1,9 @@
 name: Carbon Registry Demo Deployment
+# Disabled on this fork's dev branch: targets UNDP's own AWS EC2/ECR infra
+# via secrets this fork doesn't have. Re-enable (or replace with a DO
+# workflow) if/when CI-driven deploys are wanted.
 on:
-  push:
-    branches:
-      - "main"
-    paths:
-      - web/**
-      - backend/**
-      - .github/workflows/deployment*
+  workflow_dispatch: {}
 
 jobs:
   changes:

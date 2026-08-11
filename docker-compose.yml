@@ -157,8 +157,8 @@ services:
       dockerfile: ./web/Dockerfile
       args:
         PORT: 3030
-        VITE_APP_BACKEND: http://localhost:3000
-        VITE_APP_STAT_URL: http://localhost:3100
+        VITE_APP_BACKEND: "${VITE_APP_BACKEND:-http://localhost:3000}"
+        VITE_APP_STAT_URL: "${VITE_APP_STAT_URL:-http://localhost:3100}"
         VITE_APP_COUNTRY_NAME: "Mongolia"
         VITE_APP_REGISTRY_NAME: "Mongolia National Carbon Registry"
         VITE_APP_GOVERNMENT_MINISTRY: "Ministry of Environment and Climate Change"
