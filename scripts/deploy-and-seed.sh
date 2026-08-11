@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # DigitalOcean droplet redeploy: pull latest dev, rebuild all containers,
-# wipe the stack for a fresh sequence, and reseed (see README_feasibility.md
+# wipe the stack for a fresh sequence, and reseed (see docs/README_feasibility.md
 # "Redeploy" and "Seeding demo data" sections).
 #
 # Run this from the repo root on the droplet.
@@ -15,7 +15,7 @@ git pull origin dev
 docker compose down -v
 docker compose up -d --build
 
-# Replicator startup-ordering flake (see README_feasibility.md "Running
+# Replicator startup-ordering flake (see docs/README_feasibility.md "Running
 # the stack"): give the stack a moment before hitting the API.
 echo "Waiting for the stack to come up..."
 sleep 15

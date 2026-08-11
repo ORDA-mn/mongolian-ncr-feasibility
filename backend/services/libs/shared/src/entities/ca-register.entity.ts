@@ -6,7 +6,7 @@ import {
 } from "typeorm";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) register (feasibility
-// report Section 5.1, ca_register table) — see PLAN.md Phase 2/3. Created
+// report Section 5.1, ca_register table) — see docs/PLAN.md Phase 2/3. Created
 // when a cross-border ITMO transfer request is accepted by the DNA
 // (creditTransactionsManagement/performInternationalTransferAction);
 // confirmed via the same ApprovalGateService (targetType CA_ENTRY)

@@ -20,7 +20,7 @@ without hitting the network again.
   period, one small credit issuance), then the rest.
 - **MN007** (the newest project, registered 25 Jun 2026) is *not* seeded
   into the DB — it's used only as the real-data worked example in
-  `STAKEHOLDER_DEMO_GUIDE_JCM.md`.
+  `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`.
 
 ## Projects
 
@@ -32,7 +32,7 @@ without hitting the network again.
 | MN004 | 10MW Solar Power Project in Darkhan City | MN_AM003 | 26 May 17 | 3 | |
 | MN005 | A High Efficiency and Low Loss Power Transmission and Distribution System in Mongolia | MN_AM001 | 16 Nov 17 | **1** | Simplest project — used as the seed-script proof of concept |
 | MN006 | Introduction of 15MW Solar Power System near New Airport | (see PDD) | 02 Jun 23 | 2 | |
-| MN007 | Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province | MN_AM004 | 25 Jun 26 | 1 (single, long period) | Not seeded — feeds STAKEHOLDER_DEMO_GUIDE_JCM.md only |
+| MN007 | Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province | MN_AM004 | 25 Jun 26 | 1 (single, long period) | Not seeded — feeds docs/STAKEHOLDER_DEMO_GUIDE_JCM.md only |
 
 Each project has its own subfolder (`MN001/` ... `MN007/`) containing:
 

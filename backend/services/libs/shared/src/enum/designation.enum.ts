@@ -1,5 +1,5 @@
 // Mongolia NCR demo: eight-role RBAC mockup (feasibility report Section 4).
-// Additive to CompanyRole/Role, not a replacement — see PLAN.md Phase 1.
+// Additive to CompanyRole/Role, not a replacement — see docs/PLAN.md Phase 1.
 export enum Designation {
   REGISTRY_ADMIN = "REGISTRY_ADMIN",
   A6_COMPLIANCE_OFFICER = "A6_COMPLIANCE_OFFICER",

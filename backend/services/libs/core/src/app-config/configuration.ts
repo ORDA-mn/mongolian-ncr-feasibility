@@ -101,7 +101,7 @@ export default () => ({
   },
   // Mongolia NCR demo Phase 4: fake responders standing in for external
   // systems Mongolia doesn't have real credentials for yet (JCM/JCMA, CAD
-  // Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) — see PLAN.md
+  // Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) — see docs/PLAN.md
   // Phase 4. All point at the fake-external-systems container by default;
   // each sub-system has its own enable flag so it can be individually
   // toggled off without touching the others.

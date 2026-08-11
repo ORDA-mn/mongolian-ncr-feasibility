@@ -5,12 +5,12 @@ import { Column, Entity, PrimaryGeneratedColumn, BeforeInsert } from "typeorm";
 // a real irreversible action, keyed by (targetType, targetId), layered on
 // top of the existing documentManagement/verify and
 // creditTransactionsManagement/transfer endpoints rather than replacing
-// them — see PLAN.md Phase 1.
+// them — see docs/PLAN.md Phase 1.
 export enum ApprovalGateTargetType {
   VERIFICATION_ISSUE = "VERIFICATION_ISSUE",
   CREDIT_TRANSFER = "CREDIT_TRANSFER",
   // Tier 4 CA Entry Confirmation (feasibility report Section 5.2) — see
-  // PLAN.md Phase 2. Reuses this same gate rather than a parallel
+  // docs/PLAN.md Phase 2. Reuses this same gate rather than a parallel
   // sign-off mechanism.
   CA_ENTRY = "CA_ENTRY",
   // Tier 3 net-transfer-volume confirmation for cross-border ITMO
@@ -39,7 +39,7 @@ export class ApprovalGateEntity {
   // Free-form summary of the pending action (e.g. transfer amount,
   // receiving org, block id) so an Authority user who isn't the
   // initiator can see what they're signing off on — see Pending
-  // Sign-offs (PLAN.md Phase 1 follow-up).
+  // Sign-offs (docs/PLAN.md Phase 1 follow-up).
   @Column({ type: "jsonb", nullable: true })
   payload: any;
 

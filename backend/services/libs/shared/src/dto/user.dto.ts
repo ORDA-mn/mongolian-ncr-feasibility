@@ -59,7 +59,7 @@ export class UserDto {
 
   apiKey?: string;
 
-  // Mongolia NCR demo: eight-role RBAC mockup — see PLAN.md Phase 1.
+  // Mongolia NCR demo: eight-role RBAC mockup — see docs/PLAN.md Phase 1.
   @IsEnum(Designation)
   @IsOptional()
   @ApiPropertyOptional({ enum: Designation })

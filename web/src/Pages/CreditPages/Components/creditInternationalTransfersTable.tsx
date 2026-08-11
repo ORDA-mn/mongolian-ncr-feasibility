@@ -40,7 +40,7 @@ import { COLOR_CONFIGS } from "../../../Config/colorConfigs";
 
 // Mongolia NCR demo: cross-border ITMO transfer list — copy-adapted from
 // creditRetirementsTable.tsx's shape (own component, not shared/
-// modified, so retirement's page/behavior is untouched). See PLAN.md's
+// modified, so retirement's page/behavior is untouched). See docs/PLAN.md's
 // Corresponding Adjustment correction note.
 const { Search } = Input;
 

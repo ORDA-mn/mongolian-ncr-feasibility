@@ -5,11 +5,11 @@ import { CadTrustSyncStatus } from "../entities/ca-register.entity";
 
 // Mongolia NCR demo Phase 4.1: CAD Trust sync against the fake responder
 // (backend/services/src/fake-external-systems/cadtrust.controller.ts) —
-// see PLAN.md Phase 4.1. Deliberately a fresh service, not an extension of
+// see docs/PLAN.md Phase 4.1. Deliberately a fresh service, not an extension of
 // cadt.api.service.ts: that existing client is wired entirely against the
 // dead legacy `Programme` entity (programmeRepo, Programme.cadtId) rather
 // than the real ProjectEntity/CreditBlocksEntity/CaRegisterEntity system —
-// see PLAN.md's Phase 4 correction note. Only its config-gated axios
+// see docs/PLAN.md's Phase 4 correction note. Only its config-gated axios
 // wrapper *shape* is reused here, not its methods.
 //
 // Called from CaService.reconcileEntry() right after a CaRegisterEntity

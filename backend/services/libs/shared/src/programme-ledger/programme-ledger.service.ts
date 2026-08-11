@@ -943,7 +943,7 @@ export class ProgrammeLedgerService {
   // addRetireRequest/retirementRequestAction above (same reservation +
   // whole-block-burn/split mechanics), but kept as a distinct event: a
   // live credit leaving Mongolia's domestic stock via a bilateral
-  // Article 6.2 transfer, not a permanent cancellation. See PLAN.md's
+  // Article 6.2 transfer, not a permanent cancellation. See docs/PLAN.md's
   // Corresponding Adjustment correction note. Deliberately NOT sharing
   // code with the retirement methods above, so retirement's behavior is
   // provably unaffected by this addition.

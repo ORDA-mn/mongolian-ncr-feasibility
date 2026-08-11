@@ -89,7 +89,7 @@ export const AppendixStep = (props: VerificationStepProps) => {
   const [showVerifyDialog, setShowVerifyDialog] = useState<boolean>(false);
   const [showDeclineDialog, setShowDeclineDialog] = useState<boolean>(false);
   // Mongolia NCR demo: dual-signature mockup gate for the DNA approval
-  // that issues credits — see PLAN.md Phase 1.
+  // that issues credits — see docs/PLAN.md Phase 1.
   const [dualSignoffReady, setDualSignoffReady] = useState<boolean>(false);
 
   const closeVerifyDialogBox = () => {

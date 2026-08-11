@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { Tag } from 'antd';
 
 // Mongolia NCR demo: eight-role RBAC mockup (feasibility report Section
-// 4.1) — see PLAN.md Phase 1. Purely a display badge; designation itself
+// 4.1) — see docs/PLAN.md Phase 1. Purely a display badge; designation itself
 // is set via the User Profile/Edit User form.
 export enum Designation {
   REGISTRY_ADMIN = 'REGISTRY_ADMIN',

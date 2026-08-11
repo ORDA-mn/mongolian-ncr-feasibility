@@ -10,7 +10,7 @@ import { FakeMrvGatewayController } from "./mrv.controller";
 // Mongolia NCR demo Phase 4: a single container standing in for every
 // external system gated on real credentials Mongolia doesn't have yet
 // (JCM/JCMA, CAD Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) —
-// see PLAN.md Phase 4. One controller per system, added incrementally per
+// see docs/PLAN.md Phase 4. One controller per system, added incrementally per
 // subphase; all share this one module/container rather than each getting
 // its own. Imports CoreModule/SharedModule only to satisfy buildNestApp's
 // UtilModule requirement (see server.ts) — none of these fake-responder

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase A pre-seed — companion to STAKEHOLDER_DEMO_GUIDE_JCM.md.
+# Phase A pre-seed — companion to docs/STAKEHOLDER_DEMO_GUIDE_JCM.md.
 #
 # Seeds exactly the one organisation Phase A walks through live (registration
 # -> DNA approval), so the ~20-minute demo timing (see that guide's
@@ -16,7 +16,7 @@
 # Seeds:
 #   - Taishir Green Energy State-Owned JSC (Project Developer), the real
 #     PD of JCM project MN007 (renamed from Bogd River Hydroelectric Power
-#     Plant LLC during validation) — see STAKEHOLDER_DEMO_GUIDE_JCM.md
+#     Plant LLC during validation) — see docs/STAKEHOLDER_DEMO_GUIDE_JCM.md
 #     Phase A step 2 for the field values this mirrors.
 #   - Its first Admin login, A. Duger (the real Managing Director
 #     interviewed in MN007's validation report) — Phase A step 3.

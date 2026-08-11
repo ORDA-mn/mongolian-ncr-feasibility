@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs all three seed scripts in the order required by README_feasibility.md:
+# Runs all three seed scripts in the order required by docs/README_feasibility.md:
 #   1. seed-demo-data.sh      — base demo data, requires a freshly reseeded stack
 #   2. seed-demo-data-jcm.sh  — additive real JCM project data
 #   3. seed-phase-a-jcm.sh    — additive Phase A pre-seed for the time-constrained demo

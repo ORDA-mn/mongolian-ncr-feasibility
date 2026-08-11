@@ -6,7 +6,7 @@ import { addCommSep } from '../../../Definitions/Definitions/programme.definitio
 
 // Mongolia NCR demo: cross-border ITMO transfer request — a live credit
 // leaving Mongolia's domestic stock via a bilateral Article 6.2 transfer,
-// modeled on (but distinct from) cross-border retirement — see PLAN.md's
+// modeled on (but distinct from) cross-border retirement — see docs/PLAN.md's
 // Corresponding Adjustment correction note. Deliberately a separate,
 // self-contained modal rather than a third mode bolted onto the already
 // multi-purpose CreditActionModal (Transfer/Retirement), to keep those

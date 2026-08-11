@@ -13,7 +13,7 @@ export enum SignoffRole {
   SECONDARY = "SECONDARY",
 }
 
-// Mongolia NCR demo: four-tier dual-signature mockup — see PLAN.md
+// Mongolia NCR demo: four-tier dual-signature mockup — see docs/PLAN.md
 // Phase 1. This gates a signoff record, not the real action itself: the
 // frontend checks `ready` before calling the existing
 // documentManagement/verify or creditTransactionsManagement/transfer

@@ -5,7 +5,7 @@ import { KycStatus } from "../entities/company.entity";
 
 // Mongolia NCR demo Phase 4.4: KYC sanctions screening (report Module 1
 // KYC layer, §7.3 GASR legal-entity-register data source) — see
-// PLAN.md Phase 4.4. Screened once at org registration
+// docs/PLAN.md Phase 4.4. Screened once at org registration
 // (UserService.create), never blocks registration itself: this call
 // records CLEAR/FLAGGED for display, matching the report's own framing of
 // KYC as a screening layer, not the blocking gate implemented elsewhere

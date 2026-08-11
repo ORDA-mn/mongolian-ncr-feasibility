@@ -28,7 +28,7 @@ import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
 import './caRegisterPage.scss';
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module mockup
-// (feasibility report Section 5 / 9.4.3) — see PLAN.md Phase 2/3.
+// (feasibility report Section 5 / 9.4.3) — see docs/PLAN.md Phase 2/3.
 // Created when a cross-border ITMO transfer request is accepted by the
 // DNA — see the International Transfers page for the request/accept
 // flow itself. Displays the NDC headroom register and the CA register
@@ -37,7 +37,7 @@ import './caRegisterPage.scss';
 // is read-only for the register itself, plus an Authority-only control
 // to edit the headroom configuration (also the mechanism for demoing
 // the ring-fence block at realistic demo credit scale — see
-// DEMO_GUIDE.md).
+// docs/DEMO_GUIDE.md).
 interface CaEntry {
   caEventId: string;
   projectRefId: string;

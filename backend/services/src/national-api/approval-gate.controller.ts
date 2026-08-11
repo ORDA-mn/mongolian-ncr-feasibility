@@ -8,7 +8,7 @@ import {
 import { Body, Controller, Post, Request, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
 
-// Mongolia NCR demo: four-tier dual-signature mockup — see PLAN.md
+// Mongolia NCR demo: four-tier dual-signature mockup — see docs/PLAN.md
 // Phase 1. Gates a signoff record; does not replace or guard the real
 // documentManagement/verify or creditTransactionsManagement/transfer
 // endpoints, which the frontend calls separately once `ready` is true.

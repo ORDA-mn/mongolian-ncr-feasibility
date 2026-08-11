@@ -95,14 +95,14 @@ function derivePreAuthorisationStatus(
 // credit fields - not a stored/gated field. Covers 10 of the 14 Art. 8.7.2
 // statuses; AUTHORIZATION_REQUESTED, REGISTERED, SUSPENDED, and
 // CANCELLED_OR_INVALIDATED have no backing data yet (see the TODOs on
-// ProjectLifecycleStatus and TODO.md) so this function never returns them.
+// ProjectLifecycleStatus and docs/TODO.md) so this function never returns them.
 //
 // Known limitation carried over from the prior version of this function:
 // once project.creditIssued > 0 (true forever after the *first* cycle ever
 // issues credits), this permanently takes the credit-disposition branch and
 // never re-inspects activities[] again. So IMPLEMENTING/VERIFICATION_COMPLETED
 // for a second monitoring/verification cycle that starts after the first
-// credit issuance will not be reflected here - see TODO.md.
+// credit issuance will not be reflected here - see docs/TODO.md.
 export function deriveProjectLifecycleStatus(
   project: ProjectLifecycleStatusProjectInput,
   activities: ProjectLifecycleStatusActivityInput[] = []

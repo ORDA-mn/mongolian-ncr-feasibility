@@ -20,7 +20,7 @@ import { User } from "../entities/user.entity";
 import { Designation } from "../enum/designation.enum";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module (feasibility
-// report Section 5) — see PLAN.md Phase 2/3. Implements the report's
+// report Section 5) — see docs/PLAN.md Phase 2/3. Implements the report's
 // non-bypassable ring-fence blocking exception (Draft Climate Law Art.
 // 14.1/14.2): evaluateAndRegisterCaDebit is called synchronously from
 // CreditTransactionsManagementService.internationalTransferAction's

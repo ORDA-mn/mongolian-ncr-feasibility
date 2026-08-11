@@ -65,7 +65,7 @@ export class User implements EntitySubject {
 
   // Mongolia NCR demo: eight-role RBAC mockup, orthogonal to companyRole/
   // role. Nullable/optional so existing users are unaffected — see
-  // PLAN.md Phase 1.
+  // docs/PLAN.md Phase 1.
   @Column({
     type: "enum",
     enum: Designation,

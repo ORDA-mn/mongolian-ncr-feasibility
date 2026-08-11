@@ -420,7 +420,7 @@ export class CreditTransactionsManagementService {
   // createRetireRequest/creditRetirementAction above (same PD-request →
   // DNA-accept/reject/PD-cancel shape), but kept as a distinct event: a
   // live credit leaving Mongolia's domestic stock via a bilateral
-  // Article 6.2 transfer, not a permanent cancellation. See PLAN.md's
+  // Article 6.2 transfer, not a permanent cancellation. See docs/PLAN.md's
   // Corresponding Adjustment correction note.
   public async createInternationalTransferRequest(
     dto: CreditInternationalTransferRequestDto,

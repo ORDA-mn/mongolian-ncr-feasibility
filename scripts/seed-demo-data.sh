@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 0 demo data seed script (see PLAN.md).
+# Phase 0 demo data seed script (see docs/PLAN.md).
 #
 # Scripts the existing single-record REST API (no bulk-import mechanism
 # exists in this codebase) to populate realistic Mongolia-context demo
@@ -7,7 +7,7 @@
 # (INF -> PDD -> Validation -> Authorisation -> Monitoring ->
 # Verification -> credit issuance), NOT the legacy `programme.controller.ts`
 # system (confirmed dead code left over from a "Programmes renamed to
-# Project" rename — see PLAN.md and TODO.md).
+# Project" rename — see docs/PLAN.md and docs/TODO.md).
 #
 # Populates: two Project Developer orgs, one Independent Certifier org,
 # one project carried through the full real approval chain to issued
@@ -53,7 +53,7 @@ DEMO_PASSWORD="${DEMO_PASSWORD:-Demo1234!}"
 log() { echo "[seed] $*" >&2; }
 die() { echo "[seed] ERROR: $*" >&2; exit 1; }
 
-# Known flake (see README_feasibility.md): the replicator container can
+# Known flake (see docs/README_feasibility.md): the replicator container can
 # start querying the ledger DB before `national` has finished creating
 # its tables, hits repeated "relation ... does not exist" errors, and its
 # replication loop dies while the container itself stays "Up" — silently
@@ -1096,11 +1096,11 @@ echo "$TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Transfer f
 log "Transfer completed."
 
 # --- 8. Cross-border ITMO transfer + Corresponding Adjustment (CA) demo
-# — see PLAN.md's Corresponding Adjustment correction note (Phase 2/3).
+# — see docs/PLAN.md's Corresponding Adjustment correction note (Phase 2/3).
 # Root needs the AUTHORITY_PRIMARY designation to sign off Tier 3/4
 # dual-signature gates (Phase 1's approval-gate mockup); no seed-script
 # support exists yet for assigning designations through the API (see
-# README_feasibility.md), so this is set directly via psql, same as the
+# docs/README_feasibility.md), so this is set directly via psql, same as the
 # manual step documented there.
 log "Granting root the AUTHORITY_PRIMARY designation (for CA/dual-sig demo)..."
 docker exec db psql -U root -d carbondev -c \
@@ -1148,7 +1148,7 @@ SIGNOFF_RESP=$(api POST "/approvalGate/signoff" "$ROOT_TOKEN" '{
   "signoffRole": "PRIMARY"
 }')
 echo "$SIGNOFF_RESP" | jq -e '.primarySigned == true' >/dev/null || die "Tier 3 Primary signoff failed: $SIGNOFF_RESP"
-log "(Left PENDING intentionally: complete live via DEMO_GUIDE.md — log in as"
+log "(Left PENDING intentionally: complete live via docs/DEMO_GUIDE.md — log in as"
 log " $MECC_EMAIL and sign Tier 3 as Secondary too, then the DNA can Accept — which is"
 log " what fires the Tier 4 CA/ring-fence check and creates the Corresponding Adjustment"
 log " register entry.)"

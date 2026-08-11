@@ -3,7 +3,7 @@ import { Tooltip } from 'antd';
 import './mockupBadge.scss';
 
 // Marks a Phase 1/2/... custom mockup surface built on top of the real
-// platform for the Mongolia NCR feasibility demo — see PLAN.md. Toggle
+// platform for the Mongolia NCR feasibility demo — see docs/PLAN.md. Toggle
 // with VITE_APP_ENABLE_MOCKUP_BADGES (default on).
 export interface MockupBadgeProps {
   label: string;

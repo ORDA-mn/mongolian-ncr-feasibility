@@ -127,7 +127,7 @@ export class AefReportManagementService {
       // Mongolia NCR demo: cross-border ITMO transfer — distinct AEF
       // action type from RETIRE's CROSS_BOARDER_TRANSFER, since this is
       // a live-credit transfer, not a permanent cancellation. See
-      // PLAN.md's Corresponding Adjustment correction note.
+      // docs/PLAN.md's Corresponding Adjustment correction note.
       const txData: CreditInternationalTransferActionDto = creditBlock.txData;
       if (txData.action == RetirementACtionEnum.ACCEPT) {
         const transferTransaction =

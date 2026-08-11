@@ -11,7 +11,7 @@ import {
 // CreditRetireRequestDto's cross-border shape (free-text country/
 // organizationName), but always cross-border (no retirementType gate)
 // since this DTO represents a distinct event from retirement — see
-// PLAN.md's Corresponding Adjustment correction note.
+// docs/PLAN.md's Corresponding Adjustment correction note.
 export class CreditInternationalTransferRequestDto {
   @ApiProperty()
   @IsString()

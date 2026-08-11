@@ -2,7 +2,7 @@ import { ViewColumn, ViewEntity } from "typeorm";
 import { CreditTransactionStatusEnum } from "../enum/credit.transaction.status.enum";
 
 // Mongolia NCR demo: cross-border ITMO transfer read-model, modeled
-// directly on CreditBlockRetirementsViewEntity's shape — see PLAN.md's
+// directly on CreditBlockRetirementsViewEntity's shape — see docs/PLAN.md's
 // Corresponding Adjustment correction note.
 @ViewEntity({
   expression: `

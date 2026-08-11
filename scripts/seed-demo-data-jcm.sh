@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # JCM real-data seed script — companion to scripts/seed-demo-data.sh (see
-# PLAN.md and STAKEHOLDER_DEMO_GUIDE_JCM.md).
+# docs/PLAN.md and docs/STAKEHOLDER_DEMO_GUIDE_JCM.md).
 #
 # Seeds real, publicly-published JCM (Joint Crediting Mechanism) Mongolia
 # projects into the registry, sourced from https://www.jcm.go.jp/jc/mn-projects/
@@ -48,7 +48,7 @@
 #
 # MN007 (the newest JCM Mongolia project) is deliberately NOT seeded here
 # — it's used only as the real-data worked example in
-# STAKEHOLDER_DEMO_GUIDE_JCM.md.
+# docs/STAKEHOLDER_DEMO_GUIDE_JCM.md.
 #
 # Unlike scripts/seed-demo-data.sh, this script does NOT hardcode
 # `documentManagement/verify` refIds — those only work for the very first

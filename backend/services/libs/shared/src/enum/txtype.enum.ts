@@ -43,7 +43,7 @@ export enum TxType {
   RETIRE_REQ = "41",
   // Mongolia NCR demo: cross-border ITMO transfer, modeled on (but
   // distinct from) the cross-border retirement flow above — see
-  // PLAN.md's Corresponding Adjustment correction note.
+  // docs/PLAN.md's Corresponding Adjustment correction note.
   TRANSFER_INTL_REQ = "42",
   TRANSFER_INTL = "43",
 }
