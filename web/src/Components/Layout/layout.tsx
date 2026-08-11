@@ -11,6 +11,7 @@ import { useConnection } from '../../Context/ConnectionContext/connectionContext
 import { useSettingsContext } from '../../Context/SettingsContext/settingsContext';
 import { ConfigurationSettingsType } from '../../Definitions/Definitions/settings.definitions';
 import { Loading } from '../Loading/loading';
+import FeasibilityBanner from '../FeasibilityBanner/feasibilityBanner';
 
 const CustomLayout = (props: any) => {
   const { selectedKey } = props;
@@ -36,6 +37,7 @@ const CustomLayout = (props: any) => {
 
   return (
     <div className="layout-main-container">
+      <FeasibilityBanner />
       {isTransferFrozen && (
         <div className="transfer-freeze-label">
           <span className="pause-circle">

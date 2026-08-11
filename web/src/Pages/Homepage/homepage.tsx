@@ -45,6 +45,7 @@ import CarbonDashboard from "../../Components/Homepage/CarbonDashboard";
 import DigitalPublicGood from "../../Components/Homepage/DigitalPublic";
 import DemoSite from "../../Components/Homepage/DemoSite";
 import FeatureCards from "../../Components/Homepage/Keyfeatures";
+import FeasibilityBanner from "../../Components/FeasibilityBanner/feasibilityBanner";
 
 const Homepage = () => {
   const { i18n, t } = useTranslation(["common", "homepage"]);
@@ -108,6 +109,7 @@ const Homepage = () => {
 
   return (
     <div className="homepage-container">
+      <FeasibilityBanner />
       <Row>
         <Col md={24} lg={24} flex="auto">
           <div
