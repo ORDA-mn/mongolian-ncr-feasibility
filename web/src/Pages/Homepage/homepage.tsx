@@ -31,9 +31,7 @@ import LayoutFooter from "../../Components/Footer/layout.footer";
 // import { ImgWithFallback } from '@undp/carbon-library';
 import "./homepage.scss";
 import ProcessFlow from "../../Components/Homepage/Howdoesitwork";
-import PartnershipBanner from "../../Components/Homepage/Partners";
 import FAQ from "../../Components/Homepage/Faq";
-import MapAnimation from "../../Components/Homepage/MapAnimation";
 import {
   GlobeAmericas,
   ShieldCheck,
@@ -660,41 +658,11 @@ const Homepage = () => {
       </Row> */}
       <CarbonDashboard />
       <DigitalPublicGood />
-      <MapAnimation />
       <DemoSite />
       <ProcessFlow />
       <FeatureCards />
-      <PartnershipBanner />
       <FAQ />
 
-      <Row className="developer-resources-row">
-        <Col xs={24} sm={12} md={8} lg={4} xl={4} className="Devresources">
-          <div className="resource-item">
-            <b>Developer Resources:</b>
-          </div>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <u>
-            <a href="https://github.com/undp/carbon-registry" target="_blank">
-              {" "}
-              <div className="resource-item connects">GitHub site</div>
-            </a>
-          </u>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <div className="resource-item connects">
-            Guidance to serial number
-          </div>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <div className="resource-item connects">
-            Guidance for AEF reporting
-          </div>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <div className="resource-item connects">Cad Trust data model</div>
-        </Col>
-      </Row>
       <LayoutFooter />
     </div>
   );
