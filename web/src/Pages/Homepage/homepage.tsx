@@ -656,12 +656,14 @@ const Homepage = () => {
           </div>
         </Col>
       </Row> */}
+      {/*
       <CarbonDashboard />
       <DigitalPublicGood />
       <DemoSite />
       <ProcessFlow />
       <FeatureCards />
       <FAQ />
+      */}
 
       <LayoutFooter />
     </div>
