@@ -20,9 +20,12 @@
 #
 # Requires: curl, jq, docker (with the compose stack already up).
 #
-# Root's temp password is regenerated on every `docker compose down -v`
-# (see docker logs national for "Email disabled, printing payload
-# instead"). Pass the current one via ROOT_PASSWORD.
+# All demo users (root included) get their password forced to a known,
+# fixed value right after creation (see set_fixed_password() below),
+# instead of relying on the server's randomly-generated temp password.
+# This keeps credentials stable across `docker compose down -v` reseeds,
+# so they don't need to be redistributed to stakeholders on every
+# redeploy. Override the default via DEMO_PASSWORD.
 #
 # IMPORTANT: run this against a freshly reseeded stack (`docker compose
 # down -v && docker compose up -d`) — the `documentManagement/verify`
@@ -32,16 +35,20 @@
 # last wiped.
 #
 # Usage:
-#   ROOT_PASSWORD='...' ./scripts/seed-demo-data.sh
+#   ./scripts/seed-demo-data.sh
+#   DEMO_PASSWORD='...' ./scripts/seed-demo-data.sh   # to override the default
 
 set -euo pipefail
 
 BASE="http://localhost:3000/national"
 CONTAINER="mongolian-national-carbon-registry-national-1"
 REPLICATOR_CONTAINER="mongolian-national-carbon-registry-replicator-1"
+DB_CONTAINER="db"
+DB_NAME="carbondev"
+DB_USER="root"
 
 ROOT_EMAIL="root@localhost.test"
-ROOT_PASSWORD="${ROOT_PASSWORD:?Set ROOT_PASSWORD to the current root temp password (see: docker logs $CONTAINER | grep 'Temporary Password')}"
+DEMO_PASSWORD="${DEMO_PASSWORD:-Demo1234!}"
 
 log() { echo "[seed] $*" >&2; }
 die() { echo "[seed] ERROR: $*" >&2; exit 1; }
@@ -65,24 +72,15 @@ login() {
   | jq -r '.access_token // empty'
 }
 
-# Extract a user's auto-generated temp password from the national
-# container's console log. Emails are disabled in this dev setup, so the
-# temp password is only recoverable this way (see async-operations-
-# database.service.ts's disabled-email logging, added in a3a327dbd).
-extract_temp_password() {
-  local email="$1" attempt=0
-  local pw=""
-  while [ -z "$pw" ] && [ "$attempt" -lt 10 ]; do
-    pw=$(docker logs "$CONTAINER" 2>&1 \
-      | grep "Email disabled, printing payload instead" \
-      | grep -F "\"sender\":\"$email\"" \
-      | tail -1 \
-      | grep -oE 'Temporary Password: [^ <]+' \
-      | sed 's/Temporary Password: //')
-    [ -z "$pw" ] && { sleep 1; attempt=$((attempt+1)); }
-  done
-  [ -n "$pw" ] || die "Could not find temp password for $email in docker logs"
-  echo "$pw"
+# Overwrite a user's server-generated password with the fixed
+# DEMO_PASSWORD, directly in Postgres. Passwords are stored in plaintext
+# in this dev stack (ENCODE_PASSWORD unset), so this is a plain UPDATE —
+# same technique already used below to set root's designation.
+set_fixed_password() {
+  local email="$1"
+  docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 -c \
+    "UPDATE \"user\" SET password = '$DEMO_PASSWORD' WHERE email = '$email'" \
+    >/dev/null || die "Failed to set fixed password for $email"
 }
 
 api() {
@@ -110,9 +108,11 @@ register_org() {
 }
 
 # --- 0. Root login ---
+log "Setting root's password to the fixed DEMO_PASSWORD..."
+set_fixed_password "$ROOT_EMAIL"
 log "Logging in as root..."
-ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
-[ -n "$ROOT_TOKEN" ] || die "Root login failed — check ROOT_PASSWORD against current docker logs"
+ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
+[ -n "$ROOT_TOKEN" ] || die "Root login failed"
 
 # --- 1. Register + approve organisations ---
 log "Registering Erdenet Solar LLC (Project Developer)..."
@@ -139,14 +139,14 @@ for id in "$PD1_ID" "$IC_ID" "$PD2_ID"; do
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
 
-PD1_PW=$(extract_temp_password "bat-erdene@erdenetsolar.mn")
-PD2_PW=$(extract_temp_password "n.oyunaa@khangaienergy.mn")
-IC_PW=$(extract_temp_password "tuya@steppeverify.mn")
-log "Org admin temp passwords retrieved."
+set_fixed_password "bat-erdene@erdenetsolar.mn"
+set_fixed_password "n.oyunaa@khangaienergy.mn"
+set_fixed_password "tuya@steppeverify.mn"
+log "Org admin passwords fixed to DEMO_PASSWORD."
 
-PD1_TOKEN=$(login "bat-erdene@erdenetsolar.mn" "$PD1_PW")
+PD1_TOKEN=$(login "bat-erdene@erdenetsolar.mn" "$DEMO_PASSWORD")
 [ -n "$PD1_TOKEN" ] || die "PD1 login failed"
-IC_TOKEN=$(login "tuya@steppeverify.mn" "$IC_PW")
+IC_TOKEN=$(login "tuya@steppeverify.mn" "$DEMO_PASSWORD")
 [ -n "$IC_TOKEN" ] || die "IC login failed"
 
 # --- 2. INF (Initial Notification Form) ---
@@ -1110,7 +1110,7 @@ docker exec db psql -U root -d carbondev -c \
 # request — the token from the top-of-script login is now stale and
 # would fail approvalGate/signoff's designation check. Re-login to pick
 # up the fresh claim.
-ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
+ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
 [ -n "$ROOT_TOKEN" ] || die "Root re-login (post-designation) failed"
 
 # --- 8b. Ministry (AUTHORITY_SECONDARY) user, for the Tier 3 dual-sig demo
@@ -1127,8 +1127,8 @@ MECC_RESP=$(api POST "/user/add" "$ROOT_TOKEN" '{
   "designation": "AUTHORITY_SECONDARY"
 }')
 echo "$MECC_RESP" | jq -e '.statusCode == 201' >/dev/null || die "Ministry user creation failed: $MECC_RESP"
-MECC_PW=$(extract_temp_password "$MECC_EMAIL")
-log "Ministry user created: $MECC_EMAIL / $MECC_PW"
+set_fixed_password "$MECC_EMAIL"
+log "Ministry user created: $MECC_EMAIL"
 
 log "Requesting a cross-border ITMO transfer (500 credits) to Japan (JCM)..."
 INTL_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/internationalTransferRequest" "$PD1_TOKEN" '{
@@ -1155,9 +1155,10 @@ log " register entry.)"
 
 log ""
 log "=== Seed complete ==="
+log "All demo users share the password: $DEMO_PASSWORD"
 log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
-log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn / $PD1_PW"
-log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn / $PD2_PW"
-log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn / $IC_PW"
-log "Ministry of Environment and Climate Change (AUTHORITY_SECONDARY): $MECC_EMAIL / $MECC_PW"
+log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn"
+log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn"
+log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn"
+log "Ministry of Environment and Climate Change (AUTHORITY_SECONDARY): $MECC_EMAIL"
 log "Credit balance: Erdenet Solar 3500 (500 reserved pending international transfer), Khangai Energy 1000"

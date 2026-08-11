@@ -39,20 +39,22 @@
 # registry's location seed, not this script's job to fix).
 #
 # Usage:
-#   ROOT_PASSWORD='...' ./scripts/seed-phase-a-jcm.sh
+#   ./scripts/seed-phase-a-jcm.sh
+#   DEMO_PASSWORD='...' ./scripts/seed-phase-a-jcm.sh   # to override the default
 #
-# On success, prints the org's Admin login email and temp password so you
-# can log in as A. Duger later in the demo without digging through
-# `docker logs` yourself (see README_feasibility.md for the general
-# temp-password recovery trick, in case you need it for a different user).
+# On success, prints the org's Admin login email and its (fixed, stable
+# across reseeds) password so you can log in as A. Duger later in the demo.
 
 set -euo pipefail
 
 BASE="http://localhost:3000/national"
 CONTAINER="mongolian-national-carbon-registry-national-1"
+DB_CONTAINER="db"
+DB_NAME="carbondev"
+DB_USER="root"
 
 ROOT_EMAIL="root@localhost.test"
-ROOT_PASSWORD="${ROOT_PASSWORD:?Set ROOT_PASSWORD to the current root temp password (see: docker logs $CONTAINER | grep 'Temporary Password')}"
+DEMO_PASSWORD="${DEMO_PASSWORD:-Demo1234!}"
 
 PD_ADMIN_EMAIL="a.duger@taishirenergy.mn"
 PD_ADMIN_NAME="A. Duger"
@@ -87,20 +89,14 @@ login() {
   | jq -r '.access_token // empty'
 }
 
-extract_temp_password() {
-  local email="$1" attempt=0
-  local pw=""
-  while [ -z "$pw" ] && [ "$attempt" -lt 20 ]; do
-    pw=$(docker logs "$CONTAINER" 2>&1 \
-      | grep "Email disabled, printing payload instead" \
-      | grep -F "\"sender\":\"$email\"" \
-      | tail -1 \
-      | grep -oE 'Temporary Password: [^ <]+' \
-      | sed 's/Temporary Password: //')
-    [ -z "$pw" ] && { sleep 1.5; attempt=$((attempt+1)); }
-  done
-  [ -n "$pw" ] || die "Could not find temp password for $email in docker logs"
-  echo "$pw"
+# Overwrite a user's server-generated password with the fixed
+# DEMO_PASSWORD, directly in Postgres. Passwords are stored in plaintext
+# in this dev stack (ENCODE_PASSWORD unset), so this is a plain UPDATE.
+set_fixed_password() {
+  local email="$1"
+  docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 -c \
+    "UPDATE \"user\" SET password = '$DEMO_PASSWORD' WHERE email = '$email'" \
+    >/dev/null || die "Failed to set fixed password for $email"
 }
 
 api() {
@@ -116,8 +112,8 @@ api() {
 #                       COMPANY_ROLE [PROVINCE]
 # Registers the org + its first Admin user via /user/register (same
 # single-call shortcut scripts/seed-demo-data-jcm.sh uses in place of the
-# public two-step /registerCompany flow), then DNA-approves it. Echoes
-# "companyId tempPassword" on success.
+# public two-step /registerCompany flow), then DNA-approves it and fixes
+# its Admin's password to DEMO_PASSWORD. Echoes "companyId" on success.
 register_and_approve() {
   local adminEmail="$1" adminName="$2" adminPhone="$3" orgName="$4" taxId="$5" \
         paymentId="$6" orgEmail="$7" orgPhone="$8" website="$9" address="${10}" \
@@ -158,29 +154,29 @@ register_and_approve() {
   echo "$approve_resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $approve_resp"
   log "Approved $orgName — status: Active"
 
-  log "Retrieving $adminName's temp password from docker logs..."
-  local pw
-  pw=$(extract_temp_password "$adminEmail")
+  set_fixed_password "$adminEmail"
 
-  echo "$id $pw"
+  echo "$id"
 }
 
 # --- 0. Root login ---
+log "Setting root's password to the fixed DEMO_PASSWORD..."
+set_fixed_password "$ROOT_EMAIL"
 log "Logging in as root..."
-ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
-[ -n "$ROOT_TOKEN" ] || die "Root login failed — check ROOT_PASSWORD against current docker logs"
+ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
+[ -n "$ROOT_TOKEN" ] || die "Root login failed"
 
 # --- 1-5. Register + DNA-approve the PD org (Phase A steps 1-5) ---
-read -r PD_ID PD_ADMIN_PW <<< "$(register_and_approve \
+PD_ID=$(register_and_approve \
   "$PD_ADMIN_EMAIL" "$PD_ADMIN_NAME" "$PD_ADMIN_PHONE" "$PD_ORG_NAME" "$PD_TAX_ID" \
   "$PD_PAYMENT_ID" "$PD_ORG_EMAIL" "$PD_ORG_PHONE" "$PD_ORG_WEBSITE" "$PD_ORG_ADDRESS" \
-  "PD" "$PD_ORG_PROVINCE")"
+  "PD" "$PD_ORG_PROVINCE")
 
 # --- Register + DNA-approve the IC org (Phase B step 1's IC alternative) ---
-read -r IC_ID IC_ADMIN_PW <<< "$(register_and_approve \
+IC_ID=$(register_and_approve \
   "$IC_ADMIN_EMAIL" "$IC_ADMIN_NAME" "$IC_ADMIN_PHONE" "$IC_ORG_NAME" "$IC_TAX_ID" \
   "$IC_PAYMENT_ID" "$IC_ORG_EMAIL" "$IC_ORG_PHONE" "$IC_ORG_WEBSITE" "$IC_ORG_ADDRESS" \
-  "IC")"
+  "IC")
 
 cat <<EOF
 
@@ -188,11 +184,11 @@ cat <<EOF
 
   Organisation : $PD_ORG_NAME (companyId=$PD_ID)
   Admin login  : $PD_ADMIN_EMAIL
-  Temp password: $PD_ADMIN_PW
+  Password     : $DEMO_PASSWORD
 
   Organisation : $IC_ORG_NAME (companyId=$IC_ID)
   Admin login  : $IC_ADMIN_EMAIL
-  Temp password: $IC_ADMIN_PW
+  Password     : $DEMO_PASSWORD
 
 For the ~20 min demo: skip the live /registerCompany walkthrough, narrate
 Phase A steps 1-5 from the already-Active PD org instead (open it under

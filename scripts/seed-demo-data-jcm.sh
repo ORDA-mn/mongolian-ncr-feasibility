@@ -62,15 +62,19 @@
 # scripts/seed-demo-data.sh already having been run against it).
 #
 # Usage:
-#   ROOT_PASSWORD='...' ./scripts/seed-demo-data-jcm.sh
+#   ./scripts/seed-demo-data-jcm.sh
+#   DEMO_PASSWORD='...' ./scripts/seed-demo-data-jcm.sh   # to override the default
 
 set -euo pipefail
 
 BASE="http://localhost:3000/national"
 CONTAINER="mongolian-national-carbon-registry-national-1"
+DB_CONTAINER="db"
+DB_NAME="carbondev"
+DB_USER="root"
 
 ROOT_EMAIL="root@localhost.test"
-ROOT_PASSWORD="${ROOT_PASSWORD:?Set ROOT_PASSWORD to the current root temp password (see: docker logs $CONTAINER | grep 'Temporary Password')}"
+DEMO_PASSWORD="${DEMO_PASSWORD:-Demo1234!}"
 
 log() { echo "[seed-jcm] $*" >&2; }
 die() { echo "[seed-jcm] ERROR: $*" >&2; exit 1; }
@@ -84,20 +88,14 @@ login() {
   | jq -r '.access_token // empty'
 }
 
-extract_temp_password() {
-  local email="$1" attempt=0
-  local pw=""
-  while [ -z "$pw" ] && [ "$attempt" -lt 20 ]; do
-    pw=$(docker logs "$CONTAINER" 2>&1 \
-      | grep "Email disabled, printing payload instead" \
-      | grep -F "\"sender\":\"$email\"" \
-      | tail -1 \
-      | grep -oE 'Temporary Password: [^ <]+' \
-      | sed 's/Temporary Password: //')
-    [ -z "$pw" ] && { sleep 1.5; attempt=$((attempt+1)); }
-  done
-  [ -n "$pw" ] || die "Could not find temp password for $email in docker logs"
-  echo "$pw"
+# Overwrite a user's server-generated password with the fixed
+# DEMO_PASSWORD, directly in Postgres. Passwords are stored in plaintext
+# in this dev stack (ENCODE_PASSWORD unset), so this is a plain UPDATE.
+set_fixed_password() {
+  local email="$1"
+  docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 -c \
+    "UPDATE \"user\" SET password = '$DEMO_PASSWORD' WHERE email = '$email'" \
+    >/dev/null || die "Failed to set fixed password for $email"
 }
 
 api() {
@@ -165,9 +163,11 @@ verify_doc() {
 }
 
 # --- 0. Root login ---
+log "Setting root's password to the fixed DEMO_PASSWORD..."
+set_fixed_password "$ROOT_EMAIL"
 log "Logging in as root..."
-ROOT_TOKEN=$(login "$ROOT_EMAIL" "$ROOT_PASSWORD")
-[ -n "$ROOT_TOKEN" ] || die "Root login failed — check ROOT_PASSWORD against current docker logs"
+ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
+[ -n "$ROOT_TOKEN" ] || die "Root login failed"
 
 ################################################################################
 # Project 1: MN005 — A High Efficiency and Low Loss Power Transmission and
@@ -196,13 +196,13 @@ for id in "$MN005_PD_ID" "$MN005_IC_ID"; do
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
 
-MN005_PD_PW=$(extract_temp_password "b.ganbold@nptg.mn")
-MN005_IC_PW=$(extract_temp_password "m.chiba@lrqa.com")
-log "MN005 org admin temp passwords retrieved."
+set_fixed_password "b.ganbold@nptg.mn"
+set_fixed_password "m.chiba@lrqa.com"
+log "MN005 org admin passwords fixed to DEMO_PASSWORD."
 
-MN005_PD_TOKEN=$(login "b.ganbold@nptg.mn" "$MN005_PD_PW")
+MN005_PD_TOKEN=$(login "b.ganbold@nptg.mn" "$DEMO_PASSWORD")
 [ -n "$MN005_PD_TOKEN" ] || die "MN005 PD login failed"
-MN005_IC_TOKEN=$(login "m.chiba@lrqa.com" "$MN005_IC_PW")
+MN005_IC_TOKEN=$(login "m.chiba@lrqa.com" "$DEMO_PASSWORD")
 [ -n "$MN005_IC_TOKEN" ] || die "MN005 IC login failed"
 
 # Key real dates (see context/jcm-mongolia-projects/MN005/JCM_MN005_PDD.txt
@@ -973,8 +973,8 @@ sleep 4
 log ""
 log "=== MN005 seed complete ==="
 log "Project: refId=$MN005_PROJECT_REF_ID (A High Efficiency and Low Loss Power Transmission and Distribution System in Mongolia)"
-log "NPTG (PD, id=$MN005_PD_ID): admin b.ganbold@nptg.mn / $MN005_PD_PW"
-log "Lloyd's Register Quality Assurance Limited (IC, id=$MN005_IC_ID): admin m.chiba@lrqa.com / $MN005_IC_PW"
+log "NPTG (PD, id=$MN005_PD_ID): admin b.ganbold@nptg.mn / $DEMO_PASSWORD"
+log "Lloyd's Register Quality Assurance Limited (IC, id=$MN005_IC_ID): admin m.chiba@lrqa.com / $DEMO_PASSWORD"
 log "Credit balance: NPTG 1 tCO2e"
 log ""
 
@@ -995,11 +995,11 @@ for id in "$MN001_PD_ID" "$MN001_IC_ID"; do
   resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
-MN001_PD_PW=$(extract_temp_password "d.batbold@anu-service.mn")
-MN001_PD_TOKEN=$(login "d.batbold@anu-service.mn" "$MN001_PD_PW")
+set_fixed_password "d.batbold@anu-service.mn"
+MN001_PD_TOKEN=$(login "d.batbold@anu-service.mn" "$DEMO_PASSWORD")
 [ -n "$MN001_PD_TOKEN" ] || die "MN001 PD login failed"
-MN001_IC_PW=$(extract_temp_password "g.bold@nrec.mn")
-MN001_IC_TOKEN=$(login "g.bold@nrec.mn" "$MN001_IC_PW")
+set_fixed_password "g.bold@nrec.mn"
+MN001_IC_TOKEN=$(login "g.bold@nrec.mn" "$DEMO_PASSWORD")
 [ -n "$MN001_IC_TOKEN" ] || die "MN001 IC login failed"
 
 MN001_PROJECT_START=$(epoch "2014-10-01")
@@ -1993,8 +1993,8 @@ sleep 4
 log ""
 log "=== MN001 seed complete ==="
 log "Project: refId=$MN001_PROJECT_REF_ID (Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project)"
-log "ANU-SERVICE CO.,LTD. (PD, id=$MN001_PD_ID): admin d.batbold@anu-service.mn / $MN001_PD_PW"
-log "National Renewable Energy Center (IC, id=$MN001_IC_ID): admin g.bold@nrec.mn / $MN001_IC_PW"
+log "ANU-SERVICE CO.,LTD. (PD, id=$MN001_PD_ID): admin d.batbold@anu-service.mn / $DEMO_PASSWORD"
+log "National Renewable Energy Center (IC, id=$MN001_IC_ID): admin g.bold@nrec.mn / $DEMO_PASSWORD"
 log "Credit balance: ANU-SERVICE CO.,LTD. 50 tCO2e"
 log "=== MN002: Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project ==="
 
@@ -3012,11 +3012,11 @@ for id in "$MN003_PD_ID" "$MN003_IC_ID"; do
   resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
-MN003_PD_PW=$(extract_temp_password "t.erdene@bridge.mn")
-MN003_PD_TOKEN=$(login "t.erdene@bridge.mn" "$MN003_PD_PW")
+set_fixed_password "t.erdene@bridge.mn"
+MN003_PD_TOKEN=$(login "t.erdene@bridge.mn" "$DEMO_PASSWORD")
 [ -n "$MN003_PD_TOKEN" ] || die "MN003 PD login failed"
-MN003_IC_PW=$(extract_temp_password "k.tanaka@jma.or.jp")
-MN003_IC_TOKEN=$(login "k.tanaka@jma.or.jp" "$MN003_IC_PW")
+set_fixed_password "k.tanaka@jma.or.jp"
+MN003_IC_TOKEN=$(login "k.tanaka@jma.or.jp" "$DEMO_PASSWORD")
 [ -n "$MN003_IC_TOKEN" ] || die "MN003 IC login failed"
 
 MN003_PROJECT_START=$(epoch "2017-08-26")
@@ -4098,8 +4098,8 @@ sleep 4
 log ""
 log "=== MN003 seed complete ==="
 log "Project: refId=$MN003_PROJECT_REF_ID (Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb)"
-log "Bridge LLC (PD, id=$MN003_PD_ID): admin t.erdene@bridge.mn / $MN003_PD_PW"
-log "Japan Management Association (IC, id=$MN003_IC_ID): admin k.tanaka@jma.or.jp / $MN003_IC_PW"
+log "Bridge LLC (PD, id=$MN003_PD_ID): admin t.erdene@bridge.mn / $DEMO_PASSWORD"
+log "Japan Management Association (IC, id=$MN003_IC_ID): admin k.tanaka@jma.or.jp / $DEMO_PASSWORD"
 log "Credit balance: Bridge LLC 8880 tCO2e"
 log "=== MN004: 10MW Solar Power Project in Darkhan City ==="
 
@@ -4114,8 +4114,8 @@ for id in "$MN004_PD_ID"; do
   resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
-MN004_PD_PW=$(extract_temp_password "n.bayarmaa@solarpower.mn")
-MN004_PD_TOKEN=$(login "n.bayarmaa@solarpower.mn" "$MN004_PD_PW")
+set_fixed_password "n.bayarmaa@solarpower.mn"
+MN004_PD_TOKEN=$(login "n.bayarmaa@solarpower.mn" "$DEMO_PASSWORD")
 [ -n "$MN004_PD_TOKEN" ] || die "MN004 PD login failed"
 MN004_IC_TOKEN="$MN005_IC_TOKEN"
 
@@ -5198,7 +5198,7 @@ sleep 4
 log ""
 log "=== MN004 seed complete ==="
 log "Project: refId=$MN004_PROJECT_REF_ID (10MW Solar Power Project in Darkhan City)"
-log "Solar Power International LLC (PD, id=$MN004_PD_ID): admin n.bayarmaa@solarpower.mn / $MN004_PD_PW"
+log "Solar Power International LLC (PD, id=$MN004_PD_ID): admin n.bayarmaa@solarpower.mn / $DEMO_PASSWORD"
 log "Credit balance: Solar Power International LLC 8947 tCO2e"
 log "=== MN006: Introduction of 15MW Solar Power System near New Airport ==="
 
@@ -5213,8 +5213,8 @@ for id in "$MN006_PD_ID"; do
   resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
-MN006_PD_PW=$(extract_temp_password "o.munkhbat@tenuungerel.mn")
-MN006_PD_TOKEN=$(login "o.munkhbat@tenuungerel.mn" "$MN006_PD_PW")
+set_fixed_password "o.munkhbat@tenuungerel.mn"
+MN006_PD_TOKEN=$(login "o.munkhbat@tenuungerel.mn" "$DEMO_PASSWORD")
 [ -n "$MN006_PD_TOKEN" ] || die "MN006 PD login failed"
 MN006_IC_TOKEN="$MN003_IC_TOKEN"
 
@@ -6275,7 +6275,7 @@ sleep 4
 log ""
 log "=== MN006 seed complete ==="
 log "Project: refId=$MN006_PROJECT_REF_ID (Introduction of 15MW Solar Power System near New Airport)"
-log "Tenuun Gerel Construction LLC (PD, id=$MN006_PD_ID): admin o.munkhbat@tenuungerel.mn / $MN006_PD_PW"
+log "Tenuun Gerel Construction LLC (PD, id=$MN006_PD_ID): admin o.munkhbat@tenuungerel.mn / $DEMO_PASSWORD"
 log "Credit balance: Tenuun Gerel Construction LLC 30312 tCO2e"
 log ""
 log "=== Post-authorisation repeat cycles (real, additional JCM monitoring/verification periods) ==="
