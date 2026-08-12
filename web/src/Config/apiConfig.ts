@@ -36,6 +36,7 @@ export const API_PATHS = {
   NEW_PROJECT: "national/programme/create",
   PROJECT_DOWNLOAD: "national/programme/download",
   PROGRAMME_BY_ID: "national/projectManagement/getProjectById", //Change this to project later
+  PUBLIC_PROJECTS: "national/projectManagement/public",
   PROJECT_HISTORY_BY_ID: (programmeId: string) =>
     `national/programme/getHistory?programmeId=${programmeId}`,
   PROJECT_BY_STATUS: "stats/programme/queryProgrammesByStatus",

@@ -1,3 +1,13 @@
+const requireEnv = (name: string): string => {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `Missing required environment variable ${name} — refusing to start with a guessable default secret.`
+    );
+  }
+  return value;
+};
+
 export default () => ({
   stage: process.env.STAGE || "local",
   systemCountry: process.env.systemCountryCode || "MN",
@@ -23,9 +33,9 @@ export default () => ({
   jwt: {
     expiresIn: process.env.EXPIRES_IN || "7200",
     refreshTokenExpiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN || "12h",
-    userSecret: process.env.USER_JWT_SECRET || "1324",
-    refreshTokenSecret: process.env.REFRESH_TOKEN_JWT_SECRET || "9823",
-    adminSecret: process.env.ADMIN_JWT_SECRET || "8654",
+    userSecret: requireEnv("USER_JWT_SECRET"),
+    refreshTokenSecret: requireEnv("REFRESH_TOKEN_JWT_SECRET"),
+    adminSecret: requireEnv("ADMIN_JWT_SECRET"),
     encodePassword: process.env.ENCODE_PASSWORD || false,
     saltRounds: process.env.SALT_ROUNDS || 10,
   },
@@ -42,7 +52,7 @@ export default () => ({
     endpoint:
       process.env.SMTP_ENDPOINT ||
       "vpce-02cef9e74f152b675-b00ybiai.email-smtp.us-east-1.vpce.amazonaws.com",
-    username: process.env.SMTP_USERNAME || "AKIAUMXKTXDJIOFY2QXL",
+    username: process.env.SMTP_USERNAME || "",
     password: process.env.SMTP_PASSWORD,
     disabled: process.env.IS_EMAIL_DISABLED === "true" ? true : false,
     disableLowPriorityEmails:
@@ -111,6 +121,7 @@ export default () => ({
     jcmEnable: process.env.FAKE_JCM_ENABLE !== "false",
     ndcGhgEnable: process.env.FAKE_NDC_GHG_ENABLE !== "false",
     kycEnable: process.env.FAKE_KYC_ENABLE !== "false",
+    khurEnable: process.env.FAKE_KHUR_ENABLE !== "false",
     mrvEnable: process.env.FAKE_MRV_ENABLE !== "false",
   },
   systemType: process.env.SYSTEM_TYPE || "CARBON_UNIFIED_SYSTEM",

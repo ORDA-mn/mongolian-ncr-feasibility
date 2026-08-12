@@ -93,11 +93,18 @@ api() {
 
 register_org() {
   # register_org ADMIN_EMAIL ADMIN_NAME PHONE ORG_NAME TAX_ID ORG_EMAIL COMPANY_ROLE
+  #
+  # position + the three declaration flags are required on the
+  # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
+  # alignment) — seed data supplies demo-appropriate defaults.
   jq -n \
     --arg adminEmail "$1" --arg adminName "$2" --arg phone "$3" \
     --arg orgName "$4" --arg taxId "$5" --arg orgEmail "$6" --arg role "$7" \
     '{
       email: $adminEmail, role: "Admin", name: $adminName, phoneNo: $phone,
+      position: "Admin",
+      amlDeclarationAccepted: true, conflictOfInterestAccepted: true,
+      termsAccepted: true,
       company: {
         taxId: $taxId, paymentId: $taxId, name: $orgName, email: $orgEmail,
         phoneNo: $phone, website: "https://example.mn",

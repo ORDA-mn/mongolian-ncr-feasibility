@@ -46,6 +46,7 @@ import DigitalPublicGood from "../../Components/Homepage/DigitalPublic";
 import DemoSite from "../../Components/Homepage/DemoSite";
 import FeatureCards from "../../Components/Homepage/Keyfeatures";
 import FeasibilityBanner from "../../Components/FeasibilityBanner/feasibilityBanner";
+import PublicProjects from "../../Components/Homepage/PublicProjects";
 
 const Homepage = () => {
   const { i18n, t } = useTranslation(["common", "homepage"]);
@@ -666,6 +667,8 @@ const Homepage = () => {
       <FeatureCards />
       <FAQ />
       */}
+
+      <PublicProjects />
 
       <LayoutFooter />
     </div>

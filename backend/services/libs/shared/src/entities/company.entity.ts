@@ -48,6 +48,29 @@ export class Company implements EntitySubject {
   @Column({ nullable: true })
   logo: string;
 
+  // Mongolia NCR demo Phase 5: Chapter 8.6.2 registration documents — same
+  // base64-upload/URL-store pattern as logo above. See docs/PLAN.md Phase 5.
+  @Column({ nullable: true })
+  stateRegistrationCertificate: string;
+
+  @Column({ nullable: true })
+  charterDocument: string;
+
+  @Column({ nullable: true })
+  authorizedRepresentativeDecision: string;
+
+  @Column({ nullable: true })
+  beneficialOwnerInfo: string;
+
+  // Mongolia NCR demo Phase 5: KHUR legal-entity lookup (getLegalEntityInfo,
+  // WS100301) — screened once at registration, recorded for display, never
+  // blocks registration itself. Same non-blocking shape as kycStatus below.
+  @Column({ nullable: true })
+  khurStatus: string;
+
+  @Column({ type: "bigint", nullable: true })
+  khurCheckedAt: number;
+
   @Column({ nullable: true })
   country: string;
 

@@ -60,6 +60,21 @@ export class ProjectManagementService {
     return await this.auditLogService.getLogs(refId);
   }
 
+  async getPublicProjects(): Promise<any[]> {
+    const projects = await this.projectViewRepo.find();
+    return projects.map((project) => ({
+      refId: project.refId,
+      title: project.title,
+      projectProposalStage: project.projectProposalStage,
+      createdTime: project.createdTime,
+      creditBalance: project.creditBalance,
+      creditRetired: project.creditRetired,
+      sector: project.sector,
+      sectoralScope: project.sectoralScope,
+      developer: project.name,
+    }));
+  }
+
   async query(
     query: QueryDto,
     abilityCondition: string,

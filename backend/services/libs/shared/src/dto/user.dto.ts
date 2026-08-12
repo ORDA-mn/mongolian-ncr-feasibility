@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
+  IsBoolean,
   IsEmail,
   IsEnum,
   IsNotEmpty,
@@ -39,6 +40,35 @@ export class UserDto {
   @IsPhoneNumber(null)
   @ApiPropertyOptional()
   phoneNo: string;
+
+  // Chapter 8.6.2.5 (docs/context "БҮЛЭГ 8" draft NCR regulation) requires
+  // the registering admin's position alongside name and contact info.
+  // Required only for self-registration — enforced in UserService.create,
+  // not here, since UserDto is also used for non-registration /user/add
+  // calls where a position doesn't apply. See docs/PLAN.md Phase 5.
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  position?: string;
+
+  // §8.6.2.7-9: AML/sanctions/fraud/corruption declaration, conflict-of-
+  // interest declaration, data-protection/terms-of-use acceptance. Required
+  // (and must be true) only on the self-registration path — see
+  // UserService.create.
+  @IsOptional()
+  @IsBoolean()
+  @ApiPropertyOptional()
+  amlDeclarationAccepted?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  @ApiPropertyOptional()
+  conflictOfInterestAccepted?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  @ApiPropertyOptional()
+  termsAccepted?: boolean;
 
   @IsNotEmptyObject()
   @ApiPropertyOptional()

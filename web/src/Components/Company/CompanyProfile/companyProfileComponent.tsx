@@ -18,6 +18,7 @@ import './companyProfileComponent.scss';
 import * as Icon from 'react-bootstrap-icons';
 import { OrganisationStatus } from '../../OrganisationStatus/organisationStatus';
 import { KycStatusBadge } from '../../IconComponents/KycStatusBadge/kycStatusBadge';
+import { KhurStatusBadge } from '../../IconComponents/KhurStatusBadge/khurStatusBadge';
 import { MockupBadge } from '../../MockupBadge/mockupBadge';
 import { CompanyDetailsComponent } from '../CompanyDetails/companyDetailsComponent';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
@@ -488,6 +489,14 @@ export const CompanyProfileComponent = (props: any) => {
                       ></KycStatusBadge>
                     </MockupBadge>
                   </Row>
+                  <Row justify="center" className="padding-top-1">
+                    <MockupBadge label="KHUR Legal Entity Check">
+                      <KhurStatusBadge
+                        khurStatus={companyDetails.khurStatus}
+                        khurCheckedAt={companyDetails.khurCheckedAt}
+                      ></KhurStatusBadge>
+                    </MockupBadge>
+                  </Row>
                 </Skeleton>
               </Card>
               {carbonNeutralCertificateData?.length > 0 && (
@@ -660,6 +669,16 @@ export const CompanyProfileComponent = (props: any) => {
                         {userDetails?.phoneNo ? userDetails?.phoneNo : '-'}
                       </Col>
                     </Row>
+                    {userDetails?.position && (
+                      <Row className="field">
+                        <Col span={12} className="field-key">
+                          {t('companyProfile:adminPosition')}
+                        </Col>
+                        <Col span={12} className="field-value">
+                          {userDetails.position}
+                        </Col>
+                      </Row>
+                    )}
                   </div>
                 </Card>
               )}

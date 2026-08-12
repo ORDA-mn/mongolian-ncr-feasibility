@@ -129,6 +129,40 @@ export class OrganisationDto {
   @MaxLength(1048576, { message: "Logo cannot exceed 1MB" })
   logo: string;
 
+  // Chapter 8.6.2 (docs/context "БҮЛЭГ 8" draft NCR regulation) registration
+  // document uploads — same base64-in/URL-out pattern as logo above, see
+  // docs/PLAN.md Phase 5.
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  @MaxLength(5242880, { message: "Document cannot exceed 5MB" })
+  stateRegistrationCertificate?: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  @MaxLength(5242880, { message: "Document cannot exceed 5MB" })
+  charterDocument?: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  @MaxLength(5242880, { message: "Document cannot exceed 5MB" })
+  authorizedRepresentativeDecision?: string;
+
+  // §8.6.2.6: "хэрэв шаардлагатай бол" (if required) — optional free text.
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  @ApiPropertyOptional()
+  beneficialOwnerInfo?: string;
+
+  // Server-set only by UserService.create from KhurExchangeService, never
+  // client-supplied — same pattern as kycStatus/kycScreenedAt above.
+  khurStatus?: string;
+
+  khurCheckedAt?: number;
+
   @IsValidCountry()
   @IsOptional()
   @ApiPropertyOptional()

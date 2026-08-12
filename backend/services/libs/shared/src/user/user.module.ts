@@ -13,6 +13,7 @@ import { FileHandlerModule } from "../file-handler/filehandler.module";
 import { AsyncOperationsModule } from "../async-operations/async-operations.module";
 import { LocationModule } from "../location/location.module";
 import { KycScreeningService } from "../kyc/kyc-screening.service";
+import { KhurExchangeService } from "../khur/khur-exchange.service";
 
 @Module({
   imports: [
@@ -25,7 +26,7 @@ import { KycScreeningService } from "../kyc/kyc-screening.service";
     AsyncOperationsModule,
     LocationModule,
   ],
-  providers: [UserService, Logger, KycScreeningService],
+  providers: [UserService, Logger, KycScreeningService, KhurExchangeService],
   exports: [UserService],
 })
 export class UserModule {}

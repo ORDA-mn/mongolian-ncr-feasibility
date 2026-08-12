@@ -55,6 +55,9 @@ services:
       DOMAIN_MAP: "true"
       EXPIRES_IN: "7200"
       REFRESH_TOKEN_EXPIRES_IN: "12h"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
       BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
       CONTACT_EMAIL: "[registry-contact@example.mn]"
       MINISTER_NAME_AND_DESIGNATION: "\n[Minister Name - TBD]\nMinister\nMinistry of Environment and Climate Change"
@@ -90,6 +93,9 @@ services:
       RUN_PORT: 3100
       RUN_MODULE: analytics-api
       DOMAIN_MAP: "true"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
   replicator:
     build:
       context: .
@@ -118,6 +124,9 @@ services:
       SYNC_ENABLE: false
       MRV_API_TOKEN: ""
       BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
     volumes:
       - filestore:/app/backend/services/public
   fake-external:
@@ -136,6 +145,9 @@ services:
       RUN_PORT: 3200
       RUN_MODULE: fake-external-systems
       DOMAIN_MAP: "true"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
   # async-operations-handler:
   #   build:
   #     context: .

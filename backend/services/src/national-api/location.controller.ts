@@ -13,6 +13,7 @@ import { LocationDataType } from "@app/shared/enum/locationDataType.enum";
 import { LocationService } from "@app/shared/location/location.service";
 import { QueryDto } from "@app/shared/dto/query.dto";
 import { DataListResponseDto } from "@app/shared/dto/data.list.response";
+import { JwtAuthGuard } from "@app/shared/auth/guards/jwt-auth.guard";
 
 @ApiTags("Location")
 @ApiBearerAuth()
@@ -20,8 +21,8 @@ import { DataListResponseDto } from "@app/shared/dto/data.list.response";
 export class LocationController {
   constructor(private readonly locationService: LocationService) {}
 
-  // @ApiBearerAuth()
-  // @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
   @Post(":locationType")
   @HttpCode(200)
   async getLocationData(

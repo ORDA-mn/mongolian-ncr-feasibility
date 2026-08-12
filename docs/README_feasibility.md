@@ -38,6 +38,17 @@ Without it, `docker-compose.yml` still builds and runs fine, but
 `VITE_APP_MAPBOXGL_ACCESS_TOKEN` resolves empty and the map picker
 silently renders as a blank box instead of an error.
 
+Also required as of the item-5 security fixes (see
+`docs/COP_UPDATES_RESPONSE.md`): `USER_JWT_SECRET`,
+`REFRESH_TOKEN_JWT_SECRET`, `ADMIN_JWT_SECRET`. `configuration.ts` used to
+silently fall back to hardcoded literal secrets (`"1324"` etc.) if these
+were unset — anyone could forge valid auth tokens — so it now throws at
+startup instead. All four backend containers (`national`, `stats`,
+`replicator`, `fake-external`) load the same shared config module, so all
+four need these set or none of them will boot. Generate with
+`python3 -c "import secrets; print(secrets.token_hex(32))"` (run three
+times) and rotate before any real deployment.
+
 `BACKEND_HOST` (also in `.env`, optional) defaults to
 `http://localhost:3000` if unset. It's baked into every uploaded file's
 URL at upload time (org logos, etc. — see `LocalFileHandlerService`), so

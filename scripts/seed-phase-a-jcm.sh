@@ -138,10 +138,15 @@ register_and_approve() {
         phoneNo:$orgPhone, website:$website, address:$address, country:"MN",
         companyRole:$role}')
   fi
+  # position + the three declaration flags are required on the
+  # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
+  # alignment) — seed data supplies demo-appropriate defaults.
   reg_resp=$(jq -n \
     --arg email "$adminEmail" --arg name "$adminName" --arg phone "$adminPhone" \
     --argjson company "$company_json" \
-    '{email:$email, role:"Admin", name:$name, phoneNo:$phone, company:$company}' \
+    '{email:$email, role:"Admin", name:$name, phoneNo:$phone, position:"Admin",
+      amlDeclarationAccepted:true, conflictOfInterestAccepted:true,
+      termsAccepted:true, company:$company}' \
     | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-)
   local id
   id=$(echo "$reg_resp" | jq -r .data.companyId)

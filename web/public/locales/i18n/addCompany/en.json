@@ -54,5 +54,15 @@
   "ClimateFund": "{{countryName}} Climate Fund",
   "ExecutiveCommittee": "Executive Committee",
   "faxNo": "Fax Number",
-  "province": "Province"
+  "province": "Province",
+  "stateRegistrationCertificate": "State Registration Certificate",
+  "charterDocument": "Charter / Founding Document",
+  "authorizedRepresentativeDecision": "Authorized Representative's Decision",
+  "beneficialOwnerInfo": "Beneficial Owner Information (if applicable)",
+  "position": "Position / Title",
+  "amlDeclaration": "I declare that this organisation has no known AML, sanctions, fraud, or corruption risk relevant to this registration.",
+  "conflictOfInterestDeclaration": "I declare no undisclosed conflict of interest exists in relation to this registration.",
+  "termsDeclarationPrefix": "I accept the data protection terms and the",
+  "termsOfUseLink": "Terms of Use",
+  "declarationRequired": "This declaration must be accepted to register."
 }

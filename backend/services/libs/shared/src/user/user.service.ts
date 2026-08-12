@@ -62,6 +62,7 @@ import { SYSTEM_TYPE } from "../enum/system.names.enum";
 import { GovDepartment, ministryOrgs } from "../enum/govDep.enum";
 import { Ministry } from "../enum/ministry.enum";
 import { KycScreeningService } from "../kyc/kyc-screening.service";
+import { KhurExchangeService } from "../khur/khur-exchange.service";
 
 @Injectable()
 export class UserService {
@@ -83,7 +84,8 @@ export class UserService {
     private passwordHashService: PasswordHashService,
     private dataExportService: DataExportService,
     private httpUtilService: HttpUtilService,
-    private kycScreeningService: KycScreeningService
+    private kycScreeningService: KycScreeningService,
+    private khurExchangeService: KhurExchangeService
   ) {}
 
   private async generateApiKey(email) {
@@ -662,6 +664,53 @@ export class UserService {
       );
     }
 
+    // Chapter 8.6.2.5, .7-9 (docs/context "БҮЛЭГ 8" draft NCR regulation):
+    // registering admin's position, and the three registration
+    // declarations, required only on the self-registration path — see
+    // docs/PLAN.md Phase 5.
+    if (isRegistrationValue) {
+      if (!userDto.position || !userDto.position.trim()) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "user.missingPosition",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      if (
+        userDto.amlDeclarationAccepted !== true ||
+        userDto.conflictOfInterestAccepted !== true ||
+        userDto.termsAccepted !== true
+      ) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "user.declarationsNotAccepted",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+      const requiredDocumentFields: Array<
+        "stateRegistrationCertificate" | "charterDocument" | "authorizedRepresentativeDecision"
+      > = [
+        "stateRegistrationCertificate",
+        "charterDocument",
+        "authorizedRepresentativeDecision",
+      ];
+      for (const field of requiredDocumentFields) {
+        if (!userDto.company?.[field]) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "user.missingRegistrationDocument",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+      }
+    }
+
     const user = await this.findOne(userDto.email);
     if (user) {
       throw new HttpException(
@@ -790,6 +839,9 @@ export class UserService {
     }
 
     const u: User = plainToClass(User, userFields);
+    if (isRegistrationValue) {
+      u.declarationsAcceptedAt = Date.now();
+    }
     if (userDto.company) {
       u.companyRole = userDto.company.companyRole;
     } else if (u.companyId) {
@@ -847,6 +899,52 @@ export class UserService {
         }
       }
 
+      // Chapter 8.6.2 registration documents (state registration
+      // certificate, charter/founding documents, authorized
+      // representative's decision) — same base64-upload pattern as logo
+      // above. See docs/PLAN.md Phase 5.
+      const registrationDocumentFields: Array<
+        "stateRegistrationCertificate" | "charterDocument" | "authorizedRepresentativeDecision"
+      > = [
+        "stateRegistrationCertificate",
+        "charterDocument",
+        "authorizedRepresentativeDecision",
+      ];
+      for (const field of registrationDocumentFields) {
+        if (company[field]) {
+          if (!this.helperService.isBase64(company[field])) {
+            // Reject rather than storing the raw string verbatim — it's
+            // rendered as an <a href> on the company profile, so an
+            // arbitrary non-base64 value here would be a stored-XSS vector.
+            throw new HttpException(
+              this.helperService.formatReqMessagesString(
+                "user.invalidRegistrationDocument",
+                []
+              ),
+              HttpStatus.BAD_REQUEST
+            );
+          }
+          const response: any = await this.fileHandler.uploadFile(
+            `registration_documents/${company.companyId}_${field}_${new Date().getTime()}`,
+            company[field]
+          );
+          if (response) {
+            company[field] = response;
+            if (process.env.ASYNC_OPERATIONS_TYPE === AsyncOperationType.Queue) {
+              createdUserDto.company[field] = response;
+            }
+          } else {
+            throw new HttpException(
+              this.helperService.formatReqMessagesString(
+                "user.companyUpdateFailed",
+                []
+              ),
+              HttpStatus.INTERNAL_SERVER_ERROR
+            );
+          }
+        }
+      }
+
       if (!company.hasOwnProperty("website")) {
         company["website"] = "";
       }
@@ -894,9 +992,26 @@ export class UserService {
       // Phase 4.4: KYC sanctions screening (report Module 1 KYC layer) —
       // screened once at registration, recorded for display, never blocks
       // registration itself.
-      const kycResult = await this.kycScreeningService.screen(company.name);
+      // Phase 5: KHUR legal-entity lookup (Chapter 8.6.3 due-diligence
+      // check) — advisory, never blocks registration. The director lookup
+      // doesn't depend on the legal-entity result, only on whether a
+      // beneficial owner was already supplied, so it runs alongside KYC
+      // and the legal-entity check rather than after them.
+      const needsBeneficialOwner = !company.beneficialOwnerInfo;
+      const [kycResult, khurResult, directorResult] = await Promise.all([
+        this.kycScreeningService.screen(company.name),
+        this.khurExchangeService.getLegalEntityInfo(company.taxId),
+        needsBeneficialOwner
+          ? this.khurExchangeService.getLegalEntityDirectorInfo(company.taxId)
+          : Promise.resolve({ directorInfo: null }),
+      ]);
       company.kycStatus = kycResult.kycStatus;
       company.kycScreenedAt = kycResult.kycScreenedAt;
+      company.khurStatus = khurResult.khurStatus;
+      company.khurCheckedAt = khurResult.khurCheckedAt;
+      if (needsBeneficialOwner && directorResult.directorInfo) {
+        company.beneficialOwnerInfo = directorResult.directorInfo;
+      }
     }
 
     if (isRegistrationValue) {

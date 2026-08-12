@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Button,
+  Checkbox,
   Col,
   Form,
   Input,
@@ -175,6 +176,22 @@ export const AddNewCompanyComponent = (props: any) => {
       const logoBase64 = await getBase64(requestData?.company?.logo[0]?.originFileObj as RcFile);
       const logoUrls = logoBase64.split(',');
       requestData.company.logo = logoUrls[1];
+
+      const registrationDocumentFields = [
+        'stateRegistrationCertificate',
+        'charterDocument',
+        'authorizedRepresentativeDecision',
+      ];
+      for (const field of registrationDocumentFields) {
+        const fileList = requestData?.company?.[field];
+        if (fileList && fileList[0]?.originFileObj) {
+          const docBase64 = await getBase64(fileList[0].originFileObj as RcFile);
+          requestData.company[field] = docBase64.split(',')[1];
+        } else {
+          requestData.company[field] = undefined;
+        }
+      }
+
       if (companyRole === CompanyRole.DESIGNATED_NATIONAL_AUTHORITY) {
         requestData.company.name = 'Ministry of ' + requestData.company.ministry;
       }
@@ -590,6 +607,102 @@ export const AddNewCompanyComponent = (props: any) => {
                       </Button>
                     </Upload>
                   </Form.Item>
+
+                  {!isUpdate && (
+                    <>
+                      <Form.Item
+                        name="stateRegistrationCertificate"
+                        label={t('addCompany:stateRegistrationCertificate')}
+                        valuePropName="fileList"
+                        getValueFromEvent={normFile}
+                        rules={[
+                          {
+                            required: true,
+                            message: `${t(
+                              'addCompany:stateRegistrationCertificate'
+                            )} ${t('isRequired')}`,
+                          },
+                        ]}
+                      >
+                        <Upload
+                          beforeUpload={() => false}
+                          name="stateRegistrationCertificate"
+                          action="/upload.do"
+                          multiple={false}
+                          maxCount={1}
+                          accept=".pdf,.png,.jpg,.jpeg"
+                        >
+                          <Button size="large" icon={<UploadOutlined />}>
+                            {t('addCompany:upload')}
+                          </Button>
+                        </Upload>
+                      </Form.Item>
+
+                      <Form.Item
+                        name="charterDocument"
+                        label={t('addCompany:charterDocument')}
+                        valuePropName="fileList"
+                        getValueFromEvent={normFile}
+                        rules={[
+                          {
+                            required: true,
+                            message: `${t('addCompany:charterDocument')} ${t(
+                              'isRequired'
+                            )}`,
+                          },
+                        ]}
+                      >
+                        <Upload
+                          beforeUpload={() => false}
+                          name="charterDocument"
+                          action="/upload.do"
+                          multiple={false}
+                          maxCount={1}
+                          accept=".pdf,.png,.jpg,.jpeg"
+                        >
+                          <Button size="large" icon={<UploadOutlined />}>
+                            {t('addCompany:upload')}
+                          </Button>
+                        </Upload>
+                      </Form.Item>
+
+                      <Form.Item
+                        name="authorizedRepresentativeDecision"
+                        label={t('addCompany:authorizedRepresentativeDecision')}
+                        valuePropName="fileList"
+                        getValueFromEvent={normFile}
+                        rules={[
+                          {
+                            required: true,
+                            message: `${t(
+                              'addCompany:authorizedRepresentativeDecision'
+                            )} ${t('isRequired')}`,
+                          },
+                        ]}
+                      >
+                        <Upload
+                          beforeUpload={() => false}
+                          name="authorizedRepresentativeDecision"
+                          action="/upload.do"
+                          multiple={false}
+                          maxCount={1}
+                          accept=".pdf,.png,.jpg,.jpeg"
+                        >
+                          <Button size="large" icon={<UploadOutlined />}>
+                            {t('addCompany:upload')}
+                          </Button>
+                        </Upload>
+                      </Form.Item>
+
+                      <Form.Item
+                        name="beneficialOwnerInfo"
+                        label={t('addCompany:beneficialOwnerInfo')}
+                        rules={[{ required: false }]}
+                      >
+                        <Input.TextArea rows={2} maxLength={1000} />
+                      </Form.Item>
+                    </>
+                  )}
                 </div>
               </Col>
               <Col xl={12} md={24}>
@@ -919,6 +1032,32 @@ export const AddNewCompanyComponent = (props: any) => {
                       onChange={(v) => {}}
                     />
                   </Form.Item>
+                  {!isUpdate && (
+                    <Form.Item
+                      label={t('addCompany:position')}
+                      name="position"
+                      rules={[
+                        {
+                          required: true,
+                          message: '',
+                        },
+                        {
+                          validator: async (rule, value) => {
+                            if (
+                              String(value).trim() === '' ||
+                              String(value).trim() === undefined ||
+                              value === null ||
+                              value === undefined
+                            ) {
+                              throw new Error(`${t('addCompany:position')} ${t('isRequired')}`);
+                            }
+                          },
+                        },
+                      ]}
+                    >
+                      <Input size="large" />
+                    </Form.Item>
+                  )}
                 </div>
               </Col>
               <Col xl={12} md={24}>
@@ -958,6 +1097,62 @@ export const AddNewCompanyComponent = (props: any) => {
                 </div>
               </Col>
             </Row>
+            {!isUpdate && (
+              <Row className="row" gutter={[16, 16]}>
+                <Col span={24}>
+                  <Form.Item
+                    name="amlDeclarationAccepted"
+                    valuePropName="checked"
+                    rules={[
+                      {
+                        validator: async (rule, value) => {
+                          if (!value) {
+                            throw new Error(t('addCompany:declarationRequired'));
+                          }
+                        },
+                      },
+                    ]}
+                  >
+                    <Checkbox>{t('addCompany:amlDeclaration')}</Checkbox>
+                  </Form.Item>
+                  <Form.Item
+                    name="conflictOfInterestAccepted"
+                    valuePropName="checked"
+                    rules={[
+                      {
+                        validator: async (rule, value) => {
+                          if (!value) {
+                            throw new Error(t('addCompany:declarationRequired'));
+                          }
+                        },
+                      },
+                    ]}
+                  >
+                    <Checkbox>{t('addCompany:conflictOfInterestDeclaration')}</Checkbox>
+                  </Form.Item>
+                  <Form.Item
+                    name="termsAccepted"
+                    valuePropName="checked"
+                    rules={[
+                      {
+                        validator: async (rule, value) => {
+                          if (!value) {
+                            throw new Error(t('addCompany:declarationRequired'));
+                          }
+                        },
+                      },
+                    ]}
+                  >
+                    <Checkbox>
+                      {t('addCompany:termsDeclarationPrefix')}{' '}
+                      <a href="/terms" target="_blank" rel="noreferrer">
+                        {t('addCompany:termsOfUseLink')}
+                      </a>
+                    </Checkbox>
+                  </Form.Item>
+                </Col>
+              </Row>
+            )}
             <div className="steps-actions">
               {current === 1 && state?.record ? (
                 <Button
