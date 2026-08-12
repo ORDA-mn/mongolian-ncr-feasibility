@@ -46,7 +46,9 @@ export const NationalAccountsTableComponent = (props: any) => {
       key: "accountTag",
       align: "left" as const,
       render: (record: NationalAccountBalanceInterface) => (
-        <span>{t(`accountType.${record.accountTag}`, record.accountTag)}</span>
+        <span>
+          {t(`accountTypeLabel.${record.accountTag}`, record.accountTag)}
+        </span>
       ),
     },
     {

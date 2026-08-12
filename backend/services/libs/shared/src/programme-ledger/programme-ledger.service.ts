@@ -326,10 +326,11 @@ export class ProgrammeLedgerService {
     const companyAccount = companyId + "#";
 
     // §8.10.4 / §8.14 / §8.15 — a configurable share of every issuance is
-    // withheld to the national Reserve and Adaptation accounts before the
-    // participant receives their net credit. Config/company lookups happen
-    // here because the ledger's getAndUpdateTx callback below is synchronous.
-    const [reserveConfig, adaptationConfig, ministryCompany] =
+    // withheld to the national Reserve, Adaptation, and Government accounts
+    // before the participant receives their net credit. Config/company
+    // lookups happen here because the ledger's getAndUpdateTx callback
+    // below is synchronous.
+    const [reserveConfig, adaptationConfig, governmentConfig, ministryCompany] =
       await Promise.all([
         this.registryAccountConfigRepo.findOne({
           where: { accountType: GovernmentCreditAccounts.RESERVE },
@@ -337,23 +338,47 @@ export class ProgrammeLedgerService {
         this.registryAccountConfigRepo.findOne({
           where: { accountType: GovernmentCreditAccounts.ADAPTATION },
         }),
+        this.registryAccountConfigRepo.findOne({
+          where: { accountType: GovernmentCreditAccounts.LOCAL },
+        }),
         this.companyRepo.findOne({
           where: { companyRole: CompanyRole.MINISTRY },
         }),
       ]);
-    if (!ministryCompany && (reserveConfig || adaptationConfig)) {
+    if (
+      !ministryCompany &&
+      (reserveConfig || adaptationConfig || governmentConfig)
+    ) {
       this.logger.warn(
-        "Registry account withholding percentages are configured but no Ministry company exists to hold the Reserve/Adaptation accounts — issuing full amount to participant without withholding."
+        "Registry account withholding percentages are configured but no Ministry company exists to hold the Reserve/Adaptation/Government accounts — issuing full amount to participant without withholding."
       );
     }
-    const reservePercentage =
+    let reservePercentage =
       ministryCompany && reserveConfig
         ? Number(reserveConfig.withholdingPercentage)
         : 0;
-    const adaptationPercentage =
+    let adaptationPercentage =
       ministryCompany && adaptationConfig
         ? Number(adaptationConfig.withholdingPercentage)
         : 0;
+    let governmentPercentage =
+      ministryCompany && governmentConfig
+        ? Number(governmentConfig.withholdingPercentage)
+        : 0;
+    // Defensive: updateAccountConfig rejects a combined total over 100%,
+    // but this guards against stale/out-of-band config rows so netAmount
+    // below can never go negative. Cap in §8.10.4.1's deduction order:
+    // buffer/reserve, then adaptation share, then national retention.
+    if (reservePercentage + adaptationPercentage + governmentPercentage > 100) {
+      this.logger.warn(
+        "Combined Reserve/Adaptation/Government withholding percentages exceed 100 — capping to what remains after Reserve, then Adaptation."
+      );
+      adaptationPercentage = Math.max(0, Math.min(adaptationPercentage, 100 - reservePercentage));
+      governmentPercentage = Math.max(
+        0,
+        Math.min(governmentPercentage, 100 - reservePercentage - adaptationPercentage)
+      );
+    }
 
     const getQueries = {};
     getQueries[this.ledger.projectTable] = {
@@ -489,8 +514,14 @@ export class ProgrammeLedgerService {
           const adaptationAmount = Math.floor(
             (verfiedCredits.creditAmount * adaptationPercentage) / 100
           );
+          const governmentAmount = Math.floor(
+            (verfiedCredits.creditAmount * governmentPercentage) / 100
+          );
           const netAmount =
-            verfiedCredits.creditAmount - reserveAmount - adaptationAmount;
+            verfiedCredits.creditAmount -
+            reserveAmount -
+            adaptationAmount -
+            governmentAmount;
 
           const newBlock = this.creditBlocksManagementService.getNewCreditBlock(
             netAmount,
@@ -508,7 +539,7 @@ export class ProgrammeLedgerService {
 
           if (reserveAmount > 0) {
             const reserveBlock =
-              this.creditBlocksManagementService.getNewWithheldCreditBlock(
+              this.creditBlocksManagementService.getNewCreditBlock(
                 reserveAmount,
                 verfiedCredits.vintage,
                 project,
@@ -526,7 +557,7 @@ export class ProgrammeLedgerService {
 
           if (adaptationAmount > 0) {
             const adaptationBlock =
-              this.creditBlocksManagementService.getNewWithheldCreditBlock(
+              this.creditBlocksManagementService.getNewCreditBlock(
                 adaptationAmount,
                 verfiedCredits.vintage,
                 project,
@@ -540,6 +571,24 @@ export class ProgrammeLedgerService {
               this.ledger.creditBlocksTable + "#" + adaptationBlock.creditBlockId
             ] = adaptationBlock;
             alreadyIssuedCredits += adaptationAmount;
+          }
+
+          if (governmentAmount > 0) {
+            const governmentBlock =
+              this.creditBlocksManagementService.getNewCreditBlock(
+                governmentAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user,
+                ministryCompany.companyId,
+                GovernmentCreditAccounts.LOCAL
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + governmentBlock.creditBlockId
+            ] = governmentBlock;
+            alreadyIssuedCredits += governmentAmount;
           }
         }
 

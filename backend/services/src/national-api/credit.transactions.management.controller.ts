@@ -215,8 +215,10 @@ export class CreditTransactionsManagementController {
     ability.can(Action.Read, ProjectEntity)
   )
   @Get("nationalAccounts")
-  async nationalAccounts(): Promise<any> {
-    return this.creditTransactionsManagementService.queryNationalAccounts();
+  async nationalAccounts(@Request() req): Promise<any> {
+    return this.creditTransactionsManagementService.queryNationalAccounts(
+      req.user
+    );
   }
 
   // Unauthenticated per §8.14.6 — the Reserve account balance must be public.

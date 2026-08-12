@@ -251,13 +251,15 @@
     "accountType": "Account Type",
     "accountOwner": "Account Holder",
     "balance": "Balance",
-    "accountType.reserve": "Reserve",
-    "accountType.adaptation": "Adaptation Fund",
-    "accountType.local": "Government",
-    "accountType.international": "Transfer",
-    "accountType.omge": "Overall Mitigation of Global Emissions (OMGE)",
-    "accountType.cancellation": "Cancellation",
-    "accountType.closure": "Closure",
-    "accountType.suspense": "Suspense",
-    "accountType.pending": "Pending"
+    "accountTypeLabel": {
+      "reserve": "Reserve",
+      "adaptation": "Adaptation Fund",
+      "local": "Government",
+      "international": "Transfer",
+      "omge": "Overall Mitigation of Global Emissions (OMGE)",
+      "cancellation": "Cancellation",
+      "closure": "Closure",
+      "suspense": "Suspense",
+      "pending": "Pending"
+    }
 }

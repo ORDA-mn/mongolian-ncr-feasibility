@@ -15,6 +15,7 @@ import { CreditTransactionsListViewEntity } from "../view-entities/credit.transa
 import { CreditBlockStatusViewEntity } from "../view-entities/credit.block.status.view.entity";
 import { RegistryAccountConfigEntity } from "../entities/registry.account.config.entity";
 import { NationalAccountBalancesViewEntity } from "../view-entities/national.account.balances.view.entity";
+import { Company } from "../entities/company.entity";
 import { DocumentManagementModule } from "../document-management/document-management.module";
 import { AefReportManagementModule } from "../aef-report-management/aef-report-management.module";
 import { CaModule } from "../ca/ca.module";
@@ -37,6 +38,7 @@ import { JcmModule } from "../jcm/jcm.module";
       CreditBlockStatusViewEntity,
       RegistryAccountConfigEntity,
       NationalAccountBalancesViewEntity,
+      Company,
     ]),
     DocumentManagementModule,
     AefReportManagementModule,

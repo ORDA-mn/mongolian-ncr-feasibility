@@ -561,7 +561,7 @@ deployment) originates from the ADB MRV framework specifically.
 
 ---
 
-## Phase 6 — National Registry Accounts (§8.5.2 Reserve/Adaptation withholding)
+## Phase 6 — National Registry Accounts (§8.5.2 Reserve/Adaptation/Government withholding)
 
 Demonstrates §8.5.2 ("Types of registry accounts") of the draft NCR
 regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `PLAN.md`'s Phase 6
@@ -581,23 +581,35 @@ issuance proceeds unaffected and a warning is logged, rather than failing —
 confirm one is seeded, or create one via **Organisation → Add New** with
 role **Ministry**, before configuring a withholding percentage.
 
-1. Log in as **root**. Configure a Reserve withholding percentage: `curl
-   -X POST http://localhost:3000/national/creditTransactionsManagement/updateAccountConfig
+1. Log in as **root** (Designated National Authority) or a **Ministry**
+   user — `updateAccountConfig` and the full `nationalAccounts` breakdown
+   are restricted to these two roles, everyone else gets a 403. Configure a
+   Reserve withholding percentage: `curl -X POST
+   http://localhost:3000/national/creditTransactionsManagement/updateAccountConfig
    -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json"
    -d '{"accountType":"reserve","withholdingPercentage":10}'` (repeat with
-   `"adaptation"` for the Adaptation share, e.g. 5%). A UI for this is not
-   built in this pass — it's an admin API call, matching this phase's
-   deliberately scoped-down surface.
+   `"adaptation"` and `"local"` — Government's national/policy share, §8.15
+   — for the other two withheld accounts, e.g. 5% and 5%). Combined, the
+   three percentages are capped at 100 — a request that would push the
+   total over 100 is rejected. A UI for this is not built in this pass —
+   it's an admin API call, matching this phase's deliberately scoped-down
+   surface.
 2. As a **Project Developer**, take a project through Monitoring Report →
    Verification Report → **DNA approves the Verification Report** (the
    same credit-issuance trigger as Phase 5's registration walkthrough and
    the native Phase C flow in `STAKEHOLDER_DEMO_GUIDE.md`).
 3. Go to **Credits → Credit Balance** as the PD — the new block reflects
    the **net** amount (verified amount minus the configured Reserve/
-   Adaptation percentages), not the full verified figure.
-4. Log in as **root** (or the Ministry company's user, if seeded), go to
-   **Credits → National Accounts** — the Reserve and Adaptation rows show
-   the withheld amounts, owned by the Ministry company.
+   Adaptation/Government percentages), not the full verified figure.
+4. Log in as **root** or the Ministry user, go to **Credits → National
+   Accounts** — Reserve, Adaptation, and Government rows show the withheld
+   amounts, owned by the Ministry company. The remaining 6 government-scoped
+   account types from §8.5.2 (Pending, Cancellation, Closure, OMGE,
+   Suspense, Transfer) show at a real **zero balance** rather than being
+   hidden — the full taxonomy is visible even though only these three
+   currently have real activity (the rest are deferred, see
+   `docs/TODO_LIFECYCLE_ROUTING.md`). Holding (§8.5.2 item 1) isn't in this
+   table — it's per-participant and already shown on Credit Balance.
 5. Visit the public homepage (no login) — a **National Reserve Account
    Balance** stat card near the bottom shows the same Reserve total,
    unauthenticated, per §8.14.6's public-disclosure requirement.
