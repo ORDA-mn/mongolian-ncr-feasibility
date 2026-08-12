@@ -265,7 +265,7 @@ below stays accurate even after a `docker compose down -v`, as long as
 | Account | Email | Designation |
 | --- | --- | --- |
 | Root (DNA) | `root@localhost.test` | `AUTHORITY_PRIMARY` |
-| Ministry of Environment and Climate Change (DNA) | `d.narantsetseg@mecc.gov.mn` | `AUTHORITY_SECONDARY` |
+| NAMEM (DNA) | `d.narantsetseg@mecc.gov.mn` | `AUTHORITY_SECONDARY` |
 | Erdenet Solar LLC (PD) | `bat-erdene@erdenetsolar.mn` | — |
 | Khangai Energy Partners LLC (PD) | `n.oyunaa@khangaienergy.mn` | — |
 | Steppe Verification Services (IC) | `tuya@steppeverify.mn` | — |

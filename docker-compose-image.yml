@@ -40,7 +40,7 @@ services:
       systemCountryCode: "MN"
       systemCountryName: "Mongolia"
       systemContinentName: "Asia"
-      name: "Ministry of Environment and Climate Change"
+      name: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
       climateFundName: "[Mongolia Climate Fund - TBD]"
       countryClimateFundName: "[Mongolia Climate Fund - TBD]"
       exComName: "[Mongolia Executive Committee - TBD]"
@@ -57,7 +57,7 @@ services:
       EXPIRES_IN: "7200"
       BACKEND_HOST: "http://192.168.1.16:3000"
       CONTACT_EMAIL: "[registry-contact@example.mn]"
-      MINISTER_NAME_AND_DESIGNATION: "\n[Minister Name - TBD]\nMinister\nMinistry of Environment and Climate Change"
+      MINISTER_NAME_AND_DESIGNATION: "\n[Director General Name - TBD]\nDirector General\nNational Agency for Meteorology and Environmental Monitoring (NAMEM)"
       CACHE_PROJECT_TTL: 60000
       CACHE_PROJECT_MAX: 100
       CACHE_RETIREMENT_TTL: 60000
@@ -130,7 +130,7 @@ services:
     #   args:
     #     PORT: 3030
     #     VITE_APP_BACKEND: http://localhost:3000
-    #     VITE_APP_GOVERNMENT_MINISTRY: "Ministry of Environment and Climate Change"
+    #     VITE_APP_GOVERNMENT_MINISTRY: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
     #     VITE_APP_STAT_URL: http://localhost:3100
     #     VITE_APP_COUNTRY_NAME: "Mongolia"
     #     VITE_APP_REGISTRY_NAME: "Mongolia National Carbon Registry"

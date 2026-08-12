@@ -42,7 +42,7 @@ services:
       systemCountryName: "Mongolia"
       systemContinentName: "Asia"
       countryClimateFundName: "[Mongolia Climate Fund - TBD]"
-      name: "Ministry of Environment and Climate Change"
+      name: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
       climateFundName: "[Mongolia Climate Fund - TBD]"
       exComName: "[Mongolia Executive Committee - TBD]"
       logoBase64: ""
@@ -60,7 +60,7 @@ services:
       ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
       BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
       CONTACT_EMAIL: "[registry-contact@example.mn]"
-      MINISTER_NAME_AND_DESIGNATION: "\n[Minister Name - TBD]\nMinister\nMinistry of Environment and Climate Change"
+      MINISTER_NAME_AND_DESIGNATION: "\n[Director General Name - TBD]\nDirector General\nNational Agency for Meteorology and Environmental Monitoring (NAMEM)"
       CACHE_PROJECT_TTL: 60000
       CACHE_PROJECT_MAX: 100
       CACHE_RETIREMENT_TTL: 60000
@@ -173,7 +173,7 @@ services:
         VITE_APP_STAT_URL: "${VITE_APP_STAT_URL:-http://localhost:3100}"
         VITE_APP_COUNTRY_NAME: "Mongolia"
         VITE_APP_REGISTRY_NAME: "Mongolia National Carbon Registry"
-        VITE_APP_GOVERNMENT_MINISTRY: "Ministry of Environment and Climate Change"
+        VITE_APP_GOVERNMENT_MINISTRY: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
         VITE_APP_COUNTRY_FLAG_URL: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Mongolia.svg"
         VITE_APP_COUNTRY_CODE: "MN"
         VITE_APP_MAP_TYPE: "Mapbox"
