@@ -570,9 +570,16 @@ issuance path is `ProgrammeLedgerService.issueCredits`, not the
 composite-key account-tag system that turned out to belong to dead
 Programme-era code.
 
-By default no withholding percentage is configured, so credit issuance
-behaves exactly as before this phase — this section is opt-in and must be
-set up before it's visible.
+No percentage is specified anywhere in the draft NCR regulation or the
+Phase 2 Technical Report — §8.14.3 defers the Reserve rate to a future
+risk-assessment methodology, and the Technical Report defers it to future
+"Art. 8.3.5 subsidiary instruments." `scripts/seed-demo-data.sh` (Phase 9
+below) now configures **illustrative placeholder percentages** (Reserve
+10%, Adaptation 5%, Government 5%) as part of the standard seed run, so
+National Accounts shows real non-zero balances out of the box — these are
+made-up demo values, not a claim about Mongolia's actual future rates. If
+you're running against an older seed, or want to change the percentages,
+see the manual `curl` steps below.
 
 **Prerequisite**: withholding only takes effect if a company with role
 **Ministry** exists (`CompanyRole.MINISTRY` — distinct from the DNA/NAMEM
@@ -585,10 +592,11 @@ unaffected and a warning is logged rather than failing — create one via
 **Organisation → Add New** with role **Ministry** before configuring a
 withholding percentage.
 
-1. Log in as **root** (Designated National Authority / NAMEM) or the
-   **Ministry** (MECC) user (`s.bold@mecc.gov.mn`) — `updateAccountConfig`
-   and the full `nationalAccounts` breakdown are restricted to these two
-   roles, everyone else gets a 403. Configure a
+1. Already done by the seed script, so this step is only needed to change
+   the percentages. Log in as **root** (Designated National Authority /
+   NAMEM) or the **Ministry** (MECC) user (`s.bold@mecc.gov.mn`) —
+   `updateAccountConfig` and the full `nationalAccounts` breakdown are
+   restricted to these two roles, everyone else gets a 403. Configure a
    Reserve withholding percentage: `curl -X POST
    http://localhost:3000/national/creditTransactionsManagement/updateAccountConfig
    -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json"

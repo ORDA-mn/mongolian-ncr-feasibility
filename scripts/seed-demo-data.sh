@@ -212,6 +212,23 @@ PD1_TOKEN=$(login "bat-erdene@erdenetsolar.mn" "$DEMO_PASSWORD")
 IC_TOKEN=$(login "tuya@steppeverify.mn" "$DEMO_PASSWORD")
 [ -n "$IC_TOKEN" ] || die "IC login failed"
 
+# --- 1b. §8.5.2 national account withholding (Phase 7/8, docs/PLAN.md) ---
+# No percentage is specified anywhere in the draft NCR regulation or the
+# Phase 2 Technical Report for Reserve/Adaptation/Government withholding —
+# §8.14.3 defers the Reserve rate to a risk-assessment methodology, and the
+# Technical Report defers it to future "Art. 8.3.5 subsidiary instruments."
+# These are therefore illustrative demo values, not sourced figures — set
+# so the National Accounts page shows non-zero balances out of the box,
+# not a claim about what Mongolia's actual rates will be.
+log "Configuring illustrative withholding percentages (Reserve 10%, Adaptation 5%, Government 5%)..."
+for pair in "reserve:10" "adaptation:5" "local:5"; do
+  acct="${pair%%:*}"; pct="${pair##*:}"
+  resp=$(api POST "/creditTransactionsManagement/updateAccountConfig" "$ROOT_TOKEN" \
+    "{\"accountType\":\"$acct\",\"withholdingPercentage\":$pct}")
+  echo "$resp" | jq -e --arg acct "$acct" '.accountType == $acct' >/dev/null \
+    || die "Failed to configure $acct withholding: $resp"
+done
+
 # --- 2. INF (Initial Notification Form) ---
 log "Submitting INF (Erdenet Solar Power JCM Project)..."
 INF_RESP=$(api POST "/documentManagement/add" "$PD1_TOKEN" '{
