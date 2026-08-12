@@ -269,6 +269,7 @@ below stays accurate even after a `docker compose down -v`, as long as
 | Erdenet Solar LLC (PD) | `bat-erdene@erdenetsolar.mn` | — |
 | Khangai Energy Partners LLC (PD) | `n.oyunaa@khangaienergy.mn` | — |
 | Steppe Verification Services (IC) | `tuya@steppeverify.mn` | — |
+| Ministry of Environment and Climate Change (Ministry) | `s.bold@mecc.gov.mn` | — |
 
 ### Real JCM project orgs (from `seed-demo-data-jcm.sh`)
 

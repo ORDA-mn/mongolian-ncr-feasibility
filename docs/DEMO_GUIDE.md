@@ -1,4 +1,4 @@
-# Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), Phase 4 (Fake External-System Responders), and Phase 6 (National Registry Accounts)
+# Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), Phase 4 (Fake External-System Responders), and Phase 7 (National Registry Accounts)
 
 Click-through steps for demoing the custom-build mockups on top of
 the native platform (see `PLAN.md` for design detail on all three). For
@@ -561,10 +561,10 @@ deployment) originates from the ADB MRV framework specifically.
 
 ---
 
-## Phase 6 — National Registry Accounts (§8.5.2 Reserve/Adaptation/Government withholding)
+## Phase 7 — National Registry Accounts (§8.5.2 Reserve/Adaptation/Government withholding)
 
 Demonstrates §8.5.2 ("Types of registry accounts") of the draft NCR
-regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `PLAN.md`'s Phase 6
+regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `PLAN.md`'s Phase 7
 section for the full design, including the correction that the live
 issuance path is `ProgrammeLedgerService.issueCredits`, not the
 composite-key account-tag system that turned out to belong to dead
@@ -575,15 +575,20 @@ behaves exactly as before this phase — this section is opt-in and must be
 set up before it's visible.
 
 **Prerequisite**: withholding only takes effect if a company with role
-**Ministry** exists (`CompanyRole.MINISTRY` — the same role used elsewhere
-for e.g. the Corresponding Adjustment sign-off chain). If none exists,
-issuance proceeds unaffected and a warning is logged, rather than failing —
-confirm one is seeded, or create one via **Organisation → Add New** with
-role **Ministry**, before configuring a withholding percentage.
+**Ministry** exists (`CompanyRole.MINISTRY` — distinct from the DNA/NAMEM
+root company, see `PLAN.md` Phase 6). `scripts/seed-demo-data.sh` now
+seeds this company — Ministry of Environment and Climate Change (MECC),
+admin `s.bold@mecc.gov.mn` — as part of the standard org registration/
+approval step, so it exists by default in a freshly-seeded stack. If
+you're running against an older seed without it, issuance proceeds
+unaffected and a warning is logged rather than failing — create one via
+**Organisation → Add New** with role **Ministry** before configuring a
+withholding percentage.
 
-1. Log in as **root** (Designated National Authority) or a **Ministry**
-   user — `updateAccountConfig` and the full `nationalAccounts` breakdown
-   are restricted to these two roles, everyone else gets a 403. Configure a
+1. Log in as **root** (Designated National Authority / NAMEM) or the
+   **Ministry** (MECC) user (`s.bold@mecc.gov.mn`) — `updateAccountConfig`
+   and the full `nationalAccounts` breakdown are restricted to these two
+   roles, everyone else gets a 403. Configure a
    Reserve withholding percentage: `curl -X POST
    http://localhost:3000/national/creditTransactionsManagement/updateAccountConfig
    -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json"
