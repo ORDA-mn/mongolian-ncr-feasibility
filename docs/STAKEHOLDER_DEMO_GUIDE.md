@@ -498,7 +498,11 @@ like one continuous project story rather than disconnected forms.
     **Credits → Credit Balance** and show the new credit block with its
     serial number. Point out explicitly: there is no separate "Issue
     Credits" button anywhere in the platform — issuance is a side effect
-    of this one DNA approval.
+    of this one DNA approval. By default the block shows the full
+    verified amount — if a Reserve/Adaptation withholding percentage has
+    been configured (§8.5.2 national accounts, see `DEMO_GUIDE.md` Phase
+    6), the participant's block instead shows the **net** amount, with the
+    withheld share visible under **Credits → National Accounts**.
 
 **Live-risk mitigation**: the pre-seeded Erdenet Solar project
 (`scripts/seed-demo-data.sh`) has already completed this exact 11-step

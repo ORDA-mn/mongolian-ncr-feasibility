@@ -11,8 +11,9 @@ import { CreditInternationalTransferRequestDto } from "@app/shared/dto/credit.in
 import { CreditInternationalTransferActionDto } from "@app/shared/dto/credit.international.transfer.action.dto";
 import { QueryDto } from "@app/shared/dto/query.dto";
 import { ProjectEntity } from "@app/shared/entities/projects.entity";
-import { Body, Controller, Request, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Request, Post, Get, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
+import { GovernmentCreditAccounts } from "@app/shared/enum/government.credit.accounts.enum";
 
 @Controller("creditTransactionsManagement")
 export class CreditTransactionsManagementController {
@@ -204,6 +205,40 @@ export class CreditTransactionsManagementController {
     return this.creditTransactionsManagementService.queryCreditBlockStatuses(
       queryDto,
       req.abilityCondition
+    );
+  }
+
+  // §8.5.2 national registry accounts (Reserve, Adaptation, Government, OMGE).
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Read, ProjectEntity)
+  )
+  @Get("nationalAccounts")
+  async nationalAccounts(): Promise<any> {
+    return this.creditTransactionsManagementService.queryNationalAccounts();
+  }
+
+  // Unauthenticated per §8.14.6 — the Reserve account balance must be public.
+  @Get("nationalAccounts/public")
+  async publicNationalAccounts(): Promise<any> {
+    return this.creditTransactionsManagementService.queryPublicReserveAccountBalance();
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Update, ProjectEntity)
+  )
+  @Post("updateAccountConfig")
+  async updateAccountConfig(
+    @Body() body: { accountType: GovernmentCreditAccounts; withholdingPercentage: number },
+    @Request() req
+  ): Promise<any> {
+    return this.creditTransactionsManagementService.updateAccountConfig(
+      body.accountType,
+      body.withholdingPercentage,
+      req.user
     );
   }
 }

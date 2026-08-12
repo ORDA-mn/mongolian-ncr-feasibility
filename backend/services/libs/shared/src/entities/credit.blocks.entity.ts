@@ -2,6 +2,7 @@ import { BeforeInsert, Column, Entity, PrimaryColumn } from "typeorm";
 import { TxType } from "../enum/txtype.enum";
 import { CreditTransactionLedgerRecordDto } from "../dto/credit.transaction.ledger.record.dto";
 import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
+import { GovernmentCreditAccounts } from "../enum/government.credit.accounts.enum";
 
 @Entity()
 export class CreditBlocksEntity {
@@ -60,6 +61,13 @@ export class CreditBlocksEntity {
     nullable: true,
   })
   creditLifecycleStatus?: CreditLifecycleStatus;
+
+  @Column({
+    type: "enum",
+    enum: GovernmentCreditAccounts,
+    nullable: true,
+  })
+  accountTag?: GovernmentCreditAccounts;
 
   @BeforeInsert()
   async timestampAtInsert() {

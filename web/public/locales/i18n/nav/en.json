@@ -31,5 +31,6 @@
     "correspondingAdjustment": "Corresponding Adjustment",
     "internationalTransfers": "International Transfers",
     "creditTransactions": "Credit Transactions",
-    "creditBlockStatuses": "Credit Block Lifecycle"
+    "creditBlockStatuses": "Credit Block Lifecycle",
+    "nationalAccounts": "National Accounts"
 }

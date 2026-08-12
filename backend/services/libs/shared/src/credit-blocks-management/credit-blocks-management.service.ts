@@ -7,6 +7,7 @@ import { User } from "../entities/user.entity";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
 import { plainToClass } from "class-transformer";
 import { ProjectEntity } from "../entities/projects.entity";
+import { GovernmentCreditAccounts } from "../enum/government.credit.accounts.enum";
 
 @Injectable()
 export class CreditBlocksManagementService {
@@ -219,6 +220,50 @@ export class CreditBlocksManagementService {
       reservedCreditAmount: 0,
       transactionRecords: [],
       isNotTransferred: true,
+    });
+    return newBlock;
+  }
+
+  public getNewWithheldCreditBlock(
+    creditAmount: number,
+    vintage: string,
+    project: ProjectEntity,
+    alreadyIssuedCredits: number,
+    txTime: number,
+    user: User,
+    ownerCompanyId: number,
+    accountTag: GovernmentCreditAccounts
+  ): CreditBlocksEntity {
+    const serialNumber =
+      this.serialNumberManagementService.getCreditBlockSerialNumber(
+        project.serialNumber,
+        creditAmount,
+        vintage,
+        alreadyIssuedCredits,
+        CreditSerialUseCode.DOMESTIC
+      );
+    const creditBlockId =
+      this.serialNumberManagementService.getCreditBlockId(serialNumber);
+    const newBlock = plainToClass(CreditBlocksEntity, {
+      creditBlockId: creditBlockId,
+      txRef: this.getCreditBlockTxRef(
+        TxType.ISSUE,
+        project.companyId,
+        ownerCompanyId,
+        user.id
+      ),
+      txTime: txTime,
+      txType: TxType.ISSUE,
+      previousOwnerCompanyId: null,
+      ownerCompanyId: ownerCompanyId,
+      projectRefId: project.refId,
+      serialNumber: serialNumber,
+      vintage: vintage,
+      creditAmount: creditAmount,
+      reservedCreditAmount: 0,
+      transactionRecords: [],
+      isNotTransferred: true,
+      accountTag: accountTag,
     });
     return newBlock;
   }

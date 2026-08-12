@@ -1,4 +1,4 @@
-# Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), and Phase 4 (Fake External-System Responders)
+# Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), Phase 4 (Fake External-System Responders), and Phase 6 (National Registry Accounts)
 
 Click-through steps for demoing the custom-build mockups on top of
 the native platform (see `PLAN.md` for design detail on all three). For
@@ -558,3 +558,53 @@ Demonstrates the report's "One-Way Cryptographic MRV Ingestion Gateway"
 not a new approval gate — the IC's Approve/Reject buttons are unaffected
 either way, since not every monitoring report in this demo (or in a real
 deployment) originates from the ADB MRV framework specifically.
+
+---
+
+## Phase 6 — National Registry Accounts (§8.5.2 Reserve/Adaptation withholding)
+
+Demonstrates §8.5.2 ("Types of registry accounts") of the draft NCR
+regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `PLAN.md`'s Phase 6
+section for the full design, including the correction that the live
+issuance path is `ProgrammeLedgerService.issueCredits`, not the
+composite-key account-tag system that turned out to belong to dead
+Programme-era code.
+
+By default no withholding percentage is configured, so credit issuance
+behaves exactly as before this phase — this section is opt-in and must be
+set up before it's visible.
+
+**Prerequisite**: withholding only takes effect if a company with role
+**Ministry** exists (`CompanyRole.MINISTRY` — the same role used elsewhere
+for e.g. the Corresponding Adjustment sign-off chain). If none exists,
+issuance proceeds unaffected and a warning is logged, rather than failing —
+confirm one is seeded, or create one via **Organisation → Add New** with
+role **Ministry**, before configuring a withholding percentage.
+
+1. Log in as **root**. Configure a Reserve withholding percentage: `curl
+   -X POST http://localhost:3000/national/creditTransactionsManagement/updateAccountConfig
+   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json"
+   -d '{"accountType":"reserve","withholdingPercentage":10}'` (repeat with
+   `"adaptation"` for the Adaptation share, e.g. 5%). A UI for this is not
+   built in this pass — it's an admin API call, matching this phase's
+   deliberately scoped-down surface.
+2. As a **Project Developer**, take a project through Monitoring Report →
+   Verification Report → **DNA approves the Verification Report** (the
+   same credit-issuance trigger as Phase 5's registration walkthrough and
+   the native Phase C flow in `STAKEHOLDER_DEMO_GUIDE.md`).
+3. Go to **Credits → Credit Balance** as the PD — the new block reflects
+   the **net** amount (verified amount minus the configured Reserve/
+   Adaptation percentages), not the full verified figure.
+4. Log in as **root** (or the Ministry company's user, if seeded), go to
+   **Credits → National Accounts** — the Reserve and Adaptation rows show
+   the withheld amounts, owned by the Ministry company.
+5. Visit the public homepage (no login) — a **National Reserve Account
+   Balance** stat card near the bottom shows the same Reserve total,
+   unauthenticated, per §8.14.6's public-disclosure requirement.
+
+**Point to make**: `project.creditIssued`/`creditBalance` (shown on the
+project timeline from Phase 3.1) still reflect the **gross** verified
+amount — only the participant's spendable credit-block balance and the
+ledger-replicated `company.creditBalance` reflect the net-of-withholding
+figure. This gross/net split is the one behavior change from this phase
+that affects existing screens; everything else is additive.

@@ -9,5 +9,6 @@
   "noRetireActionPermission": "You do not have permission to approve or reject credit retirement requests.",
   "creditRetirementReqAction": "Credit retirement request {}ed",
   "internationalTransferReqCreated": "International ITMO transfer request created.",
-  "internationalTransferReqAction": "International ITMO transfer request {}ed"
+  "internationalTransferReqAction": "International ITMO transfer request {}ed",
+  "invalidWithholdingPercentage": "Withholding percentage must be between 0 and 100."
 }

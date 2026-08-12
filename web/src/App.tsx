@@ -47,6 +47,7 @@ import { CreditRetirementsPage } from "./Pages/CreditPages/creditRetirementsPage
 import { CreditInternationalTransfersPage } from "./Pages/CreditPages/creditInternationalTransfersPage";
 import { CreditTransactionsPage } from "./Pages/CreditPages/creditTransactionsPage";
 import { CreditBlockStatusPage } from "./Pages/CreditPages/creditBlockStatusPage";
+import { NationalAccountsPage } from "./Pages/CreditPages/nationalAccountsPage";
 import { PendingSignoffsPage } from "./Pages/PendingSignoffsPage/pendingSignoffsPage";
 import { CARegisterPage } from "./Pages/CorrespondingAdjustment/caRegisterPage";
 import Reports from "./Pages/Reports/Reports";
@@ -170,6 +171,10 @@ const App = () => {
                     <Route
                       path="blockStatuses"
                       element={<CreditBlockStatusPage />}
+                    />
+                    <Route
+                      path="nationalAccounts"
+                      element={<NationalAccountsPage />}
                     />
                   </Route>
                   <Route

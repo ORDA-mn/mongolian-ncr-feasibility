@@ -1,0 +1,32 @@
+.public-reserve-account-section {
+  padding: 40px 0;
+  background: #ffffff;
+
+  .public-reserve-account-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .public-reserve-account-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4a4a4a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .public-reserve-account-value {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  .public-reserve-account-note {
+    font-size: 13px;
+    color: #7a7a7a;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}

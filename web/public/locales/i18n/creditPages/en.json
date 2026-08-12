@@ -246,5 +246,18 @@
     "noCreditBlocks": "No Credit Blocks",
     "creditBlockStatuses": "Credit Block Lifecycle",
     "lifecycleStatus": "Lifecycle Status",
-    "vintage": "Vintage"
+    "vintage": "Vintage",
+    "nationalAccounts": "National Accounts",
+    "accountType": "Account Type",
+    "accountOwner": "Account Holder",
+    "balance": "Balance",
+    "accountType.reserve": "Reserve",
+    "accountType.adaptation": "Adaptation Fund",
+    "accountType.local": "Government",
+    "accountType.international": "Transfer",
+    "accountType.omge": "Overall Mitigation of Global Emissions (OMGE)",
+    "accountType.cancellation": "Cancellation",
+    "accountType.closure": "Closure",
+    "accountType.suspense": "Suspense",
+    "accountType.pending": "Pending"
 }

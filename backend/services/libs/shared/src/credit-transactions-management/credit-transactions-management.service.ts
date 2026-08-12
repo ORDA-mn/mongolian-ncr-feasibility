@@ -43,6 +43,9 @@ import { ApprovalGateService } from "../approval-gate/approval-gate.service";
 import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
 import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
 import { JcmApiService } from "../jcm/jcm-api.service";
+import { RegistryAccountConfigEntity } from "../entities/registry.account.config.entity";
+import { NationalAccountBalancesViewEntity } from "../view-entities/national.account.balances.view.entity";
+import { GovernmentCreditAccounts } from "../enum/government.credit.accounts.enum";
 
 @Injectable()
 export class CreditTransactionsManagementService {
@@ -71,7 +74,11 @@ export class CreditTransactionsManagementService {
     private readonly aefReportManagementService: AefReportManagementService,
     private readonly caService: CaService,
     private readonly approvalGateService: ApprovalGateService,
-    private readonly jcmApiService: JcmApiService
+    private readonly jcmApiService: JcmApiService,
+    @InjectRepository(RegistryAccountConfigEntity)
+    private registryAccountConfigRepository: Repository<RegistryAccountConfigEntity>,
+    @InjectRepository(NationalAccountBalancesViewEntity)
+    private nationalAccountBalancesViewEntityRepository: Repository<NationalAccountBalancesViewEntity>
   ) {}
 
   public async transferCredits(
@@ -839,6 +846,63 @@ export class CreditTransactionsManagementService {
       resp.length > 0 ? resp[0] : undefined,
       resp.length > 1 ? resp[1] : undefined
     );
+  }
+
+  // §8.5.2 national registry accounts — full breakdown across all tagged
+  // government accounts (Reserve, Adaptation, Government/OMGE, etc.),
+  // plus the current withholding-percentage configuration.
+  public async queryNationalAccounts(): Promise<{
+    balances: NationalAccountBalancesViewEntity[];
+    config: RegistryAccountConfigEntity[];
+  }> {
+    const balances = await this.nationalAccountBalancesViewEntityRepository
+      .createQueryBuilder("account")
+      .where("account.accountTag != :holding", { holding: "holding" })
+      .getMany();
+    const config = await this.registryAccountConfigRepository.find();
+    return { balances, config };
+  }
+
+  // Unauthenticated, per §8.14.6 — only the Reserve account's aggregate
+  // balance is disclosed here, not the full national-accounts breakdown.
+  public async queryPublicReserveAccountBalance(): Promise<{
+    accountType: GovernmentCreditAccounts;
+    balance: number;
+  }> {
+    const reserveRows = await this.nationalAccountBalancesViewEntityRepository
+      .createQueryBuilder("account")
+      .where("account.accountTag = :reserve", {
+        reserve: GovernmentCreditAccounts.RESERVE,
+      })
+      .getMany();
+    const balance = reserveRows.reduce(
+      (sum, row) => sum + Number(row.balance),
+      0
+    );
+    return { accountType: GovernmentCreditAccounts.RESERVE, balance };
+  }
+
+  public async updateAccountConfig(
+    accountType: GovernmentCreditAccounts,
+    withholdingPercentage: number,
+    user: User
+  ): Promise<RegistryAccountConfigEntity> {
+    if (withholdingPercentage < 0 || withholdingPercentage > 100) {
+      throw new HttpException(
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.invalidWithholdingPercentage",
+          []
+        ),
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    const config = plainToClass(RegistryAccountConfigEntity, {
+      accountType,
+      withholdingPercentage,
+      updatedTime: new Date().getTime(),
+      updatedBy: user.id,
+    });
+    return this.registryAccountConfigRepository.save(config);
   }
 
   public async handleTransactionRecords(

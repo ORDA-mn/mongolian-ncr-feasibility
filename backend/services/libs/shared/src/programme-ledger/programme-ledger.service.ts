@@ -43,6 +43,9 @@ import { RetirementACtionEnum } from "../enum/retirement.action.enum";
 import { CreditInternationalTransferRequestDto } from "../dto/credit.international.transfer.request.dto";
 import { CreditInternationalTransferActionDto } from "../dto/credit.international.transfer.action.dto";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+import { RegistryAccountConfigEntity } from "../entities/registry.account.config.entity";
 
 @Injectable()
 export class ProgrammeLedgerService {
@@ -52,7 +55,10 @@ export class ProgrammeLedgerService {
     private ledger: LedgerDBInterface,
     private helperService: HelperService,
     private readonly creditBlocksManagementService: CreditBlocksManagementService,
-    private readonly serialNumberManagementService: SerialNumberManagementService
+    private readonly serialNumberManagementService: SerialNumberManagementService,
+    @InjectRepository(Company) private companyRepo: Repository<Company>,
+    @InjectRepository(RegistryAccountConfigEntity)
+    private registryAccountConfigRepo: Repository<RegistryAccountConfigEntity>
   ) {}
 
   public async createProgramme(programme: Programme): Promise<Programme> {
@@ -319,6 +325,36 @@ export class ProgrammeLedgerService {
   ) {
     const companyAccount = companyId + "#";
 
+    // §8.10.4 / §8.14 / §8.15 — a configurable share of every issuance is
+    // withheld to the national Reserve and Adaptation accounts before the
+    // participant receives their net credit. Config/company lookups happen
+    // here because the ledger's getAndUpdateTx callback below is synchronous.
+    const [reserveConfig, adaptationConfig, ministryCompany] =
+      await Promise.all([
+        this.registryAccountConfigRepo.findOne({
+          where: { accountType: GovernmentCreditAccounts.RESERVE },
+        }),
+        this.registryAccountConfigRepo.findOne({
+          where: { accountType: GovernmentCreditAccounts.ADAPTATION },
+        }),
+        this.companyRepo.findOne({
+          where: { companyRole: CompanyRole.MINISTRY },
+        }),
+      ]);
+    if (!ministryCompany && (reserveConfig || adaptationConfig)) {
+      this.logger.warn(
+        "Registry account withholding percentages are configured but no Ministry company exists to hold the Reserve/Adaptation accounts — issuing full amount to participant without withholding."
+      );
+    }
+    const reservePercentage =
+      ministryCompany && reserveConfig
+        ? Number(reserveConfig.withholdingPercentage)
+        : 0;
+    const adaptationPercentage =
+      ministryCompany && adaptationConfig
+        ? Number(adaptationConfig.withholdingPercentage)
+        : 0;
+
     const getQueries = {};
     getQueries[this.ledger.projectTable] = {
       refId: activity.projectRefId,
@@ -445,9 +481,19 @@ export class ProgrammeLedgerService {
         };
 
         let alreadyIssuedCredits = project.creditIssued - totalCreditsToVerify;
+        let netTotalCreditsToVerify = 0;
         for (const verfiedCredits of creditVerified) {
+          const reserveAmount = Math.floor(
+            (verfiedCredits.creditAmount * reservePercentage) / 100
+          );
+          const adaptationAmount = Math.floor(
+            (verfiedCredits.creditAmount * adaptationPercentage) / 100
+          );
+          const netAmount =
+            verfiedCredits.creditAmount - reserveAmount - adaptationAmount;
+
           const newBlock = this.creditBlocksManagementService.getNewCreditBlock(
-            verfiedCredits.creditAmount,
+            netAmount,
             verfiedCredits.vintage,
             project,
             alreadyIssuedCredits,
@@ -457,7 +503,44 @@ export class ProgrammeLedgerService {
           insertMap[
             this.ledger.creditBlocksTable + "#" + newBlock.creditBlockId
           ] = newBlock;
-          alreadyIssuedCredits += verfiedCredits.creditAmount;
+          alreadyIssuedCredits += netAmount;
+          netTotalCreditsToVerify += netAmount;
+
+          if (reserveAmount > 0) {
+            const reserveBlock =
+              this.creditBlocksManagementService.getNewWithheldCreditBlock(
+                reserveAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user,
+                ministryCompany.companyId,
+                GovernmentCreditAccounts.RESERVE
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + reserveBlock.creditBlockId
+            ] = reserveBlock;
+            alreadyIssuedCredits += reserveAmount;
+          }
+
+          if (adaptationAmount > 0) {
+            const adaptationBlock =
+              this.creditBlocksManagementService.getNewWithheldCreditBlock(
+                adaptationAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user,
+                ministryCompany.companyId,
+                GovernmentCreditAccounts.ADAPTATION
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + adaptationBlock.creditBlockId
+            ] = adaptationBlock;
+            alreadyIssuedCredits += adaptationAmount;
+          }
         }
 
         let companyCreditBalances = {};
@@ -473,12 +556,14 @@ export class ProgrammeLedgerService {
           companyCreditBalances[company.txId] = company.credit;
         }
 
-        // Increase Company credits
+        // Increase Company credits — net of Reserve/Adaptation withholding,
+        // so this stays consistent with what the participant's credit
+        // blocks (CreditBlocksEntity.ownerCompanyId) actually hold.
         if (companyCreditBalances[companyAccount] != undefined) {
           updateMap[this.ledger.companyTableName + "#" + companyAccount] = {
             credit:
               companyCreditBalances[companyAccount] +
-              Number(totalCreditsToVerify),
+              Number(netTotalCreditsToVerify),
             txRef: activity.id + "#" + project.refId,
             txType: TxType.ISSUE,
           };
@@ -488,7 +573,7 @@ export class ProgrammeLedgerService {
             };
         } else {
           insertMap[this.ledger.companyTableName + "#" + companyAccount] = {
-            credit: totalCreditsToVerify,
+            credit: netTotalCreditsToVerify,
             txRef: activity.id + "#" + project.refId,
             txType: TxType.ISSUE,
             txId: companyAccount,

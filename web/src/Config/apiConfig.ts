@@ -69,6 +69,11 @@ export const API_PATHS = {
     "national/creditTransactionsManagement/queryCreditTransactions",
   CREDIT_BLOCK_STATUSES_QUERY:
     "national/creditTransactionsManagement/queryCreditBlockStatuses",
+  //Mongolia NCR §8.5.2 national registry accounts (Reserve, Adaptation, Government/OMGE)
+  NATIONAL_ACCOUNTS_QUERY: "national/creditTransactionsManagement/nationalAccounts",
+  NATIONAL_ACCOUNTS_PUBLIC: "national/creditTransactionsManagement/nationalAccounts/public",
+  NATIONAL_ACCOUNTS_CONFIG_UPDATE:
+    "national/creditTransactionsManagement/updateAccountConfig",
   //LOCATION
   PROVINCES: "national/location/province",
   DISTRICTS: "national/location/district",
