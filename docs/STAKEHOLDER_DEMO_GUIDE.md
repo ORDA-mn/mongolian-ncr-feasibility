@@ -501,7 +501,7 @@ like one continuous project story rather than disconnected forms.
     of this one DNA approval. By default the block shows the full
     verified amount — if a Reserve/Adaptation withholding percentage has
     been configured (§8.5.2 national accounts, see `DEMO_GUIDE.md` Phase
-    6), the participant's block instead shows the **net** amount, with the
+    7), the participant's block instead shows the **net** amount, with the
     withheld share visible under **Credits → National Accounts**.
 
 **Live-risk mitigation**: the pre-seeded Erdenet Solar project

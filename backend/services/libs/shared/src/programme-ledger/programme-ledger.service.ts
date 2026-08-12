@@ -523,18 +523,25 @@ export class ProgrammeLedgerService {
             adaptationAmount -
             governmentAmount;
 
-          const newBlock = this.creditBlocksManagementService.getNewCreditBlock(
-            netAmount,
-            verfiedCredits.vintage,
-            project,
-            alreadyIssuedCredits,
-            project.txTime,
-            user
-          );
-          insertMap[
-            this.ledger.creditBlocksTable + "#" + newBlock.creditBlockId
-          ] = newBlock;
-          alreadyIssuedCredits += netAmount;
+          // netAmount can be 0 when withholding percentages sum to exactly
+          // 100 — skip block creation like the withheld amounts below do,
+          // since getCreditBlockSerialNumber(0) produces an inverted
+          // blockEnd < blockStart range for a garbage 0-credit block.
+          if (netAmount > 0) {
+            const newBlock =
+              this.creditBlocksManagementService.getNewCreditBlock(
+                netAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + newBlock.creditBlockId
+            ] = newBlock;
+            alreadyIssuedCredits += netAmount;
+          }
           netTotalCreditsToVerify += netAmount;
 
           if (reserveAmount > 0) {

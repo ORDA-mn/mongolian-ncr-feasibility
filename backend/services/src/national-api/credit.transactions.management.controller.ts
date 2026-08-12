@@ -227,11 +227,13 @@ export class CreditTransactionsManagementController {
     return this.creditTransactionsManagementService.queryPublicReserveAccountBalance();
   }
 
+  // No @CheckPolicies here: CASL only grants Action.Update on ProjectEntity
+  // to DNA-role Admins, never to CompanyRole.MINISTRY — which would block
+  // this endpoint's own intended actor. Authorization is enforced entirely
+  // by the service-layer assertNationalAccountsAccess check (DNA or
+  // Ministry), same pattern as CaService.updateHeadroom.
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard, PoliciesGuard)
-  @CheckPolicies((ability: AppAbility) =>
-    ability.can(Action.Update, ProjectEntity)
-  )
+  @UseGuards(JwtAuthGuard)
   @Post("updateAccountConfig")
   async updateAccountConfig(
     @Body() body: { accountType: GovernmentCreditAccounts; withholdingPercentage: number },

@@ -876,10 +876,23 @@ export class CreditTransactionsManagementService {
     config: RegistryAccountConfigEntity[];
   }> {
     this.assertNationalAccountsAccess(user);
-    const existingBalances = await this.nationalAccountBalancesViewEntityRepository
-      .createQueryBuilder("account")
-      .where("account.accountTag != :holding", { holding: "holding" })
-      .getMany();
+    // node-postgres returns bigint/SUM() columns as strings (ownerCompanyId
+    // is `bigint` on CreditBlocksEntity, balance is a SUM()), so raw rows
+    // come back as e.g. {ownerCompanyId: "10", balance: "450"} despite
+    // both being typed `number` here — coerce both, same as
+    // queryPublicReserveAccountBalance already does for balance, so
+    // callers don't get a mix of string (real rows) and number
+    // (placeholder rows) values for the same field.
+    const existingBalances = (
+      await this.nationalAccountBalancesViewEntityRepository
+        .createQueryBuilder("account")
+        .where("account.accountTag != :holding", { holding: "holding" })
+        .getMany()
+    ).map((row) => ({
+      ...row,
+      ownerCompanyId: Number(row.ownerCompanyId),
+      balance: Number(row.balance),
+    }));
     // §8.5.2 names 9 government-scoped account types (Holding is excluded —
     // it's per-participant, already shown via Credit Balance). Only Reserve,
     // Adaptation, and Government currently have any real activity; show the
