@@ -53,20 +53,37 @@ and were also custom-built:
 ## Native baseline (out-of-the-box, unmodified from upstream)
 
 Per the report's own gap assessment (§2.1), 7 of 13 mandatory NCR modules
-work natively and needed no custom build — this is the base the above
-sits on top of:
+work natively and needed no custom build. The table below is the full
+picture: everything upstream's own README (`undp/undp-national-carbon-
+registry#features-and-user-flow` and surrounding sections) documents as a
+native feature, whether or not it was already called out above. "Status in
+this fork" distinguishes untouched-and-used, untouched-and-unused, and
+extended-on-top — nothing in this table was rewritten or replaced (see
+PLAN.md's non-negotiable additive-only constraint).
 
-- Organisation/company onboarding with Pending → Active/Rejected approval
-- Seven of the eight required RBAC roles (IC, PD, API, DNA, Ministry,
-  ClimateFund, ExecutiveCommittee — the eighth, the designation-level split
-  within Authority, is the one custom item, #5 above)
-- Project/activity creation → design doc → methodology → validation →
-  monitoring → verification → authorization chain (`documentManagement`)
-- Credit issuance, domestic transfer, retirement (including cross-border
-  retirement's request/accept shape, later reused as a model for #4/#19)
-- AEF (Article 6 Environmental Framework) reporting
-- Serial number generation service
-- Postgres-backed append-only ledger + async replicator read-model pipeline
+| Feature | Description | Status in this fork |
+|---|---|---|
+| Organisation/company onboarding | Pending → Active/Rejected approval workflow | Untouched |
+| RBAC roles (Root, DNA/Company Admin/Manager/ViewOnly cascade; 7 `CompanyRole` values — IC, PD, API, DNA, Ministry, ClimateFund, ExecutiveCommittee) | Native permission hierarchy | Untouched; #5 above (`Designation`) layers an 8th-role split on top, doesn't replace it |
+| Project/activity lifecycle (`documentManagement`) | Design doc → methodology → validation → monitoring → verification → authorization chain | Untouched; #2/#3 above add a 14-status regulatory view computed on read |
+| Credit issuance & serialization | UNFCCC Decision 6/CMA.4-aligned serial numbers, full/partial block splits on transfer | Untouched; the Art. 8.9 8-component format upgrade was scoped into Phase 3 but its completion isn't independently confirmed — verify before demoing |
+| Credit transfer / retirement | Domestic transfer, retirement (including cross-border retirement's request/accept shape) | Untouched; that request/accept shape was reused as the model for #4/#19's international-transfer flow |
+| AEF (Art. 6.2) reporting | Auto-generates reports in the Agreed Electronic Format | Untouched; #1/#19 add new branches (international transfer, cross-border events) |
+| Ledger (project ledger + credit-blocks ledger) | Immutable append-only record of every project/credit event | Untouched — every custom addition writes through it, none bypass it |
+| Async replicator service | Replicates ledger events into the queryable Postgres operational DB | Untouched — new entities (CA register, approval gates, national accounts) all follow this same read pattern |
+| Analytics/Stats service | Serves dashboard statistics from the operational DB | Untouched |
+| Dashboard | Interactive visualization of issued/transferred credits, active projects | Untouched; #5 above adds a "Pending Sign-offs" task-panel entry |
+| Interoperable data model (CAD Trust alignment, ITMO Registry Standard Connection Platform, Open REST API) | Data shapes aligned to external standards | Partially dead: `CadtApiService`/`CadtModule` found wired to the legacy `Programme` entity, not the live system — bypassed by a fresh sync path (#15) rather than extended |
+| **UNDP ITMO Voluntary Bilateral Cooperation Platform sync** (`data-importer` module) | Real (not mocked) daily sync of projects/credits with UNDP's own bilateral platform, `carboncooperation.undp.org` | **Not evaluated this pass** — disabled by default, distinct from the Japan-specific JCM/JCMA fake responder built in #14; worth an explicit decision on whether Mongolia should wire this too |
+| Pluggable ledger backend (`LEDGER_TYPE`: QLDB or PostgreSQL) | Ledger interface abstraction | Untouched — PGSQL is what's live |
+| Pluggable Geo Location Service (`LOCATION_SERVICE`: File or Mapbox) | Region/coordinate lookups | Untouched interface; we only populated the file-based `regions.csv` with real Mongolian aimags (Phase 0) |
+| Pluggable File Service (`FILE_SERVICE`: Local or S3) | Static file/document hosting | Untouched — reused as-is for #17/#18's KYC document uploads |
+| Container deployment (`docker-compose.yml`) | Per-service Docker containers | Untouched — this is the deployment path used/verified after every phase |
+| Serverless/AWS Lambda deployment (`serverless.yml`) | Alternative FaaS deployment option | **Not evaluated this pass** — only the container path has been run |
+| User onboarding hierarchy | Root → DNA Admin → Company Admin → Manager/ViewOnly cascade | Untouched; #5's Designation split sits alongside it, not instead of it |
+| Localization framework (`web/public/locales/`) | i18n scaffolding — English native; French/Spanish in progress upstream | Untouched, unused — Mongolian Cyrillic explicitly out of scope this round |
+| Swagger API docs (`/national`, `/stats`) | Auto-generated REST API reference | Untouched |
+| Customization Framework (config/enum/DTO extension points, documented in upstream README) | Meta-documentation for country-specific forks | Not itself a feature — it's the reason every addition above could stay additive-only instead of forking core files |
 
 ---
 
