@@ -27,7 +27,7 @@ these three actors handing a project off to one another:
 
 | Actor | Platform role | Represents (Mongolia context) |
 | --- | --- | --- |
-| **DNA** (Designated National Authority) | `CompanyRole.DESIGNATED_NATIONAL_AUTHORITY` | Ministry of Environment and Climate Change — approves organisations, approves every stage of a project, approves credit transfers/retirements, the only actor with Reports access |
+| **DNA** (Designated National Authority) | `CompanyRole.DESIGNATED_NATIONAL_AUTHORITY` | National Agency for Meteorology and Environmental Monitoring (NAMEM) — approves organisations, approves every stage of a project, approves credit transfers/retirements, the only actor with Reports access |
 | **Project Developer (PD)** | `CompanyRole.PROJECT_DEVELOPER` | The company running the carbon project (e.g. a solar plant operator) — submits all the project documents, holds and transfers/retires its own credits |
 | **Independent Certifier (IC)** | `CompanyRole.INDEPENDENT_CERTIFIER` | The verification body — certifies the project design and verifies the monitoring data that triggers credit issuance |
 

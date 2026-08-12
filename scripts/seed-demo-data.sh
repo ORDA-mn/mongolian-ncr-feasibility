@@ -1120,12 +1120,12 @@ docker exec db psql -U root -d carbondev -c \
 ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
 [ -n "$ROOT_TOKEN" ] || die "Root re-login (post-designation) failed"
 
-# --- 8b. Ministry (AUTHORITY_SECONDARY) user, for the Tier 3 dual-sig demo
-# — no second DNA org can be registered (root's company already fills the
-# DNA slot), so the Ministry user is added as a second user on that same
-# company via `user/add` with designation: AUTHORITY_SECONDARY.
+# --- 8b. DNA (AUTHORITY_SECONDARY) user, for the Tier 3 dual-sig demo
+# — no second DNA org can be registered (root's company, NAMEM, already
+# fills the DNA slot), so this second signer is added as a second user on
+# that same company via `user/add` with designation: AUTHORITY_SECONDARY.
 MECC_EMAIL="d.narantsetseg@mecc.gov.mn"
-log "Adding Ministry of Environment and Climate Change user (AUTHORITY_SECONDARY)..."
+log "Adding DNA (NAMEM) Authority Secondary user..."
 MECC_RESP=$(api POST "/user/add" "$ROOT_TOKEN" '{
   "email": "'"$MECC_EMAIL"'",
   "role": "Admin",
@@ -1133,9 +1133,9 @@ MECC_RESP=$(api POST "/user/add" "$ROOT_TOKEN" '{
   "phoneNo": "+97611000010",
   "designation": "AUTHORITY_SECONDARY"
 }')
-echo "$MECC_RESP" | jq -e '.statusCode == 201' >/dev/null || die "Ministry user creation failed: $MECC_RESP"
+echo "$MECC_RESP" | jq -e '.statusCode == 201' >/dev/null || die "DNA Authority Secondary user creation failed: $MECC_RESP"
 set_fixed_password "$MECC_EMAIL"
-log "Ministry user created: $MECC_EMAIL"
+log "DNA Authority Secondary user created: $MECC_EMAIL"
 
 log "Requesting a cross-border ITMO transfer (500 credits) to Japan (JCM)..."
 INTL_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/internationalTransferRequest" "$PD1_TOKEN" '{
@@ -1167,5 +1167,5 @@ log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
 log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn"
 log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn"
-log "Ministry of Environment and Climate Change (AUTHORITY_SECONDARY): $MECC_EMAIL"
+log "NAMEM / DNA (AUTHORITY_SECONDARY): $MECC_EMAIL"
 log "Credit balance: Erdenet Solar 3500 (500 reserved pending international transfer), Khangai Energy 1000"
