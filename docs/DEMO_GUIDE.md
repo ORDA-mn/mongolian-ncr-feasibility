@@ -53,9 +53,11 @@ Tier 3 Primary already signed, which this flow completes.
    entry appears there as `INTERNATIONAL_TRANSFER #<id>` with Primary
    already **Signed**, since Secondary is the outstanding leg. Sign as
    **Secondary**. Tier 3 is now complete.
-   > **Points:** different person, different org (Ministry, not Registry),
-   > signing off with full context despite never opening the transfer
-   > screen — this is the real two-key control, not a rubber stamp.
+   > **Points:** different person, different org (Ministry, not the DNA/
+   > NAMEM registry operator) — Climate Law Art. 8.3/11 and Chapter 8
+   > §8.3.4 reserve legal decisions on high-risk actions to the Ministry,
+   > distinct from NAMEM as operator, so the two-key control is a real
+   > cross-org check, not a rubber stamp.
 3. **CA module + non-bypassable ring-fence, report Section 5 / Conclusion
    #3.** Log in as **root**, go to **Credits → International Transfers**,
    open the action menu on the pending row, choose **Accept**, then

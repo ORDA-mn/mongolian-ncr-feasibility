@@ -264,12 +264,12 @@ below stays accurate even after a `docker compose down -v`, as long as
 
 | Account | Email | Designation |
 | --- | --- | --- |
-| Root (DNA) | `root@localhost.test` | `AUTHORITY_PRIMARY` |
-| NAMEM (DNA) | `d.narantsetseg@mecc.gov.mn` | `AUTHORITY_SECONDARY` |
+| Root (DNA/NAMEM) | `root@localhost.test` | `AUTHORITY_PRIMARY` |
 | Erdenet Solar LLC (PD) | `bat-erdene@erdenetsolar.mn` | — |
 | Khangai Energy Partners LLC (PD) | `n.oyunaa@khangaienergy.mn` | — |
 | Steppe Verification Services (IC) | `tuya@steppeverify.mn` | — |
 | Ministry of Environment and Climate Change (Ministry) | `s.bold@mecc.gov.mn` | — |
+| Ministry of Environment and Climate Change (Ministry) | `d.narantsetseg@mecc.gov.mn` | `AUTHORITY_SECONDARY` |
 
 ### Real JCM project orgs (from `seed-demo-data-jcm.sh`)
 
@@ -298,15 +298,27 @@ summary log for per-project cycle counts and totals.
 The seed script sets root's `AUTHORITY_PRIMARY` designation itself
 (directly via `psql`, since there's still no API-level support for
 assigning `designation` on registration — see `Designation` enum in
-`user.entity.ts`). The Ministry (Narantsetseg) user **is** created by the
-seed script — no second DNA org can be registered (root's company already
-fills the DNA slot), so she's added as a second user on that same company
-via `user/add` with `designation: AUTHORITY_SECONDARY` (this endpoint
-does support `designation` directly, unlike `user/register`):
+`user.entity.ts`). The Ministry secondary (Narantsetseg) user **is**
+created by the seed script, added onto the **Ministry (MECC)** company —
+not root's NAMEM company — via `user/add` called with the Ministry
+admin's own token (`s.bold@mecc.gov.mn`) so the new user lands on that
+company, with `designation: AUTHORITY_SECONDARY` (this endpoint does
+support `designation` directly, unlike `user/register`).
+
+Primary and Secondary are deliberately two **different** orgs, not two
+admins of the same one: Climate Law Art. 11.1 defines NAMEM as the
+registry *operator* (it runs day-to-day registry operations), while
+Chapter 8 draft §8.3.4 reserves legal decisions on exactly this class of
+high-risk action (credit issuance, transfer, cancellation, corresponding
+adjustment) to "the эрх бүхий төрийн байгууллага" — the Ministry, per
+Art. 8.3 — distinct from the operator. §8.19.3's "two-level authorized
+confirmation" for those same actions reads as one level from each body,
+which also gives the dual-control check real independence (two officers
+under the same reporting line don't provide that):
 
 ```bash
 curl -X POST http://localhost:3000/national/user/add \
-  -H "Authorization: Bearer $ROOT_TOKEN" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $MECC_TOKEN" -H "Content-Type: application/json" \
   -d '{"email":"d.narantsetseg@mecc.gov.mn","role":"Admin","name":"D. Narantsetseg","phoneNo":"+97611000010","designation":"AUTHORITY_SECONDARY"}'
 ```
 

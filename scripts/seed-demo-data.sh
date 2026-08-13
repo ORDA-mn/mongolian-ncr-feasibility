@@ -1193,22 +1193,29 @@ docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -c \
 ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
 [ -n "$ROOT_TOKEN" ] || die "Root re-login (post-designation) failed"
 
-# --- 8b. DNA (AUTHORITY_SECONDARY) user, for the Tier 3 dual-sig demo
-# — no second DNA org can be registered (root's company, NAMEM, already
-# fills the DNA slot), so this second signer is added as a second user on
-# that same company via `user/add` with designation: AUTHORITY_SECONDARY.
+# --- 8b. Ministry (AUTHORITY_SECONDARY) user, for the Tier 3 dual-sig demo
+# — Climate Law Art. 8.3/11 and Chapter 8 §8.3.2-8.3.4 split registry
+# governance into two distinct bodies: NAMEM as the registry *operator*
+# (Art. 11.1.3) and the Ministry as the "эрх бухий төрийн байгууллага"
+# that alone may make legal decisions on high-risk actions (§8.3.4) —
+# exactly the class of actions §8.19.3's two-level authorization covers.
+# So Secondary sign-off belongs on the Ministry org (already registered
+# above as MECC_ORG_ID), added via `user/add` using the Ministry admin's
+# own token (not root's) so the user lands on that company, not NAMEM's.
+MECC_TOKEN=$(login "s.bold@mecc.gov.mn" "$DEMO_PASSWORD")
+[ -n "$MECC_TOKEN" ] || die "Ministry admin (s.bold) login failed"
 MECC_EMAIL="d.narantsetseg@mecc.gov.mn"
-log "Adding DNA (NAMEM) Authority Secondary user..."
-MECC_RESP=$(api POST "/user/add" "$ROOT_TOKEN" '{
+log "Adding Ministry Authority Secondary user..."
+MECC_RESP=$(api POST "/user/add" "$MECC_TOKEN" '{
   "email": "'"$MECC_EMAIL"'",
   "role": "Admin",
   "name": "D. Narantsetseg",
   "phoneNo": "+97611000010",
   "designation": "AUTHORITY_SECONDARY"
 }')
-echo "$MECC_RESP" | jq -e '.statusCode == 201' >/dev/null || die "DNA Authority Secondary user creation failed: $MECC_RESP"
+echo "$MECC_RESP" | jq -e '.statusCode == 201' >/dev/null || die "Ministry Authority Secondary user creation failed: $MECC_RESP"
 set_fixed_password "$MECC_EMAIL"
-log "DNA Authority Secondary user created: $MECC_EMAIL"
+log "Ministry Authority Secondary user created: $MECC_EMAIL"
 
 log "Requesting a cross-border ITMO transfer (500 credits) to Japan (JCM)..."
 INTL_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/internationalTransferRequest" "$PD1_TOKEN" '{
@@ -1241,5 +1248,5 @@ log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn"
 log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn"
 log "Ministry of Environment and Climate Change (Ministry, id=$MECC_ORG_ID): admin s.bold@mecc.gov.mn"
-log "NAMEM / DNA (AUTHORITY_SECONDARY): $MECC_EMAIL"
+log "Ministry (AUTHORITY_SECONDARY): $MECC_EMAIL"
 log "Credit balance: Erdenet Solar 3500 (500 reserved pending international transfer), Khangai Energy 1000"
