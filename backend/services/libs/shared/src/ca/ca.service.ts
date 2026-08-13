@@ -66,9 +66,31 @@ export class CaService {
     return headroom;
   }
 
-  private toHeadroomResponse(headroom: NdcHeadroomRegisterEntity) {
+  // Other in-flight CA entries (accepted but not yet CA-signed off) have
+  // already claimed headroom and must count against it — otherwise several
+  // transfers accepted in the same PENDING_APPROVAL window can each
+  // individually pass the ring-fence check while jointly breaching it,
+  // since totalCaDebitsTco2e only credits on CA sign-off (reconcileEntry).
+  // CA entries have no reject/cancel path (see CaEntryStatus), so every
+  // PENDING_APPROVAL entry is guaranteed to eventually become CONFIRMED
+  // and is safe to reserve against now.
+  private async getPendingDebitsTco2e(): Promise<number> {
+    const { sum } = await this.caRegisterRepo
+      .createQueryBuilder("ca")
+      .select("COALESCE(SUM(ca.caQuantityTco2e), 0)", "sum")
+      .where("ca.status = :status", { status: CaEntryStatus.PENDING_APPROVAL })
+      .getRawOne<{ sum: string }>();
+    return Number(sum);
+  }
+
+  private toHeadroomResponse(
+    headroom: NdcHeadroomRegisterEntity,
+    pendingDebitsTco2e: number
+  ) {
     const remaining =
-      Number(headroom.ndcTargetTco2e) - Number(headroom.totalCaDebitsTco2e);
+      Number(headroom.ndcTargetTco2e) -
+      Number(headroom.totalCaDebitsTco2e) -
+      pendingDebitsTco2e;
     return {
       periodId: headroom.periodId,
       ndcTargetTco2e: Number(headroom.ndcTargetTco2e),
@@ -76,6 +98,7 @@ export class CaService {
         headroom.domesticReserveRingFenceTco2e
       ),
       totalCaDebitsTco2e: Number(headroom.totalCaDebitsTco2e),
+      pendingCaDebitsTco2e: pendingDebitsTco2e,
       remainingHeadroomTco2e: remaining,
       availableForTransferTco2e:
         remaining - Number(headroom.domesticReserveRingFenceTco2e),
@@ -173,7 +196,8 @@ export class CaService {
       await this.reconcileEntry(entry, headroom);
     }
     const refreshed = await this.getOrCreateHeadroom();
-    return this.toHeadroomResponse(refreshed);
+    const pendingDebits = await this.getPendingDebitsTco2e();
+    return this.toHeadroomResponse(refreshed, pendingDebits);
   }
 
   async updateHeadroom(
@@ -198,7 +222,7 @@ export class CaService {
       headroom.domesticReserveRingFenceTco2e = domesticReserveRingFenceTco2e;
     }
     await this.headroomRepo.save(headroom);
-    return this.toHeadroomResponse(headroom);
+    return this.toHeadroomResponse(headroom, await this.getPendingDebitsTco2e());
   }
 
   // Phase 4.3: fetches NDC 3.0 sectoral targets from the fake NDC
@@ -226,7 +250,7 @@ export class CaService {
     headroom.lastSyncedAt = Date.now();
     headroom.syncSource = resp.data.source;
     await this.headroomRepo.save(headroom);
-    return this.toHeadroomResponse(headroom);
+    return this.toHeadroomResponse(headroom, await this.getPendingDebitsTco2e());
   }
 
   // Called synchronously from internationalTransferAction's ACCEPT path,
@@ -245,8 +269,11 @@ export class CaService {
     initiatorUser: User
   ) {
     const headroom = await this.getOrCreateHeadroom();
+    const pendingDebits = await this.getPendingDebitsTco2e();
     const remaining =
-      Number(headroom.ndcTargetTco2e) - Number(headroom.totalCaDebitsTco2e);
+      Number(headroom.ndcTargetTco2e) -
+      Number(headroom.totalCaDebitsTco2e) -
+      pendingDebits;
     const available = remaining - Number(headroom.domesticReserveRingFenceTco2e);
     if (amount > available) {
       throw new HttpException(
@@ -254,7 +281,7 @@ export class CaService {
           headroom.ndcTargetTco2e
         )} tCO2e − confirmed debits ${Number(
           headroom.totalCaDebitsTco2e
-        )} tCO2e − domestic reserve ring-fence ${Number(
+        )} tCO2e − pending debits ${pendingDebits} tCO2e − domestic reserve ring-fence ${Number(
           headroom.domesticReserveRingFenceTco2e
         )} tCO2e).`,
         HttpStatus.BAD_REQUEST

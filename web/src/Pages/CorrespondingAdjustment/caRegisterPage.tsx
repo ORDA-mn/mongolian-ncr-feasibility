@@ -59,6 +59,7 @@ interface Headroom {
   ndcTargetTco2e: number;
   domesticReserveRingFenceTco2e: number;
   totalCaDebitsTco2e: number;
+  pendingCaDebitsTco2e: number;
   remainingHeadroomTco2e: number;
   availableForTransferTco2e: number;
   lastUpdatedTimestamp: number;
@@ -347,19 +348,23 @@ export const CARegisterPage = () => {
                 format={() => `${usedPercent.toFixed(4)}% debited`}
               />
               <Row gutter={16} className="ca-headroom-stats">
-                <Col span={6}>
+                <Col span={4}>
                   <Typography.Text type="secondary">NDC Target</Typography.Text>
                   <div>{formatTco2e(headroom.ndcTargetTco2e)}</div>
                 </Col>
-                <Col span={6}>
+                <Col span={5}>
                   <Typography.Text type="secondary">Confirmed Debits</Typography.Text>
                   <div>{formatTco2e(headroom.totalCaDebitsTco2e)}</div>
                 </Col>
-                <Col span={6}>
+                <Col span={5}>
+                  <Typography.Text type="secondary">Pending Debits</Typography.Text>
+                  <div>{formatTco2e(headroom.pendingCaDebitsTco2e)}</div>
+                </Col>
+                <Col span={5}>
                   <Typography.Text type="secondary">Domestic Reserve Ring-fence</Typography.Text>
                   <div>{formatTco2e(headroom.domesticReserveRingFenceTco2e)}</div>
                 </Col>
-                <Col span={6}>
+                <Col span={5}>
                   <Typography.Text type="secondary">Available for Transfer</Typography.Text>
                   <div>{formatTco2e(headroom.availableForTransferTco2e)}</div>
                 </Col>
