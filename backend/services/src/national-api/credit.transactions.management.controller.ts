@@ -11,8 +11,9 @@ import { CreditInternationalTransferRequestDto } from "@app/shared/dto/credit.in
 import { CreditInternationalTransferActionDto } from "@app/shared/dto/credit.international.transfer.action.dto";
 import { QueryDto } from "@app/shared/dto/query.dto";
 import { ProjectEntity } from "@app/shared/entities/projects.entity";
-import { Body, Controller, Request, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Request, Post, Get, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
+import { GovernmentCreditAccounts } from "@app/shared/enum/government.credit.accounts.enum";
 
 @Controller("creditTransactionsManagement")
 export class CreditTransactionsManagementController {
@@ -204,6 +205,44 @@ export class CreditTransactionsManagementController {
     return this.creditTransactionsManagementService.queryCreditBlockStatuses(
       queryDto,
       req.abilityCondition
+    );
+  }
+
+  // §8.5.2 national registry accounts (Reserve, Adaptation, Government, OMGE).
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
+  @CheckPolicies((ability: AppAbility) =>
+    ability.can(Action.Read, ProjectEntity)
+  )
+  @Get("nationalAccounts")
+  async nationalAccounts(@Request() req): Promise<any> {
+    return this.creditTransactionsManagementService.queryNationalAccounts(
+      req.user
+    );
+  }
+
+  // Unauthenticated per §8.14.6 — the Reserve account balance must be public.
+  @Get("nationalAccounts/public")
+  async publicNationalAccounts(): Promise<any> {
+    return this.creditTransactionsManagementService.queryPublicReserveAccountBalance();
+  }
+
+  // No @CheckPolicies here: CASL only grants Action.Update on ProjectEntity
+  // to DNA-role Admins, never to CompanyRole.MINISTRY — which would block
+  // this endpoint's own intended actor. Authorization is enforced entirely
+  // by the service-layer assertNationalAccountsAccess check (DNA or
+  // Ministry), same pattern as CaService.updateHeadroom.
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post("updateAccountConfig")
+  async updateAccountConfig(
+    @Body() body: { accountType: GovernmentCreditAccounts; withholdingPercentage: number },
+    @Request() req
+  ): Promise<any> {
+    return this.creditTransactionsManagementService.updateAccountConfig(
+      body.accountType,
+      body.withholdingPercentage,
+      req.user
     );
   }
 }

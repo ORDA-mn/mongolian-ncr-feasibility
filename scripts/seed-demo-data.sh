@@ -91,15 +91,25 @@ api() {
     -d "$4"
 }
 
+# Placeholder base64 "document" content for the three registration uploads
+# Chapter 8.6.2 (user.service.ts requiredDocumentFields, added in
+# fc84c9494) requires on the self-registration path — that commit never
+# updated any seed script, so every register_org()/register_ministry()
+# call was failing with "missingRegistrationDocument" until this. Not a
+# real document, just a non-empty string; the service only checks presence.
+DEMO_DOC_B64="ZGVtbyBkb2N1bWVudCBwbGFjZWhvbGRlcg=="
+
 register_org() {
   # register_org ADMIN_EMAIL ADMIN_NAME PHONE ORG_NAME TAX_ID ORG_EMAIL COMPANY_ROLE
   #
   # position + the three declaration flags are required on the
   # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
-  # alignment) — seed data supplies demo-appropriate defaults.
+  # alignment) — seed data supplies demo-appropriate defaults. The three
+  # document uploads are likewise required (see DEMO_DOC_B64 above).
   jq -n \
     --arg adminEmail "$1" --arg adminName "$2" --arg phone "$3" \
     --arg orgName "$4" --arg taxId "$5" --arg orgEmail "$6" --arg role "$7" \
+    --arg doc "$DEMO_DOC_B64" \
     '{
       email: $adminEmail, role: "Admin", name: $adminName, phoneNo: $phone,
       position: "Admin",
@@ -108,7 +118,40 @@ register_org() {
       company: {
         taxId: $taxId, paymentId: $taxId, name: $orgName, email: $orgEmail,
         phoneNo: $phone, website: "https://example.mn",
-        address: "Ulaanbaatar, Mongolia", country: "MN", companyRole: $role
+        address: "Ulaanbaatar, Mongolia", country: "MN", companyRole: $role,
+        stateRegistrationCertificate: $doc, charterDocument: $doc,
+        authorizedRepresentativeDecision: $doc
+      }
+    }' \
+  | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-
+}
+
+register_ministry() {
+  # register_ministry ADMIN_EMAIL ADMIN_NAME PHONE ORG_NAME ORG_EMAIL
+  #
+  # CompanyRole.MINISTRY registration path (organisation.dto.ts) skips
+  # taxId/paymentId (not required for Ministry) but requires
+  # nameOfMinister/govDep/ministry/sectoralScope instead — a different
+  # required-field shape than register_org()'s PD/IC path, so this is a
+  # separate helper rather than an extra register_org() branch. Same three
+  # document uploads as register_org() are still required (see
+  # DEMO_DOC_B64 above — that requirement isn't role-conditional).
+  jq -n \
+    --arg adminEmail "$1" --arg adminName "$2" --arg phone "$3" \
+    --arg orgName "$4" --arg orgEmail "$5" --arg doc "$DEMO_DOC_B64" \
+    '{
+      email: $adminEmail, role: "Admin", name: $adminName, phoneNo: $phone,
+      position: "Admin",
+      amlDeclarationAccepted: true, conflictOfInterestAccepted: true,
+      termsAccepted: true,
+      company: {
+        name: $orgName, email: $orgEmail, phoneNo: $phone,
+        website: "https://mecc.gov.mn", address: "Ulaanbaatar, Mongolia",
+        country: "MN", companyRole: "Ministry",
+        stateRegistrationCertificate: $doc, charterDocument: $doc,
+        authorizedRepresentativeDecision: $doc,
+        nameOfMinister: "[Minister Name - TBD]",
+        govDep: "80", ministry: "Environment", sectoralScope: ["1"]
       }
     }' \
   | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-
@@ -140,8 +183,20 @@ PD2_REG=$(register_org "n.oyunaa@khangaienergy.mn" "N. Oyunaa" "+97611000002" \
 PD2_ID=$(echo "$PD2_REG" | jq -r .data.companyId)
 [ -n "$PD2_ID" ] && [ "$PD2_ID" != "null" ] || die "PD2 registration failed: $PD2_REG"
 
-log "Approving organisations (PD1=$PD1_ID, IC=$IC_ID, PD2=$PD2_ID)..."
-for id in "$PD1_ID" "$IC_ID" "$PD2_ID"; do
+# Ministry of Environment and Climate Change (MECC) — CompanyRole.MINISTRY,
+# distinct from the DNA (NAMEM, root's company — see docs/PLAN.md Phase 6).
+# MECC is the policy ministry; §8.15's Government/Adaptation withholding
+# accounts (docs/PLAN.md Phase 7) are owned by whichever company holds
+# CompanyRole.MINISTRY, so this company must exist for that withholding to
+# take effect (previously the seed had no Ministry-role company at all).
+log "Registering Ministry of Environment and Climate Change (Ministry)..."
+MECC_ORG_REG=$(register_ministry "s.bold@mecc.gov.mn" "S. Bold" "+97611000003" \
+  "Ministry of Environment and Climate Change" "info@mecc.gov.mn")
+MECC_ORG_ID=$(echo "$MECC_ORG_REG" | jq -r .data.companyId)
+[ -n "$MECC_ORG_ID" ] && [ "$MECC_ORG_ID" != "null" ] || die "MECC registration failed: $MECC_ORG_REG"
+
+log "Approving organisations (PD1=$PD1_ID, IC=$IC_ID, PD2=$PD2_ID, MECC=$MECC_ORG_ID)..."
+for id in "$PD1_ID" "$IC_ID" "$PD2_ID" "$MECC_ORG_ID"; do
   resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
@@ -149,12 +204,30 @@ done
 set_fixed_password "bat-erdene@erdenetsolar.mn"
 set_fixed_password "n.oyunaa@khangaienergy.mn"
 set_fixed_password "tuya@steppeverify.mn"
+set_fixed_password "s.bold@mecc.gov.mn"
 log "Org admin passwords fixed to DEMO_PASSWORD."
 
 PD1_TOKEN=$(login "bat-erdene@erdenetsolar.mn" "$DEMO_PASSWORD")
 [ -n "$PD1_TOKEN" ] || die "PD1 login failed"
 IC_TOKEN=$(login "tuya@steppeverify.mn" "$DEMO_PASSWORD")
 [ -n "$IC_TOKEN" ] || die "IC login failed"
+
+# --- 1b. §8.5.2 national account withholding (Phase 7/8, docs/PLAN.md) ---
+# No percentage is specified anywhere in the draft NCR regulation or the
+# Phase 2 Technical Report for Reserve/Adaptation/Government withholding —
+# §8.14.3 defers the Reserve rate to a risk-assessment methodology, and the
+# Technical Report defers it to future "Art. 8.3.5 subsidiary instruments."
+# These are therefore illustrative demo values, not sourced figures — set
+# so the National Accounts page shows non-zero balances out of the box,
+# not a claim about what Mongolia's actual rates will be.
+log "Configuring illustrative withholding percentages (Reserve 10%, Adaptation 5%, Government 5%)..."
+for pair in "reserve:10" "adaptation:5" "local:5"; do
+  acct="${pair%%:*}"; pct="${pair##*:}"
+  resp=$(api POST "/creditTransactionsManagement/updateAccountConfig" "$ROOT_TOKEN" \
+    "{\"accountType\":\"$acct\",\"withholdingPercentage\":$pct}")
+  echo "$resp" | jq -e --arg acct "$acct" '.accountType == $acct' >/dev/null \
+    || die "Failed to configure $acct withholding: $resp"
+done
 
 # --- 2. INF (Initial Notification Form) ---
 log "Submitting INF (Erdenet Solar Power JCM Project)..."
@@ -1110,7 +1183,7 @@ log "Transfer completed."
 # docs/README_feasibility.md), so this is set directly via psql, same as the
 # manual step documented there.
 log "Granting root the AUTHORITY_PRIMARY designation (for CA/dual-sig demo)..."
-docker exec db psql -U root -d carbondev -c \
+docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -c \
   "UPDATE \"user\" SET designation = 'AUTHORITY_PRIMARY' WHERE email = '$ROOT_EMAIL'" \
   >/dev/null || die "Failed to set root's designation"
 # designation flows through the JWT payload, not a live DB lookup per
@@ -1167,5 +1240,6 @@ log "Project: refId=$PROJECT_REF_ID (Erdenet Solar Power JCM Project)"
 log "Erdenet Solar LLC (PD, id=$PD1_ID): admin bat-erdene@erdenetsolar.mn"
 log "Khangai Energy Partners LLC (PD, id=$PD2_ID): admin n.oyunaa@khangaienergy.mn"
 log "Steppe Verification Services (IC, id=$IC_ID): admin tuya@steppeverify.mn"
+log "Ministry of Environment and Climate Change (Ministry, id=$MECC_ORG_ID): admin s.bold@mecc.gov.mn"
 log "NAMEM / DNA (AUTHORITY_SECONDARY): $MECC_EMAIL"
 log "Credit balance: Erdenet Solar 3500 (500 reserved pending international transfer), Khangai Energy 1000"

@@ -118,6 +118,11 @@ const LayoutSider = (props: LayoutSiderProps) => {
           "credits/blockStatuses",
           <Icon.BoxSeam />
         ),
+        getItem(
+          t("nav:nationalAccounts"),
+          "credits/nationalAccounts",
+          <Icon.Bank />
+        ),
       ])
     );
   }

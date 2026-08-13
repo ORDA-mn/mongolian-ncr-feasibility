@@ -1,4 +1,4 @@
-# Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), and Phase 4 (Fake External-System Responders)
+# Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), Phase 4 (Fake External-System Responders), and Phase 7 (National Registry Accounts)
 
 Click-through steps for demoing the custom-build mockups on top of
 the native platform (see `PLAN.md` for design detail on all three). For
@@ -558,3 +558,78 @@ Demonstrates the report's "One-Way Cryptographic MRV Ingestion Gateway"
 not a new approval gate — the IC's Approve/Reject buttons are unaffected
 either way, since not every monitoring report in this demo (or in a real
 deployment) originates from the ADB MRV framework specifically.
+
+---
+
+## Phase 7 — National Registry Accounts (§8.5.2 Reserve/Adaptation/Government withholding)
+
+Demonstrates §8.5.2 ("Types of registry accounts") of the draft NCR
+regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `PLAN.md`'s Phase 7
+section for the full design, including the correction that the live
+issuance path is `ProgrammeLedgerService.issueCredits`, not the
+composite-key account-tag system that turned out to belong to dead
+Programme-era code.
+
+No percentage is specified anywhere in the draft NCR regulation or the
+Phase 2 Technical Report — §8.14.3 defers the Reserve rate to a future
+risk-assessment methodology, and the Technical Report defers it to future
+"Art. 8.3.5 subsidiary instruments." `scripts/seed-demo-data.sh` (Phase 9
+below) now configures **illustrative placeholder percentages** (Reserve
+10%, Adaptation 5%, Government 5%) as part of the standard seed run, so
+National Accounts shows real non-zero balances out of the box — these are
+made-up demo values, not a claim about Mongolia's actual future rates. If
+you're running against an older seed, or want to change the percentages,
+see the manual `curl` steps below.
+
+**Prerequisite**: withholding only takes effect if a company with role
+**Ministry** exists (`CompanyRole.MINISTRY` — distinct from the DNA/NAMEM
+root company, see `PLAN.md` Phase 6). `scripts/seed-demo-data.sh` now
+seeds this company — Ministry of Environment and Climate Change (MECC),
+admin `s.bold@mecc.gov.mn` — as part of the standard org registration/
+approval step, so it exists by default in a freshly-seeded stack. If
+you're running against an older seed without it, issuance proceeds
+unaffected and a warning is logged rather than failing — create one via
+**Organisation → Add New** with role **Ministry** before configuring a
+withholding percentage.
+
+1. Already done by the seed script, so this step is only needed to change
+   the percentages. Log in as **root** (Designated National Authority /
+   NAMEM) or the **Ministry** (MECC) user (`s.bold@mecc.gov.mn`) —
+   `updateAccountConfig` and the full `nationalAccounts` breakdown are
+   restricted to these two roles, everyone else gets a 403. Configure a
+   Reserve withholding percentage: `curl -X POST
+   http://localhost:3000/national/creditTransactionsManagement/updateAccountConfig
+   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json"
+   -d '{"accountType":"reserve","withholdingPercentage":10}'` (repeat with
+   `"adaptation"` and `"local"` — Government's national/policy share, §8.15
+   — for the other two withheld accounts, e.g. 5% and 5%). Combined, the
+   three percentages are capped at 100 — a request that would push the
+   total over 100 is rejected. A UI for this is not built in this pass —
+   it's an admin API call, matching this phase's deliberately scoped-down
+   surface.
+2. As a **Project Developer**, take a project through Monitoring Report →
+   Verification Report → **DNA approves the Verification Report** (the
+   same credit-issuance trigger as Phase 5's registration walkthrough and
+   the native Phase C flow in `STAKEHOLDER_DEMO_GUIDE.md`).
+3. Go to **Credits → Credit Balance** as the PD — the new block reflects
+   the **net** amount (verified amount minus the configured Reserve/
+   Adaptation/Government percentages), not the full verified figure.
+4. Log in as **root** or the Ministry user, go to **Credits → National
+   Accounts** — Reserve, Adaptation, and Government rows show the withheld
+   amounts, owned by the Ministry company. The remaining 6 government-scoped
+   account types from §8.5.2 (Pending, Cancellation, Closure, OMGE,
+   Suspense, Transfer) show at a real **zero balance** rather than being
+   hidden — the full taxonomy is visible even though only these three
+   currently have real activity (the rest are deferred, see
+   `docs/TODO_LIFECYCLE_ROUTING.md`). Holding (§8.5.2 item 1) isn't in this
+   table — it's per-participant and already shown on Credit Balance.
+5. Visit the public homepage (no login) — a **National Reserve Account
+   Balance** stat card near the bottom shows the same Reserve total,
+   unauthenticated, per §8.14.6's public-disclosure requirement.
+
+**Point to make**: `project.creditIssued`/`creditBalance` (shown on the
+project timeline from Phase 3.1) still reflect the **gross** verified
+amount — only the participant's spendable credit-block balance and the
+ledger-replicated `company.creditBalance` reflect the net-of-withholding
+figure. This gross/net split is the one behavior change from this phase
+that affects existing screens; everything else is additive.

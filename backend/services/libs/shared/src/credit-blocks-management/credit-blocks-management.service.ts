@@ -7,6 +7,7 @@ import { User } from "../entities/user.entity";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
 import { plainToClass } from "class-transformer";
 import { ProjectEntity } from "../entities/projects.entity";
+import { GovernmentCreditAccounts } from "../enum/government.credit.accounts.enum";
 
 @Injectable()
 export class CreditBlocksManagementService {
@@ -188,7 +189,9 @@ export class CreditBlocksManagementService {
     project: ProjectEntity,
     alreadyIssuedCredits: number,
     txTime: number,
-    user: User
+    user: User,
+    ownerCompanyId: number = project.companyId,
+    accountTag?: GovernmentCreditAccounts
   ): CreditBlocksEntity {
     const serialNumber =
       this.serialNumberManagementService.getCreditBlockSerialNumber(
@@ -205,13 +208,13 @@ export class CreditBlocksManagementService {
       txRef: this.getCreditBlockTxRef(
         TxType.ISSUE,
         project.companyId,
-        project.companyId,
+        ownerCompanyId,
         user.id
       ),
       txTime: txTime,
       txType: TxType.ISSUE,
       previousOwnerCompanyId: null,
-      ownerCompanyId: project.companyId,
+      ownerCompanyId: ownerCompanyId,
       projectRefId: project.refId,
       serialNumber: serialNumber,
       vintage: vintage,
@@ -219,6 +222,7 @@ export class CreditBlocksManagementService {
       reservedCreditAmount: 0,
       transactionRecords: [],
       isNotTransferred: true,
+      accountTag: accountTag,
     });
     return newBlock;
   }

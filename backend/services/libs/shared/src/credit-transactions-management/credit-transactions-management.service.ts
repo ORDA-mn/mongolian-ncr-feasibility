@@ -7,7 +7,7 @@ import { CompanyService } from "../company/company.service";
 import { ProgrammeLedgerService } from "../programme-ledger/programme-ledger.service";
 import { InjectRepository } from "@nestjs/typeorm";
 import { CreditBlocksEntity } from "../entities/credit.blocks.entity";
-import { EntityManager, Repository } from "typeorm";
+import { EntityManager, In, Repository } from "typeorm";
 import { TxType } from "../enum/txtype.enum";
 import { plainToClass } from "class-transformer";
 import { CreditTransactionsEntity } from "../entities/credit.transactions.entity";
@@ -43,6 +43,10 @@ import { ApprovalGateService } from "../approval-gate/approval-gate.service";
 import { CreditLifecycleStatus } from "../enum/credit.lifecycle.status.enum";
 import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
 import { JcmApiService } from "../jcm/jcm-api.service";
+import { RegistryAccountConfigEntity } from "../entities/registry.account.config.entity";
+import { NationalAccountBalancesViewEntity } from "../view-entities/national.account.balances.view.entity";
+import { GovernmentCreditAccounts } from "../enum/government.credit.accounts.enum";
+import { Company } from "../entities/company.entity";
 
 @Injectable()
 export class CreditTransactionsManagementService {
@@ -71,7 +75,13 @@ export class CreditTransactionsManagementService {
     private readonly aefReportManagementService: AefReportManagementService,
     private readonly caService: CaService,
     private readonly approvalGateService: ApprovalGateService,
-    private readonly jcmApiService: JcmApiService
+    private readonly jcmApiService: JcmApiService,
+    @InjectRepository(RegistryAccountConfigEntity)
+    private registryAccountConfigRepository: Repository<RegistryAccountConfigEntity>,
+    @InjectRepository(NationalAccountBalancesViewEntity)
+    private nationalAccountBalancesViewEntityRepository: Repository<NationalAccountBalancesViewEntity>,
+    @InjectRepository(Company)
+    private companyRepository: Repository<Company>
   ) {}
 
   public async transferCredits(
@@ -839,6 +849,146 @@ export class CreditTransactionsManagementService {
       resp.length > 0 ? resp[0] : undefined,
       resp.length > 1 ? resp[1] : undefined
     );
+  }
+
+  // §8.5.2 national registry accounts — full breakdown across all tagged
+  // government accounts (Reserve, Adaptation, Government/OMGE, etc.),
+  // plus the current withholding-percentage configuration.
+  private assertNationalAccountsAccess(user: User): void {
+    if (
+      user.companyRole !== CompanyRole.MINISTRY &&
+      user.companyRole !== CompanyRole.DESIGNATED_NATIONAL_AUTHORITY
+    ) {
+      throw new HttpException(
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.nationalAccountsUnauthorized",
+          []
+        ),
+        HttpStatus.FORBIDDEN
+      );
+    }
+  }
+
+  public async queryNationalAccounts(
+    user: User
+  ): Promise<{
+    balances: NationalAccountBalancesViewEntity[];
+    config: RegistryAccountConfigEntity[];
+  }> {
+    this.assertNationalAccountsAccess(user);
+    // node-postgres returns bigint/SUM() columns as strings (ownerCompanyId
+    // is `bigint` on CreditBlocksEntity, balance is a SUM()), so raw rows
+    // come back as e.g. {ownerCompanyId: "10", balance: "450"} despite
+    // both being typed `number` here — coerce both, same as
+    // queryPublicReserveAccountBalance already does for balance, so
+    // callers don't get a mix of string (real rows) and number
+    // (placeholder rows) values for the same field.
+    const existingBalances = (
+      await this.nationalAccountBalancesViewEntityRepository
+        .createQueryBuilder("account")
+        .where("account.accountTag != :holding", { holding: "holding" })
+        .getMany()
+    ).map((row) => ({
+      ...row,
+      ownerCompanyId: Number(row.ownerCompanyId),
+      balance: Number(row.balance),
+    }));
+    // §8.5.2 names 9 government-scoped account types (Holding is excluded —
+    // it's per-participant, already shown via Credit Balance). Only Reserve,
+    // Adaptation, and Government currently have any real activity; show the
+    // rest at a real zero balance rather than hiding them, so the full
+    // taxonomy stays visible even before the remaining account types are
+    // wired up (see docs/TODO_LIFECYCLE_ROUTING.md).
+    const existingTags = new Set(existingBalances.map((b) => b.accountTag));
+    const ministryCompany = await this.companyRepository.findOne({
+      where: { companyRole: CompanyRole.MINISTRY },
+    });
+    const placeholders = Object.values(GovernmentCreditAccounts)
+      .filter((accountType) => !existingTags.has(accountType))
+      .map((accountType) =>
+        plainToClass(NationalAccountBalancesViewEntity, {
+          accountTag: accountType,
+          ownerCompanyId: ministryCompany?.companyId ?? null,
+          ownerName: ministryCompany?.name ?? "Unassigned",
+          balance: 0,
+        })
+      );
+    const balances = [...existingBalances, ...placeholders];
+    const config = await this.registryAccountConfigRepository.find();
+    return { balances, config };
+  }
+
+  // Unauthenticated, per §8.14.6 — only the Reserve account's aggregate
+  // balance is disclosed here, not the full national-accounts breakdown.
+  public async queryPublicReserveAccountBalance(): Promise<{
+    accountType: GovernmentCreditAccounts;
+    balance: number;
+  }> {
+    const reserveRows = await this.nationalAccountBalancesViewEntityRepository
+      .createQueryBuilder("account")
+      .where("account.accountTag = :reserve", {
+        reserve: GovernmentCreditAccounts.RESERVE,
+      })
+      .getMany();
+    const balance = reserveRows.reduce(
+      (sum, row) => sum + Number(row.balance),
+      0
+    );
+    return { accountType: GovernmentCreditAccounts.RESERVE, balance };
+  }
+
+  // Only Reserve and Adaptation are deducted together at issuance
+  // (programme-ledger.service.ts issueCredits) — their combined withholding
+  // must not exceed 100% of the verified amount, or netAmount goes negative.
+  private readonly WITHHOLDING_ACCOUNT_TYPES = [
+    GovernmentCreditAccounts.RESERVE,
+    GovernmentCreditAccounts.ADAPTATION,
+    GovernmentCreditAccounts.LOCAL,
+  ];
+
+  public async updateAccountConfig(
+    accountType: GovernmentCreditAccounts,
+    withholdingPercentage: number,
+    user: User
+  ): Promise<RegistryAccountConfigEntity> {
+    this.assertNationalAccountsAccess(user);
+    if (withholdingPercentage < 0 || withholdingPercentage > 100) {
+      throw new HttpException(
+        this.helperService.formatReqMessagesString(
+          "creditTransaction.invalidWithholdingPercentage",
+          []
+        ),
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    if (this.WITHHOLDING_ACCOUNT_TYPES.includes(accountType)) {
+      const otherAccountTypes = this.WITHHOLDING_ACCOUNT_TYPES.filter(
+        (type) => type !== accountType
+      );
+      const otherConfigs = await this.registryAccountConfigRepository.find({
+        where: { accountType: In(otherAccountTypes) },
+      });
+      const otherPercentageTotal = otherConfigs.reduce(
+        (sum, config) => sum + Number(config.withholdingPercentage),
+        0
+      );
+      if (withholdingPercentage + otherPercentageTotal > 100) {
+        throw new HttpException(
+          this.helperService.formatReqMessagesString(
+            "creditTransaction.combinedWithholdingPercentageExceeds100",
+            []
+          ),
+          HttpStatus.BAD_REQUEST
+        );
+      }
+    }
+    const config = plainToClass(RegistryAccountConfigEntity, {
+      accountType,
+      withholdingPercentage,
+      updatedTime: new Date().getTime(),
+      updatedBy: user.id,
+    });
+    return this.registryAccountConfigRepository.save(config);
   }
 
   public async handleTransactionRecords(

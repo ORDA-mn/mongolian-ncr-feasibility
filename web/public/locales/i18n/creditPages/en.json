@@ -246,5 +246,20 @@
     "noCreditBlocks": "No Credit Blocks",
     "creditBlockStatuses": "Credit Block Lifecycle",
     "lifecycleStatus": "Lifecycle Status",
-    "vintage": "Vintage"
+    "vintage": "Vintage",
+    "nationalAccounts": "National Accounts",
+    "accountType": "Account Type",
+    "accountOwner": "Account Holder",
+    "balance": "Balance",
+    "accountTypeLabel": {
+      "reserve": "Reserve",
+      "adaptation": "Adaptation Fund",
+      "local": "Government",
+      "international": "Transfer",
+      "omge": "Overall Mitigation of Global Emissions (OMGE)",
+      "cancellation": "Cancellation",
+      "closure": "Closure",
+      "suspense": "Suspense",
+      "pending": "Pending"
+    }
 }
