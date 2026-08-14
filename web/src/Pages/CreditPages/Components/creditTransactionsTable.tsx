@@ -12,8 +12,9 @@ import { CreditTransactionInterface } from '../Interfaces/creditTransaction.inte
 // Mongolia NCR demo (Phase 3.2): unfiltered credit-transaction list — the
 // existing Transfers/Retirements/International Transfers tables are each
 // pre-filtered to one type by their backing SQL view; this page is the
-// only place all 10 CreditTransactionTypesEnum values are visible
-// together. Copy-adapted from creditInternationalTransfersTable.tsx (own
+// only place all CreditTransactionTypesEnum values are visible together,
+// which makes it the one screen that demonstrates §8.12.1.1 coverage.
+// Copy-adapted from creditInternationalTransfersTable.tsx (own
 // component, not shared/modified).
 const { Search } = Input;
 
@@ -28,17 +29,41 @@ enum TransactionColumns {
   STATUS = 'status',
 }
 
+// Display labels use draft NCR Regulation §8.12.1.1's own wording for the
+// transfer types, so the table reads against the regulation a Mongolian
+// reviewer will have in front of them. Keyed by the persisted enum string
+// value, NOT the TS key name.
+//
+// Upstream's three values (Issued/Transfered/Retired) keep their stored
+// names for mergeability with UNDP releases and are relabelled here — this
+// map is the only place that translation happens.
 const TYPE_LABELS: Record<string, string> = {
+  // Not a §8.12.1 transfer type — an issuance.
   Issued: 'Issued',
-  Transfered: 'Domestic Transfer',
-  Retired: 'Retired',
-  InternationalTransfer: 'International Transfer',
-  VoluntaryCancellation: 'Voluntary Cancellation',
-  Article64Transfer: 'Article 6.4 Transfer',
-  VoluntaryMarketTransfer: 'Voluntary Market Transfer',
+  // §8.12.1.1.1 — дотоодын данс хоорондын шилжүүлэг
+  Transfered: 'Domestic Inter-Account Transfer',
+  // §8.12.1.1.7 — Хаалтын данс руу хийх шилжүүлэг
+  Retired: 'Transfer to Closure Account',
+  // §8.12.1.1.2/.3 — олон улсын анхны шилжүүлэг / хүлээн авагч талын
+  // бүртгэл рүү хийх шилжүүлэг (modelled as one; see the enum comment)
+  InternationalTransfer: 'International First Transfer',
+  // §8.12.1.1.6 — Цуцлах данс руу хийх шилжүүлэг
+  VoluntaryCancellation: 'Transfer to Cancellation Account',
+  // §8.12.1.1.4 — Парисын хэлэлцээрийн 6 дугаар зүйлийн олон улсын
+  // бүртгэл рүү хийх шилжүүлэг
+  Article64Transfer: 'Transfer to Article 6 International Registry',
+  // §8.12.1.1.5 — бусад олон улсын ялгарлыг бууруулах зорилгод ашиглах
+  // шилжүүлэг
+  OtherInternationalMitigationPurpose: 'Other International Mitigation Purpose',
+  // §8.12.1.1.8 — Нөөц данс руу хийх шилжүүлэг
+  TransferToReserveAccount: 'Transfer to Reserve Account',
+  // §8.12.1.1.9 — Засгийн газрын данс руу хийх шилжүүлэг
+  TransferToGovernmentAccount: 'Transfer to Government Account',
+  // §8.12.1.1.10 — залруулгын шилжүүлэг
+  CorrectionTransfer: 'Correction Transfer',
+  // Ledger events, not §8.12.1 transfer types.
   CorrespondingAdjustmentDebit: 'Corresponding Adjustment Debit',
   CreditBlockSplit: 'Credit Block Split',
-  Reversal: 'Reversal',
 };
 
 const getTypeColor = (type: string) => {
@@ -55,13 +80,17 @@ const getTypeColor = (type: string) => {
       return 'magenta';
     case 'Article64Transfer':
       return 'geekblue';
-    case 'VoluntaryMarketTransfer':
+    case 'OtherInternationalMitigationPurpose':
       return 'lime';
+    case 'TransferToReserveAccount':
+      return 'orange';
+    case 'TransferToGovernmentAccount':
+      return 'gold';
     case 'CorrespondingAdjustmentDebit':
       return 'volcano';
     case 'CreditBlockSplit':
       return 'default';
-    case 'Reversal':
+    case 'CorrectionTransfer':
       return 'error';
     default:
       return 'default';
