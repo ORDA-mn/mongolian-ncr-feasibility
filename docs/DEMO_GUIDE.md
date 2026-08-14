@@ -115,7 +115,7 @@ Tier 3 Primary already signed, which this flow completes.
    > exact shortfall named, nothing partial happens (no ledger write, no
    > credit-block change, no CA entry). This is a database-level
    > constraint, not a permission check root could route around.
-7. **Serial number / credit lifecycle, report Arts. 8.8.2/8.9.2.** Go to
+7. **Serial number / credit lifecycle (mockup — see caveat below).** Go to
    **Credits → Credit Block Lifecycle** — the block from this transfer
    shows Lifecycle Status **Internationally Transferred** and a serial
    number ending **`-T62`** (Art. 6.2 use code), assigned at disposition,
@@ -125,6 +125,21 @@ Tier 3 Primary already signed, which this flow completes.
    > an auditor in either country can read what happened to a credit and
    > under which article straight off the serial number, no transaction
    > history lookup needed.
+   >
+   > **Do not present this as implementing Art. 8.8.2.** `CreditLifecycleStatus`
+   > has fifteen values, but they are not §8.8.2.1's fifteen — the match
+   > in count is coincidence. Ours is a workflow enum (requested /
+   > approved / rejected / cancelled, for retirement and for international
+   > transfer); §8.8.2.1's is a unit-state enum (pending, issued, active,
+   > authorized, escrowed, reserved, first-transfer-recorded, transferred,
+   > cancelled, closed, suspended, expired, substituted, reversed,
+   > invalidated). Only about four overlap. If asked, the honest answer is
+   > that this demonstrates *that* per-credit lifecycle tracking and
+   > disposition-time serial assignment work, not that Mongolia's
+   > regulatory status list has been implemented — UNDP has the real
+   > taxonomy in development for their next release. Same caveat for
+   > Art. 8.9.2, which is in any case permissive ("may contain") rather
+   > than a mandatory format.
 
 **Optional add-ons, if time allows (both named in the Executive Summary
 alongside the CA module):**

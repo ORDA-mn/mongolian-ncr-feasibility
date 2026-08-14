@@ -9,7 +9,11 @@ import {
 // Mongolia NCR demo: NDC headroom register (feasibility report Section
 // 5.1, ndc_headroom_register table) — see docs/PLAN.md Phase 2. Singleton row
 // keyed by periodId; ndcTargetTco2e / domesticReserveRingFenceTco2e are
-// the report's real NDC 3.0 figures (56.6M / 24.7M tCO2e) but are stored
+// seeded from the report's figures (56.6M / 24.7M tCO2e) but those are
+// ILLUSTRATIVE, not sourced — the report contradicts itself on both (the
+// ring-fence appears as 17.15M elsewhere, and 56.6M is a BAU cap rather
+// than a target; see the comment block above DEFAULT_NDC_TARGET_TCO2E in
+// ca.service.ts). They are stored
 // as editable configuration, not hardcoded into CaService's business
 // logic — labeled "Prototype Configuration Parameter" in the UI, and
 // editable there by Authority-designated users, both per the report's

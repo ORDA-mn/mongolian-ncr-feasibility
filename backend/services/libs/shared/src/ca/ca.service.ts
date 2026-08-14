@@ -21,8 +21,8 @@ import { Designation } from "../enum/designation.enum";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module (feasibility
 // report Section 5) — see docs/PLAN.md Phase 2/3. Implements the report's
-// non-bypassable ring-fence blocking exception (Draft Climate Law Art.
-// 14.1/14.2): evaluateAndRegisterCaDebit is called synchronously from
+// non-bypassable ring-fence blocking exception: evaluateAndRegisterCaDebit
+// is called synchronously from
 // CreditTransactionsManagementService.internationalTransferAction's
 // ACCEPT path, BEFORE the real ledger write, so a breach genuinely
 // blocks the accept rather than being recorded as a best-effort side
@@ -35,8 +35,38 @@ import { Designation } from "../enum/designation.enum";
 // is checked each time the register/headroom is listed, and flipped to
 // CONFIRMED (crediting the headroom debit) the moment both signatures are
 // in. This keeps Phase 1's approval-gate code completely untouched.
-const DEFAULT_NDC_TARGET_TCO2E = 56_600_000; // NDC 3.0, single-year 2035 target (report Sec. 5.1) — prototype configuration parameter
-const DEFAULT_RING_FENCE_TCO2E = 24_700_000; // Unconditional NDC pool (report Sec. 8.1/Table 9.1) — prototype configuration parameter
+//
+// Legal basis for the ring-fence (corrected 2026-08-14 against the enacted
+// Climate Change Law of 2 July 2026 — see the CORRECTION blocks in
+// context/Mongolia_NCR_Phase2_Technical_Report_0618_CTO.docx.md §8.1):
+// the report cites Climate Law Art. 14.2 as requiring a domestic NDC
+// reserve, but enacted Art. 14.2 says close to the opposite — that NO
+// corresponding adjustment is made for outcomes not authorized for
+// international transfer. It is a scope limit on when a CA applies, not a
+// reserve provision. What this blocking exception actually enforces:
+//   - Climate Law Art. 29.1 — transferring abroad credits counted toward
+//     the NDC target, without an Art. 8.3 authorization determination, is
+//     prohibited.
+//   - Draft NCR Reg. §8.15.1/§8.15.4 — units placed in the Government
+//     account to safeguard NDC implementation may not be transferred,
+//     closed, cancelled or used for voluntary-market claims.
+// (§8.14's Reserve account is a separate, permanence/reversal buffer with
+// its own percentage under §8.14.3. This module models the §8.15 NDC
+// ring-fence only; the two are not the same reserve.)
+//
+// Both defaults below are ILLUSTRATIVE and editable at runtime, not
+// sourced figures. The report is internally inconsistent about them: it
+// gives the ring-fence as 17.15 MtCO2eq in §5.1/§7.1/§9.4.2 and as
+// 24.7 MtCO2eq in §8.1/Table 9.1/§12.1, and footnote 7 derives 17.15 as
+// the headroom AVAILABLE for transfer while §5.1 uses the same number as
+// the NON-transferable reserve. Footnote 7 also identifies 56.6 MtCO2eq
+// as the 2030 BAU cap, not a target (target ≈39.5 MtCO2eq after the 30.3%
+// unconditional reduction) — so the "2035 target" label these carried
+// until now was wrong on both counts. Reconcile against NDC 3.0
+// (Government Resolution No. 91, 10 September 2025) before these are
+// presented as anything but prototype parameters.
+const DEFAULT_NDC_TARGET_TCO2E = 56_600_000; // illustrative — report §5.1 figure, provenance unreconciled (see above)
+const DEFAULT_RING_FENCE_TCO2E = 24_700_000; // illustrative — report §8.1/Table 9.1 figure, contradicted by 17.15M in §5.1/§9.4.2
 
 @Injectable()
 export class CaService {
