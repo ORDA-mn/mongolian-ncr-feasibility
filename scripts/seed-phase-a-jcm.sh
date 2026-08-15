@@ -56,6 +56,12 @@ DB_USER="root"
 ROOT_EMAIL="root@localhost.test"
 DEMO_PASSWORD="${DEMO_PASSWORD:-Demo1234!}"
 
+# Placeholder base64 payload for the three company-registration document
+# uploads (state registration certificate, charter document, authorised
+# representative decision), all required by organisation.dto.ts since the
+# Chapter 8.6 registration alignment. Same constant as seed-demo-data.sh.
+DEMO_DOC_B64="ZGVtbyBkb2N1bWVudCBwbGFjZWhvbGRlcg=="
+
 PD_ADMIN_EMAIL="a.duger@taishirenergy.mn"
 PD_ADMIN_NAME="A. Duger"
 PD_ADMIN_PHONE="+97699112233"
@@ -126,17 +132,23 @@ register_and_approve() {
       --arg taxId "$taxId" --arg paymentId "$paymentId" --arg orgName "$orgName" \
       --arg orgEmail "$orgEmail" --arg orgPhone "$orgPhone" --arg website "$website" \
       --arg address "$address" --arg role "$role" --arg province "$province" \
+      --arg doc "$DEMO_DOC_B64" \
       '{taxId:$taxId, paymentId:$paymentId, name:$orgName, email:$orgEmail,
         phoneNo:$orgPhone, website:$website, address:$address, country:"MN",
-        companyRole:$role, provinces:[$province]}')
+        companyRole:$role, provinces:[$province],
+        stateRegistrationCertificate:$doc, charterDocument:$doc,
+        authorizedRepresentativeDecision:$doc}')
   else
     company_json=$(jq -n \
       --arg taxId "$taxId" --arg paymentId "$paymentId" --arg orgName "$orgName" \
       --arg orgEmail "$orgEmail" --arg orgPhone "$orgPhone" --arg website "$website" \
       --arg address "$address" --arg role "$role" \
+      --arg doc "$DEMO_DOC_B64" \
       '{taxId:$taxId, paymentId:$paymentId, name:$orgName, email:$orgEmail,
         phoneNo:$orgPhone, website:$website, address:$address, country:"MN",
-        companyRole:$role}')
+        companyRole:$role,
+        stateRegistrationCertificate:$doc, charterDocument:$doc,
+        authorizedRepresentativeDecision:$doc}')
   fi
   # position + the three declaration flags are required on the
   # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6

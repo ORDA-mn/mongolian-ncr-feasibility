@@ -76,6 +76,12 @@ DB_USER="root"
 ROOT_EMAIL="root@localhost.test"
 DEMO_PASSWORD="${DEMO_PASSWORD:-Demo1234!}"
 
+# Placeholder base64 payload for the three company-registration document
+# uploads (state registration certificate, charter document, authorised
+# representative decision), all required by organisation.dto.ts since the
+# Chapter 8.6 registration alignment. Same constant as seed-demo-data.sh.
+DEMO_DOC_B64="ZGVtbyBkb2N1bWVudCBwbGFjZWhvbGRlcg=="
+
 log() { echo "[seed-jcm] $*" >&2; }
 die() { echo "[seed-jcm] ERROR: $*" >&2; exit 1; }
 
@@ -111,10 +117,12 @@ register_org() {
   #
   # position + the three declaration flags are required on the
   # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
-  # alignment) — seed data supplies demo-appropriate defaults.
+  # alignment) — seed data supplies demo-appropriate defaults. The three
+  # document uploads are likewise required (see DEMO_DOC_B64 above).
   jq -n \
     --arg adminEmail "$1" --arg adminName "$2" --arg phone "$3" \
     --arg orgName "$4" --arg taxId "$5" --arg orgEmail "$6" --arg role "$7" \
+    --arg doc "$DEMO_DOC_B64" \
     '{
       email: $adminEmail, role: "Admin", name: $adminName, phoneNo: $phone,
       position: "Admin",
@@ -123,7 +131,9 @@ register_org() {
       company: {
         taxId: $taxId, paymentId: $taxId, name: $orgName, email: $orgEmail,
         phoneNo: $phone, website: "https://example.mn",
-        address: "Ulaanbaatar, Mongolia", country: "MN", companyRole: $role
+        address: "Ulaanbaatar, Mongolia", country: "MN", companyRole: $role,
+        stateRegistrationCertificate: $doc, charterDocument: $doc,
+        authorizedRepresentativeDecision: $doc
       }
     }' \
   | curl -s -X POST "$BASE/user/register" -H "Content-Type: application/json" -d @-
