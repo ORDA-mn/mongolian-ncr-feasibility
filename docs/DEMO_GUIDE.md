@@ -21,7 +21,7 @@ Module** and the **MRV Ingestion Gateway** as two of the report's three
 most-important custom builds (the third, Cyrillic localization, isn't a
 distinct clickable feature), and Conclusion #3 singles out the CA
 module's **non-bypassable NDC ring-fence** as the headline claim of the
-whole engagement. Dual-tier approval (Art. 8.19.3) and the JCM/CAD Trust
+whole engagement. Dual-tier approval (NCR Reg. §8.19.3) and the JCM/CAD Trust
 bilateral connectors (Sections 5.3 and 6) aren't side features here —
 they're load-bearing steps *inside* the same transaction, which is the
 point: this is one continuous, real cross-border ITMO transfer, not five
@@ -33,7 +33,7 @@ Assumes a freshly reseeded stack (`README_feasibility.md`) — the seed
 script leaves a pending 500-credit international transfer to Japan with
 Tier 3 Primary already signed, which this flow completes.
 
-1. **RBAC / dual-tier approval (Art. 8.19.3), report Section 4.** Log in
+1. **RBAC / dual-tier approval (NCR Reg. §8.19.3), report Section 4.** Log in
    as **root** (`root@localhost.test`), go to **Credits → International
    Transfers** — the seed script's 500-credit request to Japan shows
    `Pending`; open the row's three-dot action menu and choose **Accept**
@@ -44,7 +44,7 @@ Tier 3 Primary already signed, which this flow completes.
    does *not* appear in root's own **Pending Sign-offs** queue — that
    queue is scoped to whichever signer still has an outstanding action,
    which is itself worth pointing out.
-   > **Points:** Art. 8.19.3 = two separate officials required, no single
+   > **Points:** NCR Reg. §8.19.3 = two separate officials required, no single
    > person (even root) can push it through alone; native platform only
    > supports single-level approval, this is fully custom; queue is scoped
    > per-signer, not a flat list of everything pending.
