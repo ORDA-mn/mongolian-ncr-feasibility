@@ -17,3 +17,9 @@ backend/services/*.pdf
 backend/services/*.csv
 backend/services/*.xlsx
 backend/services/public/*
+
+# COP17 film production work. It lives on docs/clueso-production-guide and is
+# not part of the registry deliverable; these keep its working files out of
+# dev when that branch has been checked out here.
+demo/
+web/public/choreo/
