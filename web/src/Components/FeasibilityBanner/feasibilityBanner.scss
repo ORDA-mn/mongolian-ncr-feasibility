@@ -8,11 +8,15 @@
   color: #ffffff;
   text-align: center;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.5px;
+  font-weight: 700;
+  // 12px was unreadable on a projected screen at a seated distance, and
+  // stakeholders asked for it "big enough for people to see". It sits over the 90px
+  // header, so growing it needs the header offset below rather than more top
+  // padding, which would push it onto the page content.
+  font-size: 20px;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  padding: 6px 12px 6px 16px;
+  padding: 10px 20px 10px 26px;
   border-radius: 999px;
   box-shadow: 0 4px 12px rgba(47, 95, 214, 0.35);
   z-index: 1000;

@@ -39,7 +39,7 @@ Source: https://www.jcm.go.jp/jc/projects/mn007/ (scraped 2026-08-05)
 | File | Source |
 | --- | --- |
 | `JCM_MN007_PDD.pdf` (+ `.txt` extraction) | PDD form |
-| `JCM_MN007_MPS.xlsx` | Monitoring plan (Monitoring Plan Sheet) |
+| `JCM_MN007_MPS.xlsx` (+ `.txt` cell dump via `extract-xlsx.py`) | Monitoring plan (Monitoring Plan Sheet) |
 | `JCM_MN007_SDIP.pdf` | Sustainable Development Contribution Plan |
 | `JCM_MN007_MoC.pdf` | Modalities of Communication |
 | `JCM_MN007_F_Reg_Req_ver01.0.pdf` | Registration request form |
@@ -98,3 +98,48 @@ reductions ... are free of material errors and are a fair representation
 of the GHG data and information, and are prepared in line with the
 related JCM rules, procedure, guidelines, forms and other relevant
 documents."*
+
+**Monitoring Plan Sheet** (`JCM_MN007_MPS.xlsx`, extracted to
+`JCM_MN007_MPS.txt`): the authoritative source for the arithmetic, and the
+only document that publishes the ex-ante electricity parameters rather than
+only the tCO2e they produce.
+
+- `MPS(input_separate)_Option2` row 9: `EGpv,p` 8,899 · `ECj,pv,p` 1,311.6 ·
+  `EDj,pv,p` 834.9 · `ECj,AC,p` 0 MWh/p · `EFgrid` 0.68 tCO2/MWh. Net
+  PV-derived electricity for a typical year is therefore **8,422.30 MWh**.
+- `MPS(calc_process)` G12 holds the reference-emissions formula
+  `(EGpv,p − ECj,pv,p + EDj,pv,p) × EFgrid` = **5,727.164 tCO2/p**; G14 gives
+  `PEp` = **0**; G6 gives `ERp` = G12 − G14. `MPS(input)` B21 rounds it down
+  to 5,727, matching PDD C.3.
+- `MPS(input)` Table 1: monitoring points (2) `EGi,pv,p`, (3) `ECj,pv,p` and
+  (4) `EDj,pv,p` are all **Option C** (actual measurement using measuring
+  equipment), source "Measured data", frequency **daily monitoring**, read
+  electronically from SCADA via a data logger with a manual reading taken for
+  self-check. Points (1) and (5) are N/A: (1) belongs to Option 1, and (5)
+  auxiliary consumption is zero because `EDj,pv,p` is already net of it —
+  which is *why* `PEp` is zero.
+- `MPS(input)` Table 2 records all three `EFgrid` cases of MN_AM004: 0.68
+  tCO2/MWh for national-grid connection (the case that applies here), and
+  0.533 for the two captive/internal-grid cases.
+- `MSS` (Monitoring Structure Sheet): the **PMU in the Ministry of Energy of
+  Mongolia** owns the MRV procedure, confirms monthly generation data and
+  keeps data archived electronically for **two years after the final issuance
+  of credits**; the **operator** (recorded as Bogd River Hydroelectric Power
+  Plant LLC) checks the daily SCADA data and calibrates the meters.
+- The `MRS(...)` sheets in the published workbook are the empty report
+  template; the filled monitoring values are in the monitoring report PDF.
+
+**Two dates to watch**
+
+- *Public inputs*: the scraped project page (recorded above) gives 26 Dec 2025
+  – 24 Jan 2026, but Validation Report section D.1 states the call "started
+  25/12/2025" and ran "25/12/2025 to 24/01/2026". Prefer the Validation
+  Report.
+- *Start of operation*: PDD A.2 prose says operation "started on November 1,
+  2022" while A.5 gives 25/11/2022. CL03 settled it — 25/11/2022 is the
+  commissioning date and the start of the crediting period (Verification
+  Report C.2).
+
+**Name spelling**: the Managing Director of Taishir Green Energy is
+"Amartuvshin Duger" in both the Validation and Verification report interviewee
+lists; Verification Report C.5 alone reverses it to "Dugar Amartuvshin".

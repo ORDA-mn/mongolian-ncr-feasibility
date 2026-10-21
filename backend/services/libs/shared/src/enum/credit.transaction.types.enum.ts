@@ -40,8 +40,8 @@
 // creditTransactionsTable.tsx, TYPE_LABELS).
 //
 // UNDP HQ has its own transfer-type taxonomy in development for the next
-// open-source release (docs/UNDP-team-comments.md). Expect to reconcile
-// against it rather than carrying this indefinitely.
+// open-source release. Expect to reconcile against it rather than carrying
+// this indefinitely.
 export enum CreditTransactionTypesEnum {
   // --- Upstream values: do not rename. Display labels carry the
   // --- §8.12.1.1 wording; see TYPE_LABELS in creditTransactionsTable.tsx.

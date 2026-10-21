@@ -220,7 +220,7 @@ like one continuous project story rather than disconnected forms.
    | Step | Field | Value |
    | --- | --- | --- |
    | 0 Basic Information | Applied methodologies and standardized baselines | `AMS-I.D: Grid connected renewable electricity generation, Version 18` |
-   | | Estimated amount of annual average GHG emission reductions | `5,000 tCO2e/year` |
+   | | Estimated amount of annual average GHG emission reductions | `20,498 tCO2e/year` |
    | | PDD Completion Date | any future date |
    | | Host Party | `Mongolia` |
    | 1 Description of Project Activity | Purpose and General Description | `A grid-connected 15MW solar PV facility in Tuv Province displacing coal-based grid electricity.` |
@@ -256,10 +256,10 @@ like one continuous project story rather than disconnected forms.
    | | Value(s) Applied | `0.8541` |
    | | Purpose of Data | `Calculation of baseline emissions` |
    | | Comments | `Value to be updated annually if a more recent grid emission factor is published.` |
-   | | Ex ante calculation | `Ex ante annual emission reductions estimated at ~5,000 tCO2e based on 24,000 MWh/year generation.` |
+   | | Ex ante calculation | `Ex ante annual emission reductions estimated at 20,498 tCO2e based on 24,000 MWh/year generation at a grid emission factor of 0.8541 tCO2/MWh.` |
    | | *Estimated net GHG emission reductions table (one year row required — Net/Total/Average columns are disabled and auto-fill once you enter this row, no action needed there)* | |
    | | Year | `2027` |
-   | | Estimated Baseline Emissions (tCO2e) | `5000` |
+   | | Estimated Baseline Emissions (tCO2e) | `20498` |
    | | Estimated Project Emissions (tCO2e) | `0` |
    | | Estimated Leakage Emissions (tCO2e) | `0` |
    | | Monitoring Plan (large text box) | `Continuous monitoring via SCADA of net electricity delivered to the grid, cross-checked monthly against revenue-grade meter readings and reconciled quarterly with the grid operator.` |
@@ -330,7 +330,7 @@ like one continuous project story rather than disconnected forms.
    | | Title(s) of the Specific-case CPA(s) | `Not applicable — standalone project activity, not part of a Programme of Activities.` |
    | | Completion date | any date after PDD submission |
    | | Date PDD was uploaded for global stakeholder consultation | today's date (must be today or later) |
-   | | Estimated amount of annual average GHG emission reductions | `5,000 tCO2e/year` |
+   | | Estimated amount of annual average GHG emission reductions | `20,498 tCO2e/year` |
    | | UNFCCC reference number of the project activity | `Not applicable — nationally registered under the Mongolia National Carbon Registry, not registered with the UNFCCC.` |
    | | Location of Project Activity / Site No / Province / District / City / Community | pre-filled/disabled — carried over from PDD, no action |
    | 1 GHG Project Description | Calculation of Baseline Emission Factor | `The combined-margin grid emission factor for Mongolia's national grid was applied.` |
@@ -342,13 +342,13 @@ like one continuous project story rather than disconnected forms.
    | | Plant Factor | `22` (%) |
    | | Average Energy Output (EGy) | `24000` (MWh/Year) |
    | | Grid Emission Factor (EFy) | `0.8541` (tCO2/MWh) |
-   | | Emission Reduction (ERy) | `5000` (tCO2/Year) |
+   | | Emission Reduction (ERy) | `20498` (tCO2/Year) |
    | | Project Emission | `Zero — solar PV generation produces no direct project emissions.` |
    | | Leakage Emission | `Zero — no leakage under AMS-I.D.` |
    | | *Estimated Net Emission Reduction table (one row, Year pre-filled from the PDD)* | |
-   | | Baseline / Project / Leakage Emission Reductions | `5000` / `0` / `0` |
+   | | Baseline / Project / Leakage Emission Reductions | `20498` / `0` / `0` |
    | | Net Emission Reductions, and all Total/Average columns below | auto-calculated/disabled — no manual entry |
-   | 2 Executive Summary | Summary Description of the Project | `Tuul River Solar Power is a 15MW grid-connected solar PV plant in Tuv Province, expected to reduce ~5,000 tCO2e annually.` |
+   | 2 Executive Summary | Summary Description of the Project | `Tuul River Solar Power is a 15MW grid-connected solar PV plant in Tuv Province, expected to reduce ~20,498 tCO2e annually.` |
    | 3 Validation Team (2 separate required tables, each starts with one blank row) | *Validation Team Members table* | |
    | | Role | `Team Leader` |
    | | Type of Resource | `IR` (Internal Resource) |
@@ -406,14 +406,14 @@ like one continuous project story rather than disconnected forms.
    | | Duration of this monitoring period | `1 January 2027 – 31 December 2027` |
    | | Project Developer | pre-filled/disabled — carried over, no action |
    | | Applied methodologies and standardized baselines | pre-filled/disabled — carried over, no action |
-   | | GHG reductions achieved during the monitoring period | `4,500 tCO2e` |
+   | | GHG reductions achieved during the monitoring period | `18,448 tCO2e` |
    | | UNFCC reference number of the project activity | pre-filled/disabled, optional — no action |
    | | Version number of this monitoring report | pre-filled/disabled — carried over, no action |
    | | Monitoring period number | `1` |
    | | Monitoring report number for this monitoring period | `1` |
    | | Host Party | pre-filled/disabled — carried over, no action |
    | | Sectoral scopes | pre-filled/disabled — carried over, no action |
-   | | Projected GHG Reductions | `5,000 tCO2e` |
+   | | Projected GHG Reductions | `20,498 tCO2e` |
    | 1 Description of Project Activity | Purpose and General Description | `This report covers monitoring of net electricity delivered to the grid during the first monitoring period.` |
    | | Location of Project Activity / Site No / Province / District / City, Parties Involved / Project Participants | pre-filled/disabled — carried over from PDD, no action |
    | | References to applied methodologies and standardized baselines | `AMS-I.D., Version 18.0, UNFCCC CDM` |
@@ -445,8 +445,8 @@ like one continuous project story rather than disconnected forms.
    | | Total / Total number of crediting years / Annual average row | pre-filled/disabled — auto-calculated from the table above, no action |
    | | *Comparison of actual emission reductions with estimates in the PDD* | |
    | | Item | `Net GHG emission reductions` |
-   | | Values applied in ex-ante calculation of the registered PDD | `5,000 tCO2e` |
-   | | Actual values reached during the monitoring period | `4,500 tCO2e` |
+   | | Values applied in ex-ante calculation of the registered PDD | `20,498 tCO2e` |
+   | | Actual values reached during the monitoring period | `18,448 tCO2e` |
    | | Remarks on difference from PDD estimate | `Actual generation was slightly lower than ex-ante estimate due to a shorter-than-planned commissioning ramp-up.` |
    | 6 Appendix | Appendix — optional | `Supporting calculation spreadsheets are attached.` |
 
@@ -471,7 +471,7 @@ like one continuous project story rather than disconnected forms.
     | | Baseline / Project / Leakage Emissions (tCO2e) | `20498` / `0` / `0` (Net auto-calculates) |
     | | Net emission reductions row (vintage / net) | `2027-01-01` / `4500` — matches the Monitoring Report figure |
     | | Total / Total number of crediting years / Annual average row | pre-filled/disabled — auto-calculated, no action |
-    | 2 Executive Summary | Executive summary | `Steppe Verification Services performed an independent verification of the monitoring report for the period 1 January – 31 December 2027, confirming net emission reductions of 4,500 tCO2e.` |
+    | 2 Executive Summary | Executive summary | `Steppe Verification Services performed an independent verification of the monitoring report for the period 1 January – 31 December 2027, confirming net emission reductions of 18,448 tCO2e.` |
     | 3 Verification Team | *Verification Team Member table (one row)* — Role / Type of Resource / Last name / First name / Affiliation | `Team Leader` / `IR` / `Tuya` / `G.` / `Steppe Verification Services` |
     | | Involvement in (at least one checkbox required per row) | check `Desk/Document Review` and `On-site inspection` |
     | | *Technical Reviewer table (one row)* — Role / Type of Resource / Last name / First name / Affiliation | `Verifier` / `IR` / `Munkhbat` / `S.` / `Steppe Verification Services` |
@@ -486,8 +486,8 @@ like one continuous project story rather than disconnected forms.
     | | Others row label | optional — leave blank |
     | 6 Verification Findings | every `..._conclusions` box (~23 topics) | `No findings; requirement fully met.` (paste into every box) |
     | 7 Internal Quality Control | Internal quality control | `Internal technical review completed per Steppe Verification Services' QMS procedures prior to report issuance.` |
-    | 8 Verification Opinion | Verification opinion | `Confirms net GHG emission reductions of 4,500 tCO2e, in conformance with the registered PDD and applied methodology.` |
-    | 9 Certification Statement | Certification statement | `Steppe Verification Services hereby certifies 4,500 tCO2e of emission reductions for the monitoring period 1 January – 31 December 2027.` |
+    | 8 Verification Opinion | Verification opinion | `Confirms net GHG emission reductions of 18,448 tCO2e, in conformance with the registered PDD and applied methodology.` |
+    | 9 Certification Statement | Certification statement | `Steppe Verification Services hereby certifies 18,448 tCO2e of emission reductions for the monitoring period 1 January – 31 December 2027.` |
     | 10 Appendix | Appendix 1 Comments | `Competence of team members summarized below.` |
     | | Appendix 1 Documents — optional | leave blank for a clean demo |
     | | *Documents Reviewed table (one row)* — Author / Title / Reference to the document / Provider | `Erdenet Solar LLC` / `Monitoring Report v1` / `Monitoring Report, Section 3` / `Erdenet Solar LLC` |

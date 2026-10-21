@@ -651,7 +651,7 @@ const ProjectDetailsViewComponent = (props: any) => {
                 : action === "Issue"
                 ? "Successfully issued"
                 : action === "Certify"
-                ? "The programme has been certified successfully "
+                ? "The programme has been verified successfully"
                 : action === "Revoke"
                 ? t("projectDetailsView:successRevokeCertifcate")
                 : t("projectDetailsView:successRetire"),

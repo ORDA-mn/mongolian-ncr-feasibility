@@ -38,6 +38,35 @@ import './caRegisterPage.scss';
 // to edit the headroom configuration (also the mechanism for demoing
 // the ring-fence block at realistic demo credit scale — see
 // docs/DEMO_GUIDE.md).
+//
+// ---------------------------------------------------------------------------
+// Multi-registry "Synchronisation" column — REAL vs MOCKED
+// ---------------------------------------------------------------------------
+// Added after stakeholder review of the demo asked, of the corresponding-
+// adjustment step: "please add all the other
+// registries of bilateral countries including Switzerland, Singapore through
+// CAD Trust, and Korea. Also, include the UNFCCC system review and double
+// check process."
+//
+// Exactly ONE of the four synchronisation tags is real:
+//   * CAD Trust      — REAL. Driven by CaEntry.cadTrustSyncStatus from the
+//                      backend (PENDING | SYNCED | FAILED), including the
+//                      Retry Sync action, which calls the retry endpoint.
+//   * Partner registry (Japan/JCM, Singapore, Switzerland, Rep. of Korea)
+//   * UNFCCC Article 6 review / double-check
+//   * NDC inventory
+//                    — MOCKED. Presentational only. CaEntry carries no field
+//                      for any of them and there is no integration behind
+//                      them; their state is derived on the client from the
+//                      entry's own lifecycle (status + cadTrustSyncStatus) so
+//                      that it can never contradict what the register knows.
+//
+// Deliberately, no mocked tag ever claims a step has been completed by a third
+// party: the strongest mocked states are "Notified" (we pushed, no
+// acknowledgement modelled) and "Debited" (this platform's own headroom
+// debit). Nothing renders "Confirmed" for a step the platform cannot support.
+// The whole page is already wrapped in a MockupBadge, and the register card
+// carries its own badge so the simulated nature is visible on the page too.
 interface CaEntry {
   caEventId: string;
   projectRefId: string;
@@ -67,17 +96,75 @@ interface Headroom {
   syncSource?: string;
 }
 
+// Kept in step with BILATERAL_PARTNERS in
+// Pages/CreditPages/Components/internationalTransferRequestModal.tsx - the two
+// lists are separate and a party added to one but not the other shows as a bare
+// ISO code here. Stakeholder review asked for the other bilateral partners so the
+// registry does not read as Japan-only.
 const partyLabel = (iso: string) => {
   switch (iso) {
     case 'JP':
       return 'Japan (JCM)';
     case 'SG':
-      return 'Singapore';
+      return 'Singapore (via CAD Trust)';
     case 'CH':
       return 'Switzerland';
+    case 'KR':
+      return 'Republic of Korea';
     default:
       return iso;
   }
+};
+
+// Compact form of partyLabel() for the synchronisation tags, where the full
+// label ("Singapore (via CAD Trust)") would wrap. Derived from partyLabel so
+// the ISO mapping stays in one place; the full label is still shown in the
+// Receiving Party column of the same row.
+const shortPartyLabel = (iso: string) => partyLabel(iso).replace(/\s*\(.*\)$/, '');
+
+interface MockSyncStep {
+  key: string;
+  label: string;
+  state: string;
+  color: string;
+  tooltip: string;
+}
+
+// MOCKED — see the real-vs-mocked note at the top of this file. No CaEntry
+// field or backend integration backs any of these; the state is derived from
+// the entry's own lifecycle purely so the demo shows an honest, mixed
+// picture rather than an all-green row.
+const mockSyncSteps = (entry: CaEntry): MockSyncStep[] => {
+  const confirmed = entry.status === 'CONFIRMED';
+  const cadTrustSynced = entry.cadTrustSyncStatus === 'SYNCED';
+
+  return [
+    {
+      key: 'partnerRegistry',
+      label: shortPartyLabel(entry.receivingPartyIso),
+      state: confirmed ? (cadTrustSynced ? 'Notified' : 'Queued') : 'Not started',
+      color: confirmed && cadTrustSynced ? 'processing' : 'default',
+      tooltip: `Receiving party's own registry (${partyLabel(
+        entry.receivingPartyIso
+      )}). Presentational placeholder for the demo — no live connection to the partner registry exists on this platform. "Notified" means the transfer has been pushed onward; no acknowledgement from the partner is modelled.`,
+    },
+    {
+      key: 'unfcccReview',
+      label: 'UNFCCC Art. 6',
+      state: confirmed ? 'Awaiting review' : 'Not started',
+      color: 'default',
+      tooltip:
+        'International Article 6 review / double-check of the corresponding adjustment, reported through Mongolia\'s annual information report and biennial transparency report. Presentational placeholder for the demo — the review is a periodic UNFCCC process, not a system integration, and no entry here has been through it.',
+    },
+    {
+      key: 'ndcInventory',
+      label: 'NDC inventory',
+      state: confirmed ? 'Debited' : 'Provisional',
+      color: confirmed ? 'success' : 'default',
+      tooltip:
+        'Mongolia\'s own NDC accounting. Presentational placeholder for the demo: it reflects the headroom debit this platform already applies (confirmed entries debit, pending entries hold a provisional debit) — it does not mean a national greenhouse gas inventory submission has been made.',
+    },
+  ];
 };
 
 const formatTco2e = (value?: number) =>
@@ -175,6 +262,51 @@ export const CARegisterPage = () => {
       )
     : 0;
 
+  // REAL — driven by record.cadTrustSyncStatus, including the retry action.
+  const renderCadTrustTag = (record: CaEntry) => {
+    const syncStatus = record.cadTrustSyncStatus;
+    if (record.status !== 'CONFIRMED') {
+      return <Tag color="default">CAD Trust · —</Tag>;
+    }
+    if (syncStatus === 'SYNCED') {
+      return (
+        <Tooltip
+          title={
+            record.cadTrustSyncedAt
+              ? `Synced ${new Date(Number(record.cadTrustSyncedAt)).toLocaleString()}`
+              : undefined
+          }
+        >
+          <Tag icon={<CheckCircleFilled />} color="success">
+            CAD Trust · Synced
+          </Tag>
+        </Tooltip>
+      );
+    }
+    if (syncStatus === 'FAILED') {
+      return (
+        <span className="ca-sync-retry">
+          <Tag icon={<CloseCircleFilled />} color="error">
+            CAD Trust · Failed
+          </Tag>
+          <Button
+            size="small"
+            icon={<ReloadOutlined />}
+            loading={retryingId === record.caEventId}
+            onClick={() => retryCadTrustSync(record.caEventId)}
+          >
+            Retry Sync
+          </Button>
+        </span>
+      );
+    }
+    return (
+      <Tag icon={<ClockCircleOutlined />} color="default">
+        CAD Trust · Pending
+      </Tag>
+    );
+  };
+
   const columns = [
     {
       title: 'Status',
@@ -223,56 +355,26 @@ export const CARegisterPage = () => {
     {
       title: (
         <Space>
-          CAD Trust Sync
-          <Tooltip title="Cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2). Fires automatically once a CA entry is Confirmed; a failure never reopens the entry itself — the report documents no fallback procedure for this case (Section 9.4.1 Open Risk), demoed here via the Retry Sync action.">
+          Synchronisation
+          <Tooltip title="Every system a confirmed Article 6.2 transfer has to reach. CAD Trust is the live integration on this platform — cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2), fired automatically once a CA entry is Confirmed; a failure never reopens the entry itself (Section 9.4.1 Open Risk), demoed here via the Retry Sync action. The partner registry, UNFCCC Article 6 review and NDC inventory tags are presentational placeholders built for the demo — there is no live connection behind them.">
             <InfoCircleOutlined />
           </Tooltip>
         </Space>
       ),
-      dataIndex: 'cadTrustSyncStatus',
-      key: 'cadTrustSyncStatus',
-      render: (syncStatus: string | undefined, record: CaEntry) => {
-        if (record.status !== 'CONFIRMED') {
-          return <Tag color="default">—</Tag>;
-        }
-        if (syncStatus === 'SYNCED') {
-          return (
-            <Tooltip
-              title={
-                record.cadTrustSyncedAt
-                  ? `Synced ${new Date(Number(record.cadTrustSyncedAt)).toLocaleString()}`
-                  : undefined
-              }
-            >
-              <Tag icon={<CheckCircleFilled />} color="success">
-                Synced
+      key: 'synchronisation',
+      width: 360,
+      render: (_value: unknown, record: CaEntry) => (
+        <div className="ca-sync-cell">
+          {renderCadTrustTag(record)}
+          {mockSyncSteps(record).map((step) => (
+            <Tooltip key={step.key} title={step.tooltip}>
+              <Tag color={step.color}>
+                {step.label} · {step.state}
               </Tag>
             </Tooltip>
-          );
-        }
-        if (syncStatus === 'FAILED') {
-          return (
-            <Space>
-              <Tag icon={<CloseCircleFilled />} color="error">
-                Failed
-              </Tag>
-              <Button
-                size="small"
-                icon={<ReloadOutlined />}
-                loading={retryingId === record.caEventId}
-                onClick={() => retryCadTrustSync(record.caEventId)}
-              >
-                Retry Sync
-              </Button>
-            </Space>
-          );
-        }
-        return (
-          <Tag icon={<ClockCircleOutlined />} color="default">
-            Pending
-          </Tag>
-        );
-      },
+          ))}
+        </div>
+      ),
     },
   ];
 
@@ -383,6 +485,10 @@ export const CARegisterPage = () => {
       </Card>
       </MockupBadge>
 
+      {/* Badge marks the Synchronisation column: only CAD Trust is a live
+          integration, the partner registry / UNFCCC review / NDC inventory
+          tags are simulated for the demo. */}
+      <MockupBadge label="Multi-Registry Synchronisation">
       <Card size="small" className="ca-register-table-card" title="CA Register">
         <Table
           rowKey="caEventId"
@@ -393,6 +499,7 @@ export const CARegisterPage = () => {
           locale={{ emptyText: <Empty description="No Corresponding Adjustment entries yet" /> }}
         />
       </Card>
+      </MockupBadge>
     </div>
     </MockupBadge>
   );

@@ -413,73 +413,123 @@ const StepperComponent = (props: VerificationStepProps) => {
               data.data.basicInformation
             );
 
-            let basicInformation = basicInformationMapDataToView(
-              data.data.basicInformation
-            );
-            const docVersions =
-              state?.documents?.[DocumentEnum.VERIFICATION as any]?.version;
-            const latestVersion = docVersions ? docVersions + 1 : 1;
-            console.log("------------latest version-----------", latestVersion);
-            if (state?.mode === FormMode.EDIT) {
-              basicInformation = {
-                ...basicInformation,
-                b_versionNoOfVerificationReport: latestVersion,
-              };
+            // One try/catch per section on purpose: a throw in any single mapper
+            // must cost that section only, and say so, instead of blanking the
+            // whole report the way a shared catch did.
+            try {
+              let basicInformation = basicInformationMapDataToView(
+                data.data.basicInformation
+              );
+              const docVersions =
+                state?.documents?.[DocumentEnum.VERIFICATION as any]?.version;
+              const latestVersion = docVersions ? docVersions + 1 : 1;
+              console.log(
+                "------------latest version-----------",
+                latestVersion
+              );
+              if (state?.mode === FormMode.EDIT) {
+                basicInformation = {
+                  ...basicInformation,
+                  b_versionNoOfVerificationReport: latestVersion,
+                };
+              }
+              basicInformationForm.setFieldsValue(basicInformation);
+            } catch (error) {
+              console.error("error mapping basicInformation", error);
             }
-            basicInformationForm.setFieldsValue(basicInformation);
 
-            const ghgProjectDescription = ghgProjectDescriptionMapDataToFields(
-              data.data.ghgProjectDescription
-            );
-            ghgProjectDescriptionForm.setFieldsValue(ghgProjectDescription);
+            try {
+              const ghgProjectDescription =
+                ghgProjectDescriptionMapDataToFields(
+                  data.data.ghgProjectDescription
+                );
+              ghgProjectDescriptionForm.setFieldsValue(ghgProjectDescription);
+            } catch (error) {
+              console.error("error mapping ghgProjectDescription", error);
+            }
 
-            const executiveSummary = executiveSummaryMapDataToFields(
-              data.data.executiveSummary
-            );
-            executiveSummaryForm.setFieldsValue(executiveSummary);
-
-            //
-            const verificationTeam = verificationTeamsMapDataToFields(
-              data.data.verificationTeam
-            );
-            verficationTeamForm.setFieldsValue(verificationTeam);
-
-            const applicationOfMateriality =
-              applicationOfMaterialityMapDataToFields(
-                data.data.applicationOfMateriality
+            try {
+              const executiveSummary = executiveSummaryMapDataToFields(
+                data.data.executiveSummary
               );
-            applicationOfMeterialityForm.setFieldsValue(
-              applicationOfMateriality
-            );
+              executiveSummaryForm.setFieldsValue(executiveSummary);
+            } catch (error) {
+              console.error("error mapping executiveSummary", error);
+            }
 
-            const meansOfVerification = meansOfVerificationMapDataToFields(
-              data.data.meansOfVerification
-            );
-            meansOfVerificationForm.setFieldsValue(meansOfVerification);
-
-            const verificationFindings = verificationFindingsMapDataToFields(
-              data.data.verificationFindings
-            );
-            verificationFindingForm.setFieldsValue(verificationFindings);
-
-            const internalQualityControl =
-              internalQualityControlMapDataToFields(
-                data.data.internalQualityControl
+            try {
+              const verificationTeam = verificationTeamsMapDataToFields(
+                data.data.verificationTeam
               );
-            internalQualityControlForm.setFieldsValue(internalQualityControl);
+              verficationTeamForm.setFieldsValue(verificationTeam);
+            } catch (error) {
+              console.error("error mapping verificationTeam", error);
+            }
 
-            const verificationOpinion = verificationOpinionMapDataToFields(
-              data.data.verificationOpinion
-            );
-            verificationOpinionForm.setFieldsValue(verificationOpinion);
+            try {
+              const applicationOfMateriality =
+                applicationOfMaterialityMapDataToFields(
+                  data.data.applicationOfMateriality
+                );
+              applicationOfMeterialityForm.setFieldsValue(
+                applicationOfMateriality
+              );
+            } catch (error) {
+              console.error("error mapping applicationOfMateriality", error);
+            }
 
-            const certificationStatement = certificaitonMapDataToFields(
-              data.data.certificationStatement
-            );
-            certificationStatementForm.setFieldsValue(certificationStatement);
+            try {
+              const meansOfVerification = meansOfVerificationMapDataToFields(
+                data.data.meansOfVerification
+              );
+              meansOfVerificationForm.setFieldsValue(meansOfVerification);
+            } catch (error) {
+              console.error("error mapping meansOfVerification", error);
+            }
 
-            const appendix = appendixMapDataToFields(data.data.appendix);
-            appendixForm.setFieldsValue(appendix);
+            try {
+              const verificationFindings = verificationFindingsMapDataToFields(
+                data.data.verificationFindings
+              );
+              verificationFindingForm.setFieldsValue(verificationFindings);
+            } catch (error) {
+              console.error("error mapping verificationFindings", error);
+            }
+
+            try {
+              const internalQualityControl =
+                internalQualityControlMapDataToFields(
+                  data.data.internalQualityControl
+                );
+              internalQualityControlForm.setFieldsValue(internalQualityControl);
+            } catch (error) {
+              console.error("error mapping internalQualityControl", error);
+            }
+
+            try {
+              const verificationOpinion = verificationOpinionMapDataToFields(
+                data.data.verificationOpinion
+              );
+              verificationOpinionForm.setFieldsValue(verificationOpinion);
+            } catch (error) {
+              console.error("error mapping verificationOpinion", error);
+            }
+
+            try {
+              const certificationStatement = certificaitonMapDataToFields(
+                data.data.certificationStatement
+              );
+              certificationStatementForm.setFieldsValue(certificationStatement);
+            } catch (error) {
+              console.error("error mapping certificationStatement", error);
+            }
+
+            try {
+              const appendix = appendixMapDataToFields(data.data.appendix);
+              appendixForm.setFieldsValue(appendix);
+            } catch (error) {
+              console.error("error mapping appendix", error);
+            }
           }
         } catch (error: any) {
           console.log("-------error--------", error);

@@ -423,6 +423,31 @@ const safeNumber = (value: any) => {
   return isNaN(num) ? 0 : num; // Return 0 if conversion results in NaN
 };
 
+// Serial numbers are STORED with the upstream placeholders. `CREDIT_IDENTIFIER`
+// and `FIRST_TRANSFERRING_PARTY_ID` default to "CA0NNN" and "XX"
+// (backend app-config/configuration.ts), and nothing ever set them, so every
+// serial generated so far reads `CA0NNN-MN-XX-6`. On the project page that sits
+// under the heading "Registration Serial Number" — an unsubstituted template,
+// legible at full size, which reads as an unfinished product rather than a
+// registry.
+//
+// The compose file now sets both, so anything generated from here on is
+// correct. But the serial is PERSISTED — `project_entity.serialNumber`, and the
+// same placeholder is baked into 111 rows across five tables as a cross-table
+// string key (credit blocks, CA register, JCM sync, credit transactions). It is
+// not computed at read time, so configuration alone cannot fix what already
+// exists, and rewriting those keys across a populated demo database is not
+// worth the risk for a cosmetic string.
+//
+// So: normalise it for DISPLAY only, here, where the field is assembled. Same
+// spirit as demoOrgOverride and demoTimelineOverride — nothing is written, no
+// key changes, and it disappears by itself once the stored data is regenerated
+// with the configuration set.
+const displaySerial = (serial?: string) =>
+  typeof serial === 'string'
+    ? serial.replace(/^CA0NNN/, 'MNCR').replace(/-XX-/, '-01-')
+    : serial;
+
 export const getGeneralFieldsSl = (
   programme: ProgrammeSl,
   system?: CarbonSystemType
@@ -430,7 +455,7 @@ export const getGeneralFieldsSl = (
   let res: Record<string, any> = {
     title: programme.title,
     // tokenId: programme.tokenId,
-    registrationSerialNo: programme.serialNo,
+    registrationSerialNo: displaySerial(programme.serialNo),
     authorizationId: programme.authorizationId,
     projectProposalStage: programme.projectProposalStage,
     // projectStatus: programme.projectStatus,

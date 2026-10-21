@@ -1,0 +1,108 @@
+====================================================================================================
+### SHEET: MPS(input)
+====================================================================================================
+K1='Monitoring Spreadsheet: JCM_MN_AM001_ver01.0'
+K2='Reference Number: MN005'
+A3='Monitoring Plan Sheet (Input Sheet) [Attachment to Project Design Document]  '
+A5='Table 1: Parameters to be monitored ex post'
+B6='(a)' | C6='(b)' | D6='(c)' | E6='(d)' | F6='(e)' | G6='(f)' | H6='(g)' | I6='(h)' | J6='(i)' | K6='(j)'
+B7='Monitoring point No.' | C7='Parameters' | D7='Description of data' | E7='Estimated Values' | F7='Units' | G7='Monitoring option' | H7='Source of data' | I7='Measurement methods and procedures' | J7='Monitoring frequency' | K7='Other comments'
+B8='1' | C8='EL,send,y' | D8='Power sent from the point of origin/supply to the transmission line L in year y ' | E8='98303' | F8='MWh/y' | G8='Option C' | H8='Electrical power meter' | I8='- Type of electrical power meter: Three-phase four-wire system electrical power meter\n\n- Specification: \nElectrical power meter is applied for measurement of electrical power loss. Measurement items of the electrical power meter are as follows\n   1) electric energy 2) electric current 3) voltage 4) power factor\n\n- Measuring method:\n  1) An electrical power meter is connected to the secondary side of an instrument transformer. Method for connection of the electrical power meter is determined carefully.\n  2) The electrical power meters are connected both of power transmission end and power reception end. Recording medium is provided to record the amount of electric power.\n  3) Time synchronization of power transmission end and power reception end is considered to record the amount of electric power.\n  4) The transmitted electric power and electric power loss are analyzed.\n\n- Calibration:\n  1) During  the installation of equipment\n  Certified precise electric power measurement equipment is provided, and the date of the calibration of the meter is;\n    - Product No.140311542：2017/2/13\n  2) Every year after the installation\n  Same method which applied before installation of the electrical power meter will be applied every year after the installation.\n  The accuracy level of electric meters is 0.5 (±0.5%.accuracy).  ' | J8='Continuous' | K8='Input number shows the estimated power in 2018 for the ex-ante estimation and emission reduction of other years are estimated by the other sheet which was submitted to TPE.  '
+B9='2' | C9='EL,receive,y' | D9='Power received at the point of receipt of the transmission line L in year y' | E9='98112' | F9='MWh/y' | G9='Option C' | H9='Electrical power meter' | I9='- Type of electrical power meter: Three-phase four-wire system electrical power meter\n\n- Specification:\nElectrical power meter is applied for measurement of electrical power loss. Measurement items of the electrical power meter are as follows\n  1) electric energy 2) electric current 3) voltage 4) power factor\n\n- Measuring method:\n  1) An electrical power meter is connected to the secondary side of an instrument transformer. Method for connection of the electrical power meter is determined carefully.\n  2) The electrical power meters are connected both of power transmission end and power reception end. Recording mediums are provided to record the amount of electric power.\n  3) Time synchronization of power transmission end and power reception end is considered to record the amount of electric power.\n  4) The transmitted electric power and electric power loss are analyzed.\n\n- Calibration:\n  1) During the installation of equipment\n  Certified precise electric power measurement equipment is provided, and the date of the calibration of the meter is;\n    - Product No.140311545：2017/2/13\n  2) Every year after the installation\n  Same method which applied before installation of the electrical power meter will be applied every year after the installation.\n  The accuracy level of electric meters is 0.5 (±0.5%.accuracy).  ' | J9='Continuous' | K9='Input number shows the estimated power in 2018 for the ex-ante estimation and emission reduction of other years are estimated by the other sheet which was submitted to TPE.  '
+B10='3' | C10='EFGrid,y' | D10='CO2 emission factor of the grid in year y' | E10='1.1053999999999999' | F10='tCO2/MWh' | G10='Option A' | H10='Value as published by the government' | I10='Emission factor for the corresponding year is used. If such data is not available, the most recent data available at the time of submission of the monitoring report is used.' | J10='Annually'
+A12='Table 2: Project-specific parameters to be fixed ex ante'
+B13='(a)' | C13='(b)' | E13='(c)' | F13='(d)' | G13='(e)' | J13='(f)'
+B14='Parameters' | C14='Description of data' | E14='Estimated Values' | F14='Units' | G14='Source of data' | J14='Other comments'
+B15='RdcRF,L' | C15='Direct current resistance of transmission line L using currently used transmission conductors' | E15='7.1800000000000003E-2' | F15='Ω/km' | G15='As per the methodology'
+B16='RdcPJ,L' | C16='Direct current resistance of transmission line L using LL-ACSR/SA conductors (@20 deg. C)' | E16='6.4000000000000001E-2' | F16='Ω/km' | G16='Measured according to IEC 60468 (Method of measurement of resistivity of metallic materials).'
+A18='Table3: Ex-ante estimation of CO2 emission reductions'
+B19='CO2 emission reductions' | D19='Units'
+B20='25' {=ROUNDDOWN('MPS(calc_process)'!G6, 0)} | D20='tCO2/y'
+A22='[Monitoring option]'
+B23='Option A' | C23='Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)'
+B24='Option B' | C24='Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)'
+B25='Option C' | C25='Based on the actual measurement using measuring equipments (Data used: measured values)'
+====================================================================================================
+### SHEET: MPS(calc_process)
+====================================================================================================
+I1='Monitoring Spreadsheet: JCM_MN_AM001_ver01.0' {='MPS(input)'!K1}
+I2='Reference Number: MN005' {='MPS(input)'!K2}
+A3='Monitoring Plan Sheet (Calculation Process Sheet) [Attachment to Project Design Document]'
+A5='1. Calculations for emission reductions' | F5='Fuel type' | G5='Value' | H5='Units' | I5='Parameter'
+B6='Emission reductions during the period of year y' | F6='N/A' | G6='25.731639375000015' {=G12-G15} | H6='tCO2/y' | I6='ERy'
+A7='2. Selected default values, etc.'
+B8='Direct current resistance of transmission line L using currently used transmission conductors (@20 deg. C)' | F8='N/A' | G8='7.1800000000000003E-2' {='MPS(input)'!E15} | H8='Ω/km' | I8='RdcRF,L'
+B9='Direct current resistance of transmission line L using LL-ACSR/SA conductors (@20 deg. C) ' | F9='N/A' | G9='6.4000000000000001E-2' {='MPS(input)'!E16} | H9='Ω/km' | I9='RdcPJ,L'
+B10='CO2 emission factor of the grid in year y' | F10='N/A' | G10='1.1053999999999999' {='MPS(input)'!E10} | H10='tCO2/MWh' | I10='EFGrid,y'
+A11='3. Calculations for reference emissions'
+B12='Reference emissions during the period of year y' | F12='N/A' | G12='236.863039375' {=G13*G10} | H12='tCO2/y' | I12='REy'
+C13='Reference transmission loss at transmission line L in year y' | F13='N/A' | G13='214.27812500000002' {=G16*G8/G9} | H13='MWh/y' | I13='LOSSRF,L,y'
+A14='4. Calculations of the project emissions'
+B15='Project emissions during the period of year y' | F15='N/A' | G15='211.13139999999999' {=G16*G10} | H15='tCO2/y' | I15='PEy'
+C16='Project transmission loss at transmission line L in year y' | F16='N/A' | G16='191' {=G17-G18} | H16='MWh/y' | I16='LOSSPJ,L,y'
+D17='Power sent from the point of origin/supply to the transmission line L in year y' | F17='N/A' | G17='98303' {='MPS(input)'!E8} | H17='MWh/y' | I17='EL,send,y'
+D18='Power received at the point of receipt of the transmission line L in year y' | F18='N/A' | G18='98112' {='MPS(input)'!E9} | H18='MWh/y' | I18='EL,receive,y'
+E20='[List of Default Values]'
+E21='Direct current resistance of transmission line L using currently used transmission conductors (@20 deg. C)'
+E22='     LL-ACSR/SA 279/20mm2' | F22='0.1158' | G22='Ω/km'
+E23='     LL-ACSR/SA 337/27mm2' | F23='9.3899999999999997E-2' | G23='Ω/km'
+E24='     LL-ACSR/SA 445/36mm2' | F24='7.1800000000000003E-2' | G24='Ω/km'
+====================================================================================================
+### SHEET: MSS
+====================================================================================================
+C1='Monitoring Spreadsheet: JCM_MN_AM001_ver01.0' {='MPS(input)'!K1}
+C2='Reference Number: MN005' {='MPS(input)'!K2}
+A3='Monitoring Structure Sheet [Attachment to Project Design Document]'
+B5='Responsible personnel' | C5='Role'
+B6='Project Manager' | C6='Responsible for project planning, implementation,\nmonitoring results and reporting.'
+B7='Project Engineer' | C7='Appointed to be in charge of the monitoring procedure (data collection and storage), which includes monitoring of operation of transmission, checking monitoring data, and analysing data and calculating GHG emission reductions.'
+B8='Operators' | C8='Monitoring data will be sent by email from monitoring equipment automatically.  Also monitoring data will be downloaded and exported to a USB memory at the project substations as appropriate.  The person in charge will send the USB memory to Project Engineer.'
+====================================================================================================
+### SHEET: MRS(input)
+====================================================================================================
+L1='Monitoring Spreadsheet: JCM_MN_AM001_ver01.0' {='MPS(input)'!K1}
+L2='Reference Number: MN005' {='MPS(input)'!K2}
+A3='Monitoring Report Sheet (Input Sheet) [For Verification]  '
+A5='Table 1: Parameters monitored ex post'
+B6='(a)' | C6='(b)' | D6='(c)' | E6='(d)' | F6='(e)' | G6='(f)' | H6='(g)' | I6='(h)' | J6='(i)' | K6='(j)' | L6='(k)'
+B7='Monitoring period' | C7='Monitoring point No.' | D7='Parameters' | E7='Description of data' | F7='Monitored Values' | G7='Units' | H7='Monitoring option' | I7='Source of data' | J7='Measurement methods and procedures' | K7='Monitoring frequency' | L7='Other comments'
+C8='1' | D8='EL,send,y' | E8='Power sent from the point of origin/supply to the transmission line L in year y ' | G8='MWh/y' | H8='Option C' | I8='Electrical power meter' | J8='- Type of electrical power meter: Three-phase four-wire system electrical power meter\n\n- Specification: \nElectrical power meter is applied for measurement of electrical power loss. Measurement items of the electrical power meter are as follows\n   1) electric energy 2) electric current 3) voltage 4) power factor\n\n- Measuring method:\n  1) An electrical power meter is connected to the secondary side of an instrument transformer. Method for connection of the electrical power meter is determined carefully.\n  2) The electrical power meters are connected both of power transmission end and power reception end. Recording medium is provided to record the amount of electric power.\n  3) Time synchronization of power transmission end and power reception end is considered to record the amount of electric power.\n  4) The transmitted electric power and electric power loss are analyzed.\n\n- Calibration:\n  1) During  the installation of equipment\n  Certified precise electric power measurement equipment is provided, and the date of the calibration of the meter is;\n    - Product No.140311542：2017/2/13\n  2) Every year after the installation\n  Same method which applied before installation of the electrical power meter will be applied every year after the installation.\n  The accuracy level of electric meters is 0.5 (±0.5%.accuracy).  ' | K8='Continuous'
+C9='2' | D9='EL,receive,y' | E9='Power received at the point of receipt of the transmission line L in year y' | G9='MWh/y' | H9='Option C' | I9='Electrical power meter' | J9='- Type of electrical power meter: Three-phase four-wire system electrical power meter\n\n- Specification:\nElectrical power meter is applied for measurement of electrical power loss. Measurement items of the electrical power meter are as follows\n  1) electric energy 2) electric current 3) voltage 4) power factor\n\n- Measuring method:\n  1) An electrical power meter is connected to the secondary side of an instrument transformer. Method for connection of the electrical power meter is determined carefully.\n  2) The electrical power meters are connected both of power transmission end and power reception end. Recording mediums are provided to record the amount of electric power.\n  3) Time synchronization of power transmission end and power reception end is considered to record the amount of electric power.\n  4) The transmitted electric power and electric power loss are analyzed.\n\n- Calibration:\n  1) During the installation of equipment\n  Certified precise electric power measurement equipment is provided, and the date of the calibration of the meter is;\n    - Product No.140311545：2017/2/13\n  2) Every year after the installation\n  Same method which applied before installation of the electrical power meter will be applied every year after the installation.\n  The accuracy level of electric meters is 0.5 (±0.5%.accuracy).  ' | K9='Continuous'
+C10='3' | D10='EFGrid,y' | E10='CO2 emission factor of the grid in year y' | G10='tCO2/MWh' | H10='Option A' | I10='Value as published by the government' | J10='Emission factor for the corresponding year is used. If such data is not available, the most recent data available at the time of submission of the monitoring report is used.' | K10='Annually'
+A12='Table 2: Project-specific parameters fixed ex ante'
+B13='(a)' | D13='(b)' | F13='(c)' | G13='(d)' | H13='(e)' | K13='(f)'
+B14='Parameters' | D14='Description of data' | F14='Estimated Values' | G14='Units' | H14='Source of data' | K14='Other comments'
+B15='RdcRF,L' | D15='Direct current resistance of transmission line L using currently used transmission conductors' | F15='7.1800000000000003E-2' {=IF('MPS(input)'!E15>0,'MPS(input)'!E15,"")} | G15='Ω/km' | H15='As per the methodology' {='MPS(input)'!G15} | K15= {=IF('MPS(input)'!J15>0,'MPS(input)'!J15,"")}
+B16='RdcPJ,L' | D16='Direct current resistance of transmission line L using LL-ACSR/SA conductors (@20 deg. C)' | F16='6.4000000000000001E-2' {=IF('MPS(input)'!E16>0,'MPS(input)'!E16,"")} | G16='Ω/km' | H16='Measured according to IEC 60468 (Method of measurement of resistivity of metallic materials).' {='MPS(input)'!G16} | K16= {=IF('MPS(input)'!J16>0,'MPS(input)'!J16,"")}
+A18='Table3: Ex-post calculation of CO2 emission reductions'
+B19='Monitoring Period' | D19='CO2 emission reductions' | F19='Units'
+D20='0' {=ROUNDDOWN('MRS(calc_process)'!G6, 0)} | F20='tCO2/y'
+A22='[Monitoring option]'
+B23='Option A' | D23='Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)'
+B24='Option B' | D24='Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)'
+B25='Option C' | D25='Based on the actual measurement using measuring equipments (Data used: measured values)'
+====================================================================================================
+### SHEET: MRS(calc_process)
+====================================================================================================
+I1='Monitoring Spreadsheet: JCM_MN_AM001_ver01.0' {='MPS(input)'!K1}
+I2='Reference Number: MN005' {='MPS(input)'!K2}
+A3='Monitoring Report Sheet (Calculation Process Sheet) [For Verification]'
+A5='1. Calculations for emission reductions' | F5='Fuel type' | G5='Value' | H5='Units' | I5='Parameter'
+B6='Emission reductions during the period of year y' | F6='N/A' | G6='0' {=G12-G15} | H6='tCO2/y' | I6='ERy'
+A7='2. Selected default values, etc.'
+B8='Direct current resistance of transmission line L using currently used transmission conductors (@20 deg. C)' | F8='N/A' | G8='7.1800000000000003E-2' {='MRS(input)'!F15} | H8='Ω/km' | I8='RdcRF,L'
+B9='Direct current resistance of transmission line L using LL-ACSR/SA conductors (@20 deg. C) ' | F9='N/A' | G9='6.4000000000000001E-2' {='MRS(input)'!F16} | H9='Ω/km' | I9='RdcPJ,L'
+B10='CO2 emission factor of the grid in year y' | F10='N/A' | G10='0' {='MRS(input)'!F10} | H10='tCO2/MWh' | I10='EFGrid,y'
+A11='3. Calculations for reference emissions'
+B12='Reference emissions during the period of year y' | F12='N/A' | G12='0' {=G13*G10} | H12='tCO2/y' | I12='REy'
+C13='Reference transmission loss at transmission line L in year y' | F13='N/A' | G13='0' {=G16*G8/G9} | H13='MWh/y' | I13='LOSSRF,L,y'
+A14='4. Calculations of the project emissions'
+B15='Project emissions during the period of year y' | F15='N/A' | G15='0' {=G16*G10} | H15='tCO2/y' | I15='PEy'
+C16='Project transmission loss at transmission line L in year y' | F16='N/A' | G16='0' {=G17-G18} | H16='MWh/y' | I16='LOSSPJ,L,y'
+D17='Power sent from the point of origin/supply to the transmission line L in year y' | F17='N/A' | G17='0' {='MRS(input)'!F8} | H17='MWh/y' | I17='EL,send,y'
+D18='Power received at the point of receipt of the transmission line L in year y' | F18='N/A' | G18='0' {='MRS(input)'!F9} | H18='MWh/y' | I18='EL,receive,y'
+E20='[List of Default Values]'
+E21='Direct current resistance of transmission line L using currently used transmission conductors (@20 deg. C)'
+E22='     LL-ACSR/SA 279/20mm2' | F22='0.1158' | G22='Ω/km'
+E23='     LL-ACSR/SA 337/27mm2' | F23='9.3899999999999997E-2' | G23='Ω/km'
+E24='     LL-ACSR/SA 445/36mm2' | F24='7.1800000000000003E-2' | G24='Ω/km'

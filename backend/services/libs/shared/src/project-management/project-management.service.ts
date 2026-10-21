@@ -69,6 +69,7 @@ export class ProjectManagementService {
       createdTime: project.createdTime,
       creditBalance: project.creditBalance,
       creditRetired: project.creditRetired,
+      creditIssued: project.creditIssued,
       sector: project.sector,
       sectoralScope: project.sectoralScope,
       developer: project.name,

@@ -244,7 +244,7 @@ const Step08 = (props: CustomStepsProps) => {
           if (res?.statusText === "SUCCESS") {
             message.open({
               type: "success",
-              content: "Project Design Document was certified successfully",
+              content: "Project Design Document was validated successfully",
               duration: 4,
               style: { textAlign: "right", marginRight: 15, marginTop: 10 },
             });
@@ -285,7 +285,7 @@ const Step08 = (props: CustomStepsProps) => {
           if (res?.statusText === "SUCCESS") {
             message.open({
               type: "success",
-              content: "Project Design Document was certified successfully",
+              content: "Project Design Document was approved successfully",
               duration: 4,
               style: { textAlign: "right", marginRight: 15, marginTop: 10 },
             });
@@ -437,10 +437,16 @@ const Step08 = (props: CustomStepsProps) => {
                   onCancel={closeVerifyDialogBox}
                   icon={<CheckCircleOutlined />}
                   title={
+                    // Said "certify this Project Design Document". The UNDP
+                    // review asked us to stop calling this actor a certifier,
+                    // and what a verifier does to a design document is
+                    // VALIDATE it - the same word the narration and the
+                    // Validation Report use. Left hardcoded, matching the
+                    // decline/reject pair above: t("pdd:certifyMessage")
+                    // rendered the raw key here even though t("pdd:certify")
+                    // resolves two lines down.
                     state?.userCompanyRole === CompanyRole.INDEPENDENT_CERTIFIER
-                      ? // ? t('pdd:certifyMessage')
-                        // : t('pdd:approveMessage')
-                        "Are you sure you want to certify this Project Design Document?"
+                      ? "Are you sure you want to validate this Project Design Document?"
                       : "Are you sure you want to approve this Project Design Document?"
                   }
                   onFinish={() => {

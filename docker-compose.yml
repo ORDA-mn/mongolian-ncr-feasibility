@@ -41,6 +41,16 @@ services:
       systemCountryCode: "MN"
       systemCountryName: "Mongolia"
       systemContinentName: "Asia"
+      # Serial-number parts. Left unset these fall back to the upstream
+      # PLACEHOLDERS "CA0NNN" and "XX" (app-config/configuration.ts), and the
+      # project page then renders "Registration Serial Number CA0NNN-MN-XX-6",
+      # which reads as an unfinished template rather than a registry.
+      #
+      # Note this only affects serials generated FROM NOW ON. Credit blocks
+      # already in the database keep their stored ids (CA0NNN-MN-XX-2-1 and so
+      # on); the project serial is computed at read time and does change.
+      CREDIT_IDENTIFIER: "MNCR"
+      FIRST_TRANSFERRING_PARTY_ID: "01"
       countryClimateFundName: "[Mongolia Climate Fund - TBD]"
       name: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
       climateFundName: "[Mongolia Climate Fund - TBD]"
@@ -59,8 +69,24 @@ services:
       REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
       ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
       BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
-      CONTACT_EMAIL: "[registry-contact@example.mn]"
-      MINISTER_NAME_AND_DESIGNATION: "\n[Director General Name - TBD]\nDirector General\nNational Agency for Meteorology and Environmental Monitoring (NAMEM)"
+      # Printed on the letter of intent response. The square brackets made it
+      # read as an unfilled placeholder wherever that letter is shown.
+      CONTACT_EMAIL: "registry-contact@example.mn"
+      # Signs every generated letter. Two things were wrong here, both
+      # visible on every letter: the name was the literal placeholder
+      # "[Director General Name - TBD]", and the block named NAMEM while
+      # the letter body says the undersigned represents MECC - which is
+      # what the comment below already said it should be.
+      #
+      # The office signs, not a person. Every other actor in the demo is a
+      # seeded persona, but those are companies and their staff; putting an
+      # invented individual's name on a letter from a real ministry claims
+      # something about a real institution that we have no business claiming.
+      MINISTER_NAME_AND_DESIGNATION: "\nState Secretary\nMinistry of Environment and Climate Change"
+      # Named on every generated letter. Under the Climate Law the
+      # determinations (Arts. 8.3.5-8.3.8) are MECC's to issue, on NAMEM's
+      # evaluation - so the letters carry MECC, not NAMEM.
+      MINISTRY_NAME: "Ministry of Environment and Climate Change"
       CACHE_PROJECT_TTL: 60000
       CACHE_PROJECT_MAX: 100
       CACHE_RETIREMENT_TTL: 60000
@@ -179,6 +205,11 @@ services:
         VITE_APP_MAP_TYPE: "Mapbox"
         VITE_APP_MAPBOXGL_ACCESS_TOKEN: "${MAPBOX_ACCESS_TOKEN}"
         VITE_APP_MAXIMUM_FILE_SIZE: 5242880
+        # "false" hides the "Custom Build" pills marking the Mongolia
+        # feasibility surfaces. Default on, since the demo guides rely on
+        # them to separate custom work from upstream. Set it to "false"
+        # for presentations, where the pills read as unfinished software.
+        VITE_APP_ENABLE_MOCKUP_BADGES: "${VITE_APP_ENABLE_MOCKUP_BADGES:-true}"
     ports:
       - "3030:3030"
     depends_on:

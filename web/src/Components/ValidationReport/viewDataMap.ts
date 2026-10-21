@@ -20,7 +20,7 @@ export const basicInformationMapDataToFields = (vals: any) => {
     extraLocations: (function () {
       const locations = vals?.locationsOfProjectActivity;
       let tempExtraLocations: any[] = [];
-      if (locations !== 0 && locations.length > 0) {
+      if (Array.isArray(locations) && locations.length > 0) {
         tempExtraLocations = locations.map((location: any) => {
           const tempObj = {
             locationOfProjectActivity: location?.locationOfProjectActivity,
@@ -61,7 +61,7 @@ export const ghgProjectDescriptionMapDataToFields = (vals: any) => {
 
   const tempValues = {
     ...vals,
-    estimatedNetEmissionReductions: vals?.estimatedNetEmissionReductions.map((item: any) => {
+    estimatedNetEmissionReductions: vals?.estimatedNetEmissionReductions?.map((item: any) => {
       return {
         ...item,
         vintage: item?.vintage ? toMoment(item?.vintage) : undefined,
@@ -113,7 +113,7 @@ export const meansOfValidationMapDataToFields = (vals: any) => {
       };
       return temp;
     }),
-    interviewees: vals?.interviewees.map((item: any) => {
+    interviewees: vals?.interviewees?.map((item: any) => {
       const temp = {
         ...item,
         date: item?.date ? moment.unix(item?.date) : undefined,

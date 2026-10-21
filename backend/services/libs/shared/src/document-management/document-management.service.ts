@@ -30,6 +30,7 @@ import { DocumentQueryDto } from "../dto/document.query.dto";
 import { ActivityEntity } from "../entities/activity.entity";
 import { ActivityStateEnum } from "../enum/activity.state.enum";
 import { LetterOfAuthorisationRequestGen } from "../util/document-generators/letter.of.authorisation.request.gen";
+import { AuthorizationLetterGen } from "../util/document-generators/authorisation.letter.gen";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
 import { UserCompanyViewEntity } from "../view-entities/userCompany.view.entity";
 import { ActivityVintageCreditsDto } from "../dto/activty.vintage.credits.dto";
@@ -66,6 +67,7 @@ export class DocumentManagementService {
     private readonly companyService: CompanyService,
     private fileHandler: FileHandlerInterface,
     private readonly letterOfAuthorizationGenerateService: LetterOfAuthorisationRequestGen,
+    private readonly authorizationLetterGen: AuthorizationLetterGen,
     private readonly userService: UserService,
     private entityManager: EntityManager,
     private readonly serialNumberManagementService: SerialNumberManagementService,
@@ -1702,13 +1704,34 @@ private getFileExtension = (file: string): string => {
           project.companyId
         );
 
+        // The developer's REQUEST for a letter of authorisation. Kept, because
+        // it is a real part of the exchange, but it is not the authorisation.
+        await this.letterOfAuthorizationGenerateService.generateLetter(
+          project.refId,
+          project.title,
+          project.sectoralScope,
+          projectCompany.name,
+          []
+        );
+
+        // The Letter of Authorisation itself - what the state issues, and what
+        // "settles what may leave the country, to whom, and for what use".
+        //
+        // This slot used to hold the REQUEST letter above: a letter written by
+        // the developer TO the ministry, asking to be authorised, stored in a
+        // field called letterOfAuthorizationUrl and shown as the outcome of
+        // authorisation. The two documents point in opposite directions, and
+        // the wrong one was being presented as the authorisation.
+        // AuthorizationLetterGen already existed and was already localised to
+        // MECC; nothing called it on this path.
         const letterOfAuthorizationUrl =
-          await this.letterOfAuthorizationGenerateService.generateLetter(
+          await this.authorizationLetterGen.generateLetter(
             project.refId,
             project.title,
-            project.sectoralScope,
             projectCompany.name,
-            []
+            [projectCompany.name],
+            "",
+            ""
           );
         const errors = await validate(
           plainToClass(PositiveIntegerValidationDto, {

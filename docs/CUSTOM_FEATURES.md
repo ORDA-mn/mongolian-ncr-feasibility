@@ -3,8 +3,8 @@
 This catalogs every feature in this fork that is **not** in the upstream
 UNDP DPG v2.0 open-source carbon registry (`main` as commissioned) — i.e.
 everything built for the Mongolia NCR feasibility demo. It mirrors the
-"What Must Be Custom-Built for Mongolia" comparison table in
-`context/Mongolia_NCR_Phase2_Technical_Report_0618.docx.md` (§2.2), updated
+"What Must Be Custom-Built for Mongolia" comparison table in the
+Phase 2 Technical Report (June 2026, §2.2), updated
 with actual build status. Full build narrative, corrections, and file-level
 detail live in `docs/PLAN.md`; this is the index/summary.
 

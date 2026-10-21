@@ -26,7 +26,26 @@ export default () => ({
     username: process.env.DB_USER || "hquser",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "carbondev",
-    synchronize: process.env.NODE_ENV == "prod" ? true : true,
+    // TypeORM schema sync. The ternary this replaces read
+    //   process.env.NODE_ENV == "prod" ? true : true
+    // which is unconditionally true, in production included — a leftover
+    // rather than a decision.
+    //
+    // Why it now defaults OFF: on every boot, sync drops and recreates all 19
+    // views. On 2026-08-19 that turned a latent duplicate row in
+    // `typeorm_metadata` into a boot-blocking crash loop — the second DROP of
+    // an already-dropped view aborted the transaction, and the backend never
+    // came up. The demo database holds state that cannot be regenerated
+    // cheaply: a project through its whole lifecycle, a completed cross-border
+    // transfer, approval gates, a corresponding-adjustment entry, and a
+    // company registered through the public form.
+    // Sync will also silently alter tables when an entity changes, which is a
+    // real data-loss risk against that.
+    //
+    // Set DB_SYNCHRONIZE=true when you genuinely want it — e.g. bringing up a
+    // throwaway database. If you change a *.view.entity.ts, drop that view and
+    // let it rebuild, or write a migration.
+    synchronize: process.env.DB_SYNCHRONIZE === "true",
     autoLoadEntities: true,
     logging: ["error"],
   },
@@ -99,8 +118,13 @@ export default () => ({
     ministerName: process.env.MINISTER_NAME || "Minister X",
     ministerNameAndDesignation:
       process.env.MINISTER_NAME_AND_DESIGNATION ||
-      "\nHonorable Minister X\nMinister\nMinistry of Environment, Forestry & Tourism",
-    ministryName: "Ministry of Environment, Forestry & Tourism",
+      "\nHonorable Minister X\nMinister\nMinistry of Environment and Climate Change",
+    // The upstream fork shipped Namibia's "Ministry of Environment, Forestry &
+    // Tourism" here, hard-coded with no override, so every generated letter
+    // named the wrong country's ministry. Mongolia's determinations under the
+    // Climate Law (Arts. 8.3.5-8.3.8) are issued by MECC.
+    ministryName:
+      process.env.MINISTRY_NAME || "Ministry of Environment and Climate Change",
     countryCapital: process.env.COUNTRY_CAPITAL || "Ulaanbaatar",
     contactEmailForQuestions:
       process.env.CONTACT_EMAIL || "contactus@email.com",

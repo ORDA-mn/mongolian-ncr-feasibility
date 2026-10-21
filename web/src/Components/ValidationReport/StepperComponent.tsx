@@ -338,60 +338,101 @@ const StepperComponent = (props: any) => {
           if (res?.statusText === "SUCCESS") {
             const data = res?.data;
             setDocumentId(data?.refId);
-            let basicInformation = basicInformationMapDataToFields(
-              data.data?.basicInformation
-            );
-            const docVersions =
-              state?.documents?.[DocumentEnum.VALIDATION as any]?.version;
-            const latestVersion = docVersions ? docVersions + 1 : 1;
-            if (state?.mode === FormMode.EDIT) {
-              basicInformation = {
-                ...basicInformation,
-                versionNumberValidationReport: latestVersion,
-              };
-            }
-            form1.setFieldsValue(basicInformation);
 
-            const ghgProjectDescription = ghgProjectDescriptionMapDataToFields(
-              data.data?.ghgProjectDescription
-            );
-            form2.setFieldsValue(ghgProjectDescription);
-
-            const executiveSummary = executiveSummaryMapDataToFields(
-              data.data?.executiveSummary
-            );
-            form3.setFieldsValue(executiveSummary);
-
-            const validationMethdology = validationMethodologyMapDataToFields(
-              data.data?.validationMethdology
-            );
-            form4.setFieldsValue(validationMethdology);
-
-            const meansOfValidation = meansOfValidationMapDataToFields(
-              data.data?.meansOfValidation
-            );
-            form5.setFieldsValue(meansOfValidation);
-
-            const validationFindings = validationFindingsMapDataToFields(
-              data.data?.validationFindings
-            );
-            form6.setFieldsValue(validationFindings);
-
-            const internalQualityControl =
-              internalQualityControlMapDataToFields(
-                data.data?.internalQualityControl
+            // One try/catch per section on purpose: a throw in any single mapper
+            // must cost that section only, and say so, instead of blanking the
+            // whole report the way a shared catch did.
+            try {
+              let basicInformation = basicInformationMapDataToFields(
+                data.data?.basicInformation
               );
-            form7.setFieldsValue(internalQualityControl);
+              const docVersions =
+                state?.documents?.[DocumentEnum.VALIDATION as any]?.version;
+              const latestVersion = docVersions ? docVersions + 1 : 1;
+              if (state?.mode === FormMode.EDIT) {
+                basicInformation = {
+                  ...basicInformation,
+                  versionNumberValidationReport: latestVersion,
+                };
+              }
+              form1.setFieldsValue(basicInformation);
+            } catch (error) {
+              console.error("error mapping basicInformation", error);
+            }
 
-            const validationOpinion = validationOpinionMapDataToFields(
-              data.data?.validationOpinion
-            );
-            form8.setFieldsValue(validationOpinion);
+            try {
+              const ghgProjectDescription =
+                ghgProjectDescriptionMapDataToFields(
+                  data.data?.ghgProjectDescription
+                );
+              form2.setFieldsValue(ghgProjectDescription);
+            } catch (error) {
+              console.error("error mapping ghgProjectDescription", error);
+            }
 
-            const appendix = validationReportAppendixMapDataToFields(
-              data.data?.appendix
-            );
-            form9.setFieldsValue(appendix);
+            try {
+              const executiveSummary = executiveSummaryMapDataToFields(
+                data.data?.executiveSummary
+              );
+              form3.setFieldsValue(executiveSummary);
+            } catch (error) {
+              console.error("error mapping executiveSummary", error);
+            }
+
+            try {
+              const validationMethdology = validationMethodologyMapDataToFields(
+                data.data?.validationMethdology
+              );
+              form4.setFieldsValue(validationMethdology);
+            } catch (error) {
+              console.error("error mapping validationMethdology", error);
+            }
+
+            try {
+              const meansOfValidation = meansOfValidationMapDataToFields(
+                data.data?.meansOfValidation
+              );
+              form5.setFieldsValue(meansOfValidation);
+            } catch (error) {
+              console.error("error mapping meansOfValidation", error);
+            }
+
+            try {
+              const validationFindings = validationFindingsMapDataToFields(
+                data.data?.validationFindings
+              );
+              form6.setFieldsValue(validationFindings);
+            } catch (error) {
+              console.error("error mapping validationFindings", error);
+            }
+
+            try {
+              const internalQualityControl =
+                internalQualityControlMapDataToFields(
+                  data.data?.internalQualityControl
+                );
+              form7.setFieldsValue(internalQualityControl);
+            } catch (error) {
+              console.error("error mapping internalQualityControl", error);
+            }
+
+            try {
+              const validationOpinion = validationOpinionMapDataToFields(
+                data.data?.validationOpinion
+              );
+              form8.setFieldsValue(validationOpinion);
+            } catch (error) {
+              console.error("error mapping validationOpinion", error);
+            }
+
+            try {
+              const appendix = validationReportAppendixMapDataToFields(
+                data.data?.appendix
+              );
+              form9.setFieldsValue(appendix);
+            } catch (error) {
+              console.error("error mapping appendix", error);
+            }
           }
         } catch (error) {
           console.log("error", error);

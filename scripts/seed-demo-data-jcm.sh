@@ -8,9 +8,11 @@
 # (PDDs, validation/monitoring/verification reports) this script's field
 # values are drawn from.
 #
-# This is ADDITIVE to scripts/seed-demo-data.sh, which seeds one entirely
-# fictional project ("Erdenet Solar Power JCM Project") and is left
-# untouched. Run this script AFTER that one, against the same live stack.
+# This is ADDITIVE to scripts/seed-demo-data.sh, which seeds no projects of
+# its own — only the organisations, withholding percentages and authority
+# designations this script depends on. Run this script AFTER that one,
+# against the same live stack. Every project in the registry comes from
+# here, and every one of them is real.
 #
 # Built progressively, one real JCM project at a time, validated end-to-end
 # after each addition. Seeds all 6 of the older JCM Mongolia projects, each
@@ -23,28 +25,30 @@
 #   1. MN005 — A High Efficiency and Low Loss Power Transmission and
 #      Distribution System in Mongolia (1 tCO2e issued, 1 cycle — the
 #      simplest project, used as the initial proof-of-concept)
-#   2. MN001 — Installation of high-efficiency Heat Only Boilers in 118th
-#      School of Ulaanbaatar City Project (307 tCO2e issued, 3 cycles:
-#      50 + 118 + 139)
-#   3. MN002 — Centralization of heat supply system by installation of
+#   2. MN002 — Centralization of heat supply system by installation of
 #      high-efficiency Heat Only Boilers in Bornuur soum Project (637
-#      tCO2e issued, 3 cycles: 107 + 208 + 322; reuses MN001's PD/IC
-#      orgs — same real companies in both filings)
-#   4. MN003 — Installation of 12.7 MW Solar Power Plant for Power Supply
+#      tCO2e issued, 3 cycles: 107 + 208 + 322)
+#   3. MN003 — Installation of 12.7 MW Solar Power Plant for Power Supply
 #      In Ulaanbaatar Suburb (104,069 tCO2e issued, 3 cycles: 8,880 +
 #      35,419 + 59,770)
-#   5. MN004 — 10MW Solar Power Project in Darkhan City (106,622 tCO2e
+#   4. MN004 — 10MW Solar Power Project in Darkhan City (106,622 tCO2e
 #      issued, 3 cycles: 8,947 + 44,817 + 52,858; reuses MN005's IC org,
 #      Lloyd's Register Quality Assurance Limited — same real TPE
 #      validated both projects)
-#   6. MN006 — Introduction of 15MW Solar Power System near New Airport
+#   5. MN006 — Introduction of 15MW Solar Power System near New Airport
 #      (121,177 tCO2e issued, 2 cycles: 30,312 + 90,865; reuses MN003's
 #      IC org, Japan Management Association — same real TPE validated
 #      both projects)
 #
-# No domestic/international transfers are replayed per-project (that's
-# already demonstrated on the fictional Erdenet Solar project in
-# scripts/seed-demo-data.sh).
+# Transfers are replayed once, at the end of this script, against MN006's
+# issued credits: one domestic transfer to Khangai Energy Partners LLC and
+# one half-signed cross-border ITMO transfer to Japan. They used to run in
+# scripts/seed-demo-data.sh against the credits of an invented project,
+# "Erdenet Solar Power JCM Project" — which the JCM secretariat's review of
+# the demo flagged, since it was listed as an AUTHORISED JCM project with
+# credits issued while existing in no JCM registry. That project was
+# removed; the transfers moved onto a real one. See the "Transfers" section
+# near the bottom of this file.
 #
 # MN007 (the newest JCM Mongolia project) is deliberately NOT seeded here
 # — it's used only as the real-data worked example in
@@ -995,1030 +999,32 @@ log "Lloyd's Register Quality Assurance Limited (IC, id=$MN005_IC_ID): admin m.c
 log "Credit balance: NPTG 1 tCO2e"
 log ""
 
-log "=== MN001: Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project ==="
+log "=== MN002: Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project ==="
 
+# ANU-SERVICE and NREC are genuinely the participants on BOTH MN001 and
+# MN002. MN002 used to inherit MN001's registrations; with MN001 removed
+# at the JCM secretariat's request it registers them itself.
 log "Registering ANU-SERVICE CO.,LTD. (Project Developer)..."
-MN001_PD_REG=$(register_org "d.batbold@anu-service.mn" "D. Batbold" "+97611000030" \
+MN002_PD_REG=$(register_org "d.batbold@anu-service.mn" "D. Batbold" "+97611000030" \
   "ANU-SERVICE CO.,LTD." "5010012" "contact@anu-service.mn" "PD")
-MN001_PD_ID=$(echo "$MN001_PD_REG" | jq -r .data.companyId)
-[ -n "$MN001_PD_ID" ] && [ "$MN001_PD_ID" != "null" ] || die "MN001 PD registration failed: $MN001_PD_REG"
-log "Registering National Renewable Energy Center (Independent Certifier)..."
-MN001_IC_REG=$(register_org "g.bold@nrec.mn" "G. Bold" "+97611000031" \
+MN002_PD_ID=$(echo "$MN002_PD_REG" | jq -r .data.companyId)
+[ -n "$MN002_PD_ID" ] && [ "$MN002_PD_ID" != "null" ] || die "MN002 PD registration failed: $MN002_PD_REG"
+log "Registering National Renewable Energy Center (Third-Party Verifier)..."
+MN002_IC_REG=$(register_org "g.bold@nrec.mn" "G. Bold" "+97611000031" \
   "National Renewable Energy Center" "5010013" "contact@nrec.mn" "IC")
-MN001_IC_ID=$(echo "$MN001_IC_REG" | jq -r .data.companyId)
-[ -n "$MN001_IC_ID" ] && [ "$MN001_IC_ID" != "null" ] || die "MN001 IC registration failed: $MN001_IC_REG"
-log "Approving MN001 organisations..."
-for id in "$MN001_PD_ID" "$MN001_IC_ID"; do
+MN002_IC_ID=$(echo "$MN002_IC_REG" | jq -r .data.companyId)
+[ -n "$MN002_IC_ID" ] && [ "$MN002_IC_ID" != "null" ] || die "MN002 IC registration failed: $MN002_IC_REG"
+log "Approving MN002 organisations..."
+for id in "$MN002_PD_ID" "$MN002_IC_ID"; do
   resp=$(api PUT "/organisation/approve?id=$id" "$ROOT_TOKEN" '{}')
   echo "$resp" | jq -e '.statusCode == 200' >/dev/null || die "Approve failed for company $id: $resp"
 done
 set_fixed_password "d.batbold@anu-service.mn"
-MN001_PD_TOKEN=$(login "d.batbold@anu-service.mn" "$DEMO_PASSWORD")
-[ -n "$MN001_PD_TOKEN" ] || die "MN001 PD login failed"
+MN002_PD_TOKEN=$(login "d.batbold@anu-service.mn" "$DEMO_PASSWORD")
+[ -n "$MN002_PD_TOKEN" ] || die "MN002 PD login failed"
 set_fixed_password "g.bold@nrec.mn"
-MN001_IC_TOKEN=$(login "g.bold@nrec.mn" "$DEMO_PASSWORD")
-[ -n "$MN001_IC_TOKEN" ] || die "MN001 IC login failed"
-
-MN001_PROJECT_START=$(epoch "2014-10-01")
-MN001_CREDITING_START=$(epoch "2014-10-01")
-MN001_CREDITING_END=$(epoch "2020-12-31")
-MN001_MON_START=$(epoch "2015-09-20")
-MN001_MON_END=$(epoch "2016-05-15")
-
-log "Submitting INF..."
-MN001_INF_RESP=$(api POST "/documentManagement/add" "$MN001_PD_TOKEN" '{
-  "documentType": "INF",
-  "data": {
-    "title": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project (INF)",
-    "independentCertifiers": [
-      '"$MN001_IC_ID"'
-    ],
-    "sectoralScope": "ENERGY_INDUSTRIES",
-    "sector": "ENERGY",
-    "startDate": '"$MN001_PROJECT_START"',
-    "estimatedProjectCost": 150000
-  }
-}')
-echo "$MN001_INF_RESP" | jq -e '.statusCode == 200' >/dev/null || die "MN001 INF submission failed: $MN001_INF_RESP"
-MN001_PROJECT_REF_ID=$(echo "$MN001_INF_RESP" | jq -r .data.refId)
-MN001_INF_ID=$(echo "$MN001_INF_RESP" | jq -r .data.txRef | cut -d"#" -f2)
-[ -n "$MN001_PROJECT_REF_ID" ] && [ "$MN001_PROJECT_REF_ID" != "null" ] || die "Could not capture MN001 project refId: $MN001_INF_RESP"
-[ -n "$MN001_INF_ID" ] && [ "$MN001_INF_ID" != "null" ] || die "Could not capture MN001 INF doc id: $MN001_INF_RESP"
-log "MN001 project created: refId=$MN001_PROJECT_REF_ID (INF doc id=$MN001_INF_ID)"
-sleep 3
-log "Approving INF as DNA..."
-verify_doc "$MN001_INF_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Approved for JCM real-data seed (MN001)"
-sleep 3
-
-log "Submitting PDD..."
-MN001_PDD_ID=$(add_and_capture_via_txref "$MN001_PD_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "PDD",
-  "data": {
-    "projectDetails": {
-      "projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "versionNumber": 1,
-      "appliedMethodologies": "MN_AM002: Installation of high efficiency heat only boiler for a heat supply system",
-      "estimatedAvgGHGEmissionReductionBasicInformation": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "projectProponent": "ANU-SERVICE CO.,LTD.",
-      "completionDate": '$(epoch 2015-06-19)',
-      "hostParty": "Mongolia",
-      "sectoralScope": "ENERGY_INDUSTRIES"
-    },
-    "projectActivity": {
-      "introduction": "The 118th school in Ulaanbaatar city (8th Khoroo, Khan-Uul District, near Genghis Khan International Airport) is outside the service area of thermal power plant heat supply, so Heat Only Boilers (HOBs) are the necessary heating service. The project installs two high-efficiency CARBOROBOT C300 boilers (300kW each, rotary grate, multi-cyclone dust collector) to fulfil the heat demand of a new school building and kindergarten, replacing lower-efficiency conventional HOBs.",
-      "locationsOfProjectActivity": [
-        {
-          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
-          "siteNo": "MN001-01",
-          "province": "Ulaanbaatar",
-          "district": "Khan-Uul",
-          "city": "8th Khoroo",
-          "geographicalLocationCoordinates": "47.8618,106.7954",
-          "additionalDocuments": [],
-          "startDate": '$(epoch 2014-10-01)',
-          "commissioningDate": '$(epoch 2014-10-01)'
-        }
-      ],
-      "projectParticipants": [
-        {
-          "partiesInvolved": "Mongolia",
-          "projectParticipants": [
-            {
-              "participant": "ANU-SERVICE CO.,LTD."
-            }
-          ]
-        },
-        {
-          "partiesInvolved": "Japan",
-          "projectParticipants": [
-            {
-              "participant": "SUURI-KEIKAKU CO.,LTD."
-            }
-          ]
-        }
-      ],
-      "technologies": "CARBOROBOT C300 coal-fired heat only boiler (300kW, rotary grate, automatic fuel feed, multi-cyclone dust collector), catalog boiler efficiency 85-90 percent.",
-      "publicFundingOfProjectActivity": "Financially supported by the Ministry of the Environment, Japan (MOEJ) through the Financing Programme for JCM Model Projects.",
-      "histroyOfProjectActivity": "Project developed following rapid population growth in the neighbouring area requiring a new school building and kindergarten.",
-      "unbundling": "This project is not a debundled component of a larger project activity."
-    },
-    "applicationOfMethodology": {
-      "titleAndReference": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "applicability": "The project installs coal-fired heat only boilers (CARBOROBOT C300, 300kW each) for hot water supply, within the 0.10-1.00MW capacity range, equipped with an operation and maintenance manual and a boiler efficiency of 85-90 percent (above the 80 percent methodology threshold), meeting all MN_AM002 eligibility criteria.",
-      "descriptionOfBaselineScenario": "Continued heat supply using a lower-efficiency reference-type vertical HOB, as defined in MN_AM002.",
-      "demonstrationOfAdditionality": "The high-efficiency CARBOROBOT C300 boiler technology, with Japanese capacity-development support via SUURI-KEIKAKU CO.,LTD., was introduced to fulfil new heat demand more efficiently than the reference HOB technology.",
-      "exAnteCalculationOfEmissionReduction": "Ex-ante emission reductions estimated at 552 tCO2e total over the 6-year crediting period (2015-2020), based on the heat supplied by the project HOB and the efficiency difference versus the reference HOB.",
-      "emissionReductionEstimation": "ERp equals REp (reference emissions, from net heat supplied divided by reference boiler efficiency, times coal emission factor) minus PEp (project emissions, from project HOB coal and electricity consumption).",
-      "monitoringPlan": "Continuous measurement of net heat quantity supplied (via heatmeter with telemeter system, hourly logging) and total hours of project HOB operation.",
-      "dataAndParametersExAnte": {
-        "parameter": "EFCO2,grid",
-        "unit": "tCO2/MWh",
-        "description": "CO2 emission factor of the grid electricity consumed by the project HOB",
-        "source": "CDM Mongolia grid emission factor, most recent value at time of validation",
-        "descriptionOfMeasurementMethods": "Sourced from CDM Mongolia unless otherwise instructed by the Joint Committee",
-        "purpose": "Calculation of project emissions from electricity consumption",
-        "valueApplied": "1.1030",
-        "comments": "Fixed for the monitoring period following validation."
-      },
-      "dataAndParametersMonitored": {
-        "monitoringParameter": "PHp and HMPp",
-        "monitoringUnit": "GJ/period and hours/period",
-        "monitoringDescription": "Net heat quantity supplied by the project HOB (PHp) and total hours of project HOB operation (HMPp)",
-        "data_parameterDescription": "Net heat quantity supplied by the project HOB and total hours of project HOB operation",
-        "monitoringSource": "Heatmeter with built-in data logger, telemeter system",
-        "monitoringMeasurementMethods": "Heatmeter meeting industrial standards, data logged hourly and collected daily via telemeter system",
-        "monitoringFrequency": "Continuous (hourly logging)",
-        "monitoringValueApplied": "1,183 GJ/period (first monitoring period example)",
-        "monitoringEquipment": "Heatmeter with data logger and signal conductor telemeter system",
-        "monitoringQAProcedures": "QA/QC per the industrial standard, calibration validity confirmed within the monitoring period",
-        "monitoringPurpose": "Calculation of reference and project emissions",
-        "monitoringCalculation": "Net heat quantity and operating hours used in the MN_AM002 emission reduction formula",
-        "monitoringComments": "Trouble-shooting procedure applied for missing data; hourly minimum recording frequency excluding abnormal values."
-      },
-      "samplingPlan": "Not applicable - all parameters are continuously monitored.",
-      "otherElementsOfMonitoringPlan": "Monitoring responsibilities rest with ANU-SERVICE CO.,LTD.; data retained per national record-keeping requirements.",
-      "methodologyDeviations": "No deviations from the applied methodology were required.",
-      "explanationOfEmissionMethodologicalChoices": "MN_AM002 Version 1.0 was selected as it directly applies to installation of high-efficiency coal-fired heat only boilers replacing lower-efficiency reference HOBs.",
-      "projectBoundary": {
-        "baseline": [
-          {
-            "source": "Coal consumption of the reference HOB",
-            "isCO2Included": true,
-            "co2Justification": "CO2 is the relevant GHG from coal combustion in the reference boiler.",
-            "isCH4Included": false,
-            "ch4Justification": "Not significant for this source category.",
-            "isN2OIncluded": false,
-            "n2oJustification": "Not significant for this source category.",
-            "isOtherIncluded": false,
-            "otherJustification": "No other GHGs are relevant."
-          }
-        ],
-        "project": [
-          {
-            "source": "Coal and electricity consumption of the project HOB",
-            "isCO2Included": true,
-            "co2Justification": "CO2 is the relevant GHG from coal combustion and grid electricity consumption of the project boiler.",
-            "isCH4Included": false,
-            "ch4Justification": "Not significant for this source category.",
-            "isN2OIncluded": false,
-            "n2oJustification": "Not significant for this source category.",
-            "isOtherIncluded": false,
-            "otherJustification": "No other GHGs are relevant."
-          }
-        ]
-      },
-      "netGHGEmissionReductions": {
-        "description": "Estimated net GHG emission reductions for the project crediting period, per PDD Section C.3.",
-        "yearlyGHGEmissionReductions": [
-          {
-            "vintage": {
-              "year": 2015,
-              "month": 1,
-              "day": 1
-            },
-            "baselineEmissionReductions": 805,
-            "projectEmissionReductions": 713,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 92
-          },
-          {
-            "vintage": {
-              "year": 2016,
-              "month": 1,
-              "day": 1
-            },
-            "baselineEmissionReductions": 805,
-            "projectEmissionReductions": 713,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 92
-          },
-          {
-            "vintage": {
-              "year": 2017,
-              "month": 1,
-              "day": 1
-            },
-            "baselineEmissionReductions": 805,
-            "projectEmissionReductions": 713,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 92
-          },
-          {
-            "vintage": {
-              "year": 2018,
-              "month": 1,
-              "day": 1
-            },
-            "baselineEmissionReductions": 805,
-            "projectEmissionReductions": 713,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 92
-          },
-          {
-            "vintage": {
-              "year": 2019,
-              "month": 1,
-              "day": 1
-            },
-            "baselineEmissionReductions": 805,
-            "projectEmissionReductions": 713,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 92
-          },
-          {
-            "vintage": {
-              "year": 2020,
-              "month": 1,
-              "day": 1
-            },
-            "baselineEmissionReductions": 805,
-            "projectEmissionReductions": 713,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 92
-          }
-        ],
-        "totalBaselineEmissionReductions": 4830,
-        "totalProjectEmissionReductions": 4278,
-        "totalLeakageEmissionReductions": 0,
-        "totalNetEmissionReductions": 552,
-        "totalNumberOfCredingYears": 6,
-        "avgBaselineEmissionReductions": 805,
-        "avgProjectEmissionReductions": 713,
-        "avgLeakageEmissionReductions": 0,
-        "avgNetEmissionReductions": 92
-      }
-    },
-    "startDateCreditingPeriod": {
-      "projectActivityStartDate": '$(epoch 2014-10-01)',
-      "projectCreditingPeriodStartDate": '$(epoch 2014-10-01)',
-      "projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
-      "creditingPeriodStart": '$(epoch 2014-10-01)',
-      "operationalLifetime": "15 years",
-      "creditingPeriodType": "Fixed",
-      "projectCreditingPeriodDuration": "6 years, 0 months and 0 days"
-    },
-    "environmentImpacts": {
-      "analysis": "An Environmental Impact Assessment was conducted for the 118th School boiler installation, in accordance with Mongolian environmental law (see Ref.01).",
-      "assessment": "The EIA identified no significant adverse impacts requiring mitigation beyond standard construction practices."
-    },
-    "localStakeholderConsultation": {
-      "stakeholderConsultationProcess": "A local stakeholder consultation was held 28 June 2014, 13:30-15:00, in a classroom of the 118th school, attended by 44 people living/working nearby, following newspaper and school-distributed notice.",
-      "summaryOfComments": "Comments covered fuel type/consumption and expected savings; the community showed a favourable impression, with interest in future hot-water supply to nearby homes.",
-      "considerationOfComments": "All questions were answered at the meeting (fuel use and savings versus conventional boilers); no changes to project design were required."
-    },
-    "approvalAndAuthorization": {
-      "approvalAndAuthorization": "This project has received Letter of Approval consideration from the Mongolian DNA."
-    },
-    "appendix": {
-      "organizationName": "ANU-SERVICE CO.,LTD.",
-      "email": "contact@anu-service.mn",
-      "website": "https://anu-service.mn",
-      "telephone": "+97611000030",
-      "contactPerson": "D. Batbold",
-      "fax": "+976 1145 0033",
-      "country": "MN",
-      "address": "Ulaanbaatar, Mongolia",
-      "annexures": "",
-      "appendix2Comments": "Financially supported by the Ministry of the Environment, Japan (MOEJ) through the Financing Programme for JCM Model Projects.",
-      "appendix2Documents": [],
-      "appendix3Comments": "Methodology applicability details are documented in Section B of this PDD.",
-      "appendix3Documents": [],
-      "appendix4Comments": "Ex-ante calculation background is documented in Section C of this PDD.",
-      "appendix4Documents": [],
-      "appendix5Comments": "Monitoring plan background is documented in Section B of this PDD.",
-      "appendix5Documents": [],
-      "appendix6Comments": "No additional stakeholder comments beyond those summarized in Section E.",
-      "appendix6Documents": [],
-      "appendix7Comments": "No post-registration changes have been made to date.",
-      "appendix7Documents": []
-    }
-  }
-}')
-log "PDD submitted (doc id=$MN001_PDD_ID)"
-sleep 3
-log "Approving PDD as IC, then DNA..."
-verify_doc "$MN001_PDD_ID" "$MN001_IC_TOKEN" "IC_APPROVED" "Reviewed, looks good"
-sleep 2
-verify_doc "$MN001_PDD_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Approved"
-sleep 3
-
-log "Submitting validation report..."
-MN001_VAL_ID=$(add_and_capture_via_txref "$MN001_IC_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "VALIDATION",
-  "data": {
-    "basicInformation": {
-      "titleOfTheProjectActivity": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "versionNumberValidationReport": 1,
-      "versionNumberPDD": 1,
-      "projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "projectScale": "Large Scale",
-      "appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "titleOfSpecificCase": "Not applicable - standalone project activity, not part of a Programme of Activities.",
-      "completionDate": '$(epoch 2015-06-27)',
-      "pddUploadedGlobalStakeholderConsultation": '$(epoch 2015-06-19)',
-      "hostParty": "Mongolia",
-      "mandatarySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "annualAverageGHGReduction": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry, not registered with the UNFCCC.",
-      "creditingPeriod": "6 years",
-      "creditingPeriodStart": '$(epoch 2014-10-01)',
-      "creditingPeriodEnd": '$(epoch 2020-12-31)',
-      "locationOfProjectActivity": "118th School of Ulaanbaatar City",
-      "siteNo": "MN001-01",
-      "province": "Ulaanbaatar",
-      "district": "Khan-Uul",
-      "city": "8th Khoroo",
-      "geographicalLocationCoordinates": "47.8618,106.7954",
-      "optionalImages": [],
-      "locationsOfProjectActivity": [
-        {
-          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
-          "siteNo": "MN001-01",
-          "province": "Ulaanbaatar",
-          "district": "Khan-Uul",
-          "city": "8th Khoroo",
-          "geographicalLocationCoordinates": "47.8618,106.7954",
-          "additionalDocuments": []
-        }
-      ],
-      "extraLocations": []
-    },
-    "ghgProjectDescription": {
-      "calculationOfBaselineEmissionFactor": "See PDD Section C.1 for baseline emission source calculation.",
-      "gridEmissionFactorValue": "N/A",
-      "gridEmissionFactorUnit": "N/A",
-      "gridEmissionFactorSource": "N/A",
-      "plantFactor": "N/A",
-      "annualEmissionReductionCalculation": "ERp equals REp (reference emissions, from net heat supplied divided by reference boiler efficiency, times coal emission factor) minus PEp (project emissions, from project HOB coal and electricity consumption).",
-      "baselineEmissions": [
-        {
-          "location": "118th School of Ulaanbaatar City",
-          "projectCapacity": "N/A",
-          "plantFactor": "N/A",
-          "avgEnergyOutput": "N/A",
-          "gridEmissionFactor": "N/A",
-          "emissionReduction": "92"
-        }
-      ],
-      "projectemission": "Coal and electricity consumption of the project HOB",
-      "leakageEmission": "Zero - no leakage under MN_AM002.",
-      "estimatedNetEmissionReductions": [
-        {
-          "vintage": '"$((MN001_MON_END * 1000))"',
-          "baselineEmissionReductions": 805,
-          "projectEmissionReductions": 713,
-          "leakageEmissionReductions": 0,
-          "netEmissionReductions": 92
-        }
-      ],
-      "totalBaselineEmissionReductions": 4830,
-      "totalProjectEmissionReductions": 4278,
-      "totalLeakageEmissionReductions": 0,
-      "totalNetEmissionReductions": 552,
-      "totalNumberOfCreditingYears": 6,
-      "avgBaselineEmissionReductions": 805,
-      "avgProjectEmissionReductions": 713,
-      "avgLeakageEmissionReductions": 0,
-      "avgNetEmissionReductions": 92
-    },
-    "executiveSummary": {
-      "summaryDescription": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City is a project replacing heating infrastructure with two CARBOROBOT C300 high-efficiency boilers (300kW each), expected to reduce approximately 92 tCO2e annually."
-    },
-    "validationMethdology": {
-      "validationTeamMembers": [
-        {
-          "role": "TL",
-          "typeOfResource": "IR",
-          "lastName": "Bold",
-          "firstName": "G.",
-          "affliation": "National Renewable Energy Center",
-          "documentReview": true,
-          "onsiteInspections": true,
-          "interviews": false,
-          "verificationFindings": true
-        }
-      ],
-      "technicalReviews": [
-        {
-          "role": "technicalReviewer",
-          "typeOfResource": "IR",
-          "lastName": "Sarnai",
-          "firstName": "B.",
-          "affliation": "National Renewable Energy Center"
-        }
-      ]
-    },
-    "meansOfValidation": {
-      "documentReview": "Desk review of the PDD and INF, followed by a site visit.",
-      "siteInspectionDurationStart": '$(epoch 2015-06-27)',
-      "siteInspectionDurationEnd": '$(epoch 2015-06-27)',
-      "onSiteInspection": [
-        {
-          "activity": "Site walkdown and verification of installed high-efficiency CARBOROBOT C300 boilers",
-          "siteLocation": "118th School of Ulaanbaatar City",
-          "date": '$(epoch 2015-06-27)',
-          "teamMember": "G. Bold"
-        }
-      ],
-      "interviewees": [
-        {
-          "lastName": "Batbold",
-          "firstName": "D.",
-          "affliationName": "ANU-SERVICE CO.,LTD.",
-          "date": '$(epoch 2015-06-27)',
-          "subject ": "Project operations and monitoring arrangements",
-          "teamMember": "G. Bold"
-        }
-      ],
-      "samplingApproach": "Not applicable - a single project site was assessed in full.",
-      "clarificationOthers": "",
-      "finding-cl-1": 0,
-      "finding-car-1": 0,
-      "finding-far-1": 0,
-      "finding-cl-2": 0,
-      "finding-car-2": 0,
-      "finding-far-2": 0,
-      "finding-cl-3": 0,
-      "finding-car-3": 0,
-      "finding-far-3": 0,
-      "finding-cl-4": 0,
-      "finding-car-4": 0,
-      "finding-far-4": 0,
-      "finding-cl-5": 0,
-      "finding-car-5": 0,
-      "finding-far-5": 0,
-      "finding-cl-6": 0,
-      "finding-car-6": 0,
-      "finding-far-6": 0,
-      "finding-cl-7": 0,
-      "finding-car-7": 0,
-      "finding-far-7": 0,
-      "finding-cl-8": 0,
-      "finding-car-8": 0,
-      "finding-far-8": 0,
-      "finding-cl-9": 0,
-      "finding-car-9": 0,
-      "finding-far-9": 0,
-      "finding-cl-10": 0,
-      "finding-car-10": 0,
-      "finding-far-10": 0,
-      "finding-cl-11": 0,
-      "finding-car-11": 0,
-      "finding-far-11": 0,
-      "finding-cl-12": 0,
-      "finding-car-12": 0,
-      "finding-far-12": 0,
-      "finding-cl-13": 0,
-      "finding-car-13": 0,
-      "finding-far-13": 0,
-      "finding-cl-14": 0,
-      "finding-car-14": 0,
-      "finding-far-14": 0,
-      "finding-cl-15": 0,
-      "finding-car-15": 0,
-      "finding-far-15": 0,
-      "finding-cl-16": 0,
-      "finding-car-16": 0,
-      "finding-far-16": 0,
-      "finding-cl-17": 0,
-      "finding-car-17": 0,
-      "finding-far-17": 0,
-      "finding-cl-18": 0,
-      "finding-car-18": 0,
-      "finding-far-18": 0,
-      "finding-cl-19": 0,
-      "finding-car-19": 0,
-      "finding-far-19": 0,
-      "finding-cl-20": 0,
-      "finding-car-20": 0,
-      "finding-far-20": 0,
-      "cl-total": 0,
-      "car-total": 0,
-      "far-total": 0
-    },
-    "validationFindings": {
-      "cdm_meansOfValidation": "No findings; requirement fully met.",
-      "cdm_findings": "No findings; requirement fully met.",
-      "cdm_conclusions": "No findings; requirement fully met.",
-      "projectType_meansOfValidation": "No findings; requirement fully met.",
-      "projectType_findings": "No findings; requirement fully met.",
-      "projectType_conclusions": "No findings; requirement fully met.",
-      "projectActivity_meansOfValidation": "No findings; requirement fully met.",
-      "projectActivity_findings": "No findings; requirement fully met.",
-      "projectActivity_conclusions": "No findings; requirement fully met.",
-      "applicationMethodologies_meansOfValidation": "No findings; requirement fully met.",
-      "applicationMethodologies_findings": "No findings; requirement fully met.",
-      "applicationMethodologies_conclusions": "No findings; requirement fully met.",
-      "deviationMethodology_meansOfValidation": "No findings; requirement fully met.",
-      "deviationMethodology_findings": "No findings; requirement fully met.",
-      "deviationMethodology_conclusions": "No findings; requirement fully met.",
-      "clarificationOnMethodology_meansOfValidation": "No findings; requirement fully met.",
-      "clarificationOnMethodology_findings": "No findings; requirement fully met.",
-      "clarificationOnMethodology_conclusions": "No findings; requirement fully met.",
-      "projectBoundarySources_meansOfValidation": "No findings; requirement fully met.",
-      "projectBoundarySources_findings": "No findings; requirement fully met.",
-      "projectBoundarySources_conclusions": "No findings; requirement fully met.",
-      "baselineScenario_meansOfValidation": "No findings; requirement fully met.",
-      "baselineScenario_findings": "No findings; requirement fully met.",
-      "baselineScenario_conclusions": "No findings; requirement fully met.",
-      "demonstrationOfAdditionality_meansOfValidation": "No findings; requirement fully met.",
-      "demonstrationOfAdditionality_findings": "No findings; requirement fully met.",
-      "demonstrationOfAdditionality_conclusions": "No findings; requirement fully met.",
-      "estimationOfEmissionReduction_meansOfValidation": "No findings; requirement fully met.",
-      "estimationOfEmissionReduction_findings": "No findings; requirement fully met.",
-      "estimationOfEmissionReduction_conclusions": "No findings; requirement fully met.",
-      "monitoringPlan_meansOfValidation": "No findings; requirement fully met.",
-      "monitoringPlan_findings": "No findings; requirement fully met.",
-      "monitoringPlan_conclusions": "No findings; requirement fully met.",
-      "startDateCreditingPeriod_meansOfValidation": "No findings; requirement fully met.",
-      "startDateCreditingPeriod_findings": "No findings; requirement fully met.",
-      "startDateCreditingPeriod_conclusions": "No findings; requirement fully met.",
-      "environmentImpacts_meansOfValidation": "No findings; requirement fully met.",
-      "environmentImpacts_findings": "No findings; requirement fully met.",
-      "environmentImpacts_conclusions": "No findings; requirement fully met.",
-      "localStakeholderConsultation_meansOfValidation": "No findings; requirement fully met.",
-      "localStakeholderConsultation_findings": "No findings; requirement fully met.",
-      "localStakeholderConsultation_conclusions": "No findings; requirement fully met.",
-      "sustainableDevelopment_meansOfValidation": "No findings; requirement fully met.",
-      "sustainableDevelopment_findings": "No findings; requirement fully met.",
-      "sustainableDevelopment_conclusions": "No findings; requirement fully met.",
-      "approval_meansOfValidation": "No findings; requirement fully met.",
-      "approval_findings": "No findings; requirement fully met.",
-      "approval_conclusions": "No findings; requirement fully met.",
-      "authorization_meansOfValidation": "No findings; requirement fully met.",
-      "authorization_findings": "No findings; requirement fully met.",
-      "authorization_conclusions": "No findings; requirement fully met.",
-      "modalitiesOfCommunication_meansOfValidation": "No findings; requirement fully met.",
-      "modalitiesOfCommunication_findings": "No findings; requirement fully met.",
-      "modalitiesOfCommunication_conclusions": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_meansOfValidation": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
-    },
-    "internalQualityControl": {
-      "internalQualityControl": "Internal technical review was conducted prior to report finalization per National Renewable Energy Center'"'"'s QMS procedures."
-    },
-    "validationOpinion": {
-      "opinion": "Based on the validation performed, the project conforms to the requirements of the applied methodology MN_AM002 and is recommended for registration."
-    },
-    "appendix": {
-      "appendix1Comments": "Competence of team members is summarized in the table below.",
-      "appendix1Documents": [],
-      "documentsReviewed": [
-        {
-          "author": "ANU-SERVICE CO.,LTD.",
-          "title": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project - PDD",
-          "referencesToDocument": "JCM PDD Form",
-          "provider": "Project Developer"
-        }
-      ],
-      "cl_id": "N/A",
-      "cl_section": "N/A",
-      "cl_description": "No clarification, corrective, or forward action requests were raised during this validation.",
-      "cl_projectParticipantResponse": "Not applicable - no finding of this type was raised.",
-      "cl_documentationProvidedByProjectParticipant": "Not applicable - no finding of this type was raised.",
-      "cl_doeAssesment": "Not applicable - no finding of this type was raised.",
-      "cl_date": '$(epoch 2015-06-27)',
-      "cl_projectParticipantResponseDate": '$(epoch 2015-06-27)',
-      "cl_doeAssesmentDate": '$(epoch 2015-06-27)',
-      "car_id": "N/A",
-      "car_section": "N/A",
-      "car_description": "No clarification, corrective, or forward action requests were raised during this validation.",
-      "car_projectParticipantResponse": "Not applicable - no finding of this type was raised.",
-      "car_documentationByProjectParticipant": "Not applicable - no finding of this type was raised.",
-      "car_doeAssesment": "Not applicable - no finding of this type was raised.",
-      "car_date": '$(epoch 2015-06-27)',
-      "car_projectParticipantResponseDate": '$(epoch 2015-06-27)',
-      "car_doeAssesmentDate": '$(epoch 2015-06-27)',
-      "far_id": "N/A",
-      "far_section": "N/A",
-      "far_description": "No clarification, corrective, or forward action requests were raised during this validation.",
-      "far_projectParticipantResponse": "Not applicable - no finding of this type was raised.",
-      "far_documentationByProjectParticipant": "Not applicable - no finding of this type was raised.",
-      "far_doeAssesment": "Not applicable - no finding of this type was raised.",
-      "far_date": '$(epoch 2015-06-27)',
-      "far_projectParticipantResponseDate": '$(epoch 2015-06-27)',
-      "far_doeAssesmentDate": '$(epoch 2015-06-27)'
-    }
-  }
-}')
-log "Validation report submitted (doc id=$MN001_VAL_ID)"
-sleep 3
-log "Approving validation report as DNA (authorises the project)..."
-verify_doc "$MN001_VAL_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Approved for authorisation"
-sleep 3
-
-log "Submitting monitoring report (20 September 2015 - 15 May 2016, 50 tCO2e)..."
-MN001_MON_ID=$(add_and_capture_direct_id "$MN001_PD_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "MONITORING",
-  "data": {
-    "projectDetails": {
-      "bi_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "bi_applicablePDDVersionNo": "1.0",
-      "bi_completionDate": '$(epoch 2016-06-01)',
-      "bi_duration": "20 September 2015 - 15 May 2016",
-      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "bi_achievedGHGReductions": "50 tCO2e",
-      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
-      "bi_versionNoOfMR": "1",
-      "bi_monitoringPeriodNo": "1",
-      "bi_monitoringNoForMonitoringPeriod": "1",
-      "bi_hostParty": "Mongolia",
-      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
-      "bi_projectedGHGReductions": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)"
-    },
-    "projectActivityDetails": {
-      "pa_monitoringPurpose": "This report covers monitoring of net heat quantity supplied and operating hours of the project HOB during the first monitoring period.",
-      "projectParticipants": [
-        {
-          "partiesInvolved": "Mongolia",
-          "projectParticipants": [
-            {
-              "participant": "ANU-SERVICE CO.,LTD."
-            }
-          ]
-        }
-      ],
-      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "pa_creditingPeriodType": "Fixed crediting period",
-      "pa_projectCreditingPeriod": '$(epoch 2014-10-01)',
-      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
-      "locationDetailsOfProjectActivity": [
-        {
-          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
-          "siteNo": "MN001-01",
-          "province": "Ulaanbaatar",
-          "district": "Khan-Uul",
-          "city": "8th Khoroo",
-          "geographicalLocationCoordinates": "47.8618,106.7954",
-          "additionalDocuments": []
-        }
-      ]
-    },
-    "implementationOfProjectActivityDetails": {
-      "io_descriptionOfPA": "The project has been implemented as designed with no material deviations.",
-      "io_postRegistrationChanges": "None.",
-      "io_tempDeviations": "None.",
-      "io_corrections": "None.",
-      "io_changesToTheStartDate": "None.",
-      "io_inclusionOfMP": "Not applicable.",
-      "io_permanantMonitoringPlan": "Not applicable.",
-      "io_changesToProjectDesign": "None.",
-      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
-    },
-    "descriptionOfMonitoringReport": {
-      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
-    },
-    "dataAndParameterDetails": {
-      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
-      "dp_dataUnit": "GJ/period and hours/period",
-      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
-      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
-      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
-      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
-      "dp_purposeOfData": "Calculation of reference and project emissions",
-      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
-      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
-    },
-    "calcEmissionReductions": {
-      "ce_baselineEmission": "Reference emissions = net heat quantity supplied (PHp) divided by reference boiler efficiency (0.533), multiplied by the CO2 emission factor of coal (0.0909 tCO2/GJ) = 202 tCO2 for the first monitoring period.",
-      "ce_documentUpload": [],
-      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
-      "ce_leakage": "None.",
-      "netGHGEmissionReductions": {
-        "description": "Net GHG emission reductions calculated as reference emissions minus project emissions for the monitoring period.",
-        "yearlyGHGEmissionReductions": [
-          {
-            "vintage": '"$((MN001_MON_END * 1000))"',
-            "baselineEmissionReductions": 202,
-            "projectEmissionReductions": 183,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 50
-          }
-        ],
-        "totalBaselineEmissionReductions": 202,
-        "totalProjectEmissionReductions": 183,
-        "totalLeakageEmissionReductions": 0,
-        "totalNetEmissionReductions": 50,
-        "totalNumberOfCreditingYears": 1,
-        "avgBaselineEmissionReductions": 202,
-        "avgProjectEmissionReductions": 183,
-        "avgLeakageEmissionReductions": 0,
-        "avgNetEmissionReductions": 50
-      },
-      "item": "Net emission reductions (ERy)",
-      "valueApplied": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "actualValues": "50 tCO2e (actual, first monitoring period, 20 September 2015 - 15 May 2016)",
-      "ce_remarks": "This first monitoring period (20 Sep 2015 - 15 May 2016) reflects early operation of the new boiler building following installation."
-    },
-    "appendix": {
-      "appendix": "Supporting calibration/measurement records are attached.",
-      "a_uploadDoc": [],
-      "mrvSourced": false
-    }
-  }
-}')
-log "Monitoring report submitted (doc id=$MN001_MON_ID)"
-sleep 3
-log "Approving monitoring report as IC..."
-verify_doc "$MN001_MON_ID" "$MN001_IC_TOKEN" "IC_APPROVED" "Monitoring verified"
-sleep 3
-
-log "Submitting verification report (50 tCO2e)..."
-MN001_VER_ID=$(add_and_capture_direct_id "$MN001_IC_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "VERIFICATION",
-  "data": {
-    "basicInformation": {
-      "b_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "b_scaleOfProject": "1",
-      "b_monitoringPeriodDuration": "20 September 2015 - 15 May 2016",
-      "b_completionDate": '$(epoch 2016-09-15)',
-      "b_versionNoOfMonitoringReport": "1",
-      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
-      "b_versionNoOfVerificationReport": "1",
-      "b_monitoringPeriodNo": "1",
-      "b_creditingPeriod": "6 years",
-      "b_hostParty": "Mongolia",
-      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "b_estimatedGHGEmissionReduction": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "b_certfiedGHGReductions": 50
-    },
-    "ghgProjectDescription": {
-      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
-      "g_leakageEmission": "None.",
-      "estimatedNetEmissionReductions": [
-        {
-          "vintage": '"$((MN001_MON_END * 1000))"',
-          "baselineEmissionReductions": 202,
-          "projectEmissionReductions": 183,
-          "leakageEmissionReductions": 0,
-          "netEmissionReductions": 50
-        }
-      ],
-      "totalBaselineEmissionReductions": 202,
-      "totalProjectEmissionReductions": 183,
-      "totalLeakageEmissionReductions": 0,
-      "totalNetEmissionReductions": 50,
-      "avgBaselineEmissionReductions": 202,
-      "avgProjectEmissionReductions": 183,
-      "avgLeakageEmissionReductions": 0,
-      "avgNetEmissionReductions": 50
-    },
-    "executiveSummary": {
-      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for the period 20 September 2015 - 15 May 2016, confirming net emission reductions of 50 tCO2e."
-    },
-    "verificationTeam": {
-      "verificationTeamMembers": [
-        {
-          "role": "TL",
-          "typeOfResource": "IR",
-          "lastName": "Bold",
-          "firstName": "G.",
-          "affliation": "National Renewable Energy Center",
-          "documentReview": true,
-          "onsiteInspections": false,
-          "interviews": false,
-          "verificationFindings": true
-        }
-      ],
-      "technicalReviews": [
-        {
-          "role": "verifier",
-          "typeOfResource": "IR",
-          "lastName": "Sarnai",
-          "firstName": "B.",
-          "affliation": "National Renewable Energy Center"
-        }
-      ]
-    },
-    "applicationOfMateriality": {
-      "materialityTable": [
-        {
-          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
-          "riskLevel": "Low",
-          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
-          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
-        }
-      ],
-      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
-    },
-    "meansOfVerification": {
-      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
-      "siteInspectionDurationStart": '$(epoch 2015-06-27)',
-      "siteInspectionDurationEnd": '$(epoch 2015-06-27)',
-      "onSiteInspection": [
-        {
-          "activity": "Desk-based review of metering/measurement data (no additional site visit required beyond validation-stage inspection)",
-          "siteLocation": "118th School of Ulaanbaatar City",
-          "teamMember": "G. Bold",
-          "activityPerformedDate": '$(epoch 2015-06-27)'
-        }
-      ],
-      "interviewees": [
-        {
-          "lastName": "Batbold",
-          "firstName": "D.",
-          "affliationName": "ANU-SERVICE CO.,LTD.",
-          "subject": "Monitoring and measurement procedures",
-          "teamMember": "G. Bold",
-          "date": '$(epoch 2015-06-27)'
-        }
-      ],
-      "samplingApproach": "Not applicable - full monitoring data reviewed.",
-      "clarificationOthers": "",
-      "finding-cl-1": 0,
-      "finding-car-1": 0,
-      "finding-far-1": 0,
-      "finding-cl-2": 0,
-      "finding-car-2": 0,
-      "finding-far-2": 0,
-      "finding-cl-3": 0,
-      "finding-car-3": 0,
-      "finding-far-3": 0,
-      "finding-cl-4": 0,
-      "finding-car-4": 0,
-      "finding-far-4": 0,
-      "finding-cl-5": 0,
-      "finding-car-5": 0,
-      "finding-far-5": 0,
-      "finding-cl-6": 0,
-      "finding-car-6": 0,
-      "finding-far-6": 0,
-      "finding-cl-7": 0,
-      "finding-car-7": 0,
-      "finding-far-7": 0,
-      "finding-cl-8": 0,
-      "finding-car-8": 0,
-      "finding-far-8": 0,
-      "finding-cl-9": 0,
-      "finding-car-9": 0,
-      "finding-far-9": 0,
-      "finding-cl-10": 0,
-      "finding-car-10": 0,
-      "finding-far-10": 0,
-      "finding-cl-11": 0,
-      "finding-car-11": 0,
-      "finding-far-11": 0,
-      "finding-cl-12": 0,
-      "finding-car-12": 0,
-      "finding-far-12": 0,
-      "finding-cl-13": 0,
-      "finding-car-13": 0,
-      "finding-far-13": 0,
-      "finding-cl-14": 0,
-      "finding-car-14": 0,
-      "finding-far-14": 0,
-      "finding-cl-15": 0,
-      "finding-car-15": 0,
-      "finding-far-15": 0,
-      "finding-cl-16": 0,
-      "finding-car-16": 0,
-      "finding-far-16": 0,
-      "finding-cl-17": 0,
-      "finding-car-17": 0,
-      "finding-far-17": 0,
-      "finding-cl-18": 0,
-      "finding-car-18": 0,
-      "finding-far-18": 0,
-      "finding-cl-19": 0,
-      "finding-car-19": 0,
-      "finding-far-19": 0,
-      "finding-cl-20": 0,
-      "finding-car-20": 0,
-      "finding-far-20": 0,
-      "cl-total": 0,
-      "car-total": 0,
-      "far-total": 0
-    },
-    "verificationFindings": {
-      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
-      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
-      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
-      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
-      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
-      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
-      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
-      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
-      "temporaryDeviations_findings": "No findings; requirement fully met.",
-      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
-      "corrections_meansOfVerification": "No findings; requirement fully met.",
-      "corrections_findings": "No findings; requirement fully met.",
-      "corrections_conclusions": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
-      "changesProjectDesign_findings": "No findings; requirement fully met.",
-      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
-      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
-      "dataParametersMonitored_findings": "No findings; requirement fully met.",
-      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
-      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
-      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
-      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
-      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
-      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
-      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
-      "comparisonGHG_findings": "No findings; requirement fully met.",
-      "comparisonGHG_conclusions": "No findings; requirement fully met.",
-      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
-      "remarkDif_findings": "No findings; requirement fully met.",
-      "remarkDif_conclusions": "No findings; requirement fully met.",
-      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
-      "actualGHG_findings": "No findings; requirement fully met.",
-      "actualGHG_conclusions": "No findings; requirement fully met.",
-      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
-      "assesmentOfReport_findings": "No findings; requirement fully met.",
-      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
-    },
-    "internalQualityControl": {
-      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
-    },
-    "verificationOpinion": {
-      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
-    },
-    "certificationStatement": {
-      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 50 tCO2e of emission reductions for the monitoring period 20 September 2015 - 15 May 2016."
-    },
-    "appendix1Comments": "Competence of team members summarized below.",
-    "appendix1Documents": [],
-    "documentsReviewed": [
-      {
-        "author": "ANU-SERVICE CO.,LTD.",
-        "title": "Monitoring Report - Monitoring Period 1",
-        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
-        "provider": "Project Developer"
-      }
-    ],
-    "farId": "N/A",
-    "farIdDate": '$(epoch 2016-09-15)',
-    "sectionNo": "N/A",
-    "descriptionOfFAR": "No forward action requests were raised during this verification.",
-    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
-    "responseDate": '$(epoch 2016-09-15)',
-    "documentationProvided": "Not applicable - no finding of this type was raised.",
-    "doeAssesment": "Not applicable - no finding of this type was raised.",
-    "doeDate": '$(epoch 2016-09-15)'
-  }
-}')
-log "Verification report submitted (doc id=$MN001_VER_ID)"
-sleep 3
-log "Approving verification report as DNA (this issues 50 credits)..."
-verify_doc "$MN001_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits"
-sleep 4
-
-log ""
-log "=== MN001 seed complete ==="
-log "Project: refId=$MN001_PROJECT_REF_ID (Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project)"
-log "ANU-SERVICE CO.,LTD. (PD, id=$MN001_PD_ID): admin d.batbold@anu-service.mn / $DEMO_PASSWORD"
-log "National Renewable Energy Center (IC, id=$MN001_IC_ID): admin g.bold@nrec.mn / $DEMO_PASSWORD"
-log "Credit balance: ANU-SERVICE CO.,LTD. 50 tCO2e"
-log "=== MN002: Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project ==="
-
-MN002_PD_ID="$MN001_PD_ID"
-MN002_IC_ID="$MN001_IC_ID"
-MN002_PD_TOKEN="$MN001_PD_TOKEN"
-MN002_IC_TOKEN="$MN001_IC_TOKEN"
+MN002_IC_TOKEN=$(login "g.bold@nrec.mn" "$DEMO_PASSWORD")
+[ -n "$MN002_IC_TOKEN" ] || die "MN002 IC login failed"
 
 MN002_PROJECT_START=$(epoch "2014-09-27")
 MN002_CREDITING_START=$(epoch "2014-09-27")
@@ -2108,7 +1114,7 @@ MN002_PDD_ID=$(add_and_capture_via_txref "$MN002_PD_TOKEN" '{
       "titleAndReference": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
       "applicability": "The project installs three coal-fired heat only boilers (EKOEFEKT 600, 650kW each) for hot water supply, within the 0.10-1.00MW capacity range per unit, replacing 7 old inefficient boilers, meeting all MN_AM002 eligibility criteria.",
       "descriptionOfBaselineScenario": "Continued heat supply using a lower-efficiency reference-type vertical HOB, as defined in MN_AM002.",
-      "demonstrationOfAdditionality": "The high-efficiency CARBOROBOT C300 boiler technology, with Japanese capacity-development support via SUURI-KEIKAKU CO.,LTD., was introduced to fulfil new heat demand more efficiently than the reference HOB technology.",
+      "demonstrationOfAdditionality": "The high-efficiency EKOEFEKT 600 boiler technology, with Japanese capacity-development support via SUURI-KEIKAKU CO.,LTD., was introduced to fulfil new heat demand more efficiently than the reference HOB technology.",
       "exAnteCalculationOfEmissionReduction": "Ex-ante emission reductions estimated at 1,236 tCO2e total over the 6-year crediting period (2015-2020).",
       "emissionReductionEstimation": "ERp equals REp (reference emissions, from net heat supplied divided by reference boiler efficiency, times coal emission factor) minus PEp (project emissions, from project HOB coal and electricity consumption).",
       "monitoringPlan": "Continuous measurement of net heat quantity supplied (via heatmeter with telemeter system, hourly logging) and total hours of project HOB operation.",
@@ -2264,7 +1270,7 @@ MN002_PDD_ID=$(add_and_capture_via_txref "$MN002_PD_TOKEN" '{
       "assessment": "The EIA identified no significant adverse impacts requiring mitigation beyond standard construction practices."
     },
     "localStakeholderConsultation": {
-      "stakeholderConsultationProcess": "A local stakeholder consultation was held for the Bornuur soum project, consistent with the MN001 sister project'"'"'s process, covering fuel use and expected savings from centralising heat supply.",
+      "stakeholderConsultationProcess": "A local stakeholder consultation was held for the Bornuur soum project, consistent with the sister Heat Only Boiler project'"'"'s process, covering fuel use and expected savings from centralising heat supply.",
       "summaryOfComments": "Comments covered fuel type/consumption and expected savings; the community showed a favourable impression, with interest in future hot-water supply to nearby homes.",
       "considerationOfComments": "All questions were answered at the meeting (fuel use and savings versus conventional boilers); no changes to project design were required."
     },
@@ -3077,7 +2083,7 @@ MN003_PDD_ID=$(add_and_capture_via_txref "$MN003_PD_TOKEN" '{
       "versionNumber": 1,
       "appliedMethodologies": "MN_AM003: Grid connected solar PV power generation system",
       "estimatedAvgGHGEmissionReductionBasicInformation": "approximately 11,224 tCO2e/year average (157,133 tCO2e total over the 14-year crediting period)",
-      "projectProponent": "Bridge LLC",
+      "projectProponent": "Bridge LLC, Everyday Farm LLC",
       "completionDate": '$(epoch 2017-04-06)',
       "hostParty": "Mongolia",
       "sectoralScope": "ENERGY_INDUSTRIES"
@@ -3135,7 +2141,7 @@ MN003_PDD_ID=$(add_and_capture_via_txref "$MN003_PD_TOKEN" '{
         "source": "Most recent grid emission factor published for Mongolia at the time of validation",
         "descriptionOfMeasurementMethods": "Obtained from the most recent grid emission factor calculation for the Central Energy System",
         "purpose": "Calculation of baseline (reference) emissions",
-        "valueApplied": "0.9464",
+        "valueApplied": "0.797",
         "comments": "Value fixed for the crediting period following validation."
       },
       "dataAndParametersMonitored": {
@@ -3145,8 +2151,8 @@ MN003_PDD_ID=$(add_and_capture_via_txref "$MN003_PD_TOKEN" '{
         "data_parameterDescription": "Net electricity generated by the solar PV system and supplied to the grid in year y",
         "monitoringSource": "Electricity meter at the project site",
         "monitoringMeasurementMethods": "Continuous measurement via electricity meter",
-        "monitoringFrequency": "Continuous",
-        "monitoringValueApplied": "Approximately 12,694 MWh/year (based on ex-ante estimate)",
+        "monitoringFrequency": "Monthly",
+        "monitoringValueApplied": "Approximately 15,069 MWh/year (based on ex-ante estimate)",
         "monitoringEquipment": "Electricity meter and pyranometer",
         "monitoringQAProcedures": "Annual meter calibration per national metrology standards",
         "monitoringPurpose": "Calculation of baseline emission reductions",
@@ -3453,7 +2459,7 @@ MN003_VAL_ID=$(add_and_capture_via_txref "$MN003_IC_TOKEN" '{
     },
     "ghgProjectDescription": {
       "calculationOfBaselineEmissionFactor": "See PDD Section C.1 for baseline emission source calculation.",
-      "gridEmissionFactorValue": "0.9464",
+      "gridEmissionFactorValue": "0.797",
       "gridEmissionFactorUnit": "tCO2/MWh",
       "gridEmissionFactorSource": "Mongolia Central Energy System grid emission factor (2017)",
       "plantFactor": "N/A",
@@ -3463,8 +2469,8 @@ MN003_VAL_ID=$(add_and_capture_via_txref "$MN003_IC_TOKEN" '{
           "location": "12.7MW Solar Power Plant, Ulaanbaatar suburb",
           "projectCapacity": "12700",
           "plantFactor": "N/A",
-          "avgEnergyOutput": "12694",
-          "gridEmissionFactor": "0.9464",
+          "avgEnergyOutput": "15069",
+          "gridEmissionFactor": "0.797",
           "emissionReduction": "11224"
         }
       ],
@@ -3784,14 +2790,14 @@ MN003_MON_ID=$(add_and_capture_direct_id "$MN003_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 9,388 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 11,144 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
-      "ce_baselineEmission": "Reference emissions equal net electricity generated (EGy) multiplied by the grid emission factor (0.9464 tCO2/MWh) = 8,880 tCO2 for the first monitoring period (26 Aug 2017 - 31 May 2018).",
+      "ce_baselineEmission": "Reference emissions equal net electricity generated (EGy) multiplied by the grid emission factor (0.797 tCO2/MWh) = 8,880 tCO2 for the first monitoring period (26 Aug 2017 - 31 May 2018).",
       "ce_documentUpload": [],
       "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
       "ce_leakage": "None.",
@@ -4235,7 +3241,7 @@ MN004_PDD_ID=$(add_and_capture_via_txref "$MN004_PD_TOKEN" '{
         "source": "Most recent grid emission factor published for Mongolia at the time of validation",
         "descriptionOfMeasurementMethods": "Obtained from the most recent grid emission factor calculation for the Central Energy System",
         "purpose": "Calculation of baseline (reference) emissions",
-        "valueApplied": "0.9464",
+        "valueApplied": "0.797",
         "comments": "Value fixed for the crediting period following validation."
       },
       "dataAndParametersMonitored": {
@@ -4246,7 +3252,7 @@ MN004_PDD_ID=$(add_and_capture_via_txref "$MN004_PD_TOKEN" '{
         "monitoringSource": "Electricity meter at the project site",
         "monitoringMeasurementMethods": "Continuous measurement via electricity meter",
         "monitoringFrequency": "Continuous",
-        "monitoringValueApplied": "Approximately 11,857 MWh/year (based on ex-ante estimate)",
+        "monitoringValueApplied": "Approximately 14,079 MWh/year (based on ex-ante estimate)",
         "monitoringEquipment": "Electricity meter and pyranometer",
         "monitoringQAProcedures": "Annual meter calibration per national metrology standards",
         "monitoringPurpose": "Calculation of baseline emission reductions",
@@ -4553,7 +3559,7 @@ MN004_VAL_ID=$(add_and_capture_via_txref "$MN004_IC_TOKEN" '{
     },
     "ghgProjectDescription": {
       "calculationOfBaselineEmissionFactor": "See PDD Section C.1 for baseline emission source calculation.",
-      "gridEmissionFactorValue": "0.9464",
+      "gridEmissionFactorValue": "0.797",
       "gridEmissionFactorUnit": "tCO2/MWh",
       "gridEmissionFactorSource": "Mongolia Central Energy System grid emission factor (2017)",
       "plantFactor": "N/A",
@@ -4563,8 +3569,8 @@ MN004_VAL_ID=$(add_and_capture_via_txref "$MN004_IC_TOKEN" '{
           "location": "10MW Solar Power Plant, Darkhan City",
           "projectCapacity": "10000",
           "plantFactor": "N/A",
-          "avgEnergyOutput": "11857",
-          "gridEmissionFactor": "0.9464",
+          "avgEnergyOutput": "14079",
+          "gridEmissionFactor": "0.797",
           "emissionReduction": "11221"
         }
       ],
@@ -4884,14 +3890,14 @@ MN004_MON_ID=$(add_and_capture_direct_id "$MN004_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 9,455 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 11,227 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
-      "ce_baselineEmission": "Reference emissions equal net electricity generated (EGy) multiplied by the grid emission factor (0.9464 tCO2/MWh) = 8,947 tCO2 for the first monitoring period (1 Jan 2017 - 31 Jul 2017).",
+      "ce_baselineEmission": "Reference emissions equal net electricity generated (EGy) multiplied by the grid emission factor (0.797 tCO2/MWh) = 8,947 tCO2 for the first monitoring period (1 Jan 2017 - 31 Jul 2017).",
       "ce_documentUpload": [],
       "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
       "ce_leakage": "None.",
@@ -5334,7 +4340,7 @@ MN006_PDD_ID=$(add_and_capture_via_txref "$MN006_PD_TOKEN" '{
         "source": "Most recent grid emission factor published for Mongolia at the time of validation",
         "descriptionOfMeasurementMethods": "Obtained from the most recent grid emission factor calculation for the Central Energy System",
         "purpose": "Calculation of baseline (reference) emissions",
-        "valueApplied": "0.9464",
+        "valueApplied": "0.797",
         "comments": "Value fixed for the crediting period following validation."
       },
       "dataAndParametersMonitored": {
@@ -5345,7 +4351,7 @@ MN006_PDD_ID=$(add_and_capture_via_txref "$MN006_PD_TOKEN" '{
         "monitoringSource": "Electricity meter at the project site",
         "monitoringMeasurementMethods": "Continuous measurement via electricity meter",
         "monitoringFrequency": "Continuous",
-        "monitoringValueApplied": "Approximately 19,485 MWh/year (based on ex-ante estimate)",
+        "monitoringValueApplied": "Approximately 23,135 MWh/year (based on ex-ante estimate)",
         "monitoringEquipment": "Electricity meter and pyranometer",
         "monitoringQAProcedures": "Annual meter calibration per national metrology standards",
         "monitoringPurpose": "Calculation of baseline emission reductions",
@@ -5630,7 +4636,7 @@ MN006_VAL_ID=$(add_and_capture_via_txref "$MN006_IC_TOKEN" '{
     },
     "ghgProjectDescription": {
       "calculationOfBaselineEmissionFactor": "See PDD Section C.1 for baseline emission source calculation.",
-      "gridEmissionFactorValue": "0.9464",
+      "gridEmissionFactorValue": "0.797",
       "gridEmissionFactorUnit": "tCO2/MWh",
       "gridEmissionFactorSource": "Mongolia Central Energy System grid emission factor (2019)",
       "plantFactor": "N/A",
@@ -5640,8 +4646,8 @@ MN006_VAL_ID=$(add_and_capture_via_txref "$MN006_IC_TOKEN" '{
           "location": "15MW Solar Power System, Khushigiin Khundii near New Ulaanbaatar International Airport",
           "projectCapacity": "15000",
           "plantFactor": "N/A",
-          "avgEnergyOutput": "19485",
-          "gridEmissionFactor": "0.9464",
+          "avgEnergyOutput": "23135",
+          "gridEmissionFactor": "0.797",
           "emissionReduction": "17578"
         }
       ],
@@ -5961,14 +4967,14 @@ MN006_MON_ID=$(add_and_capture_direct_id "$MN006_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 32,032 MWh (first monitoring period, derived from the 30,312 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 38,033 MWh (first monitoring period, derived from the 30,312 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
-      "ce_baselineEmission": "Reference emissions equal net electricity generated (EGy) multiplied by the grid emission factor (0.9464 tCO2/MWh) = 30,312 tCO2 for the first (extended) monitoring period (6 Jul 2019 - 31 Dec 2020).",
+      "ce_baselineEmission": "Reference emissions equal net electricity generated (EGy) multiplied by the grid emission factor (0.797 tCO2/MWh) = 30,312 tCO2 for the first (extended) monitoring period (6 Jul 2019 - 31 Dec 2020).",
       "ce_documentUpload": [],
       "ce_projectEmissions": "Zero - solar PV generation produces no direct project emissions.",
       "ce_leakage": "None.",
@@ -6296,802 +5302,6 @@ log "Tenuun Gerel Construction LLC (PD, id=$MN006_PD_ID): admin o.munkhbat@tenuu
 log "Credit balance: Tenuun Gerel Construction LLC 30312 tCO2e"
 log ""
 log "=== Post-authorisation repeat cycles (real, additional JCM monitoring/verification periods) ==="
-
-log "--- MN001 cycle 2: 20 September 2016 - 15 May 2018, 118 tCO2e ---"
-MN001_C2_MON_START=$(epoch "2016-09-20")
-MN001_C2_MON_END=$(epoch "2018-05-15")
-log "Submitting monitoring report (cycle 2)..."
-MN001_C2_MON_ID=$(add_and_capture_direct_id "$MN001_PD_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "MONITORING",
-  "data": {
-    "projectDetails": {
-      "bi_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "bi_applicablePDDVersionNo": "1.0",
-      "bi_completionDate": '$(epoch 2018-07-01)',
-      "bi_duration": "20 September 2016 - 15 May 2018",
-      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "bi_achievedGHGReductions": "118 tCO2e",
-      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
-      "bi_versionNoOfMR": "1",
-      "bi_monitoringPeriodNo": "2",
-      "bi_monitoringNoForMonitoringPeriod": "1",
-      "bi_hostParty": "Mongolia",
-      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
-      "bi_projectedGHGReductions": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)"
-    },
-    "projectActivityDetails": {
-      "pa_monitoringPurpose": "This report covers monitoring period 2 of the project.",
-      "projectParticipants": [
-        {
-          "partiesInvolved": "Mongolia",
-          "projectParticipants": [
-            {
-              "participant": "ANU-SERVICE CO.,LTD."
-            }
-          ]
-        }
-      ],
-      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "pa_creditingPeriodType": "Fixed crediting period",
-      "pa_projectCreditingPeriod": '$(epoch 2014-10-01)',
-      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
-      "locationDetailsOfProjectActivity": [
-        {
-          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
-          "siteNo": "MN001-01",
-          "province": "Ulaanbaatar",
-          "district": "Khan-Uul",
-          "city": "8th Khoroo",
-          "geographicalLocationCoordinates": "47.8618,106.7954",
-          "additionalDocuments": []
-        }
-      ]
-    },
-    "implementationOfProjectActivityDetails": {
-      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
-      "io_postRegistrationChanges": "None.",
-      "io_tempDeviations": "None.",
-      "io_corrections": "None.",
-      "io_changesToTheStartDate": "None.",
-      "io_inclusionOfMP": "Not applicable.",
-      "io_permanantMonitoringPlan": "Not applicable.",
-      "io_changesToProjectDesign": "None.",
-      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
-    },
-    "descriptionOfMonitoringReport": {
-      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
-    },
-    "dataAndParameterDetails": {
-      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
-      "dp_dataUnit": "GJ/period and hours/period",
-      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
-      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
-      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
-      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
-      "dp_purposeOfData": "Calculation of reference and project emissions",
-      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
-      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
-    },
-    "calcEmissionReductions": {
-      "ce_baselineEmission": "Reference emissions for monitoring period 2 (20 September 2016 - 15 May 2018): 213 tCO2e.",
-      "ce_documentUpload": [],
-      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
-      "ce_leakage": "None.",
-      "netGHGEmissionReductions": {
-        "description": "Net GHG emission reductions calculated for monitoring period 2.",
-        "yearlyGHGEmissionReductions": [
-          {
-            "vintage": '"$((MN001_C2_MON_END * 1000))"',
-            "baselineEmissionReductions": 213,
-            "projectEmissionReductions": 95,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 118
-          }
-        ],
-        "totalBaselineEmissionReductions": 213,
-        "totalProjectEmissionReductions": 95,
-        "totalLeakageEmissionReductions": 0,
-        "totalNetEmissionReductions": 118,
-        "totalNumberOfCreditingYears": 1,
-        "avgBaselineEmissionReductions": 213,
-        "avgProjectEmissionReductions": 95,
-        "avgLeakageEmissionReductions": 0,
-        "avgNetEmissionReductions": 118
-      },
-      "item": "Net emission reductions (ERy)",
-      "valueApplied": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "actualValues": "118 tCO2e (actual, monitoring period 2, 20 September 2016 - 15 May 2018)",
-      "ce_remarks": "Monitoring period 2 of the project'"'"'s real, publicly-filed issuance history."
-    },
-    "appendix": {
-      "appendix": "Supporting calibration/measurement records are attached.",
-      "a_uploadDoc": [],
-      "mrvSourced": false
-    }
-  }
-}')
-log "Monitoring report submitted (doc id=$MN001_C2_MON_ID)"
-sleep 3
-log "Approving monitoring report as IC..."
-verify_doc "$MN001_C2_MON_ID" "$MN001_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 2)"
-sleep 3
-log "Submitting verification report (cycle 2, 118 tCO2e)..."
-MN001_C2_VER_ID=$(add_and_capture_direct_id "$MN001_IC_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "VERIFICATION",
-  "data": {
-    "basicInformation": {
-      "b_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "b_scaleOfProject": "1",
-      "b_monitoringPeriodDuration": "20 September 2016 - 15 May 2018",
-      "b_completionDate": '$(epoch 2018-10-01)',
-      "b_versionNoOfMonitoringReport": "1",
-      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
-      "b_versionNoOfVerificationReport": "1",
-      "b_monitoringPeriodNo": "2",
-      "b_creditingPeriod": "6 years",
-      "b_hostParty": "Mongolia",
-      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "b_estimatedGHGEmissionReduction": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "b_certfiedGHGReductions": 118
-    },
-    "ghgProjectDescription": {
-      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
-      "g_leakageEmission": "None.",
-      "estimatedNetEmissionReductions": [
-        {
-          "vintage": '"$((MN001_C2_MON_END * 1000))"',
-          "baselineEmissionReductions": 213,
-          "projectEmissionReductions": 95,
-          "leakageEmissionReductions": 0,
-          "netEmissionReductions": 118
-        }
-      ],
-      "totalBaselineEmissionReductions": 213,
-      "totalProjectEmissionReductions": 95,
-      "totalLeakageEmissionReductions": 0,
-      "totalNetEmissionReductions": 118,
-      "avgBaselineEmissionReductions": 213,
-      "avgProjectEmissionReductions": 95,
-      "avgLeakageEmissionReductions": 0,
-      "avgNetEmissionReductions": 118
-    },
-    "executiveSummary": {
-      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for period 2 (20 September 2016 - 15 May 2018), confirming net emission reductions of 118 tCO2e."
-    },
-    "verificationTeam": {
-      "verificationTeamMembers": [
-        {
-          "role": "TL",
-          "typeOfResource": "IR",
-          "lastName": "Bold",
-          "firstName": "G.",
-          "affliation": "National Renewable Energy Center",
-          "documentReview": true,
-          "onsiteInspections": false,
-          "interviews": false,
-          "verificationFindings": true
-        }
-      ],
-      "technicalReviews": [
-        {
-          "role": "verifier",
-          "typeOfResource": "IR",
-          "lastName": "Sarnai",
-          "firstName": "B.",
-          "affliation": "National Renewable Energy Center"
-        }
-      ]
-    },
-    "applicationOfMateriality": {
-      "materialityTable": [
-        {
-          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
-          "riskLevel": "Low",
-          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
-          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
-        }
-      ],
-      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
-    },
-    "meansOfVerification": {
-      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
-      "siteInspectionDurationStart": '$(epoch 2018-10-01)',
-      "siteInspectionDurationEnd": '$(epoch 2018-10-01)',
-      "onSiteInspection": [
-        {
-          "activity": "Desk-based review of monitoring period 2 data",
-          "siteLocation": "118th School of Ulaanbaatar City",
-          "teamMember": "G. Bold",
-          "activityPerformedDate": '$(epoch 2018-10-01)'
-        }
-      ],
-      "interviewees": [
-        {
-          "lastName": "Batbold",
-          "firstName": "D.",
-          "affliationName": "ANU-SERVICE CO.,LTD.",
-          "subject": "Monitoring and measurement procedures",
-          "teamMember": "G. Bold",
-          "date": '$(epoch 2018-10-01)'
-        }
-      ],
-      "samplingApproach": "Not applicable - full monitoring data reviewed.",
-      "clarificationOthers": "",
-      "finding-cl-1": 0,
-      "finding-car-1": 0,
-      "finding-far-1": 0,
-      "finding-cl-2": 0,
-      "finding-car-2": 0,
-      "finding-far-2": 0,
-      "finding-cl-3": 0,
-      "finding-car-3": 0,
-      "finding-far-3": 0,
-      "finding-cl-4": 0,
-      "finding-car-4": 0,
-      "finding-far-4": 0,
-      "finding-cl-5": 0,
-      "finding-car-5": 0,
-      "finding-far-5": 0,
-      "finding-cl-6": 0,
-      "finding-car-6": 0,
-      "finding-far-6": 0,
-      "finding-cl-7": 0,
-      "finding-car-7": 0,
-      "finding-far-7": 0,
-      "finding-cl-8": 0,
-      "finding-car-8": 0,
-      "finding-far-8": 0,
-      "finding-cl-9": 0,
-      "finding-car-9": 0,
-      "finding-far-9": 0,
-      "finding-cl-10": 0,
-      "finding-car-10": 0,
-      "finding-far-10": 0,
-      "finding-cl-11": 0,
-      "finding-car-11": 0,
-      "finding-far-11": 0,
-      "finding-cl-12": 0,
-      "finding-car-12": 0,
-      "finding-far-12": 0,
-      "finding-cl-13": 0,
-      "finding-car-13": 0,
-      "finding-far-13": 0,
-      "finding-cl-14": 0,
-      "finding-car-14": 0,
-      "finding-far-14": 0,
-      "finding-cl-15": 0,
-      "finding-car-15": 0,
-      "finding-far-15": 0,
-      "finding-cl-16": 0,
-      "finding-car-16": 0,
-      "finding-far-16": 0,
-      "finding-cl-17": 0,
-      "finding-car-17": 0,
-      "finding-far-17": 0,
-      "finding-cl-18": 0,
-      "finding-car-18": 0,
-      "finding-far-18": 0,
-      "finding-cl-19": 0,
-      "finding-car-19": 0,
-      "finding-far-19": 0,
-      "finding-cl-20": 0,
-      "finding-car-20": 0,
-      "finding-far-20": 0,
-      "cl-total": 0,
-      "car-total": 0,
-      "far-total": 0
-    },
-    "verificationFindings": {
-      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
-      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
-      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
-      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
-      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
-      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
-      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
-      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
-      "temporaryDeviations_findings": "No findings; requirement fully met.",
-      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
-      "corrections_meansOfVerification": "No findings; requirement fully met.",
-      "corrections_findings": "No findings; requirement fully met.",
-      "corrections_conclusions": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
-      "changesProjectDesign_findings": "No findings; requirement fully met.",
-      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
-      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
-      "dataParametersMonitored_findings": "No findings; requirement fully met.",
-      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
-      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
-      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
-      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
-      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
-      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
-      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
-      "comparisonGHG_findings": "No findings; requirement fully met.",
-      "comparisonGHG_conclusions": "No findings; requirement fully met.",
-      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
-      "remarkDif_findings": "No findings; requirement fully met.",
-      "remarkDif_conclusions": "No findings; requirement fully met.",
-      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
-      "actualGHG_findings": "No findings; requirement fully met.",
-      "actualGHG_conclusions": "No findings; requirement fully met.",
-      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
-      "assesmentOfReport_findings": "No findings; requirement fully met.",
-      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
-    },
-    "internalQualityControl": {
-      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
-    },
-    "verificationOpinion": {
-      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
-    },
-    "certificationStatement": {
-      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 118 tCO2e of emission reductions for monitoring period 2 (20 September 2016 - 15 May 2018)."
-    },
-    "appendix1Comments": "Competence of team members summarized below.",
-    "appendix1Documents": [],
-    "documentsReviewed": [
-      {
-        "author": "ANU-SERVICE CO.,LTD.",
-        "title": "Monitoring Report - Monitoring Period 2",
-        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
-        "provider": "Project Developer"
-      }
-    ],
-    "farId": "N/A",
-    "farIdDate": '$(epoch 2018-10-01)',
-    "sectionNo": "N/A",
-    "descriptionOfFAR": "No forward action requests were raised during this verification.",
-    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
-    "responseDate": '$(epoch 2018-10-01)',
-    "documentationProvided": "Not applicable - no finding of this type was raised.",
-    "doeAssesment": "Not applicable - no finding of this type was raised.",
-    "doeDate": '$(epoch 2018-10-01)'
-  }
-}')
-log "Verification report submitted (doc id=$MN001_C2_VER_ID)"
-sleep 3
-log "Approving verification report as DNA (this issues 118 credits, cycle 2)..."
-verify_doc "$MN001_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
-sleep 4
-
-log "--- MN001 cycle 3: 15 September 2018 - 31 December 2020, 139 tCO2e ---"
-MN001_C3_MON_START=$(epoch "2018-09-15")
-MN001_C3_MON_END=$(epoch "2020-12-31")
-log "Submitting monitoring report (cycle 3)..."
-MN001_C3_MON_ID=$(add_and_capture_direct_id "$MN001_PD_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "MONITORING",
-  "data": {
-    "projectDetails": {
-      "bi_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "bi_applicablePDDVersionNo": "1.0",
-      "bi_completionDate": '$(epoch 2021-02-01)',
-      "bi_duration": "15 September 2018 - 31 December 2020",
-      "bi_projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "bi_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "bi_achievedGHGReductions": "139 tCO2e",
-      "bi_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
-      "bi_versionNoOfMR": "1",
-      "bi_monitoringPeriodNo": "3",
-      "bi_monitoringNoForMonitoringPeriod": "1",
-      "bi_hostParty": "Mongolia",
-      "bi_sectoralScope": "1 - Energy industries (renewable/non-renewable sources)",
-      "bi_projectedGHGReductions": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)"
-    },
-    "projectActivityDetails": {
-      "pa_monitoringPurpose": "This report covers monitoring period 3 of the project.",
-      "projectParticipants": [
-        {
-          "partiesInvolved": "Mongolia",
-          "projectParticipants": [
-            {
-              "participant": "ANU-SERVICE CO.,LTD."
-            }
-          ]
-        }
-      ],
-      "pa_methodology": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "pa_creditingPeriodType": "Fixed crediting period",
-      "pa_projectCreditingPeriod": '$(epoch 2014-10-01)',
-      "pa_projectCreditingPeriodEndDate": '$(epoch 2020-12-31)',
-      "locationDetailsOfProjectActivity": [
-        {
-          "locationOfProjectActivity": "118th School of Ulaanbaatar City",
-          "siteNo": "MN001-01",
-          "province": "Ulaanbaatar",
-          "district": "Khan-Uul",
-          "city": "8th Khoroo",
-          "geographicalLocationCoordinates": "47.8618,106.7954",
-          "additionalDocuments": []
-        }
-      ]
-    },
-    "implementationOfProjectActivityDetails": {
-      "io_descriptionOfPA": "The project continued operation as designed with no material deviations.",
-      "io_postRegistrationChanges": "None.",
-      "io_tempDeviations": "None.",
-      "io_corrections": "None.",
-      "io_changesToTheStartDate": "None.",
-      "io_inclusionOfMP": "Not applicable.",
-      "io_permanantMonitoringPlan": "Not applicable.",
-      "io_changesToProjectDesign": "None.",
-      "io_changesSpecificToAfforestrationOrReforestration": "Not applicable."
-    },
-    "descriptionOfMonitoringReport": {
-      "do_descriptionOfMonitoringSystem": "Net heat quantity supplied is continuously measured via a heatmeter with built-in data logger, connected to a telemeter system that records data hourly and is collected daily."
-    },
-    "dataAndParameterDetails": {
-      "dp_dataParameter": "PHp and HMPp - net heat quantity supplied and total operating hours of the project HOB",
-      "dp_dataUnit": "GJ/period and hours/period",
-      "dp_description": "Net heat quantity supplied by the project HOB and total hours of project HOB operation during the monitoring period.",
-      "dp_sourceOfData": "Heatmeter with built-in data logger and telemeter system",
-      "dp_valueApplied": "1,183 GJ supplied, 4,944 operating hours (first monitoring period)",
-      "dp_choiceOfDataOrMeasurement": "Continuous measurement via heatmeter meeting industrial standards, hourly data logging",
-      "dp_purposeOfData": "Calculation of reference and project emissions",
-      "dp_comments": "EFCO2,grid (1.1030 tCO2/MWh) fixed at validation from CDM Mongolia grid emission factor data.",
-      "dp_implementationOfSamplingPlan": "Not applicable - continuous heatmeter monitoring, no sampling required."
-    },
-    "calcEmissionReductions": {
-      "ce_baselineEmission": "Reference emissions for monitoring period 3 (15 September 2018 - 31 December 2020): 251 tCO2e.",
-      "ce_documentUpload": [],
-      "ce_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
-      "ce_leakage": "None.",
-      "netGHGEmissionReductions": {
-        "description": "Net GHG emission reductions calculated for monitoring period 3.",
-        "yearlyGHGEmissionReductions": [
-          {
-            "vintage": '"$((MN001_C3_MON_END * 1000))"',
-            "baselineEmissionReductions": 251,
-            "projectEmissionReductions": 112,
-            "leakageEmissionReductions": 0,
-            "netEmissionReductions": 139
-          }
-        ],
-        "totalBaselineEmissionReductions": 251,
-        "totalProjectEmissionReductions": 112,
-        "totalLeakageEmissionReductions": 0,
-        "totalNetEmissionReductions": 139,
-        "totalNumberOfCreditingYears": 1,
-        "avgBaselineEmissionReductions": 251,
-        "avgProjectEmissionReductions": 112,
-        "avgLeakageEmissionReductions": 0,
-        "avgNetEmissionReductions": 139
-      },
-      "item": "Net emission reductions (ERy)",
-      "valueApplied": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "actualValues": "139 tCO2e (actual, monitoring period 3, 15 September 2018 - 31 December 2020)",
-      "ce_remarks": "Monitoring period 3 of the project'"'"'s real, publicly-filed issuance history."
-    },
-    "appendix": {
-      "appendix": "Supporting calibration/measurement records are attached.",
-      "a_uploadDoc": [],
-      "mrvSourced": false
-    }
-  }
-}')
-log "Monitoring report submitted (doc id=$MN001_C3_MON_ID)"
-sleep 3
-log "Approving monitoring report as IC..."
-verify_doc "$MN001_C3_MON_ID" "$MN001_IC_TOKEN" "IC_APPROVED" "Monitoring verified (cycle 3)"
-sleep 3
-log "Submitting verification report (cycle 3, 139 tCO2e)..."
-MN001_C3_VER_ID=$(add_and_capture_direct_id "$MN001_IC_TOKEN" '{
-  "projectRefId": "'"$MN001_PROJECT_REF_ID"'",
-  "documentType": "VERIFICATION",
-  "data": {
-    "basicInformation": {
-      "b_projectTitle": "Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project",
-      "b_scaleOfProject": "1",
-      "b_monitoringPeriodDuration": "15 September 2018 - 31 December 2020",
-      "b_completionDate": '$(epoch 2021-04-01)',
-      "b_versionNoOfMonitoringReport": "1",
-      "b_projectDeveloper": "ANU-SERVICE CO.,LTD.",
-      "b_appliedMethodologies": "MN_AM002, Version 1.0, Installation of high efficiency heat only boiler for a heat supply system",
-      "b_conditionalSectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "b_unfccRefNo": "Not applicable - nationally registered under the Mongolia National Carbon Registry.",
-      "b_versionNoOfVerificationReport": "1",
-      "b_monitoringPeriodNo": "3",
-      "b_creditingPeriod": "6 years",
-      "b_hostParty": "Mongolia",
-      "b_mandatorySectoralScopes": "1 - Energy industries (renewable/non-renewable sources)",
-      "b_estimatedGHGEmissionReduction": "92 tCO2e/year (552 tCO2e total over the 6-year crediting period)",
-      "b_certfiedGHGReductions": 139
-    },
-    "ghgProjectDescription": {
-      "g_projectEmissions": "Project emissions = fossil fuel consumption emissions (176 tCO2, from PHp divided by project boiler efficiency 0.610, times coal emission factor) plus electricity consumption emissions (7 tCO2, from operating hours times rated power times grid emission factor) = 183 tCO2 for the first monitoring period.",
-      "g_leakageEmission": "None.",
-      "estimatedNetEmissionReductions": [
-        {
-          "vintage": '"$((MN001_C3_MON_END * 1000))"',
-          "baselineEmissionReductions": 251,
-          "projectEmissionReductions": 112,
-          "leakageEmissionReductions": 0,
-          "netEmissionReductions": 139
-        }
-      ],
-      "totalBaselineEmissionReductions": 251,
-      "totalProjectEmissionReductions": 112,
-      "totalLeakageEmissionReductions": 0,
-      "totalNetEmissionReductions": 139,
-      "avgBaselineEmissionReductions": 251,
-      "avgProjectEmissionReductions": 112,
-      "avgLeakageEmissionReductions": 0,
-      "avgNetEmissionReductions": 139
-    },
-    "executiveSummary": {
-      "e_executiveSummary": "National Renewable Energy Center performed an independent verification of the monitoring report for period 3 (15 September 2018 - 31 December 2020), confirming net emission reductions of 139 tCO2e."
-    },
-    "verificationTeam": {
-      "verificationTeamMembers": [
-        {
-          "role": "TL",
-          "typeOfResource": "IR",
-          "lastName": "Bold",
-          "firstName": "G.",
-          "affliation": "National Renewable Energy Center",
-          "documentReview": true,
-          "onsiteInspections": false,
-          "interviews": false,
-          "verificationFindings": true
-        }
-      ],
-      "technicalReviews": [
-        {
-          "role": "verifier",
-          "typeOfResource": "IR",
-          "lastName": "Sarnai",
-          "firstName": "B.",
-          "affliation": "National Renewable Energy Center"
-        }
-      ]
-    },
-    "applicationOfMateriality": {
-      "materialityTable": [
-        {
-          "riskThatCouldLead": "Heatmeter measurement error affecting net heat quantity supplied",
-          "riskLevel": "Low",
-          "justification": "Heatmeter meets industrial standard accuracy requirements with calibration validity confirmed for the monitoring period.",
-          "response": "Cross-checked hourly logged data against the telemeter system records during report review."
-        }
-      ],
-      "am_considerationOfMaterialityTextBox": "A materiality threshold was applied; no material discrepancies were identified between reported and verified data."
-    },
-    "meansOfVerification": {
-      "m_meansOfVerification": "Desk review of the monitoring report and supporting measurement data.",
-      "siteInspectionDurationStart": '$(epoch 2021-04-01)',
-      "siteInspectionDurationEnd": '$(epoch 2021-04-01)',
-      "onSiteInspection": [
-        {
-          "activity": "Desk-based review of monitoring period 3 data",
-          "siteLocation": "118th School of Ulaanbaatar City",
-          "teamMember": "G. Bold",
-          "activityPerformedDate": '$(epoch 2021-04-01)'
-        }
-      ],
-      "interviewees": [
-        {
-          "lastName": "Batbold",
-          "firstName": "D.",
-          "affliationName": "ANU-SERVICE CO.,LTD.",
-          "subject": "Monitoring and measurement procedures",
-          "teamMember": "G. Bold",
-          "date": '$(epoch 2021-04-01)'
-        }
-      ],
-      "samplingApproach": "Not applicable - full monitoring data reviewed.",
-      "clarificationOthers": "",
-      "finding-cl-1": 0,
-      "finding-car-1": 0,
-      "finding-far-1": 0,
-      "finding-cl-2": 0,
-      "finding-car-2": 0,
-      "finding-far-2": 0,
-      "finding-cl-3": 0,
-      "finding-car-3": 0,
-      "finding-far-3": 0,
-      "finding-cl-4": 0,
-      "finding-car-4": 0,
-      "finding-far-4": 0,
-      "finding-cl-5": 0,
-      "finding-car-5": 0,
-      "finding-far-5": 0,
-      "finding-cl-6": 0,
-      "finding-car-6": 0,
-      "finding-far-6": 0,
-      "finding-cl-7": 0,
-      "finding-car-7": 0,
-      "finding-far-7": 0,
-      "finding-cl-8": 0,
-      "finding-car-8": 0,
-      "finding-far-8": 0,
-      "finding-cl-9": 0,
-      "finding-car-9": 0,
-      "finding-far-9": 0,
-      "finding-cl-10": 0,
-      "finding-car-10": 0,
-      "finding-far-10": 0,
-      "finding-cl-11": 0,
-      "finding-car-11": 0,
-      "finding-far-11": 0,
-      "finding-cl-12": 0,
-      "finding-car-12": 0,
-      "finding-far-12": 0,
-      "finding-cl-13": 0,
-      "finding-car-13": 0,
-      "finding-far-13": 0,
-      "finding-cl-14": 0,
-      "finding-car-14": 0,
-      "finding-far-14": 0,
-      "finding-cl-15": 0,
-      "finding-car-15": 0,
-      "finding-far-15": 0,
-      "finding-cl-16": 0,
-      "finding-car-16": 0,
-      "finding-far-16": 0,
-      "finding-cl-17": 0,
-      "finding-car-17": 0,
-      "finding-far-17": 0,
-      "finding-cl-18": 0,
-      "finding-car-18": 0,
-      "finding-far-18": 0,
-      "finding-cl-19": 0,
-      "finding-car-19": 0,
-      "finding-far-19": 0,
-      "finding-cl-20": 0,
-      "finding-car-20": 0,
-      "finding-far-20": 0,
-      "cl-total": 0,
-      "car-total": 0,
-      "far-total": 0
-    },
-    "verificationFindings": {
-      "remainingFARsFromValidation": "No forward action requests remain open from the validation report.",
-      "complianceMonitoringReportForm_meansOfVerification": "No findings; requirement fully met.",
-      "complianceMonitoringReportForm_findings": "No findings; requirement fully met.",
-      "complianceMonitoringReportForm_conclusions": "No findings; requirement fully met.",
-      "complianceProjectImplementation_meansOfVerification": "No findings; requirement fully met.",
-      "complianceProjectImplementation_findings": "No findings; requirement fully met.",
-      "complianceProjectImplementation_conclusions": "No findings; requirement fully met.",
-      "temporaryDeviations_meansOfVerification": "No findings; requirement fully met.",
-      "temporaryDeviations_findings": "No findings; requirement fully met.",
-      "temporaryDeviations_conclusions": "No findings; requirement fully met.",
-      "corrections_meansOfVerification": "No findings; requirement fully met.",
-      "corrections_findings": "No findings; requirement fully met.",
-      "corrections_conclusions": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_meansOfVerification": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_findings": "No findings; requirement fully met.",
-      "changesCreditingPeriodStartDate_conclusions": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_findings": "No findings; requirement fully met.",
-      "inclusionMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_findings": "No findings; requirement fully met.",
-      "permanentChangesMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "changesProjectDesign_meansOfVerification": "No findings; requirement fully met.",
-      "changesProjectDesign_findings": "No findings; requirement fully met.",
-      "changesProjectDesign_conclusions": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_meansOfVerification": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_findings": "No findings; requirement fully met.",
-      "changesAfforestationReforestation_conclusions": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_meansOfVerification": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_findings": "No findings; requirement fully met.",
-      "complianceRegisteredMonitoringPlan_conclusions": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_meansOfVerification": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_findings": "No findings; requirement fully met.",
-      "dataParametersFixedExAnte_conclusions": "No findings; requirement fully met.",
-      "dataParametersMonitored_meansOfVerification": "No findings; requirement fully met.",
-      "dataParametersMonitored_findings": "No findings; requirement fully met.",
-      "dataParametersMonitored_conclusions": "No findings; requirement fully met.",
-      "implementationSamplingPlan_meansOfVerification": "No findings; requirement fully met.",
-      "implementationSamplingPlan_findings": "No findings; requirement fully met.",
-      "implementationSamplingPlan_conclusions": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_meansOfVerification": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_findings": "No findings; requirement fully met.",
-      "complianceCalibrationFrequency_conclusions": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_findings": "No findings; requirement fully met.",
-      "calculationBaselineEmissions_conclusions": "No findings; requirement fully met.",
-      "calculationProjectEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationProjectEmissions_findings": "No findings; requirement fully met.",
-      "calculationProjectEmissions_conclusions": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_meansOfVerification": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_findings": "No findings; requirement fully met.",
-      "calculationLeakageEmissions_conclusions": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_meansOfVerification": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_findings": "No findings; requirement fully met.",
-      "summaryGHGEmissionReductions_conclusions": "No findings; requirement fully met.",
-      "comparisonGHG_meansOfVerification": "No findings; requirement fully met.",
-      "comparisonGHG_findings": "No findings; requirement fully met.",
-      "comparisonGHG_conclusions": "No findings; requirement fully met.",
-      "remarkDif_meansOfVerification": "No findings; requirement fully met.",
-      "remarkDif_findings": "No findings; requirement fully met.",
-      "remarkDif_conclusions": "No findings; requirement fully met.",
-      "actualGHG_meansOfVerification": "No findings; requirement fully met.",
-      "actualGHG_findings": "No findings; requirement fully met.",
-      "actualGHG_conclusions": "No findings; requirement fully met.",
-      "assesmentOfReport_meansOfVerification": "No findings; requirement fully met.",
-      "assesmentOfReport_findings": "No findings; requirement fully met.",
-      "assesmentOfReport_conclusions": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_meansOfVerification": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_findings": "No findings; requirement fully met.",
-      "globalStakeholderConsultation_conclusions": "No findings; requirement fully met."
-    },
-    "internalQualityControl": {
-      "iq_internalQuality": "Internal technical review completed per National Renewable Energy Center'"'"'s QMS procedures prior to report issuance."
-    },
-    "verificationOpinion": {
-      "verificationOpinion": "Based on the process and procedure conducted, National Renewable Energy Center provides reasonable assurance that the emission reductions for Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents."
-    },
-    "certificationStatement": {
-      "cs_certificationStatement": "National Renewable Energy Center hereby certifies 139 tCO2e of emission reductions for monitoring period 3 (15 September 2018 - 31 December 2020)."
-    },
-    "appendix1Comments": "Competence of team members summarized below.",
-    "appendix1Documents": [],
-    "documentsReviewed": [
-      {
-        "author": "ANU-SERVICE CO.,LTD.",
-        "title": "Monitoring Report - Monitoring Period 3",
-        "referenceToTheDoc": "MN_AM002 Monitoring Spreadsheet",
-        "provider": "Project Developer"
-      }
-    ],
-    "farId": "N/A",
-    "farIdDate": '$(epoch 2021-04-01)',
-    "sectionNo": "N/A",
-    "descriptionOfFAR": "No forward action requests were raised during this verification.",
-    "projectParticipantResponse": "Not applicable - no finding of this type was raised.",
-    "responseDate": '$(epoch 2021-04-01)',
-    "documentationProvided": "Not applicable - no finding of this type was raised.",
-    "doeAssesment": "Not applicable - no finding of this type was raised.",
-    "doeDate": '$(epoch 2021-04-01)'
-  }
-}')
-log "Verification report submitted (doc id=$MN001_C3_VER_ID)"
-sleep 3
-log "Approving verification report as DNA (this issues 139 credits, cycle 3)..."
-verify_doc "$MN001_C3_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 3)"
-sleep 4
 
 log "--- MN002 cycle 2: 19 September 2016 - 15 May 2018, 208 tCO2e ---"
 MN002_C2_MON_START=$(epoch "2016-09-19")
@@ -7960,10 +6170,10 @@ MN003_C2_MON_ID=$(add_and_capture_direct_id "$MN003_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 9,388 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 11,144 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
@@ -8358,10 +6568,10 @@ MN003_C3_MON_ID=$(add_and_capture_direct_id "$MN003_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 9,388 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 11,144 MWh (first monitoring period, derived from the 8,880 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
@@ -8756,10 +6966,10 @@ MN004_C2_MON_ID=$(add_and_capture_direct_id "$MN004_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 9,455 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 11,227 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
@@ -9154,10 +7364,10 @@ MN004_C3_MON_ID=$(add_and_capture_direct_id "$MN004_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 9,455 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 11,227 MWh (first monitoring period, derived from the 8,947 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
@@ -9552,10 +7762,10 @@ MN006_C2_MON_ID=$(add_and_capture_direct_id "$MN006_PD_TOKEN" '{
       "dp_dataUnit": "MWh",
       "dp_description": "Net electricity generated by the solar PV system and supplied to the grid during the monitoring period.",
       "dp_sourceOfData": "Electricity meter at the project site",
-      "dp_valueApplied": "Approximately 32,032 MWh (first monitoring period, derived from the 30,312 tCO2e reduction and grid emission factor)",
+      "dp_valueApplied": "Approximately 38,033 MWh (first monitoring period, derived from the 30,312 tCO2e reduction and grid emission factor)",
       "dp_choiceOfDataOrMeasurement": "Continuous metering via calibrated electricity meter",
       "dp_purposeOfData": "Calculation of baseline emission reductions",
-      "dp_comments": "Grid emission factor (0.9464 tCO2/MWh) fixed at validation.",
+      "dp_comments": "Grid emission factor (0.797 tCO2/MWh) fixed at validation.",
       "dp_implementationOfSamplingPlan": "Not applicable - full metering, no sampling required."
     },
     "calcEmissionReductions": {
@@ -9878,10 +8088,10 @@ sleep 3
 log "Approving verification report as DNA (this issues 90865 credits, cycle 2)..."
 verify_doc "$MN006_C2_VER_ID" "$ROOT_TOKEN" "DNA_APPROVED" "Verification approved, issue credits (cycle 2)"
 sleep 4
+
 log ""
-log "=== JCM real-data seed complete (6 projects, real multi-cycle history) ==="
+log "=== JCM real-data seed complete (5 projects, real multi-cycle history) ==="
 log "MN005 total: 1 tCO2e (1 cycle)"
-log "MN001 total: 307 tCO2e (3 cycles: 50 + 118 + 139)"
 log "MN002 total: 637 tCO2e (3 cycles: 107 + 208 + 322)"
 log "MN003 total: 104,069 tCO2e (3 cycles: 8,880 + 35,419 + 59,770)"
 log "MN004 total: 106,622 tCO2e (3 cycles: 8,947 + 44,817 + 52,858)"
@@ -9899,3 +8109,116 @@ log ""
 log "Backdating displayed timestamps to real/estimated historical dates..."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 python3 "$SCRIPT_DIR/backdate-jcm-dates.py"
+
+################################################################################
+# Transfers — replayed against MN006's real issued credits
+#
+# These two transfers (one domestic, one cross-border to Japan) used to live
+# at the end of scripts/seed-demo-data.sh, sourced from the credits of the
+# invented "Erdenet Solar Power JCM Project". The JCM secretariat's review
+# flagged that fictional project — it claimed JCM status but appears in no
+# JCM registry — so it was removed, and the transfers moved here, onto a real
+# one. MN006 is the natural home: a real JCM project moving real issued
+# credits to Japan under the Mongolia-Japan bilateral agreement is precisely
+# what the JCM is for.
+#
+# The source block is resolved at run time from MN006's project refId and its
+# developer's companyId, never hardcoded — credit block ids embed the project
+# refId and a running credit offset, so they shift whenever the seed order
+# changes (which is exactly what removing Erdenet did).
+#
+# RUNS LAST, AFTER backdate-jcm-dates.py. Each transfer appends its own row to
+# MN006's audit trail (CREDIT_TRANSFERED, INTERNATIONAL_TRANSFER_REQUESTED),
+# and the backdating script asserts an exact audit-row count per project as its
+# integrity check — so transferring first would trip that assertion. Running
+# after also leaves the transfers stamped "now" rather than backdated, which is
+# what they are: the historical record belongs to the project, the transfer is
+# something the demo does today.
+################################################################################
+
+log ""
+log "=== Transfers on MN006's issued credits ==="
+
+# Domestic transfer recipient, registered by scripts/seed-demo-data.sh.
+# Looked up by name rather than assumed, since its companyId depends on the
+# registration order of every org seeded before it.
+KHANGAI_NAME="Khangai Energy Partners LLC"
+KHANGAI_ID=$(docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -t -A -c \
+  "SELECT \"companyId\" FROM company WHERE name = '$KHANGAI_NAME' ORDER BY \"companyId\" LIMIT 1")
+[ -n "$KHANGAI_ID" ] || die "Could not find $KHANGAI_NAME — run scripts/seed-demo-data.sh first"
+log "Domestic transfer recipient: $KHANGAI_NAME (companyId=$KHANGAI_ID)"
+
+mn006_block() {
+  # mn006_block MIN_AVAILABLE
+  #
+  # Echoes the id of the largest credit block MN006's developer still owns
+  # outright with at least MIN_AVAILABLE unreserved credits. Blocks reach
+  # Postgres via the ledger -> background-replicator pipeline, so this polls
+  # rather than reading once. accountTag IS NULL excludes the §8.5.2
+  # Reserve/Adaptation/Government withholding blocks, which are issued off
+  # the same project but held by the Ministry, not the developer.
+  local min="$1" out i
+  for i in $(seq 1 20); do
+    out=$(docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -t -A -c \
+      "SELECT \"creditBlockId\" FROM credit_blocks_entity
+        WHERE \"projectRefId\" = '$MN006_PROJECT_REF_ID'
+          AND \"ownerCompanyId\" = $MN006_PD_ID
+          AND \"accountTag\" IS NULL
+          AND (\"creditAmount\" - COALESCE(\"reservedCreditAmount\", 0)) >= $min
+        ORDER BY (\"creditAmount\" - COALESCE(\"reservedCreditAmount\", 0)) DESC
+        LIMIT 1" | tr -d '[:space:]')
+    [ -n "$out" ] && { echo "$out"; return 0; }
+    sleep 2
+  done
+  die "No MN006 credit block with >= $min unreserved credits (project refId=$MN006_PROJECT_REF_ID, owner=$MN006_PD_ID)"
+}
+
+# --- Domestic transfer: MN006 -> Khangai Energy Partners LLC ---
+DOMESTIC_AMOUNT=1000
+DOMESTIC_BLOCK=$(mn006_block "$DOMESTIC_AMOUNT")
+log "Requesting transfer of $DOMESTIC_AMOUNT credits from $DOMESTIC_BLOCK to $KHANGAI_NAME..."
+TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$MN006_PD_TOKEN" '{
+  "receiverOrgId": '"$KHANGAI_ID"',
+  "blockId": "'"$DOMESTIC_BLOCK"'",
+  "amount": '"$DOMESTIC_AMOUNT"'
+}')
+echo "$TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Domestic transfer failed: $TRANSFER_RESP"
+log "Domestic transfer completed."
+sleep 4
+
+# --- Cross-border ITMO transfer to Japan (JCM) + Corresponding Adjustment ---
+# Left half-signed on purpose: root signs Tier 3 as Primary here, and the
+# Ministry's AUTHORITY_SECONDARY user signs live in the demo (see
+# docs/DEMO_GUIDE.md), which is what fires the Tier 4 CA/ring-fence check.
+# Root's AUTHORITY_PRIMARY designation was granted by scripts/seed-demo-data.sh,
+# so the ROOT_TOKEN obtained at the top of this script already carries it.
+INTL_AMOUNT=500
+# Re-resolved: the domestic transfer above split the block it came from.
+INTL_BLOCK=$(mn006_block "$INTL_AMOUNT")
+log "Requesting a cross-border ITMO transfer ($INTL_AMOUNT credits) from $INTL_BLOCK to Japan (JCM)..."
+INTL_TRANSFER_RESP=$(api POST "/creditTransactionsManagement/internationalTransferRequest" "$MN006_PD_TOKEN" '{
+  "blockId": "'"$INTL_BLOCK"'",
+  "amount": '"$INTL_AMOUNT"',
+  "country": "JP",
+  "organizationName": "JCM Secretariat / METI"
+}')
+echo "$INTL_TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "International transfer request failed: $INTL_TRANSFER_RESP"
+INTL_TRANSFER_ID=$(echo "$INTL_TRANSFER_RESP" | jq -r .data.id)
+[ -n "$INTL_TRANSFER_ID" ] && [ "$INTL_TRANSFER_ID" != "null" ] || die "Could not capture international transfer id: $INTL_TRANSFER_RESP"
+log "International transfer request created (id=$INTL_TRANSFER_ID)."
+
+log "Signing Tier 3 (net transfer volume) as root (Primary)..."
+SIGNOFF_RESP=$(api POST "/approvalGate/signoff" "$ROOT_TOKEN" '{
+  "targetType": "INTERNATIONAL_TRANSFER",
+  "targetRef": "'"$INTL_TRANSFER_ID"'",
+  "signoffRole": "PRIMARY"
+}')
+echo "$SIGNOFF_RESP" | jq -e '.primarySigned == true' >/dev/null || die "Tier 3 Primary signoff failed: $SIGNOFF_RESP"
+log "(Left PENDING intentionally: complete live via docs/DEMO_GUIDE.md — log in as"
+log " the Ministry's AUTHORITY_SECONDARY user and sign Tier 3 as Secondary too, then"
+log " the DNA can Accept — which is what fires the Tier 4 CA/ring-fence check and"
+log " creates the Corresponding Adjustment register entry.)"
+log ""
+log "=== Transfers complete ==="
+log "Domestic:     1,000 tCO2e from $DOMESTIC_BLOCK to $KHANGAI_NAME"
+log "Cross-border: 500 tCO2e from $INTL_BLOCK to Japan (JCM Secretariat / METI), half-signed"

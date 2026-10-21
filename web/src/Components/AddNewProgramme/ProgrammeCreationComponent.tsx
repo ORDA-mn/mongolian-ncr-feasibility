@@ -39,6 +39,11 @@ import { CompanyRole } from "../../Definitions/Enums/company.role.enum";
 import { API_PATHS } from "../../Config/apiConfig";
 import { ROUTES } from "../../Config/uiRoutingConfig";
 import { SectoralScope } from "../../Definitions/Enums/sectoralScope.enum";
+import {
+  CreditingPathway,
+  CreditingPathwayLabel,
+  CreditingPathwayNote,
+} from "../../Definitions/Enums/creditingPathway.enum";
 import ConfirmDialog from "../ConfirmDialog/ConfirmDialog";
 import ConfirmSubmitSVG from "../../Assets/DialogIcons/ConfirmSubmit.svg";
 import { DocumentEnum } from "../../Definitions/Enums/document.enum";
@@ -148,6 +153,9 @@ export const ProgrammeCreationComponent = (props: any) => {
   const [isCountryListLoading, setIsCountryListLoading] = useState(false);
   const [organizationsLoading, setOrganizationsLoading] = useState(false);
   const [selectedSector, setSelectedSector] = useState<string>();
+  const [selectedPathway, setSelectedPathway] = useState<
+    CreditingPathway | undefined
+  >();
   const [formValues, setFormValues] = useState<any>(undefined);
   const [showDialog, setShowDialog] = useState<boolean>(false);
 
@@ -597,6 +605,35 @@ export const ProgrammeCreationComponent = (props: any) => {
                                 ]}
                               >
                                 <Input size="large" disabled={disableFields} />
+                              </Form.Item>
+
+                              {/* Crediting pathway - see
+                                  Definitions/Enums/creditingPathway.enum.ts.
+                                  Display only; not yet persisted. */}
+                              <Form.Item
+                                label="Crediting pathway"
+                                name="creditingPathway"
+                                extra={
+                                  selectedPathway
+                                    ? CreditingPathwayNote[selectedPathway]
+                                    : undefined
+                                }
+                                rules={[{ required: true, message: "" }]}
+                              >
+                                <Select
+                                  size="large"
+                                  placeholder="Select the crediting pathway"
+                                  disabled={disableFields}
+                                  onChange={(value) =>
+                                    setSelectedPathway(value as CreditingPathway)
+                                  }
+                                >
+                                  {Object.values(CreditingPathway).map((key) => (
+                                    <Select.Option key={key} value={key}>
+                                      {CreditingPathwayLabel[key]}
+                                    </Select.Option>
+                                  ))}
+                                </Select>
                               </Form.Item>
 
                               <Form.Item

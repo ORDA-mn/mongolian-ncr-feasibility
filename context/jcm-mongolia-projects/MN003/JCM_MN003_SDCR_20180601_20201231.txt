@@ -1,0 +1,171 @@
+                                                               JCM_MN_F_SDCR_ver01.0
+
+
+
+                 JCM Sustainable Development Contribution Report Form
+
+
+A. Project description
+A.1. Title of the JCM project
+Installation of 12.7MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb
+
+
+A.2. General information of project
+Reference Number                       MN003
+Registration date                      26 /05/ 2017
+Monitoring period                      01/06/2018 – 31/12/2020
+
+
+
+
+                                            1
+                                                                                                                                             JCM_MN_F_SDCR_ver01.0
+
+  B. Contribution to Sustainable Development
+B.1 Check list for prevented negative impacts and for contribution to SD
+                                                                                                  Not                        If a box under “Identified” is marked, please
+  No.                                        Items                                                          Identified
+                                                                                               identified                           describe the corrective actions
+                             Project failed to align with current domestic policies or
+   1      Policy alignment   programs relevant to its sector, technology, and/or
+                             geographical area
+        Environmental Impact Project did not meet the regulatory requirements of EIA
+   2
+         Assessment (EIA)    reporting to the Government of Mongolia
+   3                         Occurrence of pollution in ambient air quality
+   4                         Occurrence of pollution in water quality
+                                                                                                                         Some general and electronic wastes were generated.
+                              Occurrence of waste generation, including electronic waste and                             Those wastes were properly transported and treated in
+   5
+          Pollution Control   refrigerants                                                                               line with the local regulations and company plan for
+                                                                                                                         proper disposal.
+    6                         Occurrence of noise and/or vibration
+    7                         Occurrence of ground subsidence
+    8                         Occurrence of ambient odor
+    9     Safety and health   Occurrence of accident or occupational accident
+   10                         Change of protected area conditions
+   11                         Change of land use change and ecosystem conditions
+   12                         Introduction of foreign species
+        Natural Environment
+   13                         Environmental impact during construction
+          and biodiversity
+                                                                                                                         Not required for electricity production but the
+   14                         Use of surface water, ground water and/or deep ground water                                Agriculture Department uses four wells of ground
+                                                                                                                         water for farming operations
+   15                         Decrease in local workforce capacity
+             Economy
+   16                         Decline in local community welfare
+   17    Social Environment   Occurrence of resettlement or conflict
+   18     and Community       Failure to follow up comments and complaints successfully
+   19       Participation     Violation of regulatory labour and working conditions
+                              Failure to build human and institutional capacity by
+   20                         technology transfer, trainings, and technical assistance for
+            Technology        operation and maintenance of technology
+                              Failure to provide technology specification and manual book
+   21
+                              at least in English and in Mongolian language as applicable
+
+                                                                                   2
+                                                                                                             JCM_MN_F_SDCR_ver01.0
+
+                                                                      Not                    If a box under “Identified” is marked, please
+No.                 Items                                                       Identified
+                                                                   identified                       describe the corrective actions
+      Failure to develop human resources abilities of the local
+22
+      community involved in the preparation stage of the project
+
+
+
+
+                                                       3
+                                                                                                                                              JCM_MN_F_SDCR_ver01.0
+
+  C. Contribution to Sustainable Development Goals
+C.1 Check list for contribution to SDGs
+        Which of the SDG(s) below did the project identify
+ SDG
+          itself as contributing to within the monitoring  Identified                              If identified, please describe the contribution(s)
+ No.
+                                period?
+   1    End poverty in all its forms everywhere
+                                                                        The project has introduced solar sharing using greenhouses to extend the farming season, increasing
+        End hunger, achieve food security and improved
+   2                                                                    volume of fresh vegetables locally available and collaborated with local farmers to provide them with
+        nutrition and promote sustainable agriculture
+                                                                        opportunities to produce value added crops as specified under SDG 2 particularly target 2.3.
+                                                                        By providing the grid with energy produced through non-CO2 emitting means, the project has helped
+        Ensure healthy lives and promote well-being for all
+   3                                                                    to improve the air quality of Mongolia. It may have contributed to a reduction in premature deaths as
+        at all ages
+                                                                        a cause of hazardous air quality as specified in SDG 3 particularly target 3.9.
+                                                                        By holding agriculture training seminars, the project provides non-formal vocational training to local
+        Ensure inclusive and equitable quality education
+   4                                                                    farmers of which about 50% were female in the last 12 months contributing to equal opportunity to
+        and promote lifelong learning opportunities for all
+                                                                        education as specified in SDG 4 particularly target 4.3.
+        Achieve gender equality and empower all women
+   5
+        and girls
+        Ensure availability and sustainable management of
+   6
+        water and sanitation for all
+                                                                        Since the start of the project in 2017 it has generated 55,566MWh through solar PV increasing the
+        Ensure access to affordable, reliable, sustainable
+   7                                                                    renewable energy mix of the national grid of Mongolia and global energy mix as specified in SDG 7
+        and modern energy for all
+                                                                        particularly target 7.2.
+        Promote sustained, inclusive and sustainable
+   8    economic growth, full and productive employment
+        and decent work for all
+                                                                        The project has been financed partially by the JCM subsidy facilitating sustainable and resilient
+        Build resilient infrastructure, promote inclusive and
+   9                                                                    infrastructure in the energy sector of Mongolia, a land locked country, as specified in SDG 9
+        sustainable industrialization and foster innovation
+                                                                        particularly target 9.a.
+   10   Reduce inequality within and among countries
+                                                                        By providing the grid with non-thermal based energy, the project has helped to reduce reliance on
+        Make cities and human settlements inclusive, safe,              imported fuel and improved the air quality of Mongolia. It may have contributed to a reduction in
+   11
+        resilient and sustainable                                       premature deaths caused by a disruption to basic services such as energy and hazardous air quality as
+                                                                        specified in SDG 11, particularly targets 11.5 and 11.6.
+                                                                        Through the implementation of the project, local engineers employed have been trained and gained
+        Ensure sustainable consumption and production                   experience in the construction and operation of solar plants increasing the country’s technological
+   12
+        patterns                                                        capacity to move towards more suitable patters of sustainable consumption as specified in SDG 12
+                                                                        particularly target 12.a.
+                                                                                    4
+                                                                                                                                           JCM_MN_F_SDCR_ver01.0
+
+      Which of the SDG(s) below did the project identify
+SDG
+        itself as contributing to within the monitoring  Identified                             If identified, please describe the contribution(s)
+No.
+                             period?
+                                                                      Since the start of the project in 2017 it has reduced emissions in Mongolia by 44,219 tons of CO2
+      Take urgent action to combat climate change and its
+13                                                                    contributing to the national policy of Mongolia to combat climate change as specified in SDG 13,
+      impacts
+                                                                      particularly target 13.2.
+      Conserve and sustainably use the oceans, seas and
+14
+      marine resources for sustainable development
+      Protect, restore and promote sustainable use of
+      terrestrial ecosystems, sustainably manage forests,
+15
+      combat desertification, and halt and reverse land
+      degradation and halt biodiversity loss
+      Promote peaceful and inclusive societies for
+      sustainable development, provide access to justice
+16
+      for all and build effective, accountable and inclusive
+      institutions at all levels
+      Strengthen the means of implementation and                      As one of the first 5 JCM projects in Mongolia, it has mobilized financial resources and promoted the
+17    revitalize the Global Partnership for Sustainable               development, transfer, dissemination and diffusion of environmentally sound technologies as specified
+      Development                                                     in SDG 17, particularly targets 17.3 and 17.7.
+
+
+
+
+                                                                                  5
+

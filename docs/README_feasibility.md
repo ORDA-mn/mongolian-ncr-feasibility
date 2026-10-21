@@ -19,7 +19,7 @@ the upstream `README.md`. See also:
   assets), and a flagged cleanup candidate (the dead `Programme` system).
 - **`DEMO_GUIDE.md`** — click-through steps for demoing the Phase 1
   (RBAC/dual-sig) and Phase 2 (Corresponding Adjustment) mockups.
-- **`context/Mongolia_NCR_Phase2_Technical_Report_0618.docx.md`** — the
+- **Phase 2 Technical Report** (June 2026) — the
   source feasibility report this whole demo is based on.
 
 Branch: `feat/feasibility-demo`, one commit (or a few) per phase — see

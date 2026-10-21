@@ -41,6 +41,12 @@
 # Usage:
 #   ./scripts/seed-phase-a-jcm.sh
 #   DEMO_PASSWORD='...' ./scripts/seed-phase-a-jcm.sh   # to override the default
+#   SKIP_PD_ORG=1 ./scripts/seed-phase-a-jcm.sh         # leave the PD org
+#                                                       # unregistered, so the
+#                                                       # walkthrough can register
+#                                                       # it through the public
+#                                                       # form. See the flag's
+#                                                       # comment further down.
 #
 # On success, prints the org's Admin login email and its (fixed, stable
 # across reseeds) password so you can log in as A. Duger later in the demo.
@@ -184,10 +190,31 @@ ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
 [ -n "$ROOT_TOKEN" ] || die "Root login failed"
 
 # --- 1-5. Register + DNA-approve the PD org (Phase A steps 1-5) ---
-PD_ID=$(register_and_approve \
-  "$PD_ADMIN_EMAIL" "$PD_ADMIN_NAME" "$PD_ADMIN_PHONE" "$PD_ORG_NAME" "$PD_TAX_ID" \
-  "$PD_PAYMENT_ID" "$PD_ORG_EMAIL" "$PD_ORG_PHONE" "$PD_ORG_WEBSITE" "$PD_ORG_ADDRESS" \
-  "PD" "$PD_ORG_PROVINCE")
+#
+# SKIP_PD_ORG=1 leaves the PD organisation unregistered.
+#
+# It exists for walking through organisation admission live: registering this
+# exact organisation through the public form at /registerCompany and then
+# approving it as the authority — which is precisely what this block does for
+# you, invisibly and in advance. With the org already Active that walkthrough
+# cannot be done at all: taxId and both emails are uniqueness-checked server
+# side and SUBMIT fails with a 400.
+#
+# A flag rather than a deletion, because the normal path this script exists to
+# serve — docs/STAKEHOLDER_DEMO_GUIDE_JCM.md Phase A — still wants the org
+# pre-seeded and Active. Default is unchanged behaviour.
+#
+# The IC block below is deliberately NOT guarded: admission does not touch it
+# and the later stages of the demo need JQA present and Active.
+if [ "${SKIP_PD_ORG:-0}" = "1" ]; then
+  log "SKIP_PD_ORG=1 — leaving $PD_ORG_NAME unregistered (register it through the public form)"
+  PD_ID="(not registered — SKIP_PD_ORG=1)"
+else
+  PD_ID=$(register_and_approve \
+    "$PD_ADMIN_EMAIL" "$PD_ADMIN_NAME" "$PD_ADMIN_PHONE" "$PD_ORG_NAME" "$PD_TAX_ID" \
+    "$PD_PAYMENT_ID" "$PD_ORG_EMAIL" "$PD_ORG_PHONE" "$PD_ORG_WEBSITE" "$PD_ORG_ADDRESS" \
+    "PD" "$PD_ORG_PROVINCE")
+fi
 
 # --- Register + DNA-approve the IC org (Phase B step 1's IC alternative) ---
 IC_ID=$(register_and_approve \
@@ -197,7 +224,7 @@ IC_ID=$(register_and_approve \
 
 cat <<EOF
 
-[seed-phase-a] Done. Phase A steps 1-5 are pre-seeded, both orgs Active:
+[seed-phase-a] Done.
 
   Organisation : $PD_ORG_NAME (companyId=$PD_ID)
   Admin login  : $PD_ADMIN_EMAIL

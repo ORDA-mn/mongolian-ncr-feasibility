@@ -37,6 +37,13 @@ ENV VITE_APP_MAP_TYPE $VITE_APP_MAP_TYPE
 ARG VITE_APP_ENABLE_REGISTRATION
 ENV VITE_APP_ENABLE_REGISTRATION $VITE_APP_ENABLE_REGISTRATION
 
+# Set to "false" to hide the "Custom Build" pills that mark the Mongolia
+# feasibility surfaces (web/src/Components/MockupBadge). Vite inlines this
+# at build time, so changing it needs a `docker compose build web`, not
+# just a restart.
+ARG VITE_APP_ENABLE_MOCKUP_BADGES
+ENV VITE_APP_ENABLE_MOCKUP_BADGES $VITE_APP_ENABLE_MOCKUP_BADGES
+
 # Build the app
 RUN CI=false yarn build
 

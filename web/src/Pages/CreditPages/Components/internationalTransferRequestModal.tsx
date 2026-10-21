@@ -26,10 +26,12 @@ interface InternationalTransferRequestModalProps {
   t: any;
 }
 
+// Kept in step with partyLabel() in Pages/CorrespondingAdjustment/caRegisterPage.tsx.
 const BILATERAL_PARTNERS = [
   { label: 'Japan (JCM)', value: 'JP' },
-  { label: 'Singapore', value: 'SG' },
+  { label: 'Singapore (via CAD Trust)', value: 'SG' },
   { label: 'Switzerland', value: 'CH' },
+  { label: 'Republic of Korea', value: 'KR' },
 ];
 
 export const InternationalTransferRequestModal = ({

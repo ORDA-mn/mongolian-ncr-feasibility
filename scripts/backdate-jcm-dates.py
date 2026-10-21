@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backdate the 6 real JCM projects' displayed timestamps to real (or
+"""Backdate the 5 real JCM projects' displayed timestamps to real (or
 realistically-estimated) historical dates, instead of the wall-clock time
 scripts/seed-demo-data-jcm.sh actually ran at.
 
@@ -106,30 +106,34 @@ def build_events(pdd_completion, val_completion, cycles):
 
 # refId -> (pdd_completion, val_completion, [(mon_completion, ver_completion), ...])
 PROJECT_DATES = {
-    "0002": ("2017-07-20", "2017-10-31", [  # MN005
+    # refIds shift whenever the project list changes, because they are just a
+    # running sequence over every project ever created. Two removals have moved
+    # them so far: MN001 (dropped at the JCM secretariat's request) and the
+    # invented "Erdenet Solar Power JCM Project" that used to be seeded first by
+    # scripts/seed-demo-data.sh and occupied 0001 — removed after the
+    # secretariat's review flagged the registry's JCM project information as
+    # incorrect. With no fictional project ahead of them, the five real projects
+    # now start at 0001. Keep this map in step with the order projects are
+    # seeded in seed-demo-data-jcm.sh.
+    "0001": ("2017-07-20", "2017-10-31", [  # MN005 (was 0002)
         ("2019-02-14", "2019-02-20"),
     ]),
-    "0003": ("2015-06-19", "2015-06-27", [  # MN001
+    "0002": ("2015-06-19", "2015-06-27", [  # MN002 (was 0003)
         ("2016-06-01", "2016-09-15"),
         ("2018-07-01", "2018-10-01"),
         ("2021-02-01", "2021-04-01"),
     ]),
-    "0004": ("2015-06-19", "2015-06-27", [  # MN002
-        ("2016-06-01", "2016-09-15"),
-        ("2018-07-01", "2018-10-01"),
-        ("2021-02-01", "2021-04-01"),
-    ]),
-    "0005": ("2017-04-06", "2017-05-15", [  # MN003
+    "0003": ("2017-04-06", "2017-05-15", [  # MN003 (was 0004)
         ("2018-07-01", "2018-10-01"),
         ("2021-06-01", "2022-01-15"),
         ("2025-06-01", "2026-04-01"),
     ]),
-    "0006": ("2017-05-15", "2017-05-20", [  # MN004
+    "0004": ("2017-05-15", "2017-05-20", [  # MN004 (was 0005)
         ("2017-09-01", "2017-10-15"),
         ("2021-06-01", "2025-01-15"),
         ("2025-06-01", "2026-04-01"),
     ]),
-    "0007": ("2019-05-01", "2019-06-01", [  # MN006
+    "0005": ("2019-05-01", "2019-06-01", [  # MN006 (was 0006)
         ("2021-01-15", "2021-03-01"),
         ("2025-06-01", "2026-04-01"),
     ]),

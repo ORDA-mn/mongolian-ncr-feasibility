@@ -60,7 +60,8 @@ export const AnnexureStep = (props: CustomStepsProps) => {
   // Phase 4.5: MRV Gateway Verification indicator, read from the loaded
   // document's content in VIEW/VERIFY mode (set server-side by
   // MrvGatewayService — see document-management.service.ts's MONITORING
-  // branch). Not editable here; only the "sourced from ADB MRV" checkbox
+  // branch). Not editable here; only the "sourced from a national MRV
+  // framework" checkbox
   // below is submitter-controlled. Passed down as a prop rather than read
   // via Form.useWatch, since that hook doesn't reliably pick up a value
   // that's never associated with a rendered Form.Item.
@@ -335,8 +336,7 @@ export const AnnexureStep = (props: CustomStepsProps) => {
                     state?.mode === FormMode.EDIT) && (
                     <Form.Item name="mrvSourced" valuePropName="checked">
                       <Checkbox disabled={disableFields}>
-                        Sourced from ADB MRV Framework (cryptographically
-                        signed)
+                        Sourced from a national MRV framework
                       </Checkbox>
                     </Form.Item>
                   )}

@@ -1,0 +1,126 @@
+====================================================================================================
+### SHEET: MPS(input)
+====================================================================================================
+K1='Monitoring Spreadsheet: JCM_MN_AM002_ver01.0'
+K2='Reference Number: MN002'
+A3='Monitoring Plan Sheet (Input Sheet) [Attachment to Project Design Document]  '
+A5='Table 1: Parameters to be monitored ex post'
+B6='(a)' | C6='(b)' | D6='(c)' | E6='(d)' | F6='(e)' | G6='(f)' | H6='(g)' | I6='(h)' | J6='(i)' | K6='(j)'
+B7='Monitoring point No.' | C7='Parameters' | D7='Description of data' | E7='Estimated Values' | F7='Units' | G7='Monitoring option' | H7='Source of data' | I7='Measurement methods and procedures' | J7='Monitoring frequency' | K7='Other comments'
+B8='1' | C8='PHp' | D8='Net heat quantity supplied by the project HOB during the period p.' | E8='10238' {=ROUND((56/201*E9)*650*2/180,0)} | F8='GJ/p' | G8='Option C' | H8='Logged data of net heat quantity supplied by the project HOB' | I8='PHp (Net heat quantity) is measured by the heatmeter.\nThe method of the installation and operational monitoring regarding the heatmeter meets the Mongolian National Standard (MNS). This Standard is "MNS 6241:2011" ("Heatmeters. General requirements for the installation, commissioning, operational monitoring and maintenance"). Accepted uncertainty is ±5% according to "MNS 4549:2005" ("Calculator of heatmeter. The method and means of verification").\nSince the heatmeter with the verification (official approval) is used, the heatmeter shall be verified before the verification validity of the heatmeter expire. \nThe verification period of the heatmeter is 4 years according to "List of Measuring Instruments subject to mandatory verification", approved by the order #A384, of 2014/12/09, of the Chairman of the "Mongolian Agency for Standardization and Metrology" under "LAW ON GUARANTEE THE UNIFORMITY OF MEASUREMENT".\nQA/QC: The installed heatmeter shall be confirmed by Verification Validity with Verification Seal marked on the heatmeter. In case that the heatmeter does not meet MNS, the heatmeter shall be replaced by a new one with the verification.\n\nMonitoring data is the amount of heat supplied from the project HOB.\nThis monitoring data is recorded in the data logger that is built into the heatmeter. Electric data recorded on the data logger is input to the spreadsheet properly.\nThe measuring frequency is continuous. The monitoring data is recorded hourly and collected daily. The backup method is the daily back-up in the computer and monthly back-up on the CD. \nQA/QC: Monitored data are managed according to the QA/QC procedures stipulated in the Monitoring Structure Sheet.' | J8='Measuring frequency: Continuously\n\nRecording frequency: Hourly' | K8='Trouble shooting procedure of missing data; Completed by the hourly minimum value (excluding abnormal value) of available recorded data during the monitoring period.'
+B9='2' | C9='HMPp' | D9='Total hours of the project HOB operation during the period p' | E9='5088' {=(31+30+31+31+28+31+30)*24} | F9='hours/p' | G9='Option C' | H9='Identified by monitoring period' | I9='Total time from the start time of monitoring to the end time of monitoring' | J9='---' | K9='---'
+A11='Table 2: Project-specific parameters to be fixed ex ante'
+B12='(a)' | C12='(b)' | E12='(c)' | F12='(d)' | G12='(e)' | J12='(f)'
+B13='Parameters' | C13='Description of data' | E13='Estimated Values' | F13='Units' | G13='Source of data' | J13='Other comments'
+B14='RPCPJ,HOB' | C14='Rated power consumption of the project HOB' | E14='2.2999999999999998' | F14='kW' | G14='Catalog value provided by the manufacturer of the project HOB'
+B15='EFCO2,grid' | C15='CO2 emission factor of the grid electricity consumed by the project HOB' | E15='1.103' {=ROUND((1.1501*0.5+1.0559*0.5),3)} | F15='tCO2/MWh' | G15='The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter. The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.'
+A17='Table3: Ex-ante estimation of CO2 emission reductions'
+B18='CO2 emission reductions' | D18='Units'
+B19='206' {=ROUNDDOWN('MPS(calc_process)'!G6, 0)} | D19='tCO2/p'
+A21='[Monitoring option]'
+B22='Option A' | C22='Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)'
+B23='Option B' | C23='Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)'
+B24='Option C' | C24='Based on the actual measurement using measuring equipments (Data used: measured values)'
+====================================================================================================
+### SHEET: MPS(calc_process)
+====================================================================================================
+I1='Monitoring Spreadsheet: JCM_MN_AM002_ver01.0' {='MPS(input)'!K1}
+I2='Reference Number: MN002' {='MPS(input)'!K2}
+A3='Monitoring Plan Sheet (Calculation Process Sheet) [Attachment to Project Design Document]'
+A5='1. Calculations for emission reductions' | F5='Fuel type' | G5='Value' | H5='Units' | I5='Parameter'
+B6='Emission reductions during the period p' | F6='N/A' | G6='206' {=G12-G18} | H6='tCO2/p' | I6='ERp'
+A7='2. Selected default values, etc.'
+B8='CO2 emission factor of coal' | F8='Coal' | G8='9.0899999999999995E-2' {=F31} | H8='tCO2/GJ' | I8='EFCO2, coal'
+B9='Boiler efficiency of the reference HOB' | F9='N/A' | G9='0.53300000000000003' {=F34} | H9='-' | I9='ηRE,HOB'
+B10='Boiler efficiency of the project HOB' | F10='N/A' | G10='0.61' {=F35} | H10='-' | I10='ηPJ,HOB'
+A11='3. Calculations for reference emissions'
+B12='Reference emissions during the period p' | F12='N/A' | G12='1746' {=G13} | H12='tCO2/p' | I12='REp'
+C13='Reference Emissions' | F13='N/A' | G13='1746' {=ROUNDDOWN(G14*1/G15*G16,0)} | H13='tCO2/p'
+D14='Net heat quantity supplied by the project HOB' | F14='N/A' | G14='10238' {='MPS(input)'!E8} | H14='GJ/p' | I14='PHp'
+D15='Boiler efficiency of the reference HOB' | F15='N/A' | G15='0.53300000000000003' {=F34} | H15='-' | I15='ηRE,HOB'
+D16='CO2 emission factor of coal' | F16='Coal' | G16='9.0899999999999995E-2' {=F31} | H16='tCO2/GJ' | I16='EFCO2,coal'
+A17='4. Calculations of the project emissions'
+B18='Project emissions during the period p' | F18='N/A' | G18='1540' {=G19+G23} | H18='tCO2/p' | I18='PEp'
+C19='Project emissions (Fossil fuel consumption)' | F19='N/A' | G19='1526' {=ROUNDUP(G20*1/G21*G22,0)} | H19='tCO2/p'
+D20='Net heat quantity supplied by the project HOB' | F20='N/A' | G20='10238' {=G14} | H20='GJ/p' | I20='PHp'
+D21='Boiler efficiency of the project HOB' | F21='N/A' | G21='0.61' {=F35} | H21='-' | I21='ηPJ,HOB'
+D22='CO2 emission factor of coal' | F22='Coal' | G22='9.0899999999999995E-2' {=F31} | H22='tCO2/GJ' | I22='EFCO2,coal'
+C23='Project emissions (Electricity consumption)' | F23='N/A' | G23='14' {=ROUNDUP(G24*G27,0)} | H23='tCO2/p'
+D24='Electricity consumption of the project HOB' | F24='Electricity' | G24='12' {=ROUNDUP(G25*G26/1000,0)} | H24='MWh/p' | I24='ECp'
+D25='Total hours of the project HOB operation' | F25='N/A' | G25='5088' {='MPS(input)'!E9} | H25='h/p' | I25='HMPp'
+D26='Rated power consumption of the project HOB' | F26='N/A' | G26='2.2999999999999998' {='MPS(input)'!E14} | H26='kW' | I26='RPCPJ,HOB'
+D27='CO2 emission factor of the grid' | F27='Electricity' | G27='1.103' {='MPS(input)'!E15} | H27='tCO2/MWh' | I27='EFCO2,grid'
+E29='[List of Default Values]'
+E30='CO2 Emission Factor of Coal used in HOBs' | F30='EFCO2, coal' | G30='unit'
+E31='Default emission factor applied to Lignite in fuel according to “2006 IPCC Guidelines for National Greenhouse Gas Inventory”' | F31='9.0899999999999995E-2' | G31='tCO2/GJ'
+E33='Boiler Efficiency of coal-fired HOB in Mongolia' | F33='η' | G33='unit'
+E34='Boiler Efficiency of Reference the HOB' | F34='0.53300000000000003' | G34='-'
+E35='Boiler Efficiency of the Project HOB' | F35='0.61' | G35='-'
+====================================================================================================
+### SHEET: MSS
+====================================================================================================
+C1='Monitoring Spreadsheet: JCM_MN_AM002_ver01.0' {='MPS(input)'!K1}
+C2='Reference Number: MN002' {='MPS(input)'!K2}
+A3='Monitoring Structure Sheet [Attachment to Project Design Document]'
+B5='Responsible personnel' | C5='Role'
+B6='Senior Engineer of Anu-Service Co.,Ltd' | C6='Operation of HOB; \nManagement of HOB; \nMaintenance of HOB.'
+B7='Job Manager of SUURI-KEIKAKU CO.LTD.' | C7='Administrative Agent of JCM Project; \nmaking and submitting PDD; \nmanagement of QA/QC of monitoring data;\nresponsible for overall monitoring activity; \nensures the quality of the monitoring report and the structure and procedure for producing such a document; \nappoints the civil engineer of ANU-SERVICE CO.,LTD. responsible for managing monitoring points, when necessary, to collect data and maintain and control measuring insrruments (including calibration/regular inspection) at monitoring points.'
+B8='Civil Engineer of ANU-SERVICE CO.,LTD.' | C8='Archiving the monitoring data; \nresponsible for managing monitoring points, when necessary, to collect data and maintain and control measuring instruments (including calibration/regular inspection) at monitoring points; \nOperation of Telemeter System of Heatmeter;  \nManagement of Telemeter System of Heatmeter;  \nDevelopment of Telemeter System of Heatmeter;  \nMaintenance of Telemeter System of Heatmeter.'
+====================================================================================================
+### SHEET: MRS(input)
+====================================================================================================
+L1='Monitoring Spreadsheet: JCM_MN_AM002_ver01.0' {='MPS(input)'!K1}
+L2='Reference Number: MN002' {='MPS(input)'!K2}
+A3='Monitoring Report Sheet (Input Sheet) [For Verification]'
+A5='Table 1: Parameters monitored ex post'
+B6='(a)' | C6='(b)' | D6='(c)' | E6='(d)' | F6='(e)' | G6='(f)' | H6='(g)' | I6='(h)' | J6='(i)' | K6='(j)' | L6='(k)'
+B7='Monitoring period' | C7='Monitoring point No.' | D7='Parameters' | E7='Description of data' | F7='Monitored Values' | G7='Units' | H7='Monitoring option' | I7='Source of data' | J7='Measurement methods and procedures' | K7='Monitoring frequency' | L7='Other comments'
+C8='1' | D8='PHp' | E8='Net heat quantity supplied by the project HOB during the period p.' | G8='GJ/p' | H8='Option C' | I8='Logged data of net heat quantity supplied by the project HOB' | J8='Measurement methods which are using a heatmeter meet the industrial standards (host country or international standard).\nMonitoring data is the amount of heat supplied from the project HOB.\nThis monitoring data is recorded in the data logger that is built into the heat meter. Electric data recorded on the data logger is input to the spreadsheet properly. In these monitoring activities, QA/QC  be implemented.\n- In the case that heatmeter with verification is used, the verification validity for the heatmeter does not expire till the last date of the monitoring period.\n- If the heatmeter with the verification is not required in the industrial standard, uncertainty of the calibration data of the monitoring equipment meet the following conditions;\n- It is within accepted level of the verification.\n- It is within the accuracy level of industry standard requires.\nRequired calibration frequency is the frequency which can be confirmed to be within the accuracy level of the requirement of industrial standard.' | K8='Measuring frequency: Continuously\n\nRecording frequency: Hourly' | L8='Trouble shooting procedure of missing data; Completed by the hourly minimum value (excluding abnormal value) of available recorded data during the monitoring period.'
+C9='2' | D9='HMPp' | E9='Total hours of the project HOB operation during the period p' | G9='hours/p' | H9='Option C' | I9='Identified by monitoring period' | J9='Total time from the start time of monitoring to the end time of monitoring' | K9='---' | L9='---'
+A11='Table 2: Project-specific parameters fixed ex ante'
+B12='(a)' | D12='(b)' | F12='(c)' | G12='(d)' | H12='(e)' | K12='(f)'
+B13='Parameters' | D13='Description of data' | F13='Estimated Values' | G13='Units' | H13='Source of data' | K13='Other comments'
+B14='RPCPJ,HOB' | D14='Rated power consumption of the project HOB' | F14='2.2999999999999998' {=IF('MPS(input)'!E14>0,'MPS(input)'!E14,"")} | G14='kW' | H14='Catalog value provided by the manufacturer of the project HOB' {='MPS(input)'!G14} | K14= {=IF('MPS(input)'!J14>0,'MPS(input)'!J14,"")}
+B15='EFCO2,grid' | D15='CO2 emission factor of the grid electricity consumed by the project HOB' | F15='1.103' {=IF('MPS(input)'!E15>0,'MPS(input)'!E15,"")} | G15='tCO2/MWh' | H15='The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter. The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.' {='MPS(input)'!G15} | K15= {=IF('MPS(input)'!J15>0,'MPS(input)'!J15,"")}
+A17='Table3: Ex-post calculation of CO2 emission reductions'
+B18='Monitoring Period' | D18='CO2 emission reductions' | F18='Units'
+D19='0' {=ROUNDDOWN('MRS(calc_process)'!G6, 0)} | F19='tCO2/p'
+A21='[Monitoring option]'
+B22='Option A' | D22='Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)'
+B23='Option B' | D23='Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)'
+B24='Option C' | D24='Based on the actual measurement using measuring equipments (Data used: measured values)'
+====================================================================================================
+### SHEET: MRS(calc_process)
+====================================================================================================
+I1='Monitoring Spreadsheet: JCM_MN_AM002_ver01.0' {='MRS(input)'!L1}
+I2='Reference Number: MN002' {='MRS(input)'!L2}
+A3='Monitoring Report Sheet (Calculation Process Sheet) [For Verification]'
+A5='1. Calculations for emission reductions' | F5='Fuel type' | G5='Value' | H5='Units' | I5='Parameter'
+B6='Emission reductions during the period p' | F6='N/A' | G6='0' {=G12-G18} | H6='tCO2/p' | I6='ERp'
+A7='2. Selected default values, etc.'
+B8='CO2 emission factor of coal' | F8='Coal' | G8='9.0899999999999995E-2' {=F31} | H8='tCO2/GJ' | I8='EFCO2, coal'
+B9='Boiler efficiency of the reference HOB' | F9='N/A' | G9='0.53300000000000003' {=F34} | H9='-' | I9='ηRE,HOB'
+B10='Boiler efficiency of the project HOB' | F10='N/A' | G10='0.61' {=F35} | H10='-' | I10='ηPJ,HOB'
+A11='3. Calculations for reference emissions'
+B12='Reference emissions during the period p' | F12='N/A' | G12='0' {=G13} | H12='tCO2/p' | I12='REp'
+C13='Reference Emissions' | F13='N/A' | G13='0' {=ROUNDDOWN(G14*1/G15*G16,0)} | H13='tCO2/p'
+D14='Net heat quantity supplied by the project HOB' | F14='N/A' | G14='0' {='MRS(input)'!F8} | H14='GJ/p' | I14='PHp'
+D15='Boiler efficiency of the reference HOB' | F15='N/A' | G15='0.53300000000000003' {=F34} | H15='-' | I15='ηRE,HOB'
+D16='CO2 emission factor of coal' | F16='Coal' | G16='9.0899999999999995E-2' {=F31} | H16='tCO2/GJ' | I16='EFCO2,coal'
+A17='4. Calculations of the project emissions'
+B18='Project emissions during the period p' | F18='N/A' | G18='0' {=G19+G23} | H18='tCO2/p' | I18='PEp'
+C19='Project emissions (Fossil fuel consumption)' | F19='N/A' | G19='0' {=ROUNDUP(G20*1/G21*G22,0)} | H19='tCO2/p'
+D20='Net heat quantity supplied by the project HOB' | F20='N/A' | G20='0' {=G14} | H20='GJ/p' | I20='PHp'
+D21='Boiler efficiency of the project HOB' | F21='N/A' | G21='0.61' {=F35} | H21='-' | I21='ηPJ,HOB'
+D22='CO2 emission factor of coal' | F22='Coal' | G22='9.0899999999999995E-2' {=F31} | H22='tCO2/GJ' | I22='EFCO2,coal'
+C23='Project emissions (Electricity consumption)' | F23='N/A' | G23='0' {=ROUNDUP(G24*G27,0)} | H23='tCO2/p'
+D24='Electricity consumption of the project HOB' | F24='Electricity' | G24='0' {=ROUNDUP(G25*G26/1000,0)} | H24='MWh/p' | I24='ECp'
+D25='Total hours of the project HOB operation' | F25='N/A' | G25='0' {='MRS(input)'!F9} | H25='h/p' | I25='HMPp'
+D26='Rated power consumption of the project HOB' | F26='N/A' | G26='2.2999999999999998' {='MRS(input)'!F14} | H26='kW' | I26='RPCPJ,HOB'
+D27='CO2 emission factor of the grid' | F27='Electricity' | G27='1.103' {='MRS(input)'!F15} | H27='tCO2/MWh' | I27='EFCO2,grid'
+E29='[List of Default Values]'
+E30='CO2 Emission Factor of Coal used in HOBs' | F30='EFCO2, coal' | G30='unit'
+E31='Default emission factor applied to Lignite in fuel according to “2006 IPCC Guidelines for National Greenhouse Gas Inventory”' | F31='9.0899999999999995E-2' | G31='tCO2/GJ'
+E33='Boiler Efficiency of coal-fired HOB in Mongolia' | F33='η' | G33='unit'
+E34='Boiler Efficiency of Reference the HOB' | F34='0.53300000000000003' | G34='-'
+E35='Boiler Efficiency of the Project HOB' | F35='0.61' | G35='-'

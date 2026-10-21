@@ -80,6 +80,16 @@ const LayoutSider = (props: LayoutSiderProps) => {
         <SwapOutlined />
       )
     );
+    // The three-body authorisation chain the Climate Law describes
+    // (NAMEM evaluates -> MoED consents -> MECC determines). Built for the
+    // feasibility demo; see Pages/Authorisation/authorisationChainPage.tsx.
+    items.push(
+      getItem(
+        t("nav:authorisationChain", "Authorisation chain"),
+        "authorisationChain",
+        <SafetyCertificateOutlined />
+      )
+    );
   }
 
   items.push(

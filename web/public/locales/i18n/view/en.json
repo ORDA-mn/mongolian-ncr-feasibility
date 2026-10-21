@@ -80,7 +80,7 @@
   "country": "Country",
   "company": "Company",
   "accept": "Accept",
-  "certifier": "Certifier",
+  "certifier": "Third-Party Verifier",
   "seeMine": "Mine",
   "tlRejectTitle": "Transfer Request Rejected",
   "tlTxRejectDesc": "The request to transfer {} {} credits from {} to {} was rejected by {}",

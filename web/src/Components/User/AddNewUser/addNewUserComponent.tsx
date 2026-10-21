@@ -374,7 +374,13 @@ export const AddNewUserComponent = (props: any) => {
                 <div style={{ position: 'relative' }}>
                   <MockupBadge label="Designation (RBAC)">
                     <Form.Item
-                      label="Designation (demo: eight-role RBAC mockup)"
+                      // The "(demo: eight-role RBAC mockup)" qualifier that
+                      // used to be here is carried by MockupBadge instead, so
+                      // it appears or not with VITE_APP_ENABLE_MOCKUP_BADGES
+                      // like every other mockup marker — rather than being
+                      // baked into the label where the badge toggle cannot
+                      // reach it.
+                      label="Designation"
                       initialValue={state?.record?.designation}
                       name="designation"
                     >

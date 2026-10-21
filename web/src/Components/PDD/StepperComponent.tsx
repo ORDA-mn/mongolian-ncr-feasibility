@@ -187,54 +187,89 @@ const StepperComponent = (props: any) => {
             const data = res?.data;
             setDocumentId(data?.refId);
 
-            let projectDetails = BasicInformationDataMapToFields(data.data?.projectDetails);
+            // One try/catch per section on purpose: a throw in any single mapper
+            // must cost that section only, and say so, instead of blanking the
+            // whole report the way a shared catch did.
+            try {
+              let projectDetails = BasicInformationDataMapToFields(data.data?.projectDetails);
 
-            if (state?.mode === FormMode.EDIT) {
-              const docVersions = state?.documents?.[DocumentEnum.PDD]?.version;
-              console.log('----------state-------', state);
-              const latestVersion = docVersions ? docVersions + 1 : 1;
+              if (state?.mode === FormMode.EDIT) {
+                const docVersions = state?.documents?.[DocumentEnum.PDD]?.version;
+                console.log('----------state-------', state);
+                const latestVersion = docVersions ? docVersions + 1 : 1;
 
-              projectDetails = {
-                ...projectDetails,
-                versionNumber: latestVersion,
-              };
+                projectDetails = {
+                  ...projectDetails,
+                  versionNumber: latestVersion,
+                };
+              }
+              form1.setFieldsValue(projectDetails);
+            } catch (error) {
+              console.error('error mapping projectDetails', error);
             }
-            form1.setFieldsValue(projectDetails);
 
-            const descripitonOfProjectActivity = descriptionOfProjectActivityDataMapToFields(
-              data.data?.projectActivity
-            );
-            form2.setFieldsValue(descripitonOfProjectActivity);
+            try {
+              const descripitonOfProjectActivity = descriptionOfProjectActivityDataMapToFields(
+                data.data?.projectActivity
+              );
+              form2.setFieldsValue(descripitonOfProjectActivity);
+            } catch (error) {
+              console.error('error mapping descripitonOfProjectActivity', error);
+            }
 
-            const applicationOfMethodology = applicationOfMethodologyDataMapToFields(
-              data?.data?.applicationOfMethodology
-            );
-            form3.setFieldsValue(applicationOfMethodology);
+            try {
+              const applicationOfMethodology = applicationOfMethodologyDataMapToFields(
+                data?.data?.applicationOfMethodology
+              );
+              form3.setFieldsValue(applicationOfMethodology);
+            } catch (error) {
+              console.error('error mapping applicationOfMethodology', error);
+            }
 
-            const startDateCreditingPeriod = startDateCreditingPeriodDataMapToFields(
-              data?.data?.startDateCreditingPeriod
-            );
+            try {
+              const startDateCreditingPeriod = startDateCreditingPeriodDataMapToFields(
+                data?.data?.startDateCreditingPeriod
+              );
 
-            form4.setFieldsValue(startDateCreditingPeriod);
+              form4.setFieldsValue(startDateCreditingPeriod);
+            } catch (error) {
+              console.error('error mapping startDateCreditingPeriod', error);
+            }
 
-            const environmentImpacts = environmentImpactsDataMaptoFields(
-              data?.data?.environmentImpacts
-            );
+            try {
+              const environmentImpacts = environmentImpactsDataMaptoFields(
+                data?.data?.environmentImpacts
+              );
 
-            form5.setFieldsValue(environmentImpacts);
+              form5.setFieldsValue(environmentImpacts);
+            } catch (error) {
+              console.error('error mapping environmentImpacts', error);
+            }
 
-            const localStakeholderConsultation = localStakeholderConsultationDataMaptoFields(
-              data?.data.localStakeholderConsultation
-            );
-            form6.setFieldsValue(localStakeholderConsultation);
+            try {
+              const localStakeholderConsultation = localStakeholderConsultationDataMaptoFields(
+                data?.data.localStakeholderConsultation
+              );
+              form6.setFieldsValue(localStakeholderConsultation);
+            } catch (error) {
+              console.error('error mapping localStakeholderConsultation', error);
+            }
 
-            const approvalAndAuthorization = approvalAndAuthorizationDataMapToFields(
-              data?.data.approvalAndAuthorization
-            );
-            form7.setFieldsValue(approvalAndAuthorization);
+            try {
+              const approvalAndAuthorization = approvalAndAuthorizationDataMapToFields(
+                data?.data.approvalAndAuthorization
+              );
+              form7.setFieldsValue(approvalAndAuthorization);
+            } catch (error) {
+              console.error('error mapping approvalAndAuthorization', error);
+            }
 
-            const appendix = appendixDataMapToFields(data?.data.appendix);
-            form8.setFieldsValue(appendix);
+            try {
+              const appendix = appendixDataMapToFields(data?.data.appendix);
+              form8.setFieldsValue(appendix);
+            } catch (error) {
+              console.error('error mapping appendix', error);
+            }
           }
         } catch (error) {
           console.log('error', error);

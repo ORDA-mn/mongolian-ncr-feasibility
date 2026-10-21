@@ -37,9 +37,8 @@ import { Designation } from "../enum/designation.enum";
 // in. This keeps Phase 1's approval-gate code completely untouched.
 //
 // Legal basis for the ring-fence (corrected 2026-08-14 against the enacted
-// Climate Change Law of 2 July 2026 — see the CORRECTION blocks in
-// context/Mongolia_NCR_Phase2_Technical_Report_0618_CTO.docx.md §8.1):
-// the report cites Climate Law Art. 14.2 as requiring a domestic NDC
+// Climate Change Law of 2 July 2026, context/Climate Law last.pdf): the
+// Phase 2 technical report §8.1 cites Climate Law Art. 14.2 as requiring a domestic NDC
 // reserve, but enacted Art. 14.2 says close to the opposite — that NO
 // corresponding adjustment is made for outcomes not authorized for
 // international transfer. It is a scope limit on when a CA applies, not a
