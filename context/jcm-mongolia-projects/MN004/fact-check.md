@@ -8,6 +8,11 @@ Target of the audit: the MN004 block of `scripts/seed-demo-data-jcm.sh`
 (lines ~3119–4214) plus its repeat cycles (~6890 and ~7288). That script is
 **read-only for this audit** — nothing below has been changed there.
 
+> **Status since the audit:** the grid emission factor (now 0.797) and the derived
+> MWh figures have since been corrected in the seed. The validator (JMA, not
+> LRQA) and the third-period verifier (KBS) are not yet reflected. The tables
+> below record the seed as audited.
+
 ## The spreadsheet settles the arithmetic
 
 `JCM_MN004_MP.xlsx` (extracted to `JCM_MN004_MP.txt`) publishes what the PDD

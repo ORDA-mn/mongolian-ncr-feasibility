@@ -8,10 +8,11 @@ services:
     container_name: db
     image: postgres
     restart: always
+    # Loopback only: nothing outside this host needs the database.
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
-      POSTGRES_PASSWORD: "<ANY PASSOWORD>"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       POSTGRES_USER: root
       PSQL_USERNAME: root
       # POSTGRES_HOST_AUTH_METHOD: trust
@@ -30,8 +31,13 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       RUN_MODULE: national-api
+      # TypeORM schema sync (see app-config/configuration.ts). Off by default.
+      # Set DB_SYNCHRONIZE=true for the first boot against an empty database,
+      # or the backend fails with `relation "counter" does not exist`. Only
+      # this service gets it, so the services don't race to build the schema.
+      DB_SYNCHRONIZE: "${DB_SYNCHRONIZE:-false}"
       FAKE_EXTERNAL_URL: "http://fake-external:3200/fake-external"
       rootEmail: root@localhost.test
       cfAdminEmail: cf-admin@localhost.test
@@ -115,7 +121,7 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       RUN_PORT: 3100
       RUN_MODULE: analytics-api
       DOMAIN_MAP: "true"
@@ -132,7 +138,7 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       # ,data-importer
       RUN_MODULE: replicator,async-operations-handler
       LOCATION_SERVICE: OPENSTREET
@@ -146,7 +152,7 @@ services:
       ITMO_API_KEY: ""
       ITMO_EMAIL: ""
       ITMO_PASSWORD: ""
-      MRV_ENDPOINT: "http://192.168.123.20:9000"
+      MRV_ENDPOINT: "${MRV_ENDPOINT:-}"
       SYNC_ENABLE: false
       MRV_API_TOKEN: ""
       BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
@@ -155,19 +161,23 @@ services:
       ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
     volumes:
       - filestore:/app/backend/services/public
+  # SIMULATED external registries (KHUR, DAN, CAD Trust, JCM, NDC/GHG, KYC,
+  # MRV) for the feasibility demo. Replace with real integrations for any
+  # real deployment. Bound to loopback because it exposes unauthenticated
+  # _admin/toggle-failure endpoints.
   fake-external:
     build:
       context: .
       dockerfile: ./backend/services/Dockerfile
     ports:
-      - "3200:3200"
+      - "127.0.0.1:3200:3200"
     depends_on:
       - db
       - national
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       RUN_PORT: 3200
       RUN_MODULE: fake-external-systems
       DOMAIN_MAP: "true"
@@ -184,10 +194,10 @@ services:
   #   environment:
   #     DB_HOST: db
   #     DB_USER: root
-  #     DB_PASSWORD: "<ANY PASSOWORD>"
+  #     DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
   #     RUN_MODULE: async-operations-handler
   #     SMTP_ENDPOINT: email-smtp.us-east-1.amazonaws.com
-  #     SMTP_PASSWORD: "<ANY PASSOWORD>"
+  #     SMTP_PASSWORD: ""
   #     ASYNC_OPERATIONS_TYPE: Database
   web:
     build:
@@ -210,6 +220,10 @@ services:
         # them to separate custom work from upstream. Set it to "false"
         # for presentations, where the pills read as unfinished software.
         VITE_APP_ENABLE_MOCKUP_BADGES: "${VITE_APP_ENABLE_MOCKUP_BADGES:-true}"
+        # "true" lets a presenter override displayed actors, timeline rows and
+        # chain stages from the browser console, each marked with a visible
+        # tag. Off by default: on a registry, display overrides must be opt-in.
+        VITE_APP_ENABLE_DEMO_OVERRIDES: "${VITE_APP_ENABLE_DEMO_OVERRIDES:-false}"
     ports:
       - "3030:3030"
     depends_on:

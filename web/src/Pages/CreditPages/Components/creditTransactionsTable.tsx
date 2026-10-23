@@ -328,7 +328,6 @@ export const CreditTransactionsTableComponent = (props: any) => {
                 showSizeChanger: true,
                 onChange: onPaginationChange,
               }}
-              // eslint-disable-next-line no-unused-vars
               onChange={(val: any, _: any, sorter: any) => onHandleTableChange(val, sorter)}
               locale={{
                 emptyText: (

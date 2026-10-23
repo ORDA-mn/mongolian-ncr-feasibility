@@ -44,7 +44,7 @@ export class User implements EntitySubject {
   // Mongolia NCR demo Phase 5: Chapter 8.6.2.5 registering-admin position,
   // and §8.6.2.7-9 declaration acceptance (stored as a single timestamp,
   // audit-trail-friendly per §8.19, rather than three booleans). Both
-  // nullable — only set on self-registration. See docs/PLAN.md Phase 5.
+  // nullable — only set on self-registration. See docs/DEVELOPMENT_LOG.md Phase 5.
   @Column({ nullable: true })
   position: string;
 
@@ -75,7 +75,7 @@ export class User implements EntitySubject {
 
   // Mongolia NCR demo: eight-role RBAC mockup, orthogonal to companyRole/
   // role. Nullable/optional so existing users are unaffected — see
-  // docs/PLAN.md Phase 1.
+  // docs/DEVELOPMENT_LOG.md Phase 1.
   @Column({
     type: "enum",
     enum: Designation,

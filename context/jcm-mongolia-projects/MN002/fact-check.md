@@ -5,6 +5,10 @@ Sources read: `pdd_file_MN002.pdf`, `JCM_MN002_MP.xlsx` (newly extracted to
 reports, the JCM registry General tab (re-fetched 2026-08-18), `issuance.md`,
 and the MN002 block of `scripts/seed-demo-data-jcm.sh` (read only).
 
+> **Status since the audit:** the CARBOROBOT C300 additionality text has since been
+> corrected in the seed. The per-cycle verifier change (LCTC for cycles 2–3)
+> is not yet reflected. The tables below record the seed as audited.
+
 ## Documents: nothing is missing
 
 | Claimed missing in `README.md` | Reality |

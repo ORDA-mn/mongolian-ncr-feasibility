@@ -6,7 +6,7 @@ everything built for the Mongolia NCR feasibility demo. It mirrors the
 "What Must Be Custom-Built for Mongolia" comparison table in the
 Phase 2 Technical Report (June 2026, §2.2), updated
 with actual build status. Full build narrative, corrections, and file-level
-detail live in `docs/PLAN.md`; this is the index/summary.
+detail live in `docs/DEVELOPMENT_LOG.md`; this is the index/summary.
 
 **Read this alongside the caveat that governs the whole demo**: everything
 below is a *feasibility mockup*, not a production implementation — most
@@ -23,7 +23,7 @@ production-hardened.
 |---|---|---|---|---|---|
 | 1 | Corresponding Adjustment (CA) Module | Custom Development | Tracks Article 6.2 corresponding-adjustment debits against Mongolia's live NDC headroom: a CA register keyed to each international transfer, a singleton NDC headroom register (target / confirmed debits / domestic reserve ring-fence / remaining headroom), and a hard blocking check that rejects any transfer that would breach the ring-fence before the ledger write happens. | **DONE** — CA register, NDC headroom ring-fence (blocking), lazy dual-sign reconciliation | Phase 2 |
 | 2 | Activity Lifecycle State Machine (14-status) | Custom Development | A 14-value regulatory lifecycle status computed on read from the existing project/activity data, extending the frontend's pre-existing 25-value status enum so the timeline UI shows the full regulatory sequence instead of the backend's native 5 stages. | **DONE** — `ProjectLifecycleStatus`, computed on read | Phase 3 |
-| 3 | Credit Lifecycle State Machine (15 statuses) | Custom Development | A credit-block-level state machine (issued → held → split/transferred → retired/internationally-transferred → cancelled, etc.) — the platform natively has no equivalent state tracking at the credit-block level at all. | **DONE**, naming diverged from report's OMGE/Adaptation vocabulary — see PLAN.md correction | Phase 3 |
+| 3 | Credit Lifecycle State Machine (15 statuses) | Custom Development | A credit-block-level state machine (issued → held → split/transferred → retired/internationally-transferred → cancelled, etc.) — the platform natively has no equivalent state tracking at the credit-block level at all. | **DONE**, naming diverged from report's OMGE/Adaptation vocabulary — see the correction in `docs/DEVELOPMENT_LOG.md` | Phase 3 |
 | 4 | Transfer Type Taxonomy (10 types) | Custom Development | A 10-type transfer classification (domestic, international, retirement, cancellation, split, reversal, etc.) replacing the platform's native generic single transfer type. | **DONE**, taxonomy complete but only 5/10 have a live create-flow (ISSUED, TRANSFERED, INTERNATIONAL_TRANSFER, RETIRED, VOLUNTARY_CANCELLATION); OMGE cancellation, adaptation-levy, reserve transfer flows still unbuilt | Phase 3 |
 | 5 | Dual-Level Approval / four-tier sign-off (NCR Reg. §8.19.3) | Custom Development | Requires two designated officers (Primary + Secondary Registry Authority) to both sign off before a high-risk action — credit issuance or an ITMO transfer — completes, on top of the platform's native single-approver model. | **DONE** — `ApprovalGateEntity`, gates credit issuance (Tier 3) and ITMO transfer (Tier 3+4) | Phase 1 |
 | 6 | Pre-Transfer Validation Workflow | Custom Development | A chain of pre-conditions (credit eligibility, dual sign-off, CA/ring-fence adequacy) that must all pass before an international transfer is allowed to proceed, replacing the platform's native no-pre-check transfer path. | **PARTIAL** — Tier 3 sign-off + Tier 4 CA/ring-fence check block international transfer; OMGE confirmation and reserve-adequacy checks not yet distinct gates | Phase 1/2 |
@@ -31,7 +31,7 @@ production-hardened.
 | 8 | GHG Inventory System Integration (8.25) | Custom Development | A connector that pulls national GHG inventory baseline figures from CCRCC's (simulated) system into the registry — zero native coverage on the platform. | **DONE** (fake responder) — read-only baseline feed | Phase 4.3 |
 | 9 | One-Way Cryptographic MRV Ingestion Gateway | Custom Development | Verifies the cryptographic signature on monitoring-report data sourced from ADB's National MRV Framework before it's accepted into a Monitoring report, standing in for the real HSM-backed signer that doesn't exist yet. | **DONE** (fake responder, HMAC-based) — verify badge on Monitoring reports | Phase 4.5 |
 | 10 | KYC Sanctions Screening API | Custom Development | Screens new organisations against a sanctions deny-list at registration time, per Art. 8.6.3 — the platform has no KYC/sanctions-screening layer natively. | **DONE** (fake responder) — advisory, non-blocking on org registration | Phase 4.4 |
-| 11 | Mongolian Cyrillic Localization | Custom Development | Full UI, notifications, and public-portal translation into Mongolian Cyrillic script. | **NOT DONE** — explicitly out of scope this round (i18n loader is language-agnostic; see PLAN.md intro / `docs/TODO.md`) | — |
+| 11 | Mongolian Cyrillic Localization | Custom Development | Full UI, notifications, and public-portal translation into Mongolian Cyrillic script. | **NOT DONE** — explicitly out of scope this round (i18n loader is language-agnostic; see `docs/HANDOVER.md`, Known limitations) | — |
 | 12 | OMGE / Adaptation Levy Gates | Configuration | Hard validation gates enforcing the 2% Overall Mitigation in Global Emissions cancellation and the (Singapore IA) 5% adaptation levy on qualifying transfers. | **PARTIAL** — Reserve/Adaptation/Government withholding computed at issuance; OMGE 2% cancellation and Singapore adaptation-levy hard gates not built | Phase 6 |
 | 13 | Reserve Account Percentage | Configuration | An admin-editable buffer-reserve withholding percentage applied at credit issuance, with the resulting Reserve balance publicly disclosed per §8.14.6 — the platform has no buffer/reserve concept natively. | **DONE** — admin-editable withholding %, public disclosure endpoint | Phase 6 |
 | 14 | JCM/JCMA Bilateral API Connector | Configuration | Reports issuances, transfers, and corresponding adjustments to Japan's JCM/JCMA bilateral partner system, and pulls activity status back — the platform has no bilateral-partner API integration natively. | **DONE** (fake responder) — issuance/transfer/CA/activity sync, non-blocking on failure | Phase 4.2 |
@@ -59,7 +59,7 @@ registry#features-and-user-flow` and surrounding sections) documents as a
 native feature, whether or not it was already called out above. "Status in
 this fork" distinguishes untouched-and-used, untouched-and-unused, and
 extended-on-top — nothing in this table was rewritten or replaced (see
-PLAN.md's non-negotiable additive-only constraint).
+the additive-only constraint in `docs/DEVELOPMENT_LOG.md`).
 
 | Feature | Description | Status in this fork |
 |---|---|---|
@@ -89,21 +89,21 @@ PLAN.md's non-negotiable additive-only constraint).
 
 ## Known gaps / explicitly deferred
 
-- **Mongolian Cyrillic localization** (#11) — out of scope this round by
-  explicit user decision; i18n architecture already supports it.
+- **Mongolian Cyrillic localization** (#11) — out of scope for this phase;
+  the i18n architecture already supports it.
 - **Full account-lifecycle routing for §8.5.2** (#19) — only Reserve,
   Adaptation, and Government accounts carry real withholding math; the
   other 6 government-scoped account types (Cancellation, Closure, OMGE,
   Suspense, Pending, International) show as real zero-balance rows but have
   no flow that ever populates them. Suspense-account dispute freezing has
-  no dispute entity to hang off yet. Full writeup: `docs/TODO_LIFECYCLE_ROUTING.md`.
+  no dispute entity to hang off yet. Details: `docs/HANDOVER.md`, Known limitations.
 - **OMGE 2% / adaptation-levy 5% hard gates** (#12) — taxonomy exists
   (#4) but no enforcement path.
 - **Dead code found, not removed**: the legacy `Programme` entity/
   controller (pre-rename from `Programme` → `Project`, per `CHANGES.md`
   v2.0) and upstream's `CadtApiService`/`CadtModule` are both unreachable
   from the live system but still present — candidates for cleanup if this
-  goes back upstream. See `docs/TODO.md`.
+  goes back upstream. See `docs/HANDOVER.md`, Known limitations.
 
 ---
 

@@ -4,17 +4,18 @@ import { Body, Controller, Post, Query } from "@nestjs/common";
 // ESB architecture, operated by the National Data Center since 2018)
 // responder. Real KHUR lets government systems pull/verify data from other
 // agencies' registries through one standardized bus rather than bespoke
-// point-to-point integrations. Raised as a candidate national integration
-// during COP_UPDATES.md triage (item 8) — see docs/COP_UPDATES_RESPONSE.md.
+// point-to-point integrations. Added as a candidate national integration
+// after stakeholder review of the demo.
 //
 // Mongolia NCR demo Phase 5: wired into company self-registration
 // (KhurExchangeService) to model the two named High-priority services from
 // context/Technical Requirement EN (1).docx.md §1.6 — getLegalEntityInfo
 // (WS100301, legal-status check) and getLegalEntityDirectorInfo (WS100302,
 // director/authorized-signatory lookup, used to prefill the beneficial-
-// owner field from Chapter 8.6.2.6). See docs/PLAN.md Phase 5,
-// docs/TODO_KHUR-DAN.md. Still a callable stand-in only, no real KHUR
-// connection — advisory, never blocks registration.
+// owner field from Chapter 8.6.2.6). See docs/DEVELOPMENT_LOG.md Phase 5. Still a
+// stand-in only, no real KHUR connection — advisory, never blocks
+// registration. A real integration needs National Data Center access; see
+// docs/HANDOVER.md (Known limitations).
 //
 // In-memory registry data, reset on container restart. Registry keys are
 // illustrative (real KHUR exposes many agency-specific registries, not
@@ -32,8 +33,9 @@ interface DirectorRecord {
 }
 
 // 5010020 is the organisation registered through the public form at
-// /registerCompany in the demo walkthrough (Taishir Green Energy State-Owned
-// JSC). It has to be in this register for the walkthrough to be truthful: the
+// /registerCompany in the documented demo (docs/STAKEHOLDER_DEMO_GUIDE_JCM.md;
+// Taishir Green Energy State-Owned JSC). It has to be in this register for the
+// demo to be truthful: the
 // registry claims to verify the applicant's legal identity against the
 // national business register and to retrieve, not accept as typed, the
 // beneficial owner. With no record here the profile showed KHUR: NOT_FOUND —
@@ -45,7 +47,7 @@ interface DirectorRecord {
 // about a real company's real state registration — Taishir's actual state
 // registration number appears in NONE of the MN007 source documents we hold
 // (PDD, validation report, verification report, summary were all searched),
-// and inventing one is exactly what JCM secretariat comment #15 objected to.
+// and inventing one is exactly what JCM secretariat review objected to.
 //
 // 5010030 / Everyday Farm LLC below is an additional sample organisation, for
 // registering a second company through the same form. The earlier sole entry,

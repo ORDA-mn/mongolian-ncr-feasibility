@@ -105,7 +105,7 @@ introduces the Users/Roles model before Phase B needs it.
    | Fax Number | optional, can leave blank |
    | Province | `Tuv` (multi-select — the dropdown is now backed by real aimags) |
    | Address | `14 Bayanzurkh Street, Zuunmod, Tuv Province, Mongolia` |
-   | State Registration Certificate / Charter Document / Authorized Representative's Decision | all three required — upload any PDF/JPEG/PNG on hand, no real-document requirement for the demo (Chapter 8.6 alignment, `docs/PLAN.md` Phase 5) |
+   | State Registration Certificate / Charter Document / Authorized Representative's Decision | all three required — upload any PDF/JPEG/PNG on hand, no real-document requirement for the demo (Chapter 8.6 alignment, `docs/DEVELOPMENT_LOG.md` Phase 5) |
    | Beneficial Owner Information | optional — leave blank to demo the KHUR auto-fill in step 5 below |
 
    Click into the Province field, select **Tuv**, then click elsewhere
@@ -127,7 +127,7 @@ introduces the Users/Roles model before Phase B needs it.
 
    Check all three declaration boxes (AML/sanctions, conflict of
    interest, terms of use) — all three are required to submit (Chapter
-   8.6 alignment, `docs/PLAN.md` Phase 5).
+   8.6 alignment, `docs/DEVELOPMENT_LOG.md` Phase 5).
 
    Click **Submit**.
 4. Log in as **root** (DNA), go to **Companies** — the new org appears
@@ -140,7 +140,7 @@ introduces the Users/Roles model before Phase B needs it.
    matches the fake KHUR responder's seeded record, so this is also a
    good moment to point at the **Beneficial Owner** field on the
    profile: it auto-filled from KHUR's director lookup since it was
-   left blank in step 2 (Chapter 8.6 alignment, `docs/PLAN.md` Phase 5).
+   left blank in step 2 (Chapter 8.6 alignment, `docs/DEVELOPMENT_LOG.md` Phase 5).
    Both badges carry the **Custom Build** badge (Phase D.4 / Phase 5):
    real sanctions-screening and legal-entity-lookup calls to fake
    responders, not native platform behavior.

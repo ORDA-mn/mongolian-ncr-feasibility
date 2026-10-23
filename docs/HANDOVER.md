@@ -1,0 +1,237 @@
+# Handover Note
+
+This repository is the code deliverable of a **feasibility study** for
+Mongolia's National Carbon Registry (NCR), prepared by ORDA for UNDP
+Mongolia and the Ministry of Environment and Climate Change (MECC). It is a
+working demo, not a production system. This note is for whoever takes the
+code further.
+
+## What's in this repository
+
+- **A fork of UNDP's National Carbon Registry (DPG v2.0).** The upstream
+  platform is used as-is wherever it already met the requirement; custom
+  work was added on top, additively (new tables, columns, enums, modules,
+  pages) rather than by rewriting upstream code.
+- **`docs/CUSTOM_FEATURES.md`** — catalogue of every custom feature, its
+  build status, and how it maps to the Phase 2 Technical Report.
+- **`docs/README_feasibility.md`** — running, seeding, resetting and
+  deploying the stack; demo credentials.
+- **`docs/DEMO_GUIDE.md`, `docs/STAKEHOLDER_DEMO_GUIDE.md`,
+  `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`** — click-through demo scripts.
+- **`docs/DEVELOPMENT_LOG.md`** — the phase-by-phase build log, including
+  design decisions and corrections made along the way.
+- **`context/`** — reference material used to build the demo:
+  - `jcm-mongolia-projects/` — cached public filings for the seven JCM
+    Mongolia projects (PDDs, monitoring plans, monitoring/verification
+    reports, text extractions), per-project summaries, and fact-checks of
+    the seed data against those filings. See its `README.md`.
+  - `Climate Law last.pdf` — Mongolia's Law on Climate Change.
+  - `БҮЛЭГ 8. ҮНДЭСНИЙ НҮҮРСТӨРӨГЧИЙН БҮРТГЭЛ (1).docx.md` — Chapter 8
+    (National Carbon Registry) of the draft NCR regulation. **DRAFT — the
+    client's text, not for redistribution.**
+  - `Technical Requirement EN (1).docx.md`, `Data Requirement EN_MN
+    (1).docx.md` — earlier requirement memos (integration requirements for
+    KHUR/DAN, data requirements).
+
+## Simulated vs real
+
+Everything runs locally in Docker; no real external system is called.
+
+- **`fake-external` service** (`backend/services/src/fake-external-systems/`,
+  port 3200, bound to `127.0.0.1`) stands in for every external system:
+  - CAD Trust (Climate Action Data Trust) registry sync
+  - JCM / JCMA bilateral transfer sync (Japan)
+  - NDC tracking / GHG inventory sync
+  - KYC sanctions screening
+  - MRV cryptographic signing gateway
+  - KHUR (state data exchange) legal-entity and director lookups — called
+    from company self-registration, advisory only
+  - DAN (national identity / SSO) — callable stand-in only, not wired
+    into any login or registration flow
+
+  Most (CAD Trust, JCM, MRV, KHUR, DAN) have an `_admin/toggle-failure`
+  endpoint to demo failure handling.
+  Replacing one with a real integration means pointing its client at the
+  real endpoint (e.g. `CADTRUST_ENDPOINT`, `MRV_ENDPOINT`) with real
+  credentials, and in most cases adapting the request/response shapes.
+- **"Custom Build" badges** (`MockupBadge`) mark every custom surface in
+  the UI. They are controlled by the web build arg
+  `VITE_APP_ENABLE_MOCKUP_BADGES` (default `true`).
+- **"Feasibility Prototype" banner** (`FeasibilityBanner`) is shown on the
+  login page, home page and app layout. It is not flag-controlled (a
+  viewer can dismiss it per session). Don't remove or hide one of these
+  on its own: if the badges are switched off, keep the banner, and vice
+  versa. Together they are the only on-screen signal that the system is a
+  prototype with simulated parts.
+- **Demo display overrides** (`web/src/Components/DemoOverride/`) let a
+  browser-side value rewrite what a few screens show (the header's acting
+  body, audit-trail entries, the authorisation chain's starting stage).
+  They are off unless the web build sets
+  `VITE_APP_ENABLE_DEMO_OVERRIDES="true"`, and when on, every overridden
+  value carries a "Display override active" tag. Leave this off outside a
+  demo.
+- **Seed data** is illustrative except where it reproduces public JCM
+  filings (see "Demo credentials and data" below).
+
+## Values the client must supply before real use
+
+These print on generated letters and documents, or configure the system.
+All are in `docker-compose.yml` unless noted.
+
+| Key | Current value | Notes |
+| --- | --- | --- |
+| `DB_PASSWORD` (`.env`) | — | Required; compose will not start without it. |
+| `USER_JWT_SECRET`, `REFRESH_TOKEN_JWT_SECRET`, `ADMIN_JWT_SECRET` (`.env`) | — | Required; backend throws at startup without them. |
+| `MAPBOX_ACCESS_TOKEN` (`.env`) | — | Map picker on the INF form. |
+| `countryClimateFundName`, `climateFundName` | `[Mongolia Climate Fund - TBD]` | No national climate-fund body identified yet; confirm whether this role applies. |
+| `exComName` | `[Mongolia Executive Committee - TBD]` | Confirm which body (if any) maps to upstream's `ExecutiveCommittee` role. |
+| `CONTACT_EMAIL` | `registry-contact@example.mn` | Printed on the letter of intent response. |
+| `MINISTER_NAME_AND_DESIGNATION` | the office: "State Secretary, Ministry of Environment and Climate Change" | Signs every generated letter. Confirm the signatory. |
+| `MINISTRY_NAME` | `Ministry of Environment and Climate Change` | Named on generated letters. |
+| `CREDIT_IDENTIFIER` | `MNCR` | Serial-number component; confirm against the regulation. |
+| `FIRST_TRANSFERRING_PARTY_ID` | `01` | Serial-number component. |
+| `SOURCE_EMAIL` | not set (defaults to empty) | Sender address; needed once email is enabled (`IS_EMAIL_DISABLED` is `true`). |
+| `SMTP_ENDPOINT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | upstream AWS SES endpoint, empty credentials | Replace with the registry's own mail service. |
+| `CADTRUST_ENDPOINT`, `MRV_ENDPOINT` | empty | Real endpoints when integrations go live. |
+| `rootEmail`, `cfAdminEmail`, `exComAdminEmail` | `*@localhost.test` | Real administrator addresses. |
+| `logoBase64` | empty | Optional organisation logo for the root (NAMEM) company. |
+| `HOST`, `BACKEND_HOST`, `VITE_APP_BACKEND`, `VITE_APP_STAT_URL` | `localhost` URLs | Real domain once assigned. |
+
+**Upstream defaults to review** in
+`backend/services/libs/core/src/app-config/configuration.ts`: these fall
+back to UNDP's own infrastructure when the variable is unset — SMTP
+endpoint (`SMTP_ENDPOINT`), async SQS queue (`ASYNC_QUEUE_NAME`), ITMO
+platform endpoint (`ITMO_ENDPOINT`), registry sync endpoint
+(`SYNC_ENDPOINT`), `HOST` (`https://test.carbreg.org`), and the hardcoded
+`liveChat` link. Set or remove each before real use.
+
+Also placeholder in the web app: `og:url` (`https://ncr.example.mn/`) and
+the social-share image in `web/index.html`; the Privacy Policy and Terms of
+Use pages are upstream **sample** legal text naming "CountryX" and need
+real, legally reviewed replacements rather than a find-and-replace.
+
+## Demo credentials and data
+
+- The seed scripts (`scripts/seed-all.sh` and the three scripts it runs)
+  set every seeded user's password, root included, to a shared demo
+  password (`DEMO_PASSWORD`, default `Demo1234!`).
+- Passwords are stored unencoded: `ENCODE_PASSWORD` is unset in
+  `docker-compose.yml`, and the seed scripts write passwords directly into
+  Postgres. The Postgres user is `root`.
+- Seeded people and most organisations are illustrative personas, not
+  real officials. The JCM projects reproduce public filings from
+  jcm.go.jp; `context/jcm-mongolia-projects/*/fact-check.md` records
+  where seeded values were checked against those filings and which
+  discrepancies remain.
+- **Before any real use:** set `ENCODE_PASSWORD`, remove or replace all
+  seeded users and organisations, and generate fresh database and JWT
+  secrets.
+
+## Secrets in git history (upstream)
+
+The repository history is inherited from upstream UNDP and contains
+credentials committed in 2023 and earlier:
+
+- an AWS SES SMTP username/password pair (an old `docker-compose.yml`);
+- an ITMO platform API key;
+- Mapbox public tokens (old `web/.env-cmdrc`, `MapboxComponent.tsx`,
+  `Dashboard/config.json`);
+- AWS access key IDs (`AKIA…`) in old `backend/services/.env.dev`,
+  `.env.prod` and `configuration.ts`.
+
+The current tree still contains `backend/services/.env.dev` and
+`backend/services/.env.prod`. They are upstream files loaded only on the
+upstream serverless path (`app-config.module.ts`, selected by `NODE_ENV`);
+the Docker stack runs with `NODE_ENV=production` and does not read them.
+They point at UNDP infrastructure. Their `SMTP_USERNAME` held an AWS
+access key ID; it has been blanked in the tree but remains in history.
+`backend/services/serverless.yml` (upstream's AWS Lambda
+deployment) is likewise not used by this fork.
+
+**Recommendation:** UNDP should confirm that all of these credentials have
+been revoked. History was not rewritten, so as not to break the fork's
+relationship with upstream. For the same reason the gitleaks CI check
+(`.github/workflows/gitleaks.yml`) scans only new commits; it would
+otherwise fail on the inherited history.
+
+## Known limitations
+
+**Scope and quality**
+
+- No Mongolian locale. The i18n framework supports it, but only English,
+  French and Spanish files exist, and many new pages hardcode English
+  strings rather than using i18n keys.
+- The fork's new services have no automated tests, and upstream's backend
+  specs largely fail in this setup. The web lint run reports pre-existing
+  errors.
+- All external integrations are simulated (see above).
+- No TLS, reverse proxy or login rate-limiting beyond upstream's
+  per-endpoint limits.
+- First boot needs `DB_SYNCHRONIZE=true`; there are no migrations. A
+  replicator start-up ordering issue occasionally needs
+  `docker compose restart replicator` (see `docs/README_feasibility.md`).
+
+**Data model and logic**
+
+- *Project lifecycle status goes stale after first issuance.*
+  `deriveProjectLifecycleStatus`
+  (`backend/services/libs/shared/src/project-management/project-lifecycle-status.util.ts`)
+  switches to a credit-disposition branch once `creditIssued > 0` and
+  stops looking at later monitoring cycles. The project timeline UI works
+  around this by reading `activities[]` directly; other consumers of
+  `projectLifecycleStatus` should be checked.
+- *Four of the 14 Art. 8.7.2 statuses have no backing data:*
+  `AUTHORIZATION_REQUESTED`, `REGISTERED`, `SUSPENDED`,
+  `CANCELLED_OR_INVALIDATED`. They exist in the enum but are never
+  derived. Each needs new fields (and, for suspension/cancellation, an
+  authority-triggered action); they should not be inferred from unrelated
+  fields.
+- *Registry account routing (§8.5.2) is partial.* Only the Reserve,
+  Adaptation and Government accounts receive credits (percentage
+  withholding at issuance). Not yet built: Cancellation vs. Closure vs.
+  OMGE-cancellation as distinct retirement destinations (§8.13); OMGE
+  percentage deduction on the live retirement path (it exists only in the
+  dead `Programme` code); Pending-account staging of newly issued credits;
+  Suspense-account freezing for disputes (no dispute entity exists, §8.23);
+  non-transferability of NDC-earmarked Government credits (§8.15); public
+  disclosure of accounts beyond Reserve (§8.20).
+- *DNA dashboard summary panels* (status summary, status breakdown,
+  by-sector and by-sectoral-scope charts) derive current project status
+  from the latest `audit_entity` row rather than
+  `ProjectEntity.projectProposalStage`. The two can drift, and rows sharing
+  a millisecond timestamp can double-count a project. The pending-actions
+  panel and credit summaries are not affected.
+- *DAN SSO is not implemented.* The intended design is a standard OIDC
+  authorisation-code flow ("Sign in with DAN" on login and registration).
+  It needs DAN's discovery endpoint, issuer and staging client
+  credentials, plus a joint test against the KHUR sandbox.
+
+**Leftovers from upstream and earlier country deployments**
+
+- Dead code: the legacy `Programme` entity/controller and
+  `CadtApiService`/`CadtModule` are unreachable from the live system. The
+  live project system is `documentManagement` →
+  `ProjectEntity`/`ActivityEntity`/`CreditBlocksEntity`.
+- `SLCF` ("Sri Lanka Climate Fund") naming for the Climate Fund role runs
+  through many backend and frontend identifiers.
+- `GovDepartment` enum (`backend/services/libs/shared/src/enum/govDep.enum.ts`)
+  is a fixed list of Nigerian agencies; `Department` is left empty.
+- The PDD, Monitoring Report and Validation Report location blocks carry
+  Sri Lankan `dsDivision`/`community` fields. `community` was removed
+  from the PDD form; decide whether to repurpose it as a Mongolian *bag*
+  field or delete both fields throughout.
+- The "Request Credits" button on Project Details opens the Monitoring
+  Report form; the label is inherited upstream copy and may warrant
+  renaming.
+- The web UI uses precompiled `antd.css`; switching to `antd.less` would
+  activate the existing `less.modifyVars` theme block in
+  `web/vite.config.ts` and allow cleanup of many `!important` overrides in
+  `app.scss`.
+
+**Possible upstream contributions**
+
+Several local-development fixes in this fork are generic (compose YAML
+quoting and paths, stale `REACT_APP_*` build args, a missing module import
+that crash-looped the `stats` service, logging of emails when email is
+disabled). They could be offered back to the UNDP repository as small,
+separate pull requests.

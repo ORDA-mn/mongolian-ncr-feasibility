@@ -7,7 +7,7 @@ import {
 
 // Mongolia NCR demo Phase 4.2: JCM/JCMA bilateral sync record (feasibility
 // report Section 6 — JCM/JCMA API Custom Connector Design Specification)
-// — see docs/PLAN.md Phase 4.2. A plain side table, not a ledger-replicated
+// — see docs/DEVELOPMENT_LOG.md Phase 4.2. A plain side table, not a ledger-replicated
 // read model — mirrors CaRegisterEntity's own design (see ca-register
 // entity.ts) so this never risks being overwritten by the async ledger
 // replicator the way a column bolted onto CreditTransactionsEntity would.

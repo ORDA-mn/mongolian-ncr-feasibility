@@ -86,7 +86,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
     { value: string; label: string }[]
   >([]);
   // Mongolia NCR demo: dual-signature mockup gate for ITMO transfers — see
-  // docs/PLAN.md Phase 1. Defaults to true for non-transfer actions (e.g.
+  // docs/DEVELOPMENT_LOG.md Phase 1. Defaults to true for non-transfer actions (e.g.
   // retirement) so this doesn't affect them.
   const [dualSignoffReady, setDualSignoffReady] = useState<boolean>(
     type !== CreditActionType.TRANSFER

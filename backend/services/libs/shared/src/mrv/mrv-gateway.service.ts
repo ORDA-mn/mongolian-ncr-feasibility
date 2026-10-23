@@ -4,7 +4,7 @@ import axios from "axios";
 
 // Mongolia NCR demo Phase 4.5: One-Way Cryptographic MRV Ingestion
 // Gateway (report §7.1, ADB National MRV Framework Output) — see
-// docs/PLAN.md Phase 4.5. Called from DocumentManagementService.addDocument's
+// docs/DEVELOPMENT_LOG.md Phase 4.5. Called from DocumentManagementService.addDocument's
 // MONITORING branch, only when the submitter flags the report as
 // ADB-MRV-sourced (newDoc.content.mrvSourced) — most monitoring reports
 // in this demo don't originate from that framework, so this is a

@@ -41,18 +41,20 @@ interface PublicProject {
 // it means changing the SQL view. Keyed on title instead — deliberately NOT on
 // refId, which shifts whenever the seeded project list changes.
 // The four inside Mongolia's current Article 6 cooperation, by title fragment.
-// A POSITIVE list, not an exclusion list: the seed also carries a fictional demo
-// project, and defaulting to "authorised" would have tagged it too, making five
-// where the secretariat counts four. Anything not matched here makes no Article 6
-// claim at all, which is the honest default for a project that is not in the JCM
+// A POSITIVE list, not an exclusion list: defaulting to "authorised" would tag
+// any project registered here that is not one of the four (for example one
+// created through the project wizard), making more than the four the
+// secretariat counts. Anything not matched here makes no Article 6 claim at
+// all, which is the honest default for a project that is not in the JCM
 // registry.
 //
-// MN007 is created live during the walkthrough, so it appears once that step runs.
+// MN007 is not pre-seeded; it is registered through the project wizard
+// (docs/STAKEHOLDER_DEMO_GUIDE_JCM.md), so it appears once that is done.
 const ARTICLE6_CURRENT = [
   "12.7 MW Solar Power Plant",        // MN003
   "Darkhan City",                     // MN004
   "near New Airport",                 // MN006
-  "Zavkhan",                          // MN007 - created during the walkthrough
+  "Zavkhan",                          // MN007 - registered via the wizard, not seeded
 ];
 
 // Crediting ended before 2022, so outside the current cooperation:
@@ -120,12 +122,11 @@ const PublicProjects = () => {
     // produced a flat contradiction: "AUTHORISED" beside "crediting ended
     // pre-2022".
     //
-    // That is the exact defect the JCM secretariat raised about the first cut
-    // ("Not all projects are authorized. Only 4 projects are authorized"), so
-    // answering it in one column while contradicting it in the one alongside
-    // answered nothing. Two different senses of the word "status" on one row is
-    // the confusion; there is now one, and it is the one that means something
-    // to this audience.
+    // That is the exact defect the JCM secretariat raised ("Not all projects
+    // are authorized. Only 4 projects are authorized"), so answering it in one
+    // column while contradicting it in the one alongside answered nothing. Two
+    // different senses of the word "status" on one row is the confusion; there
+    // is now one, and it is the one that means something to a public reader.
     {
       title: t("homepage:publicProjectsArticle6", "Article 6 Status"),
       key: "article6",

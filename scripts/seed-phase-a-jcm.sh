@@ -157,7 +157,7 @@ register_and_approve() {
         authorizedRepresentativeDecision:$doc}')
   fi
   # position + the three declaration flags are required on the
-  # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
+  # self-registration path since docs/DEVELOPMENT_LOG.md Phase 5 (Chapter 8.6
   # alignment) — seed data supplies demo-appropriate defaults.
   reg_resp=$(jq -n \
     --arg email "$adminEmail" --arg name "$adminName" --arg phone "$adminPhone" \

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import { API_PATHS } from '../../../Config/apiConfig';
 import '../creditPageStyles.scss';
-import moment from 'moment';
 import { addCommSep } from '../../../Definitions/Definitions/programme.definitions';
 import { CreditBlockStatusInterface } from '../Interfaces/creditBlockStatus.interface';
 
@@ -259,7 +258,6 @@ export const CreditBlockStatusTableComponent = (props: any) => {
                 showSizeChanger: true,
                 onChange: onPaginationChange,
               }}
-              // eslint-disable-next-line no-unused-vars
               onChange={(val: any, _: any, sorter: any) => onHandleTableChange(val, sorter)}
               locale={{
                 emptyText: (

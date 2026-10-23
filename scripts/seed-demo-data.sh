@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 0 demo data seed script (see docs/PLAN.md).
+# Phase 0 demo data seed script (see docs/DEVELOPMENT_LOG.md).
 #
 # Scripts the existing single-record REST API (no bulk-import mechanism
 # exists in this codebase) to populate the demo stack's shared
@@ -116,7 +116,7 @@ register_org() {
   # register_org ADMIN_EMAIL ADMIN_NAME PHONE ORG_NAME TAX_ID ORG_EMAIL COMPANY_ROLE
   #
   # position + the three declaration flags are required on the
-  # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
+  # self-registration path since docs/DEVELOPMENT_LOG.md Phase 5 (Chapter 8.6
   # alignment) — seed data supplies demo-appropriate defaults. The three
   # document uploads are likewise required (see DEMO_DOC_B64 above).
   jq -n \
@@ -206,9 +206,9 @@ PD2_ID=$(echo "$PD2_REG" | jq -r .data.companyId)
 [ -n "$PD2_ID" ] && [ "$PD2_ID" != "null" ] || die "PD2 registration failed: $PD2_REG"
 
 # Ministry of Environment and Climate Change (MECC) — CompanyRole.MINISTRY,
-# distinct from the DNA (NAMEM, root's company — see docs/PLAN.md Phase 6).
+# distinct from the DNA (NAMEM, root's company — see docs/DEVELOPMENT_LOG.md Phase 6).
 # MECC is the policy ministry; §8.15's Government/Adaptation withholding
-# accounts (docs/PLAN.md Phase 7) are owned by whichever company holds
+# accounts (docs/DEVELOPMENT_LOG.md Phase 7) are owned by whichever company holds
 # CompanyRole.MINISTRY, so this company must exist for that withholding to
 # take effect (previously the seed had no Ministry-role company at all).
 log "Registering Ministry of Environment and Climate Change (Ministry)..."
@@ -260,7 +260,7 @@ set_fixed_password "s.bold@mecc.gov.mn"
 set_fixed_password "b.tsogtbaatar@moed.gov.mn"
 log "Org admin passwords fixed to DEMO_PASSWORD."
 
-# --- 1b. §8.5.2 national account withholding (Phase 7/8, docs/PLAN.md) ---
+# --- 1b. §8.5.2 national account withholding (Phase 7/8, docs/DEVELOPMENT_LOG.md) ---
 # No percentage is specified anywhere in the draft NCR regulation or the
 # Phase 2 Technical Report for Reserve/Adaptation/Government withholding —
 # §8.14.3 defers the Reserve rate to a risk-assessment methodology, and the
@@ -278,7 +278,7 @@ for pair in "reserve:10" "adaptation:5" "local:5"; do
 done
 
 # --- 2. Authority designations for the Tier 3/4 dual-signature gates
-# — see docs/PLAN.md's Corresponding Adjustment correction note (Phase 2/3).
+# — see docs/DEVELOPMENT_LOG.md's Corresponding Adjustment correction note (Phase 2/3).
 # The cross-border ITMO transfer these gates guard is created at the end of
 # scripts/seed-demo-data-jcm.sh, against a real JCM project's credits.
 # Root needs the AUTHORITY_PRIMARY designation to sign off Tier 3/4

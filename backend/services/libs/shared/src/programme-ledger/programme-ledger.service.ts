@@ -1084,7 +1084,7 @@ export class ProgrammeLedgerService {
   // addRetireRequest/retirementRequestAction above (same reservation +
   // whole-block-burn/split mechanics), but kept as a distinct event: a
   // live credit leaving Mongolia's domestic stock via a bilateral
-  // Article 6.2 transfer, not a permanent cancellation. See docs/PLAN.md's
+  // Article 6.2 transfer, not a permanent cancellation. See docs/DEVELOPMENT_LOG.md's
   // Corresponding Adjustment correction note. Deliberately NOT sharing
   // code with the retirement methods above, so retirement's behavior is
   // provably unaffected by this addition.
@@ -1097,7 +1097,7 @@ export class ProgrammeLedgerService {
     getQueries[this.ledger.creditBlocksTable] = {
       creditBlockId: dto.blockId,
     };
-    const resp = await this.ledger.getAndUpdateTx(
+    await this.ledger.getAndUpdateTx(
       getQueries,
       (results: Record<string, dom.Value[]>) => {
         const creditBlocks: CreditBlocksEntity[] = results[
@@ -1184,7 +1184,7 @@ export class ProgrammeLedgerService {
     getQueries[this.ledger.projectTable] = {
       refId: internationalTransferRequest.projectRefId,
     };
-    const resp = await this.ledger.getAndUpdateTx(
+    await this.ledger.getAndUpdateTx(
       getQueries,
       (results: Record<string, dom.Value[]>) => {
         const projects: ProjectEntity[] = results[this.ledger.projectTable].map(

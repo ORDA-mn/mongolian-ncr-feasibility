@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # JCM real-data seed script — companion to scripts/seed-demo-data.sh (see
-# docs/PLAN.md and docs/STAKEHOLDER_DEMO_GUIDE_JCM.md).
+# docs/DEVELOPMENT_LOG.md and docs/STAKEHOLDER_DEMO_GUIDE_JCM.md).
 #
 # Seeds real, publicly-published JCM (Joint Crediting Mechanism) Mongolia
 # projects into the registry, sourced from https://www.jcm.go.jp/jc/mn-projects/
@@ -120,7 +120,7 @@ register_org() {
   # register_org ADMIN_EMAIL ADMIN_NAME PHONE ORG_NAME TAX_ID ORG_EMAIL COMPANY_ROLE
   #
   # position + the three declaration flags are required on the
-  # self-registration path since docs/PLAN.md Phase 5 (Chapter 8.6
+  # self-registration path since docs/DEVELOPMENT_LOG.md Phase 5 (Chapter 8.6
   # alignment) — seed data supplies demo-appropriate defaults. The three
   # document uploads are likewise required (see DEMO_DOC_B64 above).
   jq -n \

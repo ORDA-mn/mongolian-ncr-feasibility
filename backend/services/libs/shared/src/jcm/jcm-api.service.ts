@@ -6,7 +6,7 @@ import axios from "axios";
 import { JcmSyncEntity, JcmSyncStatus } from "../entities/jcm-sync.entity";
 
 // Mongolia NCR demo Phase 4.2: JCM/JCMA bilateral connector (feasibility
-// report Section 6) — see docs/PLAN.md Phase 4.2. Calls the fake JCM responder
+// report Section 6) — see docs/DEVELOPMENT_LOG.md Phase 4.2. Calls the fake JCM responder
 // (backend/services/src/fake-external-systems/jcm.controller.ts) exactly
 // the way report Section 6.1 describes the real connector: synchronous,
 // outbound-only, "no ITMO transfer is recorded as complete in Mongolia's

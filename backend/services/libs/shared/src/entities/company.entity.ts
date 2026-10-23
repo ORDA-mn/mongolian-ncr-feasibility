@@ -49,7 +49,7 @@ export class Company implements EntitySubject {
   logo: string;
 
   // Mongolia NCR demo Phase 5: Chapter 8.6.2 registration documents — same
-  // base64-upload/URL-store pattern as logo above. See docs/PLAN.md Phase 5.
+  // base64-upload/URL-store pattern as logo above. See docs/DEVELOPMENT_LOG.md Phase 5.
   @Column({ nullable: true })
   stateRegistrationCertificate: string;
 

@@ -437,11 +437,11 @@ const Step08 = (props: CustomStepsProps) => {
                   onCancel={closeVerifyDialogBox}
                   icon={<CheckCircleOutlined />}
                   title={
-                    // Said "certify this Project Design Document". The UNDP
-                    // review asked us to stop calling this actor a certifier,
+                    // Said "certify this Project Design Document". Stakeholder
+                    // review asked that this actor not be called a certifier,
                     // and what a verifier does to a design document is
-                    // VALIDATE it - the same word the narration and the
-                    // Validation Report use. Left hardcoded, matching the
+                    // VALIDATE it - the same word the Validation Report and
+                    // the rest of the registry use. Left hardcoded, matching the
                     // decline/reject pair above: t("pdd:certifyMessage")
                     // rendered the raw key here even though t("pdd:certify")
                     // resolves two lines down.

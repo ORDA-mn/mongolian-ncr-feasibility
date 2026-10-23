@@ -430,7 +430,7 @@ export class CreditTransactionsManagementService {
   // createRetireRequest/creditRetirementAction above (same PD-request →
   // DNA-accept/reject/PD-cancel shape), but kept as a distinct event: a
   // live credit leaving Mongolia's domestic stock via a bilateral
-  // Article 6.2 transfer, not a permanent cancellation. See docs/PLAN.md's
+  // Article 6.2 transfer, not a permanent cancellation. See docs/DEVELOPMENT_LOG.md's
   // Corresponding Adjustment correction note.
   public async createInternationalTransferRequest(
     dto: CreditInternationalTransferRequestDto,
@@ -898,7 +898,8 @@ export class CreditTransactionsManagementService {
     // Adaptation, and Government currently have any real activity; show the
     // rest at a real zero balance rather than hiding them, so the full
     // taxonomy stays visible even before the remaining account types are
-    // wired up (see docs/TODO_LIFECYCLE_ROUTING.md).
+    // wired up — no transaction routes credits into them yet (see
+    // docs/HANDOVER.md, Known limitations).
     const existingTags = new Set(existingBalances.map((b) => b.accountTag));
     const ministryCompany = await this.companyRepository.findOne({
       where: { companyRole: CompanyRole.MINISTRY },

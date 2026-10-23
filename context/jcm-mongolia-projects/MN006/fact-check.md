@@ -11,6 +11,10 @@ plus its cycle 2 (~7686). Read-only for this audit.
 spreadsheet on the project page (`summary.md` document list confirms it), and
 it is now extracted to `JCM_MN006_MPS.txt`.
 
+> **Status since the audit:** the grid emission factor (now 0.797) and the derived
+> MWh figures have since been corrected in the seed. The tables below record
+> the seed as audited.
+
 ## The spreadsheet settles the arithmetic
 
 - `MPS(input)` B8 — `EGi,p` ex-ante = **23,135 MWh/p**.

@@ -297,7 +297,8 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
   const dispositionTags = getDispositionTags(programmeDetails);
 
   // projectLifecycleStatus (and postAuthLabel derived from it) goes stale once a
-  // later cycle starts after credits have ever been issued (see docs/TODO.md) — while
+  // later cycle starts after credits have ever been issued (see the known-limitation
+  // note on backend deriveProjectLifecycleStatus) — while
   // the latest cycle is still in progress, prefer its own real status over the
   // stale enum so the step subtitle doesn't contradict the accordion below it.
   const latestCycle = cyclesMostRecentFirst[0];

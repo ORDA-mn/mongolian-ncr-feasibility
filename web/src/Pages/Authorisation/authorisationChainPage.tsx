@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { Card, Col, Row, Steps, Table, Tag, Typography, Button, message } from 'antd';
 import { CheckCircleOutlined, ClockCircleOutlined } from '@ant-design/icons';
 import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
+import {
+  DemoOverrideTag,
+  demoOverridesEnabled,
+} from '../../Components/DemoOverride/demoOverride';
 
 /**
  * The authorisation chain — demo-only feature for the feasibility study, not a
@@ -13,7 +17,7 @@ import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
  *   "NAMEM will evaluate projects based on the validation report of the
  *    project, national priorities, NDC goals, and national inventories.
  *    However, MECC will approve and issue the authorization letter based on the
- *    NAMEM's evaluation. This step is missing from the registry demo video."
+ *    NAMEM's evaluation."
  *
  *   "Please include the process to receive a consent from Ministry of Economy
  *    and Development. It is critical step of the authorization flow."
@@ -36,7 +40,9 @@ import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
  *
  * This page shows the chain the law describes so the demo is accurate about
  * process. The actions here do not drive the underlying authorisation — that
- * still happens on the validation report.
+ * still happens on the validation report — and they persist nothing: each
+ * button only advances the row in page state (reload resets it), and its toast
+ * says so.
  *
  * THE COPY IS DELIBERATELY BRIEF. An earlier version quoted the article numbers
  * (11.1.4, 8.3.5-8.3.8, 23.5) and gave each step a sentence of statute. That is
@@ -60,6 +66,8 @@ interface ChainProject {
   developer: string;
   pathway: string;
   stage: ChainStage;
+  // True when the starting stage came from demoChainOverride, not the record.
+  overridden: boolean;
 }
 
 const STAGE_ORDER: ChainStage[] = ['namem', 'moed', 'mecc', 'issued'];
@@ -81,23 +89,28 @@ const STAGE_LABEL: Record<ChainStage, string> = {
   issued: 'Letter of Authorisation issued',
 };
 
-// DEMO OVERRIDE. Same pattern as demoOrgOverride and demoTimelineOverride:
-// display-only, localStorage, no token and no request touched.
+// DEMO OVERRIDE — OFF BY DEFAULT. Same pattern as demoOrgOverride and
+// demoTimelineOverride: display-only, localStorage, no token and no request
+// touched. Only active when the web build sets
+// VITE_APP_ENABLE_DEMO_OVERRIDES="true" (see
+// Components/DemoOverride/demoOverride.tsx); otherwise the key is never read.
+// A row whose stage came from the override shows a "Display override active"
+// tag.
 //
 //   localStorage.setItem('demoChainOverride', JSON.stringify({ '0006': 'namem' }));
 //   localStorage.removeItem('demoChainOverride');
 //
 // It exists because the stage below is DERIVED from the project's real stage,
-// and the sample project the walkthrough follows is already AUTHORISED — so the
-// page opens with it at "Letter of Authorisation issued" and the three-body
-// sequence cannot be walked through at all. Re-authorising the project is not
-// an option: the approval is one-shot and the seeded data downstream of it
-// depends on it.
+// and the seeded sample project is already AUTHORISED — so the page opens with
+// it at "Letter of Authorisation issued" and the three-body sequence cannot be
+// stepped through at all. Re-authorising the project is not an option: the
+// approval is one-shot and the seeded data downstream of it depends on it.
 //
 // This only sets the STARTING stage. The steps themselves are advanced by the
 // page's own buttons, exactly as a viewer would, and reload resets everything —
-// so it cannot leave the demo in a state anyone has to clean up.
-const startingStage = (refId: string, proposalStage: string): ChainStage => {
+// so it cannot leave the registry in a state anyone has to clean up.
+const overriddenStage = (refId: string): ChainStage | undefined => {
+  if (!demoOverridesEnabled()) return undefined;
   try {
     const raw = localStorage.getItem('demoChainOverride');
     if (raw) {
@@ -107,6 +120,10 @@ const startingStage = (refId: string, proposalStage: string): ChainStage => {
   } catch {
     // A malformed override must not take the page down.
   }
+  return undefined;
+};
+
+const startingStage = (proposalStage: string): ChainStage => {
   // Derived from the project's real stage, not its position in the list. This
   // used to mark row 0 pending and every other row "Letter of Authorisation
   // issued", which showed projects as already authorised while the state had
@@ -137,13 +154,17 @@ export const AuthorisationChainPage = () => {
       .then((r) => r.json())
       .then((rows: any[]) => {
         setProjects(
-          (rows ?? []).map((r) => ({
-            refId: r.refId,
-            title: r.title,
-            developer: r.developer,
-            pathway: 'Article 6.2 — cooperative approach (ITMO)',
-            stage: startingStage(r.refId, r.projectProposalStage),
-          }))
+          (rows ?? []).map((r) => {
+            const forced = overriddenStage(r.refId);
+            return {
+              refId: r.refId,
+              title: r.title,
+              developer: r.developer,
+              pathway: 'Article 6.2 — cooperative approach (ITMO)',
+              stage: forced ?? startingStage(r.projectProposalStage),
+              overridden: forced !== undefined,
+            };
+          })
         );
       })
       .catch(() => setProjects([]))
@@ -166,7 +187,8 @@ export const AuthorisationChainPage = () => {
       prev.map((p) => {
         if (p.refId !== refId) return p;
         const next = STAGE_ORDER[Math.min(STAGE_ORDER.indexOf(p.stage) + 1, STAGE_ORDER.length - 1)];
-        message.success(`${p.refId}: ${STAGE_LABEL[next]}`);
+        // Nothing is persisted: the stage lives in page state only.
+        message.success(`${p.refId}: ${STAGE_LABEL[next]} — simulated, not recorded`);
         return { ...p, stage: next };
       })
     );
@@ -180,7 +202,12 @@ export const AuthorisationChainPage = () => {
     {
       title: 'Stage',
       key: 'stage',
-      render: (_: unknown, r: ChainProject) => stageTag(r.stage),
+      render: (_: unknown, r: ChainProject) => (
+        <>
+          {stageTag(r.stage)}
+          {r.overridden && <DemoOverrideTag />}
+        </>
+      ),
     },
     {
       title: 'With',
@@ -244,23 +271,25 @@ export const AuthorisationChainPage = () => {
         </Card>
       </MockupBadge>
 
-      <Card
-        size="small"
-        title={
-          <span>
-            Projects in the authorisation chain
-          </span>
-        }
-      >
-        <Table
-          rowKey="refId"
+      <MockupBadge label="Authorisation chain actions (simulated, not recorded)">
+        <Card
           size="small"
-          loading={loading}
-          columns={columns}
-          dataSource={projects}
-          pagination={false}
-        />
-      </Card>
+          title={
+            <span>
+              Projects in the authorisation chain
+            </span>
+          }
+        >
+          <Table
+            rowKey="refId"
+            size="small"
+            loading={loading}
+            columns={columns}
+            dataSource={projects}
+            pagination={false}
+          />
+        </Card>
+      </MockupBadge>
     </div>
   );
 };

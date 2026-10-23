@@ -13,7 +13,7 @@ export { getCycleCurrentStep, isCycleCreditIssued };
 // Display labels/colors for all 14 Art. 8.7.2 statuses. Four of these
 // (AUTHORIZATION_REQUESTED, REGISTERED, SUSPENDED, CANCELLED_OR_INVALIDATED)
 // have no backing data yet — deriveProjectLifecycleStatus never returns them
-// (see backend project-lifecycle-status.enum.ts TODOs and docs/TODO.md) — they're
+// (see the TODOs in backend project-lifecycle-status.enum.ts) — they're
 // labeled here so the reference sequence stays complete for whenever that
 // data exists.
 export const STATUS_LABELS: Record<ProjectLifecycleStatus, string> = {

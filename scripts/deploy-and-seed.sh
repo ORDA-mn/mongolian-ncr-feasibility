@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# DigitalOcean droplet redeploy: pull latest dev, rebuild all containers,
+# Server redeploy: pull the latest ${BRANCH:-main}, rebuild all containers,
 # wipe the stack for a fresh sequence, and reseed (see docs/README_feasibility.md
 # "Redeploy" and "Seeding demo data" sections).
 #
-# Run this from the repo root on the droplet.
+# Run this from the repo root on the server. Set BRANCH to deploy a branch
+# other than main, e.g. `BRANCH=dev ./scripts/deploy-and-seed.sh`.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-git pull origin dev
+git pull origin "${BRANCH:-main}"
 
 # seed-demo-data.sh hardcodes document ids that only line up on a fresh
 # sequence, so wipe any existing stack before rebuilding.
 docker compose down -v
-docker compose up -d --build
+# The database is empty after `down -v`, so this first boot has to build the
+# schema (see DB_SYNCHRONIZE in docker-compose.yml).
+DB_SYNCHRONIZE=true docker compose up -d --build
 
 # Replicator startup-ordering flake (see docs/README_feasibility.md "Running
 # the stack"): give the stack a moment before hitting the API.

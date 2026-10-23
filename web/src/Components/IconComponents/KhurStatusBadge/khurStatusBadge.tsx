@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { Tag, Tooltip } from 'antd';
 
 // Mongolia NCR demo Phase 5: KHUR legal-entity lookup result (Chapter
-// 8.6.3 due-diligence check) — see docs/PLAN.md Phase 5. Purely a display
+// 8.6.3 due-diligence check) — see docs/DEVELOPMENT_LOG.md Phase 5. Purely a display
 // badge; checked once server-side at registration (KhurExchangeService),
 // never editable in the UI. Modeled directly on KycStatusBadge.
 export interface KhurStatusBadgeProps {

@@ -105,25 +105,25 @@ right monitoring window. But the seed's *supporting* parameters do not. See
 `MN004/fact-check.md`, `MN005/fact-check.md` and `MN006/fact-check.md` for the
 per-figure tables. The two findings that generalise:
 
-- **The grid emission factor is wrong on every solar project.** The seed
-  applies `EFgrid = 0.9464 tCO2/MWh` (15 occurrences, covering MN003, MN004
-  and MN006). Every MN004 and MN006 source document — the monitoring-plan
+- **The grid emission factor was wrong on every solar project.** At the time
+  of the audit the seed applied `EFgrid = 0.9464 tCO2/MWh` (MN003, MN004 and
+  MN006). Every MN004 and MN006 source document — the monitoring-plan
   spreadsheet, the PDD and every monitoring report — states
-  **0.797 tCO2/MWh**. `0.9464` appears in no source document. **MN003 was
-  re-checked on the same point by the parallel MN001-MN003 audit and fails it
-  identically** — see below.
-- **Electricity figures derived by back-division are consequently wrong too.**
-  The seed computes MWh as tCO2 / 0.9464 and says so in its own comments
-  ("derived from the … reduction and grid emission factor"). MN004: seeded
-  11,857 and 9,455 MWh vs. real 14,079.052 (ex-ante, spreadsheet) and 11,227
-  (metered, MR). MN006: seeded 19,485 and 32,032 MWh vs. real 23,135 and
-  38,033. This is the same failure mode the MN007 audit found, and the `.xlsx`
-  is again the document that settles it.
+  **0.797 tCO2/MWh**, and `0.9464` appears in no source document. MN003 fails
+  the same check (see below). **The seed has since been corrected to 0.797**
+  (`grep -c 0.9464 scripts/seed-demo-data-jcm.sh` returns 0).
+- **Electricity figures derived by back-division were consequently wrong too.**
+  The seed computed MWh as tCO2 / 0.9464. MN004: seeded 11,857 and 9,455 MWh
+  vs. real 14,079.052 (ex-ante, spreadsheet) and 11,227 (metered, MR). MN006:
+  seeded 19,485 and 32,032 MWh vs. real 23,135 and 38,033. The `.xlsx` is the
+  document that settles it. **Corrected in the seed** to the source values.
 
-Also corrected: MN004's **validator was Japan Management Association**, not
-LRQA (the seed's header comment claiming LRQA "validated both projects" is
-wrong — LRQA validated MN005 and verified MN004's first two periods only), and
+Also found: MN004's **validator was Japan Management Association**, not
+LRQA (LRQA validated MN005 and verified MN004's first two periods only), and
 MN004's third verification was by **KBS Certification Services Ltd**, not LRQA.
+**Not yet corrected:** the seed still reuses MN005's LRQA organisation as
+MN004's validator and verifier, and its header comment still says LRQA
+"validated both projects".
 
 ## What is actually cached, and what is missing
 
@@ -166,7 +166,7 @@ There is no known unpublished document for MN001–MN003.
 
 **Fifteen PDFs are scanned images with no text layer**, so their `.txt` is empty
 and `grep` will not find anything in them. Three are MN007's, which matters
-because MN007 is the film's worked example:
+because MN007 is the worked example in `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`:
 
 - `MN001/validation_file_MN001.pdf`
 - `MN001/registration_file_MN001.pdf`
@@ -186,7 +186,7 @@ because MN007 is the film's worked example:
 - `MN007/JCM_MN007_SDIP.pdf`
 
 MN007's PDD, validation report and monitoring report all extract cleanly, so
-every figure the film uses is verifiable from text. OCR would be needed only to
+every figure that worked example uses is verifiable from text. OCR would be needed only to
 read the registration request, the MoC or the sustainable-development report.
 
 ## Monitoring plans are spreadsheets, and the arithmetic is in the formulas
@@ -245,24 +245,26 @@ findings are in `MN001/fact-check.md`, `MN002/fact-check.md` and
   right monitoring window.
 - **MN001 is no longer seeded** (commit 6ea1942a6), so its fact-check is
   documentary only.
-- **MN003's grid emission factor is wrong in the seed.** It says 0.9464
-  tCO2/MWh; every source — `MPS(input_separate)` C7, `MPS(calc_process)` G9,
-  the PDD, all three monitoring reports — says **0.797**. Two derived MWh
-  figures in the seed (12,694 MWh/year ex-ante, 9,388 MWh for period 1) are
-  wrong for the same reason; the real values are 15,068.6 and 11,144 MWh.
-- **MN003's monitoring frequency is wrong in the seed.** Seeded as
-  "Continuous"; the MP says **Monthly**, read manually by an operator, with a
-  monthly double-check by the facility manager.
+- **MN003's grid emission factor was wrong in the seed** (since corrected).
+  It said 0.9464 tCO2/MWh; every source — `MPS(input_separate)` C7,
+  `MPS(calc_process)` G9, the PDD, all three monitoring reports — says
+  **0.797**. Two derived MWh figures (12,694 MWh/year ex-ante, 9,388 MWh for
+  period 1) were wrong for the same reason; the real values, 15,068.6 and
+  11,144 MWh, are now in the seed.
+- **MN003's monitoring frequency was wrong in the seed** (since corrected).
+  Seeded as "Continuous"; the MP says **Monthly**, read manually by an
+  operator, with a monthly double-check by the facility manager.
 - **Verifiers change between periods, and the seed does not.** MN002 was
   verified by National Renewable Energy Center for period 1 and by **Low Carbon
   Technology Center (LCTC)** for periods 2 and 3. MN003 was verified by Japan
   Management Association for periods 1–2 and by **KBS Certification Services
   Ltd.** for period 3. The registry's "Name of TPE" field names the *validating*
-  TPE, which is why it looks constant.
-- **MN002's seeded additionality text describes MN001's boiler** — CARBOROBOT
+  TPE, which is why it looks constant. **Not yet corrected in the seed.**
+- **MN002's seeded additionality text described MN001's boiler** — CARBOROBOT
   C300 instead of EKOEFEKT 600 — contradicting its own `technologies` field.
-- **MN003's participant list drops Everyday Farm LLC**, which the PDD and the
-  registry both name alongside Bridge LLC.
+  Since corrected.
+- **MN003's participant list dropped Everyday Farm LLC**, which the PDD and
+  the registry both name alongside Bridge LLC. Since corrected.
 - **MN003 was validated as a 2.1MW plant** and registered as 12.7MW; that is
   what its Post-registration changes tab is for. (MN001 and MN002 have that tab
   too, contrary to the project table above.)
@@ -271,8 +273,11 @@ findings are in `MN001/fact-check.md`, `MN002/fact-check.md` and
   in these filings is a signatory or Mongolia's State Authorized Inspection
   Entity sealing a heatmeter.
 
-Nothing in `scripts/` or `demo/` was edited; the seed-script findings above are
-reported, not fixed.
+The audits themselves edited nothing in `scripts/`. Most seed-script findings
+above were corrected afterwards in `scripts/seed-demo-data-jcm.sh` (grid
+emission factor, derived MWh figures, MN003 monitoring frequency and
+participants, MN002 additionality text). Still open: per-period verifier
+changes (MN002, MN003, MN004) and MN004's validator.
 
 ## How this was scraped
 

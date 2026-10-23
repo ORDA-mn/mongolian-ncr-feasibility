@@ -664,10 +664,11 @@ export class UserService {
       );
     }
 
-    // Chapter 8.6.2.5, .7-9 (docs/context "БҮЛЭГ 8" draft NCR regulation):
+    // Chapter 8.6.2.5, .7-9 of the draft NCR regulation
+    // (context/БҮЛЭГ 8. ҮНДЭСНИЙ НҮҮРСТӨРӨГЧИЙН БҮРТГЭЛ (1).docx.md):
     // registering admin's position, and the three registration
     // declarations, required only on the self-registration path — see
-    // docs/PLAN.md Phase 5.
+    // docs/DEVELOPMENT_LOG.md Phase 5.
     if (isRegistrationValue) {
       if (!userDto.position || !userDto.position.trim()) {
         throw new HttpException(
@@ -902,7 +903,7 @@ export class UserService {
       // Chapter 8.6.2 registration documents (state registration
       // certificate, charter/founding documents, authorized
       // representative's decision) — same base64-upload pattern as logo
-      // above. See docs/PLAN.md Phase 5.
+      // above. See docs/DEVELOPMENT_LOG.md Phase 5.
       const registrationDocumentFields: Array<
         "stateRegistrationCertificate" | "charterDocument" | "authorizedRepresentativeDecision"
       > = [

@@ -9,9 +9,15 @@ import { HeaderProps } from '../../Definitions/Definitions/layout.header';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { ROUTES } from '../../Config/uiRoutingConfig';
+import { DemoOverrideTag, demoOverridesEnabled } from '../DemoOverride/demoOverride';
 
 /**
- * Display-only organisation override — DEMO / PRESENTATION ONLY.
+ * Display-only organisation override — DEMO ONLY, OFF BY DEFAULT.
+ *
+ * Only active when the web build sets VITE_APP_ENABLE_DEMO_OVERRIDES="true"
+ * (see ../DemoOverride/demoOverride.tsx). Otherwise the localStorage key below
+ * is never read and the header shows the signed-in account. When active and a
+ * value is applied, the header chip carries a "Display override active" tag.
  *
  * Why it exists: the prototype records a single national-authority approval —
  * one DNA_APPROVED by a NAMEM account on the validation report both authorises
@@ -32,7 +38,7 @@ import { ROUTES } from '../../Config/uiRoutingConfig';
  *   or a plain string, which replaces the organisation line only.
  * Any field left out falls through to the real value.
  *
- * Set / clear from the browser console (or a presenter script):
+ * Set / clear from the browser console:
  *   localStorage.setItem('demoOrgOverride', JSON.stringify({role:'Ministry · MECC', org:'Ministry of Environment and Climate Change'}));
  *   localStorage.removeItem('demoOrgOverride');
  *
@@ -47,6 +53,7 @@ interface DemoOrgOverride {
 }
 
 const readDemoOrgOverride = (): DemoOrgOverride => {
+  if (!demoOverridesEnabled()) return {};
   try {
     const raw = localStorage.getItem('demoOrgOverride');
     if (!raw || !raw.trim()) return {};
@@ -55,7 +62,7 @@ const readDemoOrgOverride = (): DemoOrgOverride => {
     const parsed = JSON.parse(trimmed);
     return parsed && typeof parsed === 'object' ? (parsed as DemoOrgOverride) : {};
   } catch {
-    // A malformed value must never take the header down mid-demo.
+    // A malformed value must never take the header down.
     return {};
   }
 };
@@ -76,13 +83,13 @@ const LayoutHeader = (props: HeaderProps) => {
   // Who is acting, shown top-right.
   //
   // Added for the feasibility demo, at stakeholder request. The header used to
-  // carry a company logo and nothing else — across a walkthrough that switches
-  // between developer, verifier, NAMEM, MoED and MECC, nothing on screen said
-  // which of them was acting.
+  // carry a company logo and nothing else — when switching between developer,
+  // verifier, NAMEM, MoED and MECC accounts, nothing on screen said which of
+  // them was acting.
   //
-  // Role is the part that matters to the audience, so it is the larger line. The
+  // Role is the part that matters to a viewer, so it is the larger line. The
   // labels are spelled out rather than showing the stored CompanyRole codes
-  // ("PD", "IC"), which mean nothing to the audience.
+  // ("PD", "IC"), which mean nothing outside the codebase.
   const ROLE_LABELS: Record<string, string> = {
     PD: 'Project Developer',
     IC: 'Third-Party Verifier',
@@ -97,10 +104,11 @@ const LayoutHeader = (props: HeaderProps) => {
     (userInfoState?.companyRole as string) ||
     '';
 
-  // Demo/presentation only — see readDemoOrgOverride above. Keyed on the route
-  // so it is re-read on every navigation instead of being cached for the
-  // session; a presenter can set it from the console between steps.
+  // Demo override only — see readDemoOrgOverride above (returns {} unless the
+  // build flag is on). Keyed on the route so it is re-read on every navigation
+  // instead of being cached for the session.
   const demoOverride = useMemo(() => readDemoOrgOverride(), [location.pathname, location.search]);
+  const demoOverrideApplied = Boolean(demoOverride.role || demoOverride.name || demoOverride.org);
 
   const roleLabel = demoOverride.role || realRoleLabel;
   const displayName = demoOverride.name || userInfoState?.name;
@@ -122,7 +130,10 @@ const LayoutHeader = (props: HeaderProps) => {
     <div className="header-container">
       <div className="header-prof">
         <div className="header-user-chip">
-          <div className="header-user-role">{roleLabel}</div>
+          <div className="header-user-role">
+            {roleLabel}
+            {demoOverrideApplied && <DemoOverrideTag style={{ marginLeft: 6 }} />}
+          </div>
           <div className="header-user-name">
             {displayName}
             {displayCompany ? ' · ' + displayCompany : ''}

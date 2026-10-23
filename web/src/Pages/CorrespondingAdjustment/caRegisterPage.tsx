@@ -28,7 +28,7 @@ import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
 import './caRegisterPage.scss';
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module mockup
-// (feasibility report Section 5 / 9.4.3) — see docs/PLAN.md Phase 2/3.
+// (feasibility report Section 5 / 9.4.3) — see docs/DEVELOPMENT_LOG.md Phase 2/3.
 // Created when a cross-border ITMO transfer request is accepted by the
 // DNA — see the International Transfers page for the request/accept
 // flow itself. Displays the NDC headroom register and the CA register
@@ -356,7 +356,7 @@ export const CARegisterPage = () => {
       title: (
         <Space>
           Synchronisation
-          <Tooltip title="Every system a confirmed Article 6.2 transfer has to reach. CAD Trust is the live integration on this platform — cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2), fired automatically once a CA entry is Confirmed; a failure never reopens the entry itself (Section 9.4.1 Open Risk), demoed here via the Retry Sync action. The partner registry, UNFCCC Article 6 review and NDC inventory tags are presentational placeholders built for the demo — there is no live connection behind them.">
+          <Tooltip title="Every system a confirmed Article 6.2 transfer has to reach. CAD Trust is the one wired integration on this platform, running against a simulated CAD Trust responder (not the real CAD Trust service) — cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2), fired automatically once a CA entry is Confirmed; a failure never reopens the entry itself (Section 9.4.1 Open Risk), demoed here via the Retry Sync action. The partner registry, UNFCCC Article 6 review and NDC inventory tags are presentational placeholders built for the demo — there is no live connection behind them.">
             <InfoCircleOutlined />
           </Tooltip>
         </Space>

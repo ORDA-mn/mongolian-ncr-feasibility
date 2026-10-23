@@ -41,11 +41,12 @@ export class UserDto {
   @ApiPropertyOptional()
   phoneNo: string;
 
-  // Chapter 8.6.2.5 (docs/context "БҮЛЭГ 8" draft NCR regulation) requires
+  // Chapter 8.6.2.5 of the draft NCR regulation
+  // (context/БҮЛЭГ 8. ҮНДЭСНИЙ НҮҮРСТӨРӨГЧИЙН БҮРТГЭЛ (1).docx.md) requires
   // the registering admin's position alongside name and contact info.
   // Required only for self-registration — enforced in UserService.create,
   // not here, since UserDto is also used for non-registration /user/add
-  // calls where a position doesn't apply. See docs/PLAN.md Phase 5.
+  // calls where a position doesn't apply. See docs/DEVELOPMENT_LOG.md Phase 5.
   @IsOptional()
   @IsString()
   @ApiPropertyOptional()
@@ -89,7 +90,7 @@ export class UserDto {
 
   apiKey?: string;
 
-  // Mongolia NCR demo: eight-role RBAC mockup — see docs/PLAN.md Phase 1.
+  // Mongolia NCR demo: eight-role RBAC mockup — see docs/DEVELOPMENT_LOG.md Phase 1.
   @IsEnum(Designation)
   @IsOptional()
   @ApiPropertyOptional({ enum: Designation })

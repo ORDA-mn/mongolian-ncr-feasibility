@@ -10,7 +10,7 @@ import './pendingSignoffsPage.scss';
 // Mongolia NCR demo: lets an AUTHORITY_PRIMARY/AUTHORITY_SECONDARY user act
 // on a pending dual-signature gate directly, without needing to be the
 // initiator of the underlying record (e.g. the credit-transfer modal is
-// only reachable by the PD who owns the block). See docs/PLAN.md Phase 1
+// only reachable by the PD who owns the block). See docs/DEVELOPMENT_LOG.md Phase 1
 // follow-up and DualSignoffPanel.
 interface PendingGate {
   targetType: string;

@@ -8,7 +8,7 @@ import { MockupBadge } from '../MockupBadge/mockupBadge';
 import './dualSignoffPanel.scss';
 
 // Mongolia NCR demo: four-tier dual-signature mockup (feasibility report
-// Section 4.2) — see docs/PLAN.md Phase 1. Gates a signoff record via the
+// Section 4.2) — see docs/DEVELOPMENT_LOG.md Phase 1. Gates a signoff record via the
 // approvalGate endpoints; does not itself perform the real
 // documentManagement/verify or creditTransactionsManagement/transfer
 // call — the parent component should only enable its own approve/
@@ -27,7 +27,7 @@ export interface DualSignoffPanelProps {
   // — needed because they otherwise have no path to this component (e.g.
   // they don't own the credit block being transferred, so they can't
   // open this same modal). Safe to pass on every render; the backend
-  // upserts. See docs/PLAN.md Phase 1 follow-up.
+  // upserts. See docs/DEVELOPMENT_LOG.md Phase 1 follow-up.
   registerPayload?: Record<string, unknown>;
 }
 

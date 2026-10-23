@@ -3,7 +3,7 @@ import { Tag, Tooltip } from 'antd';
 
 // Mongolia NCR demo Phase 4.4: KYC sanctions screening result (report
 // Module 1 KYC layer / §7.3 GASR legal-entity-register data source) — see
-// docs/PLAN.md Phase 4.4. Purely a display badge; screened once server-side at
+// docs/DEVELOPMENT_LOG.md Phase 4.4. Purely a display badge; screened once server-side at
 // registration (KycScreeningService), never editable in the UI.
 export interface KycStatusBadgeProps {
   kycStatus?: 'CLEAR' | 'FLAGGED' | null;

@@ -129,9 +129,10 @@ export class OrganisationDto {
   @MaxLength(1048576, { message: "Logo cannot exceed 1MB" })
   logo: string;
 
-  // Chapter 8.6.2 (docs/context "БҮЛЭГ 8" draft NCR regulation) registration
+  // Chapter 8.6.2 of the draft NCR regulation
+  // (context/БҮЛЭГ 8. ҮНДЭСНИЙ НҮҮРСТӨРӨГЧИЙН БҮРТГЭЛ (1).docx.md) registration
   // document uploads — same base64-in/URL-out pattern as logo above, see
-  // docs/PLAN.md Phase 5.
+  // docs/DEVELOPMENT_LOG.md Phase 5.
   @IsOptional()
   @IsString()
   @ApiPropertyOptional()

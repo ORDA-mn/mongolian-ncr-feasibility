@@ -15,7 +15,7 @@ export enum InternationalTransferProceedAction {
 // 2) gates the Accept button via the same DualSignoffPanel/
 // ApprovalGateService infrastructure Phase 1 built — reused here with a
 // new INTERNATIONAL_TRANSFER target type, separate from the Tier 4
-// CA_ENTRY gate that fires after a successful accept. See docs/PLAN.md's
+// CA_ENTRY gate that fires after a successful accept. See docs/DEVELOPMENT_LOG.md's
 // Corresponding Adjustment correction note.
 interface InternationalTransferActionModalProps {
   open: boolean;

@@ -2,7 +2,7 @@ FROM node:20-alpine as build
 WORKDIR /app
 COPY ./web .
 RUN apk add python3 make g++ && rm -rf /var/cache/apk/*
-RUN CI=false yarn install
+RUN CI=false yarn install --frozen-lockfile
 
 ARG PORT
 ENV PORT $PORT
@@ -43,6 +43,11 @@ ENV VITE_APP_ENABLE_REGISTRATION $VITE_APP_ENABLE_REGISTRATION
 # just a restart.
 ARG VITE_APP_ENABLE_MOCKUP_BADGES
 ENV VITE_APP_ENABLE_MOCKUP_BADGES $VITE_APP_ENABLE_MOCKUP_BADGES
+
+# Set to "true" to let the demo display overrides (web/src/Components/DemoOverride)
+# be read from localStorage. Off by default; also inlined at build time.
+ARG VITE_APP_ENABLE_DEMO_OVERRIDES
+ENV VITE_APP_ENABLE_DEMO_OVERRIDES $VITE_APP_ENABLE_DEMO_OVERRIDES
 
 # Build the app
 RUN CI=false yarn build

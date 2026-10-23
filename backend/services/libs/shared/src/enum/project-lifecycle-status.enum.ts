@@ -9,14 +9,13 @@ export enum ProjectLifecycleStatus {
   // TODO: no field marks this window today - data jumps straight from
   // VALIDATION_COMPLETED to AUTHORIZED. Needs a distinct "authorization
   // requested" timestamp/state before deriveProjectLifecycleStatus can return
-  // this value. See docs/TODO.md.
+  // this value.
   AUTHORIZATION_REQUESTED = "AUTHORIZATION_REQUESTED",
   AUTHORIZED = "AUTHORIZED", // 8.7.2.6 - Зөвшөөрсөн
   // 8.7.2.7 - Бүртгэсэн
   // TODO: no field distinguishes "registered in the National Carbon
   // Registry" from "authorized" today. Needs a new registeredAt/registration
-  // field before deriveProjectLifecycleStatus can return this value. See
-  // docs/TODO.md.
+  // field before deriveProjectLifecycleStatus can return this value.
   REGISTERED = "REGISTERED",
   IMPLEMENTING = "IMPLEMENTING", // 8.7.2.8 - Хэрэгжиж байгаа
   VERIFICATION_COMPLETED = "VERIFICATION_COMPLETED", // 8.7.2.9 - Нотолгоо дууссан
@@ -26,8 +25,7 @@ export enum ProjectLifecycleStatus {
   // TODO: no project-level suspend field/action exists today (only
   // CompanyState.SUSPENDED, a different entity). Needs a new
   // suspendedAt/suspensionReason field plus an admin/authority-triggered
-  // action before deriveProjectLifecycleStatus can return this value. See
-  // docs/TODO.md.
+  // action before deriveProjectLifecycleStatus can return this value.
   SUSPENDED = "SUSPENDED",
   CLOSED = "CLOSED", // 8.7.2.13 - Хаасан
   // 8.7.2.14 - Цуцалсан эсхүл хүчингүй болгосон
@@ -35,7 +33,6 @@ export enum ProjectLifecycleStatus {
   // (only dead legacy Programme.revokedCertifierId and an unrelated
   // credit-transaction-level CANCELLED). Needs a new
   // cancelledAt/cancellationReason field plus an admin/authority-triggered
-  // action before deriveProjectLifecycleStatus can return this value. See
-  // docs/TODO.md.
+  // action before deriveProjectLifecycleStatus can return this value.
   CANCELLED_OR_INVALIDATED = "CANCELLED_OR_INVALIDATED",
 }

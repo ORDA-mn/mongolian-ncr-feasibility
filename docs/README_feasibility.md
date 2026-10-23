@@ -1,70 +1,75 @@
-# Feasibility Demo — Working Notes
+# Feasibility Demo — Operating Notes
 
-This is our own running notes file for the Mongolia NCR feasibility demo
-work — operational info (credentials, commands) that doesn't belong in
-the upstream `README.md`. See also:
+Operational notes for running the Mongolia NCR feasibility demo built on
+this fork: environment setup, seeding, credentials and deployment. These
+details don't belong in the upstream `README.md`. See also:
 
-- **`PLAN.md`** — the phased build plan (Phase 0 seed data and Phase 1
-  RBAC/dual-sig and Phase 2 CA module are done; Phase 3 is the lifecycle-
-  expansion mockup; Phase 4 is the fake external-system responders). Read
-  the Phase 0
+- **`docs/HANDOVER.md`** — handover note: what is simulated, values to
+  supply before real use, known limitations.
+- **`docs/CUSTOM_FEATURES.md`** — index of every feature added on top of
+  upstream UNDP DPG v2.0.
+- **`docs/DEVELOPMENT_LOG.md`** — the phased build log. Read the Phase 0
   correction note before touching anything project/credit-related: the
   real system is `documentManagement` (INF → PDD → Validation →
   Authorisation → Monitoring → Verification → credit issuance), not the
-  `programme.controller.ts` system, which is confirmed dead code left
-  over from a "Programmes renamed to Project" rename.
-- **`TODO.md`** — tracked lists: contributing the Docker/local-dev fixes
-  back to upstream, remaining Mongolia-rebrand placeholders (Climate Fund
-  body, Executive Committee, minister name, contact email, social share
-  assets), and a flagged cleanup candidate (the dead `Programme` system).
-- **`DEMO_GUIDE.md`** — click-through steps for demoing the Phase 1
-  (RBAC/dual-sig) and Phase 2 (Corresponding Adjustment) mockups.
-- **Phase 2 Technical Report** (June 2026) — the
-  source feasibility report this whole demo is based on.
-
-Branch: `feat/feasibility-demo`, one commit (or a few) per phase — see
-PLAN.md for why we're not splitting phases into separate branches.
+  `programme.controller.ts` system, which is dead code left over from a
+  "Programmes renamed to Project" rename.
+- **`docs/DEMO_GUIDE.md`**, **`docs/STAKEHOLDER_DEMO_GUIDE.md`**,
+  **`docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`** — click-through demo steps.
+- **Phase 2 Technical Report** (June 2026) — the source feasibility report
+  this demo is based on.
 
 ## Running the stack
 
-Requires a root `.env` file (gitignored, not committed) with a Mapbox
-token, used to render the Project Location map picker on the INF form:
+Requires a root `.env` file (gitignored, not committed):
 
 ```
-MAPBOX_ACCESS_TOKEN=<your mapbox.com public token, starts with pk.>
+DB_PASSWORD=<postgres password>                 # required
+USER_JWT_SECRET=<random hex>                    # required
+REFRESH_TOKEN_JWT_SECRET=<random hex>           # required
+ADMIN_JWT_SECRET=<random hex>                   # required
+MAPBOX_ACCESS_TOKEN=<mapbox.com public token, starts with pk.>
 ```
 
-Without it, `docker-compose.yml` still builds and runs fine, but
-`VITE_APP_MAPBOXGL_ACCESS_TOKEN` resolves empty and the map picker
-silently renders as a blank box instead of an error.
-
-Also required as of the item-5 security fixes (see
-`docs/COP_UPDATES_RESPONSE.md`): `USER_JWT_SECRET`,
-`REFRESH_TOKEN_JWT_SECRET`, `ADMIN_JWT_SECRET`. `configuration.ts` used to
-silently fall back to hardcoded literal secrets (`"1324"` etc.) if these
-were unset — anyone could forge valid auth tokens — so it now throws at
-startup instead. All four backend containers (`national`, `stats`,
-`replicator`, `fake-external`) load the same shared config module, so all
-four need these set or none of them will boot. Generate with
-`python3 -c "import secrets; print(secrets.token_hex(32))"` (run three
-times) and rotate before any real deployment.
+- **`DB_PASSWORD`** — `docker-compose.yml` refuses to start without it
+  (`${DB_PASSWORD:?...}`); it sets the Postgres password and is passed to
+  every backend service.
+- **JWT secrets** — `configuration.ts` throws at startup if any of the
+  three is unset (it used to fall back to hardcoded literals, which let
+  anyone forge auth tokens). All four backend containers (`national`,
+  `stats`, `replicator`, `fake-external`) load the same config module, so
+  none of them boots without these. Generate each with
+  `python3 -c "import secrets; print(secrets.token_hex(32))"`.
+- **`MAPBOX_ACCESS_TOKEN`** — renders the Project Location map picker on
+  the INF form. Without it the stack still runs, but the map picker
+  renders as a blank box instead of an error.
 
 `BACKEND_HOST` (also in `.env`, optional) defaults to
 `http://localhost:3000` if unset. It's baked into every uploaded file's
 URL at upload time (org logos, etc. — see `LocalFileHandlerService`), so
 only override it with this machine's current LAN IP
 (`http://192.168.1.x:3000`) if a second device needs to load those files
-on demo day. Don't leave an override set long-term — it goes stale the
+during a demo. Don't leave an override set long-term — it goes stale the
 moment this machine's IP changes (network switch, DHCP renewal,
 sleep/wake), and every file uploaded while it's stale breaks silently
 (broken image icon, no error) until it's corrected and re-uploaded.
 
+**First boot against an empty database** has to build the schema. TypeORM
+schema sync is off by default (`DB_SYNCHRONIZE`, read by `national` only),
+so start the first time with it on:
+
 ```bash
-docker compose up -d --build
+DB_SYNCHRONIZE=true docker compose up -d --build
 ```
 
-All 5 containers (`db`, `national`, `stats`, `replicator`, `web`) should
-come up healthy. Web UI: http://localhost:3030. National API:
+Without it the backend fails with `relation "counter" does not exist`.
+Later starts against an existing database volume use plain
+`docker compose up -d --build`.
+
+All 6 services (`db`, `national`, `stats`, `replicator`, `fake-external`,
+`web`) should come up healthy. Postgres is bound to `127.0.0.1:5432` and
+`fake-external` to `127.0.0.1:3200`, so neither is reachable from other
+machines. Web UI: http://localhost:3030. National API:
 http://localhost:3000/national. Stats API: http://localhost:3100/stats.
 
 OrbStack must be running for `docker` to be on PATH in a fresh shell
@@ -141,12 +146,14 @@ docker compose up -d --no-deps national stats replicator fake-external
 ## Resetting to a clean database
 
 ```bash
-docker compose down -v && docker compose up -d
+docker compose down -v && DB_SYNCHRONIZE=true docker compose up -d
 ```
 
-This wipes all seeded data (orgs, programmes, credits) and re-runs the
-national-api setup handler, which recreates the root user with a new
-random temporary password every time.
+`down -v` deletes the database volume, so this is a first boot again:
+`DB_SYNCHRONIZE=true` is needed, and `DB_PASSWORD` must still be set in
+`.env`. This wipes all seeded data (orgs, projects, credits) and re-runs
+the national-api setup handler, which recreates the root user with a new
+random temporary password (the seed scripts then fix it, see below).
 
 ## Passwords are fixed, not scraped from logs
 
@@ -162,44 +169,53 @@ stack (`ENCODE_PASSWORD` unset) — with a fixed value, `DEMO_PASSWORD`
 or re-sent to stakeholders after every redeploy. Override the default via
 `DEMO_PASSWORD='...' ./scripts/seed-demo-data.sh`.
 
+**Rotate before any real use.** `Demo1234!` is published in this
+repository, and plaintext password storage is a demo convenience only.
+The same applies to the Postgres `root` user (`POSTGRES_USER: root` in
+`docker-compose.yml`) and to any `DB_PASSWORD` or JWT secret used for a
+demo. Before any real deployment: set `ENCODE_PASSWORD`, replace or remove
+the seeded users, and generate fresh secrets.
+
 ## Seeding demo data
 
+To run all three seed scripts in the required order:
+
 ```bash
-./scripts/seed-demo-data.sh
+./scripts/seed-all.sh
 ```
 
-Populates: 2 Project Developer orgs, 1 Independent Certifier org, one
-project carried through the full real approval chain via
-`documentManagement` (INF → DNA approval → PDD → IC+DNA approval →
-Validation report → DNA approval/authorisation → Monitoring report → IC
-approval → Verification report → DNA approval/credit issuance), one
-completed domestic transfer via `creditTransactionsManagement`, a Ministry
-(AUTHORITY_SECONDARY) user added to root's DNA company via `user/add`,
-and one cross-border ITMO transfer request
-(`internationalTransferRequest`, 500 credits to Japan) with Tier 3 Primary
-sign-off already applied — see `DEMO_GUIDE.md` for completing it live as
-the Ministry user. Verified end-to-end across multiple fresh-reseed runs
-to correctly populate Dashboard, Project Details, Credits, and AEF
-Reports — see `scripts/seed-demo-data.sh` for the exact sequence and why
-each step is there.
+That runs `seed-demo-data.sh`, then `seed-demo-data-jcm.sh`, then
+`seed-phase-a-jcm.sh` (each described below). Run it against a freshly
+reset stack: organisation registration rejects duplicate tax IDs and admin
+emails, so a second run against a populated database fails at the first
+registration. `scripts/deploy-and-seed.sh` does the reset, first boot and
+seeding in one step.
 
-**Must be run against a freshly reseeded stack** — the script's
-`documentManagement/verify` calls use hardcoded document ids (1-5) that
-only line up on the first project/document sequence since the last wipe.
+### Base data: `seed-demo-data.sh`
+
+Seeds 1 Project Developer org (Khangai Energy Partners LLC), 1
+Independent Certifier org (Steppe Verification Services), two Ministry
+orgs (MECC, then Ministry of Economy and Development — MECC must be
+registered first, see the script), the §8.5.2 withholding percentages,
+root's `AUTHORITY_PRIMARY` designation, and a Ministry
+(`AUTHORITY_SECONDARY`) user for the Tier 3 dual-signature demo. **No
+projects are seeded here**; every project comes from the JCM seed below,
+and the domestic and cross-border transfers are replayed there against
+MN006.
 
 **Known flake**: see the replicator startup-ordering flake noted under
-"Running the stack" above — it's the most common cause of the seed
-script failing partway through with `"documentNotInICApprovedState"` or
+"Running the stack" above — it's the most common cause of a seed script
+failing partway through with `"documentNotInICApprovedState"` or
 `"not in a suitable stage to proceed"`.
 
-## Seeding real JCM project data
+### Real JCM project data: `seed-demo-data-jcm.sh`
 
 ```bash
 ./scripts/seed-demo-data-jcm.sh
 ```
 
 **Run this after `seed-demo-data.sh`, against the same stack** — it's
-additive, not a replacement. Seeds 6 real, publicly-published JCM
+additive, not a replacement. Seeds 5 real, publicly-published JCM
 Mongolia projects (sourced from https://www.jcm.go.jp/jc/mn-projects/,
 cached locally under `context/jcm-mongolia-projects/`) through the same
 real `documentManagement` chain, each carried through its **full real,
@@ -207,12 +223,11 @@ multi-cycle issuance history** (not just one monitoring period —
 post-authorisation projects can take repeat MONITORING→VERIFICATION
 cycles, one per real JCM monitoring period on record) to
 real-world-matching cumulative credit totals: MN005 (1 tCO2e, 1 cycle),
-MN001 (307 tCO2e, 3 cycles), MN002 (637 tCO2e, 3 cycles), MN003 (104,069
+MN002 (637 tCO2e, 3 cycles), MN003 (104,069
 tCO2e, 3 cycles), MN004 (106,622 tCO2e, 3 cycles), MN006 (121,177 tCO2e,
-2 cycles). Unlike `seed-demo-data.sh`, it does not hardcode
-`documentManagement/verify` refIds — each document's id is captured
-dynamically from its own `add` response, so it's safe to run after other
-seeding has already happened. MN007 (the newest JCM Mongolia project) is
+2 cycles). MN001 is not seeded (removed at the JCM secretariat's
+request). Each document's id is captured dynamically from its own `add`
+response rather than hardcoded. MN007 (the newest JCM Mongolia project) is
 deliberately **not** seeded here — it's the real-data worked example in
 `STAKEHOLDER_DEMO_GUIDE_JCM.md` instead.
 
@@ -233,7 +248,7 @@ writing anything and is safe to re-run standalone
 (`python3 scripts/backdate-jcm-dates.py`) any time after a fresh
 `seed-demo-data-jcm.sh` run.
 
-## Pre-seeding Phase A for the time-constrained demo
+### Phase A pre-seed: `seed-phase-a-jcm.sh`
 
 ```bash
 ./scripts/seed-phase-a-jcm.sh
@@ -265,11 +280,14 @@ below stays accurate even after a `docker compose down -v`, as long as
 | Account | Email | Designation |
 | --- | --- | --- |
 | Root (DNA/NAMEM) | `root@localhost.test` | `AUTHORITY_PRIMARY` |
-| Erdenet Solar LLC (PD) | `bat-erdene@erdenetsolar.mn` | — |
 | Khangai Energy Partners LLC (PD) | `n.oyunaa@khangaienergy.mn` | — |
 | Steppe Verification Services (IC) | `tuya@steppeverify.mn` | — |
 | Ministry of Environment and Climate Change (Ministry) | `s.bold@mecc.gov.mn` | — |
 | Ministry of Environment and Climate Change (Ministry) | `d.narantsetseg@mecc.gov.mn` | `AUTHORITY_SECONDARY` |
+| Ministry of Economy and Development (Ministry) | `b.tsogtbaatar@moed.gov.mn` | — |
+
+These are illustrative personas, not real officials. **Rotate before any
+real use** — see "Passwords are fixed, not scraped from logs" above.
 
 ### Real JCM project orgs (from `seed-demo-data-jcm.sh`)
 
@@ -281,8 +299,8 @@ summary log for per-project cycle counts and totals.
 | --- | --- | --- |
 | National Power Transmission Grid State-Owned Stock Company (PD) | `b.ganbold@nptg.mn` | MN005 |
 | Lloyd's Register Quality Assurance Limited (IC) | `m.chiba@lrqa.com` | MN005, MN004 |
-| ANU-SERVICE CO.,LTD. (PD) | `d.batbold@anu-service.mn` | MN001, MN002 |
-| National Renewable Energy Center (IC) | `g.bold@nrec.mn` | MN001, MN002 |
+| ANU-SERVICE CO.,LTD. (PD) | `d.batbold@anu-service.mn` | MN002 |
+| National Renewable Energy Center (IC) | `g.bold@nrec.mn` | MN002 |
 | Bridge LLC (PD) | `t.erdene@bridge.mn` | MN003 |
 | Japan Management Association (IC) | `k.tanaka@jma.or.jp` | MN003, MN006 |
 | Solar Power International LLC (PD) | `n.bayarmaa@solarpower.mn` | MN004 |
@@ -292,8 +310,8 @@ summary log for per-project cycle counts and totals.
 
 | Account | Email | Project(s) |
 | --- | --- | --- |
-| Taishir Green Energy State-Owned JSC (PD, companyId=18) | `a.duger@taishirenergy.mn` | MN007 |
-| Japan Quality Assurance Organization (IC, companyId=19) | `s.hashizume@jqa.jp` | MN007 |
+| Taishir Green Energy State-Owned JSC (PD) | `a.duger@taishirenergy.mn` | MN007 |
+| Japan Quality Assurance Organization (IC) | `s.hashizume@jqa.jp` | MN007 |
 
 The seed script sets root's `AUTHORITY_PRIMARY` designation itself
 (directly via `psql`, since there's still no API-level support for
@@ -331,18 +349,21 @@ For click-through demo steps (dual sign-off, the Corresponding
 Adjustment register, the NDC ring-fence block), see **`DEMO_GUIDE.md`**
 — this file stays focused on environment/operational notes.
 
-## Deploying to a DigitalOcean droplet
+## Deploying to a server
 
-`dev` is the deploy branch (not `main`, which tracks `upstream/main`).
-Same `docker-compose.yml` as local dev, just with the frontend build args
-and `BACKEND_HOST` pointed at the droplet's public IP instead of
-`localhost` — both are already parameterized via `.env`:
+The same `docker-compose.yml` as local dev, with the frontend build args
+and `BACKEND_HOST` pointed at the server's public address instead of
+`localhost` — all parameterised via `.env`:
 
 ```
+DB_PASSWORD=<postgres password>
+USER_JWT_SECRET=<random hex>
+REFRESH_TOKEN_JWT_SECRET=<random hex>
+ADMIN_JWT_SECRET=<random hex>
 MAPBOX_ACCESS_TOKEN=<token>
-BACKEND_HOST=http://<droplet-ip>:3000
-VITE_APP_BACKEND=http://<droplet-ip>:3000
-VITE_APP_STAT_URL=http://<droplet-ip>:3100
+BACKEND_HOST=http://<server-address>:3000
+VITE_APP_BACKEND=http://<server-address>:3000
+VITE_APP_STAT_URL=http://<server-address>:3100
 ```
 
 Set `BACKEND_HOST`/`VITE_APP_BACKEND` correctly *before* the first file
@@ -350,33 +371,33 @@ upload or frontend build — both get baked in (uploaded-file URLs and the
 Vite build respectively) and are painful to change retroactively (see
 "Running the stack" above for why).
 
-1. Droplet: 8GB/4vCPU, DO's "Docker" Marketplace image (Ubuntu +
-   Docker/Compose preinstalled).
-2. DO Cloud Firewall: allow inbound `22` (SSH), `3030` (web), `3000`
-   (national API — the browser hits this directly, no reverse proxy yet),
-   `3100` (stats API). Do **not** open `5432` — `docker-compose.yml` maps
-   Postgres to the host for local-dev convenience; on a droplet that's
-   only safe because the firewall blocks it, not because of anything in
-   the compose file itself.
-3. Clone the repo, checkout `dev`, create `.env` as above.
-4. `docker compose up -d --build`, then check for the replicator
-   startup-ordering flake (see "Running the stack" above) before trusting
-   the Dashboard.
-5. Redeploy: `git pull origin dev && docker compose up -d --build` —
-   rebuild all backend containers together (`national`, `stats`,
-   `replicator`, `fake-external`), never just one, per the "Rebuilding a
-   single container" note above.
+1. Server: a Linux host with Docker and Docker Compose; 8 GB RAM / 4 vCPU
+   was sufficient for the demo.
+2. Firewall: allow inbound `22` (SSH), `3030` (web), `3000` (national API
+   — the browser calls it directly, there is no reverse proxy), `3100`
+   (stats API). Postgres (`5432`) and `fake-external` (`3200`) are bound
+   to `127.0.0.1` in `docker-compose.yml` and are not exposed.
+3. Clone the repository, check out the branch to deploy, create `.env` as
+   above.
+4. First deploy (empty database): `DB_SYNCHRONIZE=true
+   ./scripts/deploy.sh`, or `./scripts/deploy-and-seed.sh` to also seed.
+   Then check for the replicator startup-ordering flake (see "Running the
+   stack" above) before trusting the Dashboard.
 
-**No TLS yet** — this serves plain HTTP off the droplet's IP. Note this
-stack also stores passwords in plaintext (`ENCODE_PASSWORD` unset, see
-"Passwords are fixed, not scraped from logs" above) and has no login
-rate-limiting beyond the per-endpoint limits already in
-`docker-compose.yml` — acceptable for a controlled demo audience with
-throwaway credentials, but don't point real user data or a public sign-up
-flow at this until a domain + reverse-proxy TLS pass happens and password
-storage is revisited.
+### Redeploy
 
-The old `.github/workflows/deployment-demo.yml` /
-`deployment-test.yml` are disabled (`workflow_dispatch` only) on `dev` —
-they targeted UNDP's own AWS EC2/ECR via secrets this fork doesn't have.
-Left untouched on `main` so future `upstream/main` merges stay clean.
+- Code-only update, keeps data: `./scripts/deploy.sh` — pulls
+  `${BRANCH:-main}` (e.g. `BRANCH=dev ./scripts/deploy.sh`) and rebuilds
+  all containers together, per the "Rebuilding a single container" note
+  above.
+- Fresh reseed, **wipes all data**: `./scripts/deploy-and-seed.sh` — pulls,
+  runs `docker compose down -v`, boots with `DB_SYNCHRONIZE=true`, restarts
+  the replicator and runs `scripts/seed-all.sh`.
+
+**No TLS** — this serves plain HTTP. The stack also stores passwords in
+plaintext (`ENCODE_PASSWORD` unset, see "Passwords are fixed, not scraped
+from logs" above) and has no login rate-limiting beyond the per-endpoint
+limits already in `docker-compose.yml`. That is acceptable for a
+controlled demo audience with throwaway credentials, but don't point real
+user data or a public sign-up flow at it until a domain and
+reverse-proxy TLS are in place and password storage is revisited.

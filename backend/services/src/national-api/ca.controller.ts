@@ -11,7 +11,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
 
-// Mongolia NCR demo: Corresponding Adjustment (CA) module — see docs/PLAN.md
+// Mongolia NCR demo: Corresponding Adjustment (CA) module — see docs/DEVELOPMENT_LOG.md
 // Phase 2. Read endpoints reconcile pending CA entries against their
 // Tier 4 approval gate (see CaService) before returning, so the register/
 // headroom always reflect the latest sign-off state.

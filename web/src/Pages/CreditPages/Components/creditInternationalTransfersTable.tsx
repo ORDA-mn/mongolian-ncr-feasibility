@@ -40,7 +40,7 @@ import { COLOR_CONFIGS } from "../../../Config/colorConfigs";
 
 // Mongolia NCR demo: cross-border ITMO transfer list — copy-adapted from
 // creditRetirementsTable.tsx's shape (own component, not shared/
-// modified, so retirement's page/behavior is untouched). See docs/PLAN.md's
+// modified, so retirement's page/behavior is untouched). See docs/DEVELOPMENT_LOG.md's
 // Corresponding Adjustment correction note.
 const { Search } = Input;
 
@@ -555,7 +555,6 @@ export const CreditInternationalTransfersTableComponent = (props: any) => {
                 showSizeChanger: true,
                 onChange: onPaginationChange,
               }}
-              // eslint-disable-next-line no-unused-vars
               onChange={(val: any, _: any, sorter: any) =>
                 onHandleTableChange(val, sorter)
               }

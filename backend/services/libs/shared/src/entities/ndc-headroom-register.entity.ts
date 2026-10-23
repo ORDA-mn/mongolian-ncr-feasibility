@@ -7,7 +7,7 @@ import {
 } from "typeorm";
 
 // Mongolia NCR demo: NDC headroom register (feasibility report Section
-// 5.1, ndc_headroom_register table) — see docs/PLAN.md Phase 2. Singleton row
+// 5.1, ndc_headroom_register table) — see docs/DEVELOPMENT_LOG.md Phase 2. Singleton row
 // keyed by periodId; ndcTargetTco2e / domesticReserveRingFenceTco2e are
 // seeded from the report's figures (56.6M / 24.7M tCO2e) but those are
 // ILLUSTRATIVE, not sourced — the report contradicts itself on both (the

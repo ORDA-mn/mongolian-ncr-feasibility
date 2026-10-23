@@ -7,6 +7,12 @@ Contribution Report, the JCM registry General tab (re-fetched 2026-08-18),
 `issuance.md`, and the MN003 block of `scripts/seed-demo-data-jcm.sh`
 (read only).
 
+> **Status since the audit:** the grid emission factor (now 0.797), the derived MWh
+> figures, the monitoring frequency (now Monthly) and the missing Everyday
+> Farm LLC participant have since been corrected in the seed. The cycle-3
+> verifier (KBS) is not yet reflected. The tables below record the seed as
+> audited.
+
 ## Documents fetched
 
 | Claimed missing in `README.md` | Reality |
@@ -104,8 +110,8 @@ The newly fetched SDCR (period 2018-06-01 – 2020-12-31) is a 19-item checklist
 covering pollution, biodiversity, safety, labour and community. Two items are
 flagged: general and electronic waste, transported and treated per local
 regulations, and groundwater — not used for electricity production, but the
-co-located Agriculture Department draws on four wells for farming. Useful if
-the film wants a concrete "what else does a registry hold besides tonnes".
+co-located Agriculture Department draws on four wells for farming. A concrete
+example of what a registry holds besides tonnes.
 
 ## Article 6 / ITMOs
 

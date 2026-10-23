@@ -1,7 +1,7 @@
 # Demo Guide — Phase 1 (RBAC + Dual-Signature), Phase 2 (Cross-Border ITMO Transfer + Corresponding Adjustment), Phase 3 (Lifecycle Expansion), Phase 4 (Fake External-System Responders), and Phase 7 (National Registry Accounts)
 
 Click-through steps for demoing the custom-build mockups on top of
-the native platform (see `PLAN.md` for design detail on all three). For
+the native platform (see `docs/DEVELOPMENT_LOG.md` for design detail on all three). For
 environment setup, resetting the stack, and current credentials, see
 `README_feasibility.md` first — this guide assumes a freshly reseeded
 stack and a logged-in browser session.
@@ -224,7 +224,7 @@ the domestic Transfer used in Phase 1 — not the same action with an
 optional flag. Under Article 6.2, a first ITMO transfer moves a *live*
 credit to another Party's registry, which is a different real-world
 event from a same-country transfer between two Mongolian companies; see
-`PLAN.md`'s Corresponding Adjustment correction note for the full
+`docs/DEVELOPMENT_LOG.md`'s Corresponding Adjustment correction note for the full
 reasoning (it's modeled on the platform's existing cross-border
 *retirement* flow's shape — free-text country/organization, a real
 DNA-approval gate — without reusing retirement's code, since retirement
@@ -320,7 +320,7 @@ flows share no methods, only a similar shape.
 
 Demonstrates the report's 14-status activity lifecycle, 15-status credit
 lifecycle, 10-type transfer taxonomy, and Art. 8.9 serial-number format
-targets — see `PLAN.md`'s Phase 3 section for the corrected scope (the
+targets — see `docs/DEVELOPMENT_LOG.md`'s Phase 3 section for the corrected scope (the
 real gap is narrower than the report assumed; see the technical report's
 `CORRECTION NEEDED IN GOOGLE DOC` callouts for why) and the four
 subphases' design detail. All four subphases are additive: no existing
@@ -425,9 +425,15 @@ bilateral credentials Mongolia doesn't have yet. Each subphase adds a fake
 responder to a new `fake-external` container (port 3200, `docker compose
 ps` should show it healthy alongside the other 5) so the corresponding
 connector screen is clickable end-to-end with simulated data, not a static
-placeholder — see `PLAN.md`'s Phase 4 section for the full design and the
+placeholder — see `docs/DEVELOPMENT_LOG.md`'s Phase 4 section for the full design and the
 correction note on why `cadt.api.service.ts` (the codebase's one existing
 "real outbound sync" client) couldn't be reused as-is.
+
+**Note on the `curl` steps below:** `docker-compose.yml` binds the
+`fake-external` container to `127.0.0.1:3200` only. The
+`http://localhost:3200/...` commands therefore work on the machine running
+the stack (or over an SSH tunnel, e.g. `ssh -L 3200:127.0.0.1:3200
+<server>`), not from another machine on the network.
 
 ### 1. CAD Trust sync status on the CA Register page (Phase 4.1)
 
@@ -581,7 +587,7 @@ deployment) originates from the ADB MRV framework specifically.
 ## Phase 7 — National Registry Accounts (§8.5.2 Reserve/Adaptation/Government withholding)
 
 Demonstrates §8.5.2 ("Types of registry accounts") of the draft NCR
-regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `PLAN.md`'s Phase 7
+regulation (`context/БҮЛЭГ 8. ... .docx.md`) — see `docs/DEVELOPMENT_LOG.md`'s Phase 7
 section for the full design, including the correction that the live
 issuance path is `ProgrammeLedgerService.issueCredits`, not the
 composite-key account-tag system that turned out to belong to dead
@@ -600,7 +606,7 @@ see the manual `curl` steps below.
 
 **Prerequisite**: withholding only takes effect if a company with role
 **Ministry** exists (`CompanyRole.MINISTRY` — distinct from the DNA/NAMEM
-root company, see `PLAN.md` Phase 6). `scripts/seed-demo-data.sh` now
+root company, see `docs/DEVELOPMENT_LOG.md` Phase 6). `scripts/seed-demo-data.sh` now
 seeds this company — Ministry of Environment and Climate Change (MECC),
 admin `s.bold@mecc.gov.mn` — as part of the standard org registration/
 approval step, so it exists by default in a freshly-seeded stack. If
@@ -638,7 +644,7 @@ withholding percentage.
    Suspense, Transfer) show at a real **zero balance** rather than being
    hidden — the full taxonomy is visible even though only these three
    currently have real activity (the rest are deferred, see
-   `docs/TODO_LIFECYCLE_ROUTING.md`). Holding (§8.5.2 item 1) isn't in this
+   `docs/HANDOVER.md`, Known limitations). Holding (§8.5.2 item 1) isn't in this
    table — it's per-participant and already shown on Credit Balance.
 5. Visit the public homepage (no login) — a **National Reserve Account
    Balance** stat card near the bottom shows the same Reserve total,

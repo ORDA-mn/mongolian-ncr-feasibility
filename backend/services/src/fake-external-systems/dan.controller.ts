@@ -5,10 +5,10 @@ import { Body, Controller, Post, Query } from "@nestjs/common";
 // service documented at developer.sso.mn, operated by the National Data
 // Center. DAN provides single sign-on for citizens/companies via digital
 // signature or SMS one-time password, so a real integration would let the
-// registry authenticate users without ever storing its own password. Raised
-// as a candidate national integration during COP_UPDATES.md triage (item 1/
-// item 8) — see docs/COP_UPDATES_RESPONSE.md. Not yet wired into the
-// registration/login flow; this is a callable stand-in only, so a real
+// registry authenticate users without ever storing its own password. Added
+// as a candidate national integration after stakeholder review of the demo.
+// Not wired into the registration/login flow; this is a callable stand-in
+// only (see docs/HANDOVER.md, Known limitations), so a real
 // integration can be scoped and demoed without a live DAN sandbox.
 //
 // In-memory registry of "known to DAN" registration numbers, reset on

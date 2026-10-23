@@ -4,8 +4,7 @@ import axios from "axios";
 
 // Mongolia NCR demo Phase 5: KHUR (ХУР — state information exchange
 // system, ESB architecture, operated by the National Data Center) legal-
-// entity lookups — see docs/PLAN.md Phase 5, docs/TODO_KHUR-DAN.md, and
-// context/Technical Requirement EN (1).docx.md §1.6, which names these two
+// entity lookups — see docs/DEVELOPMENT_LOG.md Phase 5 and context/Technical Requirement EN (1).docx.md §1.6, which names these two
 // services explicitly among 22 KHUR service codes, both High priority:
 // getLegalEntityInfo (WS100301) and getLegalEntityDirectorInfo (WS100302).
 // Queried once at org registration (UserService.create), same non-blocking,

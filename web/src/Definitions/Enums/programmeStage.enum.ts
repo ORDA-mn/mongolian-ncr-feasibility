@@ -67,7 +67,7 @@ export enum ProjectProposalStage {
 // Draft NCR Regulation Art. 8.7.2's 14-status activity lifecycle sequence.
 // AUTHORIZATION_REQUESTED, REGISTERED, SUSPENDED, and CANCELLED_OR_INVALIDATED
 // have no backing data yet, so the backend deriver never returns them today —
-// see the backend enum's TODOs and docs/TODO.md.
+// see the backend enum's TODOs.
 export enum ProjectLifecycleStatus {
   PROPOSED = 'PROPOSED',
   NO_OBJECTION_LETTER_ISSUED = 'NO_OBJECTION_LETTER_ISSUED',

@@ -9,7 +9,7 @@ The **National Carbon Credit Registry** is supported by a dedicated team of indi
 | Technical Lead | Mike Nolan | UNDP | [@nolski](https://github.com/nolski) |
 | Product Lead | Vu Hanh Dung Nguyen | UNDP | [@zungundp](https://github.com/zungundp) |
 
-Additional contributors and collaborators are listed in the automatically generated contributors section of this repository.  See the [contributors workflow](.github/workflows/contributors.yml) for details.
+Additional contributors and collaborators are listed in the [upstream UNDP repository](https://github.com/undp/undp-national-carbon-registry).
 
 ## Roles & Responsibilities
 

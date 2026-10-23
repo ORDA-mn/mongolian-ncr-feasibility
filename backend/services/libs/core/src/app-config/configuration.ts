@@ -31,20 +31,20 @@ export default () => ({
     // which is unconditionally true, in production included — a leftover
     // rather than a decision.
     //
-    // Why it now defaults OFF: on every boot, sync drops and recreates all 19
-    // views. On 2026-08-19 that turned a latent duplicate row in
-    // `typeorm_metadata` into a boot-blocking crash loop — the second DROP of
-    // an already-dropped view aborted the transaction, and the backend never
-    // came up. The demo database holds state that cannot be regenerated
-    // cheaply: a project through its whole lifecycle, a completed cross-border
-    // transfer, approval gates, a corresponding-adjustment entry, and a
-    // company registered through the public form.
-    // Sync will also silently alter tables when an entity changes, which is a
-    // real data-loss risk against that.
+    // Why it defaults OFF: on every boot, sync drops and recreates all 19
+    // views, so a single stray row in `typeorm_metadata` (e.g. a duplicate
+    // view entry) makes the second DROP of an already-dropped view abort the
+    // transaction, and the backend crash-loops instead of starting. Sync will
+    // also silently alter tables when an entity changes, which is a real
+    // data-loss risk against a database holding registry records.
     //
-    // Set DB_SYNCHRONIZE=true when you genuinely want it — e.g. bringing up a
-    // throwaway database. If you change a *.view.entity.ts, drop that view and
-    // let it rebuild, or write a migration.
+    // FIRST BOOT: an empty database has no schema, so the first boot must run
+    // with DB_SYNCHRONIZE=true (otherwise it fails with `relation "counter"
+    // does not exist`). docker-compose.yml passes it to the `national`
+    // service only; scripts/deploy-and-seed.sh sets it, since it always
+    // starts from an empty volume. Leave it off afterwards. If you change a
+    // *.view.entity.ts, drop that view and let it rebuild, or write a
+    // migration.
     synchronize: process.env.DB_SYNCHRONIZE === "true",
     autoLoadEntities: true,
     logging: ["error"],
@@ -55,6 +55,8 @@ export default () => ({
     userSecret: requireEnv("USER_JWT_SECRET"),
     refreshTokenSecret: requireEnv("REFRESH_TOKEN_JWT_SECRET"),
     adminSecret: requireEnv("ADMIN_JWT_SECRET"),
+    // Demo only — not for production: when ENCODE_PASSWORD is unset, user
+    // passwords are stored in plaintext.
     encodePassword: process.env.ENCODE_PASSWORD || false,
     saltRounds: process.env.SALT_ROUNDS || 10,
   },
@@ -67,7 +69,7 @@ export default () => ({
     creditBlocksTable: "credit_blocks",
   },
   email: {
-    source: process.env.SOURCE_EMAIL || "info@xeptagon.xyz",
+    source: process.env.SOURCE_EMAIL || "",
     endpoint:
       process.env.SMTP_ENDPOINT ||
       "vpce-02cef9e74f152b675-b00ybiai.email-smtp.us-east-1.vpce.amazonaws.com",
@@ -131,11 +133,11 @@ export default () => ({
   },
   cadTrust: {
     enable: process.env.CADTRUST_ENABLE === "true" ? true : false,
-    endpoint: process.env.CADTRUST_ENDPOINT || "http://44.212.139.61:31310/",
+    endpoint: process.env.CADTRUST_ENDPOINT || "",
   },
   // Mongolia NCR demo Phase 4: fake responders standing in for external
   // systems Mongolia doesn't have real credentials for yet (JCM/JCMA, CAD
-  // Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) — see docs/PLAN.md
+  // Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) — see docs/DEVELOPMENT_LOG.md
   // Phase 4. All point at the fake-external-systems container by default;
   // each sub-system has its own enable flag so it can be individually
   // toggled off without touching the others.

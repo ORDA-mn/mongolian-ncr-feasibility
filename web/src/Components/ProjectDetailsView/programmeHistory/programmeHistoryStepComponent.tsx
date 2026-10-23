@@ -9,6 +9,10 @@ import "./programmeHistoryStepComponent.scss";
 import { DateTime } from "luxon";
 import { dateTimeFormat } from "../../../Definitions/Definitions/common.definitions";
 import { ProjectActivityStage } from "../../../Definitions/Enums/programmeStage.enum";
+import {
+  DemoOverrideTag,
+  demoOverridesEnabled,
+} from "../../DemoOverride/demoOverride";
 
 interface ProgrammeLog {
   id: number;
@@ -52,7 +56,12 @@ const logTypeIcons: Record<string, React.ReactNode> = {
 };
 
 /**
- * Display-only audit-trail override — DEMO / PRESENTATION ONLY.
+ * Display-only audit-trail override — DEMO ONLY, OFF BY DEFAULT.
+ *
+ * Only active when the web build sets VITE_APP_ENABLE_DEMO_OVERRIDES="true"
+ * (see ../../DemoOverride/demoOverride.tsx). Otherwise the localStorage key
+ * below is never read and the timeline shows exactly what was recorded. When
+ * active, every entry it rewrites carries a "Display override active" tag.
  *
  * Why it exists: under the Law on Climate Change the authorisation chain is
  * validation report -> NAMEM evaluates -> the Ministry of Economy and
@@ -70,7 +79,7 @@ const logTypeIcons: Record<string, React.ReactNode> = {
  * recorded, what is fetched, or anything sent to the server; the audit rows
  * themselves are untouched. Absent or empty, the timeline renders exactly as
  * it did before. A malformed value is ignored silently — it must never take
- * the page down mid-demo.
+ * the page down.
  *
  * localStorage key: demoTimelineOverride
  *   JSON object keyed by audit log type (e.g. "AUTHORISED") or, for a single
@@ -86,7 +95,7 @@ const logTypeIcons: Record<string, React.ReactNode> = {
  *       }
  *   Any field left out falls through to the real value.
  *
- * Set / clear from the browser console (or a presenter script):
+ * Set / clear from the browser console:
  *   localStorage.setItem('demoTimelineOverride', JSON.stringify({
  *     VALIDATION_REPORT_APPROVED: { body: 'National Agency for Meteorology and Environmental Monitoring (NAMEM)' },
  *     AUTHORISED: {
@@ -108,6 +117,7 @@ interface DemoTimelineEntryOverride {
 type DemoTimelineOverride = Record<string, DemoTimelineEntryOverride>;
 
 const readDemoTimelineOverride = (): DemoTimelineOverride => {
+  if (!demoOverridesEnabled()) return {};
   try {
     const raw = localStorage.getItem("demoTimelineOverride");
     if (!raw || !raw.trim()) return {};
@@ -125,12 +135,12 @@ const readDemoTimelineOverride = (): DemoTimelineOverride => {
     }
     return out;
   } catch {
-    // A malformed value must never take the timeline down mid-take.
+    // A malformed value must never take the timeline down.
     return {};
   }
 };
 
-// Demo/presentation only. Entry id is the more specific key, so it wins.
+// Demo override only. Entry id is the more specific key, so it wins.
 const overrideForLog = (
   overrides: DemoTimelineOverride,
   log: any
@@ -143,7 +153,7 @@ const overrideForLog = (
   );
 };
 
-// Demo/presentation only. The stock descriptions interpolate log.name — the
+// Demo override only. The stock descriptions interpolate log.name — the
 // signed-in officer's personal name — so naming a body is done by swapping
 // that value before the sentence is built, which covers every log type at
 // once. With both a name and a body the two read together, matching the
@@ -599,25 +609,35 @@ const ProgrammeHistoryStepsComponent: React.FC<ProgrammeHistoryStepsProps> = ({
   const t = translator;
   const location = useLocation();
 
-  // Demo/presentation only — see readDemoTimelineOverride above. Keyed on the
-  // route so it is re-read on every navigation instead of being cached for the
-  // session; a presenter can set it from the console between steps.
+  // Demo override only — see readDemoTimelineOverride above (returns {} unless
+  // the build flag is on). Keyed on the route so it is re-read on every
+  // navigation instead of being cached for the session.
   const demoOverrides = useMemo(
     () => readDemoTimelineOverride(),
     [location.pathname, location.search]
   );
 
   const items = historyData.map((log) => {
-    // Demo/presentation only. Everything below affects rendered text alone —
+    // Demo override only. Everything below affects rendered text alone —
     // `log` itself is never mutated and nothing is sent anywhere.
     const demo = overrideForLog(demoOverrides, log);
+    const overridden = Boolean(
+      demo.name || demo.body || demo.title || demo.description || demo.time
+    );
     const displayLog =
       demo.name || demo.body
         ? { ...log, name: displayActor(demo, log.name) }
         : log;
 
     return {
-      title: demo.title || t(getLogTitle(log.logType)),
+      title: overridden ? (
+        <span>
+          {demo.title || t(getLogTitle(log.logType))}{" "}
+          <DemoOverrideTag style={{ marginLeft: 6 }} />
+        </span>
+      ) : (
+        t(getLogTitle(log.logType))
+      ),
       subTitle:
         demo.time ||
         DateTime.fromMillis(Number(log.createdTime)).toFormat(dateTimeFormat),
