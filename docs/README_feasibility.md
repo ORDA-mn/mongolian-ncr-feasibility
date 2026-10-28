@@ -1,23 +1,14 @@
 # Feasibility Demo — Operating Notes
 
 Operational notes for running the Mongolia NCR feasibility demo built on
-this fork: environment setup, seeding, credentials and deployment. These
-details don't belong in the upstream `README.md`. See also:
+this fork: environment setup, seeding, credentials and deployment. The
+root `README.md` lists the rest of the documentation.
 
-- **`docs/HANDOVER.md`** — handover note: what is simulated, values to
-  supply before real use, known limitations.
-- **`docs/CUSTOM_FEATURES.md`** — index of every feature added on top of
-  upstream UNDP DPG v2.0.
-- **`docs/DEVELOPMENT_LOG.md`** — the phased build log. Read the Phase 0
-  correction note before touching anything project/credit-related: the
-  real system is `documentManagement` (INF → PDD → Validation →
-  Authorisation → Monitoring → Verification → credit issuance), not the
-  `programme.controller.ts` system, which is dead code left over from a
-  "Programmes renamed to Project" rename.
-- **`docs/DEMO_GUIDE.md`**, **`docs/STAKEHOLDER_DEMO_GUIDE.md`**,
-  **`docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`** — click-through demo steps.
-- **Phase 2 Technical Report** (June 2026) — the source feasibility report
-  this demo is based on.
+Before touching anything project- or credit-related: the live project
+system is `documentManagement` (INF → PDD → Validation → Authorisation →
+Monitoring → Verification → credit issuance), not the legacy
+`programme.controller.ts` system (see `docs/HANDOVER.md`, Known
+limitations).
 
 ## Running the stack
 
@@ -72,8 +63,7 @@ All 6 services (`db`, `national`, `stats`, `replicator`, `fake-external`,
 machines. Web UI: http://localhost:3030. National API:
 http://localhost:3000/national. Stats API: http://localhost:3100/stats.
 
-OrbStack must be running for `docker` to be on PATH in a fresh shell
-(`export PATH="$HOME/.orbstack/bin:$PATH"` if it isn't yet).
+Docker (Docker Desktop, OrbStack or Docker Engine) must be running.
 
 **Known flake**: occasionally after `docker compose up -d`, the
 `replicator` container starts querying the ledger database
@@ -111,11 +101,11 @@ No code changes are required for this to work:
 - **CORS**: `backend/services/src/server.ts` calls `nestApp.enableCors()`
   with no origin restriction, so it already accepts requests from Vite's
   dev server regardless of what port it's on.
-- **Backend URLs**: `web/.env` already sets `VITE_APP_BACKEND=http://
-  localhost:3000`, and `VITE_APP_STAT_URL` falls back to
-  `http://localhost:3100` when unset (`web/src/App.tsx`) — both match the
-  ports `docker-compose.yml` already publishes to the host for `national`
-  and `stats`. `national`, `stats`, and `db` stay in Docker; only `web`
+- **Backend URLs**: `web/src/App.tsx` falls back to
+  `http://localhost:3000` and `http://localhost:3100` when
+  `VITE_APP_BACKEND`/`VITE_APP_STAT_URL` are unset (`web/.env-cmdrc` sets
+  dev values) — both match the ports `docker-compose.yml` already
+  publishes to the host for `national` and `stats`. `national`, `stats`, and `db` stay in Docker; only `web`
   moves to the host.
 
 This gets you instant HMR on save instead of a multi-minute rebuild loop.
@@ -167,14 +157,10 @@ stack (`ENCODE_PASSWORD` unset) — with a fixed value, `DEMO_PASSWORD`
 (default `Demo1234!`). This keeps credentials stable across
 `docker compose down -v` reseeds, so they don't need to be re-extracted
 or re-sent to stakeholders after every redeploy. Override the default via
-`DEMO_PASSWORD='...' ./scripts/seed-demo-data.sh`.
+`DEMO_PASSWORD='...' ./scripts/seed-all.sh`.
 
-**Rotate before any real use.** `Demo1234!` is published in this
-repository, and plaintext password storage is a demo convenience only.
-The same applies to the Postgres `root` user (`POSTGRES_USER: root` in
-`docker-compose.yml`) and to any `DB_PASSWORD` or JWT secret used for a
-demo. Before any real deployment: set `ENCODE_PASSWORD`, replace or remove
-the seeded users, and generate fresh secrets.
+`Demo1234!` is published in this repository. What to change before any
+real use is listed in `docs/HANDOVER.md`, "Demo credentials and data".
 
 ## Seeding demo data
 
@@ -194,7 +180,7 @@ seeding in one step.
 ### Base data: `seed-demo-data.sh`
 
 Seeds 1 Project Developer org (Khangai Energy Partners LLC), 1
-Independent Certifier org (Steppe Verification Services), two Ministry
+Third-Party Verifier org (Steppe Verification Services), two Ministry
 orgs (MECC, then Ministry of Economy and Development — MECC must be
 registered first, see the script), the §8.5.2 withholding percentages,
 root's `AUTHORITY_PRIMARY` designation, and a Ministry
@@ -229,7 +215,7 @@ tCO2e, 3 cycles), MN004 (106,622 tCO2e, 3 cycles), MN006 (121,177 tCO2e,
 request). Each document's id is captured dynamically from its own `add`
 response rather than hardcoded. MN007 (the newest JCM Mongolia project) is
 deliberately **not** seeded here — it's the real-data worked example in
-`STAKEHOLDER_DEMO_GUIDE_JCM.md` instead.
+`STAKEHOLDER_DEMO_GUIDE.md` instead.
 
 The script's last step automatically runs `scripts/backdate-jcm-dates.py`
 — every `documentManagement/add` call always stamps `createdTime`/
@@ -254,7 +240,7 @@ writing anything and is safe to re-run standalone
 ./scripts/seed-phase-a-jcm.sh
 ```
 
-Seeds the two orgs `STAKEHOLDER_DEMO_GUIDE_JCM.md`'s Phase A/B walk
+Seeds the two orgs `STAKEHOLDER_DEMO_GUIDE.md`'s Phase A/B walk
 through live — Taishir Green Energy State-Owned JSC (MN007's real PD)
 and Japan Quality Assurance Organization (MN007's real IC/TPE), both
 already DNA-approved, plus their first Admin logins (A. Duger and
@@ -264,10 +250,7 @@ before the **~20 min** demo variant so you can skip the ~5-7 min live
 Active PD org ready to submit the INF against and the IC already
 selectable from its dropdown — still do Phase A step 6 (Users → Add
 User) live on the PD org, since that's the short UI moment worth
-keeping. Safe to run
-any time after `provinces.csv` includes Zavkhan (see that file's git
-history if the province dropdown seems short — Zavkhan and 11 other
-aimags were missing until this was fixed).
+keeping.
 
 ## Current credentials
 
@@ -281,13 +264,13 @@ below stays accurate even after a `docker compose down -v`, as long as
 | --- | --- | --- |
 | Root (DNA/NAMEM) | `root@localhost.test` | `AUTHORITY_PRIMARY` |
 | Khangai Energy Partners LLC (PD) | `n.oyunaa@khangaienergy.mn` | — |
-| Steppe Verification Services (IC) | `tuya@steppeverify.mn` | — |
+| Steppe Verification Services (Third-Party Verifier) | `tuya@steppeverify.mn` | — |
 | Ministry of Environment and Climate Change (Ministry) | `s.bold@mecc.gov.mn` | — |
 | Ministry of Environment and Climate Change (Ministry) | `d.narantsetseg@mecc.gov.mn` | `AUTHORITY_SECONDARY` |
 | Ministry of Economy and Development (Ministry) | `b.tsogtbaatar@moed.gov.mn` | — |
 
 These are illustrative personas, not real officials. **Rotate before any
-real use** — see "Passwords are fixed, not scraped from logs" above.
+real use** — see `docs/HANDOVER.md`, "Demo credentials and data".
 
 ### Real JCM project orgs (from `seed-demo-data-jcm.sh`)
 
@@ -343,7 +326,7 @@ curl -X POST http://localhost:3000/national/user/add \
 Her password is fixed to `DEMO_PASSWORD` the same way as every other seeded
 user's — the seed script does this automatically.
 
-## Demoing Phase 1 / Phase 2 features
+## Click-through demos
 
 For click-through demo steps (dual sign-off, the Corresponding
 Adjustment register, the NDC ring-fence block), see **`DEMO_GUIDE.md`**
@@ -353,14 +336,10 @@ Adjustment register, the NDC ring-fence block), see **`DEMO_GUIDE.md`**
 
 The same `docker-compose.yml` as local dev, with the frontend build args
 and `BACKEND_HOST` pointed at the server's public address instead of
-`localhost` — all parameterised via `.env`:
+`localhost` — all parameterised via `.env`. Start from the `.env` in
+"Running the stack" above and add:
 
 ```
-DB_PASSWORD=<postgres password>
-USER_JWT_SECRET=<random hex>
-REFRESH_TOKEN_JWT_SECRET=<random hex>
-ADMIN_JWT_SECRET=<random hex>
-MAPBOX_ACCESS_TOKEN=<token>
 BACKEND_HOST=http://<server-address>:3000
 VITE_APP_BACKEND=http://<server-address>:3000
 VITE_APP_STAT_URL=http://<server-address>:3100
@@ -394,10 +373,41 @@ Vite build respectively) and are painful to change retroactively (see
   runs `docker compose down -v`, boots with `DB_SYNCHRONIZE=true`, restarts
   the replicator and runs `scripts/seed-all.sh`.
 
-**No TLS** — this serves plain HTTP. The stack also stores passwords in
-plaintext (`ENCODE_PASSWORD` unset, see "Passwords are fixed, not scraped
-from logs" above) and has no login rate-limiting beyond the per-endpoint
-limits already in `docker-compose.yml`. That is acceptable for a
-controlled demo audience with throwaway credentials, but don't point real
-user data or a public sign-up flow at it until a domain and
-reverse-proxy TLS are in place and password storage is revisited.
+### Offline install (server without internet access)
+
+`scripts/make-deploy-bundle.sh` builds one compressed file to copy onto a
+server that can't reach Docker Hub or the npm registry. Run it on a
+machine that can, from the repository root, with `.env` already in place:
+
+```bash
+./scripts/make-deploy-bundle.sh --host <server-address>
+```
+
+- **Output:** `dist-deploy/ncr-<mode>-<date>.tar.gz` (`--out` to change
+  the directory). It contains the compose file, `.env` (copied from this
+  machine, so it carries the same secrets), the files compose bind-mounts,
+  `up.sh` and `DEPLOY.txt` with the server-side steps.
+- **`.env` check:** the script stops if `DB_PASSWORD` or any of the three
+  JWT secrets is missing or empty, so the problem shows up here rather
+  than on the server.
+- **`--mode offline`** (default): builds the images here and saves them
+  into the bundle. The server needs only Docker. Several hundred MB (an
+  arm64 build was 587 MB).
+  **`--mode source`**: ships the build context only (about 20 MB); the
+  server builds the images itself and needs internet access to do it.
+- **`--platform`** (offline mode): saved images only run on the CPU
+  architecture they were built for. The default is `linux/amd64`; pass
+  `--platform linux/arm64` for an ARM server. Check the server with
+  `uname -m` (`x86_64` → amd64, `aarch64` → arm64).
+- **`--host`**: the address browsers will use. The web UI has the backend
+  URL baked in at build time, so without it the UI calls
+  `localhost:3000`, which only works in a browser on the server itself.
+  Editing `.env` on the server can't fix this afterwards.
+
+On the server, extract the file and run `./up.sh` (see `DEPLOY.txt`). On
+the first start it sees there is no database volume yet, starts once with
+`DB_SYNCHRONIZE=true` to build the schema, waits for the backend, then
+restarts with it off. Later runs of `./up.sh` just start the stack.
+
+**No TLS** — this serves plain HTTP. See `docs/HANDOVER.md`, Known
+limitations, before pointing real users at it.

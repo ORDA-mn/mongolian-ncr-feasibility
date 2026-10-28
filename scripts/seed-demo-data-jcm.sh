@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # JCM real-data seed script — companion to scripts/seed-demo-data.sh (see
-# docs/DEVELOPMENT_LOG.md and docs/STAKEHOLDER_DEMO_GUIDE_JCM.md).
+# docs/DEVELOPMENT_LOG.md and docs/STAKEHOLDER_DEMO_GUIDE.md).
 #
 # Seeds real, publicly-published JCM (Joint Crediting Mechanism) Mongolia
 # projects into the registry, sourced from https://www.jcm.go.jp/jc/mn-projects/
@@ -15,7 +15,8 @@
 # here, and every one of them is real.
 #
 # Built progressively, one real JCM project at a time, validated end-to-end
-# after each addition. Seeds all 6 of the older JCM Mongolia projects, each
+# after each addition. Seeds 5 of the 6 older JCM Mongolia projects (MN001
+# was removed at the JCM secretariat's request), each
 # carried through its FULL real, multi-cycle issuance history (repeat
 # MONITORING -> IC approval -> VERIFICATION -> DNA approval/issuance
 # cycles, one per real JCM monitoring period on record — the platform
@@ -33,12 +34,20 @@
 #      35,419 + 59,770)
 #   4. MN004 — 10MW Solar Power Project in Darkhan City (106,622 tCO2e
 #      issued, 3 cycles: 8,947 + 44,817 + 52,858; reuses MN005's IC org,
-#      Lloyd's Register Quality Assurance Limited — same real TPE
-#      validated both projects)
+#      Lloyd's Register Quality Assurance Limited, as validator and
+#      verifier. Not accurate: MN004 was validated by Japan Management
+#      Association, and LRQA verified only its first two periods (KBS
+#      Certification Services Ltd verified the third). See
+#      context/jcm-mongolia-projects/MN004/fact-check.md)
 #   5. MN006 — Introduction of 15MW Solar Power System near New Airport
 #      (121,177 tCO2e issued, 2 cycles: 30,312 + 90,865; reuses MN003's
 #      IC org, Japan Management Association — same real TPE validated
 #      both projects)
+#
+# Not yet corrected: each project uses one verifier organisation for every
+# period, but the real verifier changed between periods for MN002 (LCTC
+# for periods 2-3), MN003 (KBS for period 3) and MN004 (KBS for period 3).
+# See context/jcm-mongolia-projects/README.md.
 #
 # Transfers are replayed once, at the end of this script, against MN006's
 # issued credits: one domestic transfer to Khangai Energy Partners LLC and
@@ -52,7 +61,7 @@
 #
 # MN007 (the newest JCM Mongolia project) is deliberately NOT seeded here
 # — it's used only as the real-data worked example in
-# docs/STAKEHOLDER_DEMO_GUIDE_JCM.md.
+# docs/STAKEHOLDER_DEMO_GUIDE.md.
 #
 # Unlike scripts/seed-demo-data.sh, this script does NOT hardcode
 # `documentManagement/verify` refIds — those only work for the very first
@@ -72,7 +81,6 @@
 set -euo pipefail
 
 BASE="http://localhost:3000/national"
-CONTAINER="mongolian-national-carbon-registry-national-1"
 DB_CONTAINER="db"
 DB_NAME="carbondev"
 DB_USER="root"

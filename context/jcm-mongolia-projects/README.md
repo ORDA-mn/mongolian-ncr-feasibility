@@ -7,32 +7,29 @@ XLSX documents and page content are saved here so none of it needs
 re-scraping for future work.
 
 This is pure reference material — mirrors of public government filings.
-It's not consumed by the app at runtime and isn't linked from any seed
-script; it exists purely so real project data can be looked up or reused
-without hitting the network again.
+It's not read by the app or the seed scripts at runtime; the seed figures
+were transcribed from it, and it exists so real project data can be looked
+up or reused without hitting the network again.
 
 ## How this data is used
 
-- **MN001–MN006** (the 6 older, already-established projects) feed
-  `scripts/seed-demo-data-jcm.sh`, which seeds each of them into the
-  registry as real DB projects via the `documentManagement` API. Built
-  progressively — **MN005** first (it's the simplest: a single monitoring
-  period, one small credit issuance), then the rest.
-- **MN007** (the newest project, registered 25 Jun 2026) is *not* seeded
-  into the DB — it's used only as the real-data worked example in
-  `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`.
+**MN002–MN006** are seeded by `scripts/seed-demo-data-jcm.sh`; MN001 was
+removed from the seed at the JCM secretariat's request (its documents are
+kept for reference), and MN007 is entered live in
+`docs/STAKEHOLDER_DEMO_GUIDE.md`. Details: `docs/README_feasibility.md`,
+"Real JCM project data".
 
 ## Projects
 
 | Ref | Title | Methodology | Registered | Monitoring periods | Notes |
 | --- | --- | --- | --- | --- | --- |
-| MN001 | Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project | MN_AM002 | 30 Jun 15 | 3 | |
-| MN002 | Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project | MN_AM002 | 30 Jun 15 | 3 | |
+| MN001 | Installation of high-efficiency Heat Only Boilers in 118th School of Ulaanbaatar City Project | MN_AM002 | 30 Jun 15 | 3 | Has a Post-registration changes tab. Not seeded |
+| MN002 | Centralization of heat supply system by installation of high-efficiency Heat Only Boilers in Bornuur soum Project | MN_AM002 | 30 Jun 15 | 3 | Has a Post-registration changes tab |
 | MN003 | Installation of 12.7 MW Solar Power Plant for Power Supply In Ulaanbaatar Suburb | MN_AM003 | 26 May 17 | 3 | Has a Post-registration changes tab |
 | MN004 | 10MW Solar Power Project in Darkhan City | MN_AM003 | 26 May 17 | 3 | |
 | MN005 | A High Efficiency and Low Loss Power Transmission and Distribution System in Mongolia | MN_AM001 | 16 Nov 17 | **1** | Simplest project — used as the seed-script proof of concept |
 | MN006 | Introduction of 15MW Solar Power System near New Airport | (see PDD) | 02 Jun 23 | 2 | |
-| MN007 | Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province | MN_AM004 | 25 Jun 26 | 1 (single, long period) | Not seeded — feeds docs/STAKEHOLDER_DEMO_GUIDE_JCM.md only |
+| MN007 | Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province | MN_AM004 | 25 Jun 26 | 1 (single, long period) | Not seeded — feeds docs/STAKEHOLDER_DEMO_GUIDE.md only |
 
 Each project has its own subfolder (`MN001/` ... `MN007/`) containing:
 
@@ -95,8 +92,8 @@ period inline and the rest in its post-authorisation repeat cycles. The seed was
 built from the PDFs, not from the broken cache. So the JCM secretariat's
 "information about JCM projects is still not correct" is **not** about the
 emission-reduction or credit figures; the substantive errors found were the
-authorisation status (all seven seeded as AUTHORISED, see below) and the coal
-project.
+AUTHORISED status shown for every seeded project, and the inclusion of MN001,
+the coal project the secretariat asked to remove (see `MN001/fact-check.md`).
 
 **Second audit, 2026-08-18 (MN004-MN006), after extracting the `.xlsx`.** The
 *credit* figures above survive re-checking: every issuance total reconciles to
@@ -129,7 +126,7 @@ MN004's validator and verifier, and its header comment still says LRQA
 
 Checked 2026-08-18. Every project has its PDD, its monitoring-plan `.xlsx`, its
 MoC, and its monitoring and verification reports — the `.xlsx` is the file type
-the UNDP team flagged as a data reference, and we hold it for all seven.
+requested in review as a data reference, and we hold it for all seven.
 
 | | PDD | XLSX | Validation | MR | Verification | MoC | Reg. Req. |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -166,7 +163,7 @@ There is no known unpublished document for MN001–MN003.
 
 **Fifteen PDFs are scanned images with no text layer**, so their `.txt` is empty
 and `grep` will not find anything in them. Three are MN007's, which matters
-because MN007 is the worked example in `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`:
+because MN007 is the worked example in `docs/STAKEHOLDER_DEMO_GUIDE.md`:
 
 - `MN001/validation_file_MN001.pdf`
 - `MN001/registration_file_MN001.pdf`
@@ -243,8 +240,8 @@ findings are in `MN001/fact-check.md`, `MN002/fact-check.md` and
   The seed's chronological reordering (source period 02 → 01 → 03) is correct
   for MN002 and MN003 as well as MN001, and every amount is paired with the
   right monitoring window.
-- **MN001 is no longer seeded** (commit 6ea1942a6), so its fact-check is
-  documentary only.
+- **MN001 is no longer seeded** (removed from the seed at the JCM
+  secretariat's request), so its fact-check is documentary only.
 - **MN003's grid emission factor was wrong in the seed** (since corrected).
   It said 0.9464 tCO2/MWh; every source — `MPS(input_separate)` C7,
   `MPS(calc_process)` G9, the PDD, all three monitoring reports — says
@@ -266,8 +263,7 @@ findings are in `MN001/fact-check.md`, `MN002/fact-check.md` and
 - **MN003's participant list dropped Everyday Farm LLC**, which the PDD and
   the registry both name alongside Bridge LLC. Since corrected.
 - **MN003 was validated as a 2.1MW plant** and registered as 12.7MW; that is
-  what its Post-registration changes tab is for. (MN001 and MN002 have that tab
-  too, contrary to the project table above.)
+  what its Post-registration changes tab is for.
 - **Nothing in MN001–MN003 mentions Article 6, ITMOs, corresponding adjustment,
   the Paris Agreement, or authorisation** — same as MN007. Every "authorised"
   in these filings is a signatory or Mongolia's State Authorized Inspection

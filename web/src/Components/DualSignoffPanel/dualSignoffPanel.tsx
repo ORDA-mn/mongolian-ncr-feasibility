@@ -27,7 +27,7 @@ export interface DualSignoffPanelProps {
   // — needed because they otherwise have no path to this component (e.g.
   // they don't own the credit block being transferred, so they can't
   // open this same modal). Safe to pass on every render; the backend
-  // upserts. See docs/DEVELOPMENT_LOG.md Phase 1 follow-up.
+  // upserts. See docs/DEVELOPMENT_LOG.md Phase 1, "Gap resolved".
   registerPayload?: Record<string, unknown>;
 }
 

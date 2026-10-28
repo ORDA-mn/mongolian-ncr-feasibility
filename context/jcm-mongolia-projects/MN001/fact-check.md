@@ -7,9 +7,9 @@ reports, the JCM registry General tab (re-fetched 2026-08-18), and
 
 ## MN001 is no longer in the seed
 
-`scripts/seed-demo-data-jcm.sh` no longer seeds MN001 — commit 6ea1942a6
-("Remove MN001 from the seed, per the JCM secretariat") deleted its project
-block and its two repeat cycles. There is therefore **no seeded MN001 data to
+`scripts/seed-demo-data-jcm.sh` no longer seeds MN001 — at the JCM
+secretariat's request, its project block and its two repeat cycles were
+deleted. There is therefore **no seeded MN001 data to
 fact-check**; what follows verifies the cached documents and `issuance.md`
 instead, so the figures are on record if MN001 is ever restored.
 

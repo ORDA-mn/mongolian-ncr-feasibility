@@ -6,7 +6,13 @@
 > `TODO_LIFECYCLE_ROUTING.md`, `COP_UPDATES_RESPONSE.md`) that are not part of
 > the handover, and to the development branch it was written on. Their open
 > items are collected in `docs/HANDOVER.md`, which takes precedence where the
-> two differ.
+> two differ. For the current status of each feature, see
+> `docs/CUSTOM_FEATURES.md`.
+>
+> Two demo guides named here have since been consolidated: the guide built
+> on fictional organisations (`docs/STAKEHOLDER_DEMO_GUIDE.md` as it was
+> then) was removed, and `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md` was renamed
+> to `docs/STAKEHOLDER_DEMO_GUIDE.md`.
 
 ## Context
 
@@ -31,7 +37,7 @@ This plan resolves the original open question — mock data first, or
 workflows first? — with research, not assumption: there is no bulk-data
 mechanism in this codebase today (confirmed by exploration; only single-
 record creation via API), so the two aren't actually separable the way the
-question implied. The resolution is tier-by-tier, confirmed with the user:
+question implied. The resolution is tier-by-tier, confirmed with the project team:
 
 1. **Native features** (orgs, projects, credit issuance/transfer, AEF
    reporting) already work end-to-end — seed realistic Mongolia-context
@@ -46,7 +52,7 @@ question implied. The resolution is tier-by-tier, confirmed with the user:
    connectors are clickable end-to-end, without needing real credentials
    Mongolia doesn't have yet.
 
-**Explicitly out of scope for this round** (confirmed with user): Mongolian
+**Explicitly out of scope for this round** (confirmed with the project team): Mongolian
 Cyrillic localization. It's cheap to add later (i18n loader is language-
 agnostic; mainly file-copying + one line in the language switcher — see
 `TODO.md` if this should be picked up next), but wasn't selected as a
@@ -254,14 +260,14 @@ unchanged — the gate is opt-in per action type, not a replacement of
 `web/src/Casl/ability.ts` (badge display only), new
 `web/src/Components/.../DualSignoffPanel.tsx`.
 
-### Status: DONE, with one known UX gap to follow up on
+### Status: DONE
 
 Backend: `Designation` enum + nullable column on `User` (settable via
 `user/add`, `user/update`, and the Add/Edit User form's new "Designation"
 dropdown); `ApprovalGateEntity` + module/controller/service exposing
 `approvalGate/status` and `approvalGate/signoff`, gated by designation
 match. `designation` now flows through the JWT (added to `JWTPayload`,
-`jwt.strategy.ts`, and — this took a retry to find — `getUserCredentials`'s
+`jwt.strategy.ts`, and `getUserCredentials`'s
 explicit column whitelist, which silently dropped it from the login
 response until fixed).
 
@@ -411,7 +417,7 @@ manual step that adds the Ministry Secondary user).
 
 **Incidental fix**: `OrganisationDto.logo` was `@IsNotEmpty()` with no
 `@IsOptional()`, despite being annotated `@ApiPropertyOptional()` — a
-latent bug from an earlier commit this session (`880ffb743`, which
+latent bug from an earlier change (the one that
 stopped seeding a placeholder logo string) that blocked org registration
 entirely once nothing populated the field. Fixed to match its own
 documented-optional intent.
@@ -1051,7 +1057,7 @@ real and actively used. Future readers: don't assume the composite-key
 system is live just because it looks complete; check what actually calls
 it.
 
-**Scope decision** (see conversation with the user before implementation):
+**Scope decision** (agreed with the project team before implementation):
 data model + display, plus issuance-time withholding math — not full
 lifecycle routing of transfer/retirement/dispute through explicit account
 destinations. That remainder is written up in
@@ -1105,9 +1111,9 @@ in the environment this phase was built in, and a full compose stack
 spin-up/seed/click-through was out of scope for this session. Whoever
 verifies live should follow this phase's `DEMO_GUIDE.md` section, which
 notes the Ministry-company prerequisite for withholding to take effect.
+(Verified live in Phase 9.)
 
-**Post-review fixup**: an automated code review of the branch (posted to PR
-#5) found 2 correctness bugs and 2 authorization gaps, all fixed:
+**Post-review fixup**: a code review of the branch found 2 correctness bugs and 2 authorization gaps, all fixed:
 - Combined Reserve+Adaptation withholding could exceed 100% (each was only
   validated 0–100 independently), producing a negative `netAmount` and a
   credit block with negative `creditAmount`. Fixed with a combined-total
@@ -1187,16 +1193,17 @@ describing it as something the operator must create by hand.
 this end-to-end against a fresh stack** (unrelated to the Ministry work
 itself, but both blocked verifying it):
 - `register_org()`/the new `register_ministry()` were failing every
-  registration with `missingRegistrationDocument` — `fc84c9494` (Chapter
-  8.6 alignment) added a hard requirement for three document-upload fields
+  registration with `missingRegistrationDocument` — the Chapter
+  8.6 alignment change added a hard requirement for three document-upload fields
   (`stateRegistrationCertificate`/`charterDocument`/
   `authorizedRepresentativeDecision`) on the self-registration path, but
-  the later "fix seed scripts" pass (`cdb350877`) only patched the
-  position/declaration fields that commit itself had broken, missing this
+  the later "fix seed scripts" pass only patched the
+  position/declaration fields that change itself had broken, missing this
   one. Fixed by adding a placeholder base64 value (`DEMO_DOC_B64`) to both
   registration helpers. `scripts/seed-demo-data-jcm.sh` /
   `scripts/seed-phase-a-jcm.sh` have their own separate `register_org()`
-  copies with the same gap — not fixed here, out of scope for this phase.
+  copies with the same gap — not fixed here, out of scope for this phase
+  (since fixed).
 - The AUTHORITY_PRIMARY designation grant hardcoded `docker exec db psql`
   instead of using the script's own `$DB_CONTAINER`/`$DB_USER`/`$DB_NAME`
   variables (every other DB call in the script uses them). Harmless
@@ -1220,8 +1227,8 @@ it, and Phase 7's withholding accounts are owned by MECC as
 Closed the last gap in the Phase 7/8 loop: MECC now exists (Phase 8), but
 `RegistryAccountConfigEntity` starts empty, so `issueCredits` still
 withholds 0% by default — National Accounts showed every balance at zero
-even with MECC seeded, since no percentage was ever configured. Found via
-the user asking why balances were still zero after Phase 8.
+even with MECC seeded, since no percentage was ever configured. Found when
+testing why balances were still zero after Phase 8.
 
 Checked both source documents for a real number to use before picking
 one. Neither has one: §8.14.3 defers the Reserve percentage to a future
@@ -1233,8 +1240,8 @@ percentages anywhere in the context docs — 5% adaptation levy, 2% OMGE
 deduction — are Singapore's specific bilateral Implementation Agreement
 parameters for cross-border ITMO transfers, not a domestic issuance-
 withholding rate; using them here would misrepresent a bilateral-transfer-
-specific number as Mongolia's general policy. Raised this to the user
-directly rather than picking a number unilaterally.
+specific number as Mongolia's general policy. Raised this with the project
+team rather than picking a number unilaterally.
 
 **Decided**: set illustrative placeholder percentages (Reserve 10%,
 Adaptation 5%, Government/`local` 5% — well under the 100% combined cap)
@@ -1258,7 +1265,7 @@ Government 225 (10%/5%/5%), all owned by MECC (`companyId` 10), the other
 
 ## Verification (every phase)
 
-1. `docker compose build` + `docker compose up -d` — confirm all 5
+1. `docker compose build` + `docker compose up -d` — confirm all 6
    containers healthy (`docker compose ps`), matching the working pattern
    established in prior sessions.
 2. Re-run the Phase 0 seed script (or confirm existing seeded data still

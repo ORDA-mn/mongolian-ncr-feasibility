@@ -54,8 +54,6 @@
 set -euo pipefail
 
 BASE="http://localhost:3000/national"
-CONTAINER="mongolian-national-carbon-registry-national-1"
-REPLICATOR_CONTAINER="mongolian-national-carbon-registry-replicator-1"
 DB_CONTAINER="db"
 DB_NAME="carbondev"
 DB_USER="root"
@@ -75,7 +73,9 @@ die() { echo "[seed] ERROR: $*" >&2; exit 1; }
 # to reliably clear the flake, so every run pays that cost instead of
 # only the runs that happen to hit it.
 log "Restarting replicator container to clear the known startup-ordering flake..."
-docker restart "$REPLICATOR_CONTAINER" >/dev/null
+# Through compose, so this works whatever directory the repository was
+# cloned into (compose names containers after it).
+(cd "$(dirname "${BASH_SOURCE[0]}")/.." && docker compose restart replicator) >/dev/null
 sleep 5
 
 login() {
@@ -105,10 +105,9 @@ api() {
 }
 
 # Placeholder base64 "document" content for the three registration uploads
-# Chapter 8.6.2 (user.service.ts requiredDocumentFields, added in
-# fc84c9494) requires on the self-registration path — that commit never
-# updated any seed script, so every register_org()/register_ministry()
-# call was failing with "missingRegistrationDocument" until this. Not a
+# Chapter 8.6.2 (user.service.ts requiredDocumentFields) requires on the
+# self-registration path; without them every register_org()/
+# register_ministry() call fails with "missingRegistrationDocument". Not a
 # real document, just a non-empty string; the service only checks presence.
 DEMO_DOC_B64="ZGVtbyBkb2N1bWVudCBwbGFjZWhvbGRlcg=="
 

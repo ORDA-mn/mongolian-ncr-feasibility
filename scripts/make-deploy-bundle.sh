@@ -8,7 +8,7 @@
 #                      them into the bundle, and ships a build-free compose file
 #                      that only references those images. The server needs a
 #                      Docker daemon and nothing else - no Docker Hub, no npm
-#                      registry, no internet. Big (~1-1.5 GB compressed).
+#                      registry, no internet. Big (several hundred MB compressed).
 #
 #   source             Just the build context (no docs or reference material), for a
 #                      server that CAN reach Docker Hub and the npm registry.

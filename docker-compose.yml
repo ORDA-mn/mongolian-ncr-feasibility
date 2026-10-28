@@ -132,6 +132,9 @@ services:
     build:
       context: .
       dockerfile: ./backend/services/Dockerfile
+    # On a first boot the replicator starts before `national` has built the
+    # schema, and exits; retry until the tables exist.
+    restart: on-failure
     depends_on:
       - db
       - national

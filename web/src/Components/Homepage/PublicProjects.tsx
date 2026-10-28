@@ -49,7 +49,7 @@ interface PublicProject {
 // registry.
 //
 // MN007 is not pre-seeded; it is registered through the project wizard
-// (docs/STAKEHOLDER_DEMO_GUIDE_JCM.md), so it appears once that is done.
+// (docs/STAKEHOLDER_DEMO_GUIDE.md), so it appears once that is done.
 const ARTICLE6_CURRENT = [
   "12.7 MW Solar Power Plant",        // MN003
   "Darkhan City",                     // MN004

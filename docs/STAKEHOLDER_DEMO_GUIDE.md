@@ -1,10 +1,21 @@
 # Stakeholder Demo Walkthrough — From Zero to Full Registry
 
 A from-scratch onboarding script for viewers who have **not** read the
-feasibility report and don't already know this platform. If your
-audience already understands the UNDP registry and just wants the
-Mongolia-specific custom-build pitch, use `DEMO_GUIDE.md` instead — it's
-shorter and assumes that background.
+feasibility report and don't already know this platform, using **real
+data from an actual registered JCM Mongolia project** as its worked
+example. The example throughout is **MN007 —
+"Installation of 5MW solar PV system and 3.6MWh battery energy storage
+system in Zavkhan Province"** — the most recently registered Mongolia
+project on Japan's public JCM registry
+(https://www.jcm.go.jp/jc/projects/mn007/, registered 25 Jun 2026). Every
+project name, org name, location, methodology, emission-reduction figure,
+validation finding, and credit total below is the real, publicly-filed
+value for that project — see `context/jcm-mongolia-projects/MN007/` for
+the source PDFs this is drawn from.
+
+If your audience already understands
+the UNDP registry and just wants the Mongolia-specific custom-build pitch,
+use `DEMO_GUIDE.md` instead — it's shorter and assumes that background.
 
 This guide covers the **native platform** (the parts of the UNDP DPG v2.0
 registry that already work out of the box, unmodified for Mongolia) end
@@ -16,8 +27,13 @@ features evolve.
 
 For environment setup, resetting the stack, and current credentials, see
 **`README_feasibility.md`** first — this guide assumes a freshly reseeded
-stack. Credentials aren't reproduced here since they change on every
-reseed.
+stack. Every seeded user's password is `DEMO_PASSWORD` (default
+`Demo1234!`); the accounts are listed in `README_feasibility.md`, "Current
+credentials". **MN007 itself is not pre-seeded** — unlike the 5 JCM
+Mongolia projects that are (MN002–MN006, by `scripts/seed-demo-data-jcm.sh`;
+MN001 was dropped at the JCM secretariat's request), it's reserved as
+this guide's live worked example, so the values below are genuinely
+entered live rather than narrated from a pre-existing record.
 
 ## Who's in the room — the three-actor model
 
@@ -29,7 +45,7 @@ these three actors handing a project off to one another:
 | --- | --- | --- |
 | **DNA** (Designated National Authority) | `CompanyRole.DESIGNATED_NATIONAL_AUTHORITY` | National Agency for Meteorology and Environmental Monitoring (NAMEM) — approves organisations, approves every stage of a project, approves credit transfers/retirements, the only actor with Reports access |
 | **Project Developer (PD)** | `CompanyRole.PROJECT_DEVELOPER` | The company running the carbon project (e.g. a solar plant operator) — submits all the project documents, holds and transfers/retires its own credits |
-| **Independent Certifier (IC)** | `CompanyRole.INDEPENDENT_CERTIFIER` | The verification body — certifies the project design and verifies the monitoring data that triggers credit issuance |
+| **Third-Party Verifier** | `CompanyRole.INDEPENDENT_CERTIFIER` | The verification body — validates the project design and verifies the monitoring data that triggers credit issuance |
 
 A fourth role, **Ministry (`AUTHORITY_SECONDARY`)**, only appears in the
 Custom Build phases (Phase D) — it's a second signer inside the DNA
@@ -47,7 +63,7 @@ prototype themselves for the rest of a self-guided click-through.
 
 ---
 
-## Suggested time budgets
+## Shorter routes through this guide
 
 Pick one based on how much time you have — every phase after Phase 0 can
 be dropped without breaking the flow of what's left:
@@ -56,17 +72,22 @@ be dropped without breaking the flow of what's left:
 - **~30 min, native platform only**: Phase 0 + A + B + C. Leaves
   stakeholders understanding the whole native platform and their own
   role completely; save the custom-build pitch for a follow-up session.
-- **~20 min, time-constrained**: Phase 0 (trimmed to the actor table) +
-  Phase B abbreviated (do INF and one DNA approval live, narrate the rest
-  of the chain on the pre-seeded Erdenet Solar project instead of
-  repeating every wizard) + `DEMO_GUIDE.md`'s **Priority Demo** section
-  for the custom-build headline claims.
+- **~20 min, time-constrained**: `./scripts/seed-all.sh` already runs
+  `scripts/seed-phase-a-jcm.sh`, which pre-seeds Phase A's org
+  already-Active, so you can skip its live registration walkthrough — narrate steps 1-5
+  from the pre-seeded org instead, still do step 6 (Add User) live. Then:
+  Phase 0 (trimmed to the actor table) + Phase B abbreviated (do INF and
+  one DNA approval live, narrate the rest of the chain on one of the
+  pre-seeded real JCM projects instead of repeating every wizard — e.g.
+  MN005, the simplest, in `scripts/seed-demo-data-jcm.sh`) +
+  `DEMO_GUIDE.md`'s **Priority Demo** section for the custom-build
+  headline claims.
 
 ---
 
 ## Phase 0 — Orientation (~5 min, don't skip)
 
-1. Walk through the actor table above — who DNA/PD/IC represent, and
+1. Walk through the actor table above — who the DNA, PD and verifier represent, and
    that a project's entire life is just these three handing it off to
    one another in sequence.
 2. Log everyone into the app once so the login screen and the
@@ -84,31 +105,44 @@ UI/role orientation.
 Demonstrates how a new company gets into the registry at all, and
 introduces the Users/Roles model before Phase B needs it.
 
+> **Already seeded?** `./scripts/seed-all.sh` runs
+> `scripts/seed-phase-a-jcm.sh`, which registers and DNA-approves the org
+> below — plus Japan Quality Assurance Organization, the verifier named in
+> Phase B step 1, so that dropdown is pre-populated too. On a stack
+> seeded that way, registering Taishir again fails as a duplicate. Either
+> narrate steps 1-5 from the already-Active Taishir org (the **~20 min**
+> route above), or register a different company live using the second
+> sample record in the KHUR responder: Name `Everyday Farm LLC` (a real
+> MN003 participant), Tax ID `5010030`, with your own email addresses. To
+> register Taishir itself live, seed with `seed-demo-data.sh` and
+> `seed-demo-data-jcm.sh` only. Still do step 6 live either way.
+
 1. Open an incognito/private window (so you don't disturb your logged-in
    sessions) and go to **`/registerCompany`** — the public self-service
    registration form, open with no login required.
-2. **Step 1 — Organisation Details.** Copy-paste values (pick a
-   different org name/tax ID/email each run if the stack hasn't been
-   reseeded since your last run-through, to avoid a duplicate-org
-   error):
+2. **Step 1 — Organisation Details.** Copy-paste values (they register
+   cleanly only on a stack where Taishir isn't already pre-seeded — see
+   the note above) — this is the real project developer of JCM project MN007,
+   renamed from Bogd River Hydroelectric Power Plant LLC during
+   validation:
 
    | Field | Value |
    | --- | --- |
-   | Name | `Tuul River Hydro LLC` |
-   | Tax ID | `5010099` |
-   | Registration Payment ID | `5020099` |
-   | Email | `contact@tuulriverhydro.mn` |
-   | Website | `tuulriverhydro.mn` (the `https://` prefix is added for you) |
+   | Name | `Taishir Green Energy State-Owned JSC` |
+   | Tax ID | `5010020` |
+   | Registration Payment ID | `5020020` |
+   | Email | `contact@taishirenergy.mn` |
+   | Website | `taishirenergy.mn` (the `https://` prefix is added for you) |
    | Company Logo | required — upload any JPEG/PNG on hand, there's no real-logo requirement for the demo |
    | Role | **Project Developer** |
-   | Phone Number | already defaults to the Mongolia flag/`+976` — type `8811 2233` |
+   | Phone Number | already defaults to the Mongolia flag/`+976` — type `7000 1122` |
    | Fax Number | optional, can leave blank |
-   | Province | `Tuv` (multi-select — the dropdown is now backed by real aimags) |
-   | Address | `14 Bayanzurkh Street, Zuunmod, Tuv Province, Mongolia` |
+   | Province | `Zavkhan` (multi-select — the dropdown is now backed by real aimags) |
+   | Address | `Uliastai, Zavkhan Province, Mongolia` |
    | State Registration Certificate / Charter Document / Authorized Representative's Decision | all three required — upload any PDF/JPEG/PNG on hand, no real-document requirement for the demo (Chapter 8.6 alignment, `docs/DEVELOPMENT_LOG.md` Phase 5) |
-   | Beneficial Owner Information | optional — leave blank to demo the KHUR auto-fill in step 5 below |
+   | Beneficial Owner Information | leave blank — KHUR fills it from the registry lookup (shown in step 5) |
 
-   Click into the Province field, select **Tuv**, then click elsewhere
+   Click into the Province field, select **Zavkhan**, then click elsewhere
    (or press Escape) to close its dropdown *before* clicking into
    Address — the two fields sit close together, and typing while the
    Province dropdown is still open lands the text in its search box
@@ -116,42 +150,43 @@ introduces the Users/Roles model before Phase B needs it.
 
    Click **Next**.
 3. **Step 2 — Organisation Admin Details.** This creates the org's first
-   login:
+   login — named for the real Managing Director interviewed in MN007's
+   validation report:
 
    | Field | Value |
    | --- | --- |
-   | Name | `G. Ganbaatar` |
+   | Name | `A. Duger` |
    | Phone Number | optional — `9911 2233` if you want it filled |
    | Position / Title | `Managing Director` |
-   | Email | `ganbaatar@tuulriverhydro.mn` (this becomes the org's first login — its temp password is only recoverable via the `docker logs` trick in `README_feasibility.md`, so plan to log in as this user later rather than live during the demo) |
+   | Email | `a.duger@taishirenergy.mn` (this becomes the org's first login; with email disabled, its random password appears only in the `national` container's log — see `README_feasibility.md`, "Passwords are fixed, not scraped from logs" — so plan to log in as this user later rather than live during the demo) |
 
    Check all three declaration boxes (AML/sanctions, conflict of
    interest, terms of use) — all three are required to submit (Chapter
    8.6 alignment, `docs/DEVELOPMENT_LOG.md` Phase 5).
 
    Click **Submit**.
-4. Log in as **root** (DNA), go to **Companies** — the new org appears
+4. Log in as **root** (DNA), go to **Organisations** — the new org appears
    with status **Pending**.
-5. Open its Company Profile and click **Approve Organisation** (a
-   remarks modal appears — DNA approval is what moves a company from
-   `PENDING` to `ACTIVE`; every org, PD or IC, goes through this same
-   gate). Status flips to **Active**. You'll also see **KYC: Clear**
-   and **KHUR: ACTIVE** badges under the company name — taxId `5010099`
-   matches the fake KHUR responder's seeded record, so this is also a
-   good moment to point at the **Beneficial Owner** field on the
-   profile: it auto-filled from KHUR's director lookup since it was
-   left blank in step 2 (Chapter 8.6 alignment, `docs/DEVELOPMENT_LOG.md` Phase 5).
-   Both badges carry the **Custom Build** badge (Phase D.4 / Phase 5):
-   real sanctions-screening and legal-entity-lookup calls to fake
-   responders, not native platform behavior.
+5. Open its Company Profile (or the item under **My Pending Tasks** on the
+   dashboard) and click **Approve** (a remarks modal appears — DNA approval is what moves a company from
+   `PENDING` to `ACTIVE`; every org, PD or verifier, goes through this same
+   gate). Status flips to **Active**. You'll also see **KYC: Clear** and
+   **KHUR: ACTIVE** badges under the company name (taxId `5010020`
+   matches the KHUR responder's record, see `docs/DEVELOPMENT_LOG.md`
+   Phase 5) — both carry the **Custom Build** badge (Phase D.6): real
+   sanctions-screening and legal-entity-lookup calls to fake responders,
+   not native platform behavior. The uploaded registration documents also
+   show on this profile, above the KYC/KHUR badges, and so does the
+   beneficial owner — **State of Mongolia**, retrieved from KHUR rather
+   than typed on the form.
 6. Still on **root**, go to **Users** → **Add User**, and show the
-   invite form (name, email, **Role**: Root/Admin/Manager/ViewOnly,
-   company). Point out that only an **Admin** (or Root) user on a
-   company can submit or approve documents — Manager/ViewOnly are
-   read-scoped. This is the native permission model Phase B's actors all
+   invite form (name, email, **Role**: Admin/Manager/Viewer, phone, and a
+   **Designation** select marked Custom Build — see Phase D.1). Point out
+   that only an **Admin** (or Root) user can submit or approve
+   documents — Manager/Viewer are read-scoped. This is the native permission model Phase B's actors all
    operate under.
 
-**Point to make**: registration succeeding doesn't mean the org can act
+**What this shows**: registration succeeding doesn't mean the org can act
 yet — DNA approval is a real, blocking gate on every organisation before
 it can do anything else in the registry.
 
@@ -171,40 +206,41 @@ show the paper trail accumulating — this is what makes the chain feel
 like one continuous project story rather than disconnected forms.
 
 1. **Initial Notification Form (INF)** — as the **PD**'s Admin user, go
-   to **Project List → Add Project**. In the current build this is a
-   **single "Project Details" step** (not the multi-section
-   Financing/Activity/Co-Benefits form described in older drafts of this
-   guide — that version exists in the codebase but isn't wired up to any
-   route, so don't promise stakeholders sections that won't appear).
+   to **Project Details** and click **ADD PROJECT**. The form is a
+   **single "Project Details" step**. (A multi-section
+   Financing/Activity/Co-Benefits form also exists in the codebase but
+   isn't wired up to any route.)
    Copy-paste values (pick a different Title each run if the stack
-   hasn't been reseeded, to avoid confusion with the pre-seeded Erdenet
-   Solar project):
+   hasn't been reseeded, to avoid confusion with the pre-seeded real
+   projects) — these are MN007's actual filed values:
 
    | Field | Value |
    | --- | --- |
-   | Title | `Tuul River Solar Power Project` |
+   | Title | `Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province` |
+   | Crediting pathway | `Article 6.2 — cooperative approach (ITMO)` (display only; not saved — see `docs/CUSTOM_FEATURES.md`, Other changes) |
    | Sector | `Energy` |
    | Sectoral Scope | `Energy Industries (Renewable – / Non-Renewable Sources)` |
-   | Province | `Tuv` |
-   | District | any option offered once Tuv is picked |
+   | Province | `Zavkhan` |
+   | District | any option offered once Zavkhan is picked (real project spans Aldarkhaan District (solar PV) and Uliastai District (BESS)) |
    | City/Town | any option offered once District is picked |
    | Postal/ZIP Code | any option offered |
-   | Street Name and Number | `14 Bayanzurkh Street, Zuunmod` |
+   | Street Name and Number | `Uliastai, Zavkhan Province` |
    | Geography of the Project | `Single Location` |
-   | Current Status of Project | `Construction` |
-   | Project Status Description | `Foundation and mounting structures complete; PV module installation in progress` (optional) |
-   | Project Location | drop the pin anywhere near Zuunmod, Tuv on the map |
-   | Project Start Date | any future date |
-   | Select the independent certifiers | pick the seeded IC org (e.g. **Steppe Verification Services**), or whichever IC org you approved in Phase A |
-   | Estimated Project Cost (USD) | `2500000` |
-   | Brief Description of the Proposed Project | `A 15MW grid-connected solar PV project in Tuv Province generating renewable electricity to displace coal-fired grid power.` |
-   | Name of the Project Developer | `Tuul River Hydro LLC` (or your Phase A org name) |
-   | Email | `contact@tuulriverhydro.mn` |
-   | Address | `14 Bayanzurkh Street, Zuunmod, Tuv Province, Mongolia` |
-   | Telephone | `+976 8811 2233` |
-   | Fax | `+976 1145 0022` (form requires a value even though it's a fax field) |
-   | Website | `https://tuulriverhydro.mn` |
-   | Contact Person | `G. Ganbaatar` |
+   | Current Status of Project | `Installation` (the form offers Proposal Stage, Procurement, Construction and Installation; the real project has been operating since 25 Nov 2022) |
+   | Project Status Description | `5MW solar PV system and 3.6MWh battery energy storage system (BESS), 30km apart via the grid, connected to the Altai-Uliastai Energy System.` (optional) |
+   | Project Location | draw an area near Uliastai: click the polygon tool at the map's top right (if the first click doesn't activate it, click it again), click three or more points, and double-click the last one. A single click on the map isn't accepted. Real coordinates: PV at 47°35'53.4"N 96°28'38.7"E, BESS at 47°43'28.7"N 96°50'54.1"E |
+   | Project Start Date | any future date (real start date was 25 Nov 2022) |
+   | Select the third-party verifiers | pick **Japan Quality Assurance Organization (JQA)**, MN007's real verifier — pre-seeded and Active by `./scripts/seed-all.sh` (via `scripts/seed-phase-a-jcm.sh`); otherwise register one under that name |
+   | Estimated Project Cost (USD) | `3000000` |
+   | Brief Description of the Proposed Project | `Newly installed 5 MW solar PV system, 3.6 MWh battery energy storage system (BESS), and energy management system (EMS) connecting to the Altai-Uliastai Energy System, of which fossil fuel power generation is the main source for their electricity — the first project in Mongolia to pair BESS with utility-scale renewable generation.` |
+   | Name of the Project Developer, Email, Address, Telephone, Website, Contact Person | pre-filled from the logged-in organisation; check them against the values below |
+   | Name of the Project Developer | `Taishir Green Energy State-Owned JSC` (or your Phase A org name) |
+   | Email | `contact@taishirenergy.mn` |
+   | Address | `Uliastai, Zavkhan Province, Mongolia` |
+   | Telephone | `+976 7000 1122` |
+   | Fax | optional — leave blank, or `+976 1145 0044` |
+   | Website | `https://taishirenergy.mn` |
+   | Contact Person | `A. Duger` |
 
    Submit. Status → **Pending**.
 2. **DNA approves the INF** — as **root**, open the project, **Approve**.
@@ -213,246 +249,256 @@ like one continuous project story rather than disconnected forms.
    start the PDD — an 8-step wizard (Basic Information, Description of
    Project Activity, Methodologies/Baselines, Crediting Period,
    Environmental Impacts, Local Stakeholder Consultation, Approval &
-   Authorization, Appendix). Most identity/location fields carry over
-   from the INF and are pre-filled/disabled. Copy-paste values for the
-   rest, step by step:
+   Authorization, Appendix). Basic identity fields carry over from the
+   INF, but step 1's **Location of Project Activity** block does not: it
+   needs the location name, site number, Province, District, City/Town
+   and a drawn map area (same polygon tool as the INF). Copy-paste values for the
+   rest, step by step — all real, drawn from MN007's actual filed PDD:
 
    | Step | Field | Value |
    | --- | --- | --- |
-   | 0 Basic Information | Applied methodologies and standardized baselines | `AMS-I.D: Grid connected renewable electricity generation, Version 18` |
-   | | Estimated amount of annual average GHG emission reductions | `20,498 tCO2e/year` |
+   | 0 Basic Information | Applied methodologies and standardized baselines | `MN_AM004: Installation of solar photovoltaic system and battery energy storage system, Version 01.0` |
+   | | Estimated amount of annual average GHG emission reductions | `5,727 tCO2e/year (average years 2023-2031; 57,270 tCO2e total over the 10-year crediting period)` |
    | | PDD Completion Date | any future date |
    | | Host Party | `Mongolia` |
-   | 1 Description of Project Activity | Purpose and General Description | `A grid-connected 15MW solar PV facility in Tuv Province displacing coal-based grid electricity.` |
-   | | Location of Project Activity / Site No | `Tuul River Solar Site 1` / `TS-01` |
-   | | Technologies/Measures | `Crystalline-silicon PV modules with string inverters` |
-   | | Parties Involved / Project Participants | `Mongolia` / `Tuul River Hydro LLC` |
-   | | Public funding of project Activity | `No public funding has been used to develop this project.` |
-   | | History of Project activity | `Project development began in 2026 following feasibility studies.` |
+   | 1 Description of Project Activity | Purpose and General Description | `As part of the Upscaling Renewable Energy Sector Project financed by the Asian Development Bank (ADB), supported by the Japan Fund for the Joint Crediting Mechanism (JFJCM), the project has newly installed a 5 MW solar PV system, 3.6 MWh battery energy storage system (BESS), and energy management system (EMS) connecting to the Altai-Uliastai Energy System, in Uliastai soum and Aldarkhaan District, Zavkhan Province.` |
+   | | Location of Project Activity / Site No | `Aldarkhaan District solar PV site / Uliastai District BESS site` / `MN007-01` |
+   | | Technologies/Measures | `5MW solar PV system + 3.6MWh battery energy storage system (BESS) + energy management system (EMS); electricity generated by the PV system is charged to the BESS via the grid during the day, then discharged to the grid at night.` |
+   | | Parties Involved / Project Participants | `Mongolia` / `Ministry of Energy and Taishir Green Energy State-Owned JSC` |
+   | | Public funding of project Activity | `Fully financed by a grant from the JFJCM of ADB, a trust fund contributed by the Government of Japan.` |
+   | | History of Project activity | `The BESS was developed by NGK Insulators, Ltd. and the EMS by JGC Corporation; both provided O&M training to the operator (formerly Bogd River Hydroelectric Power Plant LLC).` |
    | | Debundling | `This project is not a debundled component of a larger project activity.` |
-   | 2 Methodologies/Baselines (this step has ~45 required fields — the form makes most of them look optional-sized, but every box below throws a validation error if left blank) | References to methodologies | `AMS-I.D., Version 18.0, UNFCCC CDM` |
-   | | Applicability of methodologies | `The project meets all applicability conditions of AMS-I.D as a Greenfield grid-connected renewable power plant.` |
+   | 2 Methodologies/Baselines (this step has ~45 required fields — the form makes most of them look optional-sized, but every box below throws a validation error if left blank) | References to methodologies | `MN_AM004, Version 01.0, Installation of solar photovoltaic system and battery energy storage system` |
+   | | Applicability of methodologies | `The project newly installs a solar PV system, BESS, and EMS replacing grid electricity sourced from fossil fuel thermal power generation, with monitoring equipment installed and PV modules certified per IEC 61215/61730-1/61730-2 — meeting all MN_AM004 eligibility criteria.` |
    | | *Gas Emissions table — Baseline Emission Source* | |
-   | | Source (large text box) | `Grid electricity supplied by Mongolia's Central Energy System, calculated using the combined margin grid emission factor per AMS-I.D. Version 18.` |
+   | | Source (large text box) | `Consumption of grid electricity from the Altai-Uliastai Energy System, of which fossil fuel power generation is the main source.` |
    | | GHGs included | CO2 `Yes`, CH4/N2O/Other `No` |
-   | | Justification — CO2 | `CO2 is the only significant GHG emitted by displaced grid electricity generation.` |
-   | | Justification — CH4 | `CH4 emissions from grid generation are negligible under AMS-I.D.` |
-   | | Justification — N2O | `N2O emissions from grid generation are negligible under AMS-I.D.` |
+   | | Justification — CO2 | `CO2 is the relevant GHG associated with grid electricity displaced by the project.` |
+   | | Justification — CH4 | `Not significant for this source category.` |
+   | | Justification — N2O | `Not significant for this source category.` |
    | | Justification — Other | `No other GHGs are relevant to this source category.` |
    | | *Gas Emissions table — Project Emission Source* | |
-   | | Source (large text box) | `Solar PV electricity generation, which produces zero direct GHG emissions during operation.` |
+   | | Source (large text box) | `Auxiliary electricity consumption to maintain BESS operation (negligible; discharged BESS electricity is net of this consumption).` |
    | | GHGs included | CO2/CH4/N2O/Other all `No` |
-   | | Justification — CO2/CH4/N2O/Other (4 boxes) | `Solar PV generation produces no direct [CO2 / CH4 / N2O / other] emissions.` (swap the gas name into each box) |
-   | | Description of baseline scenario | `Continued grid electricity supply from Mongolia's predominantly coal-fired national grid.` |
-   | | Demonstration of additionality | `Barrier analysis under AMS-I.D. shows unsubsidized solar PV is not yet financially attractive versus coal-fired grid electricity.` |
-   | | Estimation of emission reductions | `ERy = BEy − PEy − LEy, where BEy is grid electricity displaced (MWh) × the combined margin grid emission factor, PEy = 0 (no fossil fuel use on site), and LEy = 0 (no leakage under AMS-I.D.).` |
-   | | Explanation of methodological choices | `AMS-I.D. Version 18 was selected as it directly applies to grid-connected renewable electricity generation below the applicable capacity threshold; the combined-margin approach is standard practice for Mongolia's national grid.` |
+   | | Justification — CO2/CH4/N2O/Other (4 boxes) | `BESS auxiliary consumption is negligible and results in no significant direct [CO2 / CH4 / N2O / other] emissions.` (swap the gas name into each box) |
+   | | Description of baseline scenario | `Continued grid electricity supply from the Altai-Uliastai Energy System, of which fossil fuel thermal power generation is the main source.` |
+   | | Demonstration of additionality | `This is the first project in Mongolia to pair battery storage with utility-scale renewable generation; the state-of-the-art BESS and EMS technology was introduced through a JFJCM/ADB grant.` |
+   | | Estimation of emission reductions | `ERy = REy − PEy, where REy is grid electricity displaced (MWh) multiplied by the reference CO2 emission factor of the grid (EFgrid = 0.68 tCO2/MWh), and PEy is the (near-zero) auxiliary electricity consumed to operate the BESS.` |
+   | | Explanation of methodological choices | `MN_AM004 Version 01.0 was selected as it directly applies to newly installed solar PV + BESS systems replacing grid electricity sourced from fossil fuel thermal power generation, applying "Option 2: PV system(s) and BESS(s) are not co-located" since the two sites are ~30km apart via the grid.` |
    | | *Data and parameters fixed ex ante (one row required)* | |
-   | | Data/Parameter | `EFgrid,CM,y` |
+   | | Data/Parameter | `EFgrid` |
    | | Data Unit | `tCO2/MWh` |
-   | | Description | `Combined margin CO2 emission factor for the Mongolian national grid` |
-   | | Data Source | `Ministry of Energy, Mongolia` |
-   | | Choice of Data/Measurement Methods | `Obtained from the most recent grid emission factor calculation published by Mongolia's Ministry of Energy` |
-   | | Value(s) Applied | `0.8541` |
-   | | Purpose of Data | `Calculation of baseline emissions` |
-   | | Comments | `Value to be updated annually if a more recent grid emission factor is published.` |
-   | | Ex ante calculation | `Ex ante annual emission reductions estimated at 20,498 tCO2e based on 24,000 MWh/year generation at a grid emission factor of 0.8541 tCO2/MWh.` |
+   | | Description | `The reference CO2 emission factor of grid and captive electricity` |
+   | | Data Source | `Applied methodology default: 0.68 tCO2/MWh for renewable energy systems connected to the national grid (AUES) not connected to a captive power generator.` |
+   | | Choice of Data/Measurement Methods | `Selected from the applied methodology's default emission factor table based on the type of grid connection.` |
+   | | Value(s) Applied | `0.68` |
+   | | Purpose of Data | `Calculation of baseline (reference) emissions` |
+   | | Comments | `Value fixed for the crediting period following validation.` |
+   | | Ex ante calculation | `Ex-ante annual emission reductions estimated at 5,727 tCO2e/year (2023-2031), totalling 57,270 tCO2e over the 10-year crediting period.` |
    | | *Estimated net GHG emission reductions table (one year row required — Net/Total/Average columns are disabled and auto-fill once you enter this row, no action needed there)* | |
-   | | Year | `2027` |
-   | | Estimated Baseline Emissions (tCO2e) | `20498` |
+   | | Year | `2023` |
+   | | Estimated Baseline Emissions (tCO2e) | `5727` |
    | | Estimated Project Emissions (tCO2e) | `0` |
    | | Estimated Leakage Emissions (tCO2e) | `0` |
-   | | Monitoring Plan (large text box) | `Continuous monitoring via SCADA of net electricity delivered to the grid, cross-checked monthly against revenue-grade meter readings and reconciled quarterly with the grid operator.` |
+   | | Monitoring Plan (large text box) | `Continuous monitoring of electricity generated by the solar PV system (EGi,pv,p), electricity sent from the grid to the BESS for charging (ECj,pv,p), and electricity discharged from the BESS to the grid (EDj,pv,p), each measured via calibrated electricity meters and recorded via the EMS/SCADA system.` |
    | | *Data and parameters monitored (one row required)* | |
-   | | Data/Parameter | `EGy` |
-   | | Data Unit | `MWh/year` |
-   | | Description | `Net electricity supplied to the grid by the project in year y` |
-   | | Data Source | `Revenue-grade meter readings at the grid connection point` |
-   | | Choice of Data/Measurement Methods | `Continuous measurement via calibrated revenue meter, recorded via SCADA` |
-   | | Frequency of Monitoring/Recording | `Continuous, aggregated monthly` |
-   | | Value(s) Applied | `24,000 MWh/year (estimated)` |
-   | | Monitoring Equipment | `Revenue-grade bi-directional energy meter, IEC 62053-22 Class 0.2S` |
-   | | QA/QC Procedures | `Annual meter calibration per national metrology standards; cross-checked against inverter-level generation data` |
-   | | Purpose of Data | `Calculation of project emission reductions` |
-   | | Calculation Method | `Meter readings aggregated monthly and summed annually to determine EGy` |
-   | | Comments | `No adjustments required outside standard calibration tolerances` |
-   | | Sampling plan | `Not applicable — all parameters are continuously monitored via SCADA.` |
-   | | Other elements of monitoring plan | `Monitoring responsibilities rest with the Project Developer's operations team; data retained for at least two years after the end of the crediting period.` |
+   | | Data/Parameter | `EGi,pv,p / ECj,pv,p / EDj,pv,p` |
+   | | Data Unit | `MWh/p` |
+   | | Description | `Quantity of electricity generated by the solar PV system, sent from the grid to the BESS for charging, and discharged from the BESS to the grid, during the period p` |
+   | | Data Source | `Electricity meters at the solar PV and BESS sites` |
+   | | Choice of Data/Measurement Methods | `Continuous measurement via calibrated electricity meters, recorded via the EMS and read electronically from the SCADA system.` |
+   | | Frequency of Monitoring/Recording | `Continuous` |
+   | | Value(s) Applied | `EFgrid fixed at 0.68 tCO2/MWh; electricity values measured continuously` |
+   | | Monitoring Equipment | `Electricity meters, calibrated per Mongolian national regulation` |
+   | | QA/QC Procedures | `Electricity meters calibrated at an interval following Mongolian national regulations; daily readings recorded electronically via the EMS.` |
+   | | Purpose of Data | `Calculation of baseline and project emission reductions` |
+   | | Calculation Method | `ERy = EGy × EFgrid, using metered net electricity generated and displaced to the grid.` |
+   | | Comments | `Monitoring system experienced early instability; reductions were not calculated for 25 Nov 2022 - 30 Sep 2023 as a result (see the real Verification Report, Section C.4).` |
+   | | Sampling plan | `Not applicable — all parameters are continuously monitored.` |
+   | | Other elements of monitoring plan | `Monitoring responsibilities rest with the Project Developer's operations team.` |
    | 3 Crediting Period | Start date of project activity | pre-filled/disabled — carried over, no action |
-   | | Project Crediting Period (start / end range) | `2027-01-01` / `2046-12-31` (must both be today or later) |
-   | | Start date of crediting period (separate field below the range) | `2027-01-01` |
-   | | Expected operational lifetime of project activity | `20 years` |
+   | | Project Crediting Period (start / end range) | any future date range spanning **10 years** (must both be today or later) — the real project's Fixed crediting period is 10 years from 25 Nov 2022 |
+   | | Start date of crediting period (separate field below the range) | same start date as above |
+   | | Expected operational lifetime of project activity | `25 years` |
    | | Type of crediting Period | `Fixed` |
    | | Duration of crediting Period | auto-calculated/disabled once the range above is set — no manual entry |
-   | 4 Environmental Impacts | Analysis of Environmental Impacts | `An EIA was conducted in 2026 in accordance with Mongolian environmental law; no significant adverse impacts identified.` |
-   | | Environmental Impact Assessment | `The EIA concluded the project poses no significant risk to local ecosystems, water resources, or air quality, and no mitigation measures beyond standard construction practices are required.` |
-   | 5 Local Stakeholder Consultation | Modalities for local stakeholder consultation | `A public consultation meeting was held in Zuunmod with local government and community representatives.` |
-   | | Summary of Comments Received | `No objections were raised; community members expressed support for local job creation.` |
-   | | Consideration of Comments Received | `All comments received were supportive; no changes to project design were requested or required.` |
+   | 4 Environmental Impacts | Analysis of Environmental Impacts | `An EIA was conducted in accordance with Mongolian environmental law; the requirement and scope were clarified with the DNA during validation (see CL06 in the real Validation Report).` |
+   | | Environmental Impact Assessment | `The EIA concluded the project poses no significant risk requiring mitigation beyond standard construction practices, in line with Mongolia's procedures.` |
+   | 5 Local Stakeholder Consultation | Modalities for local stakeholder consultation | `A stakeholders' meeting was held at the Bogd River Hydroelectric Power Plant LLC office in Uliastai, Zavkhan, attended by the PMU, Ministry of Energy, Altai-Uliastai Energy System engineers, local government environment officers, and the ADB/JFJCM Secretariat.` |
+   | | Summary of Comments Received | `No negative comments were received; questions covered whether the PV output meets local electricity demand (5MW of Uliastai's 27MW demand) and how long emission reductions can accumulate (10-15 years, i.e. until 2032-2037).` |
+   | | Consideration of Comments Received | `All questions were answered at the meeting by the JCM MRV Expert and project operator; no action or project design change was required.` |
    | 6 Approval & Authorization | Approval and Authorization | `This project has received Letter of Approval consideration from the Mongolian DNA.` |
    | 7 Appendix | Appendix 1 (Contact Info of Project Developer) | pre-filled/disabled — carried over, no action |
-   | | Appendix 2 Comments (Affirmation regarding public funding) — optional | `No public funding was used.` |
+   | | Appendix 2 Comments (Affirmation regarding public funding) — optional | `Fully financed by a JFJCM/ADB grant.` |
    | | Appendix 3–7 Comments (methodology applicability / ex ante calc background / monitoring plan background / stakeholder comments summary / post-registration changes) and all document uploads | all optional — leave blank for a clean demo, or paste a one-line note into any you want to call out |
 
    Submit. Status → **PDD Submitted**.
-4. **IC approves the PDD** — as the **IC** (the org picked in step 1),
-   open the project, **Approve** the PDD (first-tier approval).
-5. **DNA approves the PDD** — as **root**, second-tier approval on the
-   same PDD. Status → **PDD Approved by DNA**.
-6. **Validation Report** — as the **IC**, submit the Validation Report —
+4. **Verifier validates the PDD** — as the **verifier** (the org picked in
+   step 1), open the project, click **VERIFY** next to the Project Design
+   Document, step through to the end and click **VALIDATE** (first-tier
+   approval; the other button is DECLINE).
+5. **DNA approves the PDD** — as **root**, open the PDD from the
+   project page (**VERIFY**), step through and click **APPROVE**. Open it
+   from the project page rather than by URL; a directly-loaded PDD
+   doesn't reach its last step. Status → **PDD Approved by DNA**.
+6. **Validation Report** — as the **verifier**, submit the Validation Report —
    a 9-step wizard (Basic Information, GHG Project Description,
    Executive Summary, Validation Team, Means of Validation, Validation
    Findings, Internal Quality Control, Validation Opinion, Appendix).
 
-   > **Real-world pacing note for stakeholders**: in the demo we click
+   > **Real-world pacing note**: in the demo we click
    > straight from "PDD Approved by DNA" into submitting the Validation
-   > Report. In a real project this gap is not instant — a ~30-day local
-   > stakeholder consultation typically has to run its course first, then
-   > the validator (desk review, site visit scheduling, resolving any
-   > CAR/CL/FAR findings with the PD, final opinion) usually takes
-   > **3–6 months** for a straightforward project on an established
-   > methodology, longer for first-time methodologies or slow CAR
-   > turnaround. Worth saying out loud so stakeholders don't walk away
-   > thinking real validation happens in five minutes.
+   > Report. In MN007's real timeline this gap was not instant — the
+   > real validator (Japan Quality Assurance Organization, JQA) ran an
+   > on-site visit from **08–12 December 2025** and issued its report on
+   > **02 April 2026**, months after PDD-stage work — a realistic
+   > multi-month validation cycle, not a five-minute click-through.
 
    This step turned out to have far more required fields than a first
    read of the form suggests — several sections that look optional-sized
    (the CL/CAR/FAR finding grid, the per-topic finding boxes, the
    Appendix's CL/CAR/FAR record tables) are actually required even when
-   there's nothing to report, so treat every row below as mandatory
-   unless marked otherwise. Copy-paste values:
+   there's nothing to report. MN007's real validation was **not**
+   "nothing to report" — it raised **8 real Clarification Requests
+   (CL01–CL08) and 1 real Corrective Action Request (CAR01)**, every one
+   closed before registration. Copy-paste values:
 
    | Step | Field | Value |
    | --- | --- | --- |
    | 0 Basic Information | Version number of validation report / PDD | pre-filled/disabled — carried over, no action |
    | | Scale of the project activity | `Large Scale` |
-   | | Applied methodologies and standardized baselines | `AMS-I.D., Version 18.0, UNFCCC CDM` |
+   | | Applied methodologies and standardized baselines | `MN_AM004, Version 01.0, Installation of solar photovoltaic system and battery energy storage system` |
    | | Title(s) of the Specific-case CPA(s) | `Not applicable — standalone project activity, not part of a Programme of Activities.` |
-   | | Completion date | any date after PDD submission |
+   | | Completion date | any date after PDD submission (real report completed 02/04/2026) |
    | | Date PDD was uploaded for global stakeholder consultation | today's date (must be today or later) |
-   | | Estimated amount of annual average GHG emission reductions | `20,498 tCO2e/year` |
+   | | Estimated amount of annual average GHG emission reductions | `5,727 tCO2e/year` |
    | | UNFCCC reference number of the project activity | `Not applicable — nationally registered under the Mongolia National Carbon Registry, not registered with the UNFCCC.` |
    | | Location of Project Activity / Site No / Province / District / City / Community | pre-filled/disabled — carried over from PDD, no action |
-   | 1 GHG Project Description | Calculation of Baseline Emission Factor | `The combined-margin grid emission factor for Mongolia's national grid was applied.` |
-   | | Grid Emission Factor (value/unit/source) — optional | `0.8541` / `tCO2/MWh` / `Ministry of Energy, Mongolia (2026)` |
-   | | Plant Factor | `Estimated at 22%, consistent with typical utility-scale solar PV capacity factors in Mongolia's climate.` |
-   | | Annual Emission Reduction Calculation | `ERy = EGy × EFgrid,CM,y, using metered net electricity supplied to the grid multiplied by the combined margin grid emission factor.` |
+   | 1 GHG Project Description | Calculation of Baseline Emission Factor | `The reference CO2 emission factor of the grid (EFgrid = 0.68 tCO2/MWh) was applied per the applied methodology, confirmed by the team as the project is connected to the national grid (AUES).` |
+   | | Grid Emission Factor (value/unit/source) — optional | `0.68` / `tCO2/MWh` / `MN_AM004 default value for national-grid-connected systems` |
+   | | Plant Factor | `Not disclosed in the public filing — leave the default or note "see MPS" for a clean demo.` |
+   | | Annual Emission Reduction Calculation | `ERy = EGy × EFgrid, using metered net electricity generated by the solar PV system multiplied by the reference grid emission factor.` |
    | | *Baseline Emission table (one row, Location pre-filled from the PDD)* | |
-   | | Project Capacity | `15000` (kWp) |
-   | | Plant Factor | `22` (%) |
-   | | Average Energy Output (EGy) | `24000` (MWh/Year) |
-   | | Grid Emission Factor (EFy) | `0.8541` (tCO2/MWh) |
-   | | Emission Reduction (ERy) | `20498` (tCO2/Year) |
-   | | Project Emission | `Zero — solar PV generation produces no direct project emissions.` |
-   | | Leakage Emission | `Zero — no leakage under AMS-I.D.` |
+   | | Project Capacity | `5000` (kWp) |
+   | | Plant Factor | leave blank/N/A — not disclosed publicly |
+   | | Average Energy Output (EGy) | `8422` (MWh/Year, derived from 5,727 tCO2e ÷ 0.68 tCO2/MWh) |
+   | | Grid Emission Factor (EFy) | `0.68` (tCO2/MWh) |
+   | | Emission Reduction (ERy) | `5727` (tCO2/Year) |
+   | | Project Emission | `Negligible — BESS auxiliary electricity consumption only.` |
+   | | Leakage Emission | `Zero — no leakage under MN_AM004.` |
    | | *Estimated Net Emission Reduction table (one row, Year pre-filled from the PDD)* | |
-   | | Baseline / Project / Leakage Emission Reductions | `20498` / `0` / `0` |
+   | | Baseline / Project / Leakage Emission Reductions | `5727` / `0` / `0` |
    | | Net Emission Reductions, and all Total/Average columns below | auto-calculated/disabled — no manual entry |
-   | 2 Executive Summary | Summary Description of the Project | `Tuul River Solar Power is a 15MW grid-connected solar PV plant in Tuv Province, expected to reduce ~20,498 tCO2e annually.` |
+   | 2 Executive Summary | Summary Description of the Project | `Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province — the first project in Mongolia to pair BESS with utility-scale renewable generation — is expected to reduce approximately 5,727 tCO2e annually.` |
    | 3 Validation Team (2 separate required tables, each starts with one blank row) | *Validation Team Members table* | |
    | | Role | `Team Leader` |
    | | Type of Resource | `IR` (Internal Resource) |
-   | | Last name / First name | `Tuya` / `G.` |
-   | | Affiliation | `Steppe Verification Services` |
+   | | Last name / First name | `Hashizume` / `Sachiko` |
+   | | Affiliation | `Japan Quality Assurance Organization` |
    | | Involvement in (check at least one box) | check `Desk/Document Review` and `Validation Findings` |
    | | *Technical Reviewer/Approver table* | |
-   | | Role | `Technical Reviewer` |
+   | | Role | `Technical Reviewer` (the options are Technical Reviewer and Approver) |
    | | Type of Resource | `IR` (Internal Resource) |
-   | | Last name / First name | `Bold` / `D.` |
-   | | Affiliation | `Steppe Verification Services` |
-   | 4 Means of Validation | Desk/document review | `Desk review of the PDD and INF was conducted remotely.` |
-   | | Site inspection start/end | pick any 1-2 day range |
+   | | Last name / First name | `Yoshida` / `Tadashi` |
+   | | Affiliation | `Japan Quality Assurance Organization` |
+   | 4 Means of Validation | Desk/document review | `Desk review of the PDD and INF, followed by an on-site visit 08-12 December 2025.` |
+   | | Site inspection start/end | `08 December 2025` – `12 December 2025` (real dates — pick the nearest available range) |
    | | *On-site Inspection table (one row, Site Location pre-filled)* | |
-   | | Activity | `Site walkdown and verification of installed PV capacity` |
+   | | Activity | `Site walkdown and verification of installed 5MW solar PV system and 3.6MWh BESS` |
    | | Date | any date within the site inspection range |
-   | | Team Member | `G. Tuya` |
-   | | Sampling approach | `Not applicable — a single project site was assessed in full.` |
+   | | Team Member | `Sachiko Hashizume` |
+   | | Sampling approach | `Not applicable — the solar PV and BESS sites were both assessed in full.` |
    | | *Interviewees table (one row required)* | |
-   | | Last name / First name | `Ganbaatar` / `G.` |
-   | | Affiliation | `Tuul River Hydro LLC` |
+   | | Last name / First name | `Duger` / `Amartuvshin` |
+   | | Affiliation | `Taishir Green Energy State-Owned JSC` |
    | | Date | any date within the site inspection range |
-   | | Subject | `Project operations and O&M arrangements` |
-   | | Team Member | `G. Tuya` |
-   | | **CL/CAR/FAR finding grid — required, not optional** (20 rows × No. of CL / No. of CAR / No. of FAR = 60 number boxes) | type `0` into every box — leaving any blank fails validation; the 3 Total boxes auto-calculate |
-   | 5 Validation Findings | **19 topics, 3 required boxes each** (Means of Validation / Findings / Conclusions = 57 boxes total — not just a single "Conclusions" box per topic) | `No findings; requirement fully met.` (paste into every box) |
-   | 6 Internal Quality Control | Internal quality control | `Internal technical review was conducted prior to report finalization per Steppe Verification Services' QMS procedures.` |
-   | 7 Validation Opinion | Opinion | `Based on the validation performed, the project conforms to the requirements of the applied methodology and is recommended for registration.` |
+   | | Subject | `Project operations, O&M arrangements, and PP name change confirmation` |
+   | | Team Member | `Sachiko Hashizume` |
+   | | **CL/CAR/FAR finding grid — required, not optional** (20 rows × No. of CL / No. of CAR / No. of FAR = 60 number boxes) | The real validation raised **8 CLs and 1 CAR across the 20 topics**, all closed. For a clean, defensible demo: enter `1` in the CL column for topics matching the real findings — project description (CL01-03), application of methodology (CL04 + `1` in the CAR column for that same topic, CAR01), environmental impacts (CL06), and monitoring (CL05, CL07, CL08) — and `0` everywhere else. Every box must have a value; leaving any blank fails validation. |
+   | 5 Validation Findings | **19 topics, 3 required boxes each** (Means of Validation / Findings / Conclusions = 57 boxes total — not just a single "Conclusions" box per topic) | `No findings; requirement fully met.` for topics with no real finding. For **Project Description**, **Application of approved methodology**, **Environmental impact assessment**, and **Monitoring** — the topics with real CL/CAR content — paste a one-line summary instead, e.g. Findings: `CL01-03 raised and closed: clarified project description, PP name change (Bogd River Hydroelectric Power Plant LLC → Taishir Green Energy State-Owned JSC), and start-date correction.` |
+   | 6 Internal Quality Control | Internal quality control | `Internal technical review was conducted prior to report finalization per Japan Quality Assurance Organization's QMS procedures.` |
+   | 7 Validation Opinion | Opinion | `Based on the validation performed through document review, on-site visit (08-12 December 2025), and interviews, the project conforms to the requirements of MN_AM004 and is recommended for registration. All identified clarification and corrective action requests (CL01-08, CAR01) were resolved by the project participants prior to finalization of this report.` |
    | 8 Appendix | Appendix 1 Comments | `Competence of team members is summarized in the table below.` |
    | | *Documents Reviewed table (one row required)* | |
-   | | Author / Title | `IPCC` / `2006 IPCC Guidelines for National Greenhouse Gas Inventories` |
-   | | References to Document | `Vol. 2, Ch. 2` |
+   | | Author / Title | `JCM` / `JCM Project Design Document Form (JCM_MN_F_PDD_ver04.0)` |
+   | | References to Document | `Section A-F` |
    | | Provider | `Project Developer` |
-   | | *Appendix 3 — CL/CAR/FAR record tables, required even though the finding grid above is all zeros* | |
-   | | CL/CAR/FAR ID, Section | `N/A` |
-   | | CL/CAR/FAR Description | `No clarification/corrective/forward action requests were raised during this validation.` |
-   | | Project Participant Response, Documentation Provided, DOE Assessment | `Not applicable — no finding of this type was raised.` |
+   | | *Appendix 3 — CL/CAR/FAR record tables, required even when only some findings are real* | |
+   | | CL/CAR/FAR ID, Section | `CL01-08, CAR01` for the topics above; `N/A` elsewhere |
+   | | CL/CAR/FAR Description | e.g. `CL02: PPs name change confirmed — Bogd River Hydroelectric Power Plant LLC → Taishir Green Energy State-Owned JSC.` for the real findings; `Not applicable — no finding of this type was raised.` elsewhere |
+   | | Project Participant Response, Documentation Provided, DOE Assessment | `PPs provided the updated PDD and MoC with relevant documents; the team confirmed the new names were appropriate.` (real, for CL02) or `Not applicable` elsewhere |
    | | Date fields (4 per table: CL/CAR/FAR date, response date, DOE assessment date) | today's date or later |
 
 7. **DNA approves the Validation Report** — as **root**, **Approve**.
    This is the real **authorisation** moment: status → **Authorised**, a
-   "Letter of Authorisation" is auto-generated. Call this out explicitly
+   "Letter of Authorisation" is auto-generated (stored with the project
+   and served at `/documents/LETTER_OF_AUTHORISATION_<project id>.pdf` on
+   the backend; the project page doesn't link to it). Call this out explicitly
    — everything before this point was proposal review; everything after
    is an active, credited project.
-8. **Monitoring Report** — as the **PD**, submit a Monitoring Report — a
+8. **Monitoring Report** — as the **PD**, open the project and click
+   **Request Credits** to start a monitoring cycle, then submit the
+   Monitoring Report — a
    7-step wizard (Basic Information, Description of Project Activity,
    Implementation, Monitoring System, Data and Parameters, Calculation
    of Emission Reductions, Appendix) — this is the first monitoring
-   cycle now that the project is authorised. Copy-paste values:
+   cycle now that the project is authorised. MN007's real first (and so
+   far only) monitoring period spans **25 November 2022 – 31 July
+   2025** — copy-paste values:
 
    | Step | Field | Value |
    | --- | --- | --- |
    | 0 Basic Information | Title of the Project Activity / Version number of the PDD | pre-filled/disabled — carried over, no action |
    | | Completion date of this monitoring report | today's date or later |
-   | | Duration of this monitoring period | `1 January 2027 – 31 December 2027` |
+   | | Duration of this monitoring period | `25 November 2022 – 31 July 2025` |
    | | Project Developer | pre-filled/disabled — carried over, no action |
    | | Applied methodologies and standardized baselines | pre-filled/disabled — carried over, no action |
-   | | GHG reductions achieved during the monitoring period | `18,448 tCO2e` |
+   | | GHG reductions achieved during the monitoring period | `10,547 tCO2e` (the real, verified total) |
    | | UNFCC reference number of the project activity | pre-filled/disabled, optional — no action |
    | | Version number of this monitoring report | pre-filled/disabled — carried over, no action |
    | | Monitoring period number | `1` |
    | | Monitoring report number for this monitoring period | `1` |
    | | Host Party | pre-filled/disabled — carried over, no action |
    | | Sectoral scopes | pre-filled/disabled — carried over, no action |
-   | | Projected GHG Reductions | `20,498 tCO2e` |
-   | 1 Description of Project Activity | Purpose and General Description | `This report covers monitoring of net electricity delivered to the grid during the first monitoring period.` |
+   | | Projected GHG Reductions | `57,270 tCO2e (ex-ante, full 10-year crediting period)` |
+   | 1 Description of Project Activity | Purpose and General Description | `This report covers monitoring of the solar PV system's electricity generation and the BESS's charge/discharge cycle over the project's first monitoring period.` |
    | | Location of Project Activity / Site No / Province / District / City, Parties Involved / Project Participants | pre-filled/disabled — carried over from PDD, no action |
-   | | References to applied methodologies and standardized baselines | `AMS-I.D., Version 18.0, UNFCCC CDM` |
-   | | Crediting period duration (start / end date) | today's date or later / any later date |
+   | | References to applied methodologies and standardized baselines | `MN_AM004, Version 01.0, Installation of solar photovoltaic system and battery energy storage system` |
+   | | Crediting period duration (start / end date) | today's date or later / any later date spanning 10 years |
    | | Crediting period type | pre-filled/disabled — carried over, no action |
-   | 2 Implementation | Description of implemented project activity | `The project has been implemented as designed with no material deviations.` |
+   | 2 Implementation | Description of implemented project activity | `The project has been implemented as designed with no material deviations; the PP name changed from Bogd River Hydroelectric Power Plant LLC to Taishir Green Energy State-Owned JSC, confirmed not to affect the project.` |
    | | Post-registration changes | `None.` |
-   | | Temporary deviations from the registered monitoring plan, applied methodologies, standardized baselines or other methodological regulatory documents | `None.` |
-   | | Corrections | `None.` |
+   | | Temporary deviations from the registered monitoring plan, applied methodologies, standardized baselines or other methodological regulatory documents | `None — though PPs did not calculate emission reductions for 25 Nov 2022 - 30 Sep 2023 due to early monitoring-system instability.` |
+   | | Corrections | `A calculation error in the reference emissions was identified and corrected during validation (see CAR01).` |
    | | Changes to the start date of the crediting period | `None.` |
    | | Inclusion of monitoring plan | `Not applicable — monitoring plan was included at registration.` |
    | | Permanent Monitoring Plan Changes | `None.` |
    | | Changes to project design | `None.` |
-   | | Changes specific to afforestation or reforestation project activity | `Not applicable — solar PV generation project, not AFOLU.` |
-   | 3 Monitoring System | Description of monitoring system | `Net electricity delivered to the grid is continuously metered via a calibrated revenue-grade meter, with monthly recording and quarterly QA/QC checks.` |
-   | 4 Data and Parameters | Data/Parameter / unit / source / value | `EGy — Net electricity delivered to the grid` / `MWh` / `On-site revenue meter readings` / `24,000` |
-   | | Description | `Net electricity delivered to the grid by the project during the monitoring period.` |
-   | | Choice of Data or measurement methods and procedures | `Continuous metering via a calibrated revenue-grade meter at the point of interconnection, read monthly and cross-checked quarterly.` |
-   | | Purpose of Data | `Calculation of baseline and project emissions.` |
-   | | Comments | `No deviations from the monitoring plan's data collection procedure.` |
+   | | Changes specific to afforestation or reforestation project activity | `Not applicable — solar PV/BESS project, not AFOLU.` |
+   | 3 Monitoring System | Description of monitoring system | `Electricity generated by the solar PV system (EGi,pv,p), sent from the grid to the BESS for charging (ECj,pv,p), and discharged from the BESS to the grid (EDj,pv,p) is continuously monitored via calibrated electricity meters and the EMS/SCADA system.` |
+   | 4 Data and Parameters | Data/Parameter / unit / source / value | `EGi,pv,p, ECj,pv,p, EDj,pv,p — Solar PV/BESS electricity flows` / `MWh/p` / `Electricity meters + EMS/SCADA` / `See real yearly breakdown below` |
+   | | Description | `Quantity of electricity generated by the solar PV system, sent to and discharged from the BESS, during the monitoring period.` |
+   | | Choice of Data or measurement methods and procedures | `Continuous measurement via calibrated electricity meters, data sent to the SCADA system via a data logger, read electronically (main data source) with manual self-check readings.` |
+   | | Purpose of Data | `Calculation of project emission reductions.` |
+   | | Comments | `Monitoring system was unstable in the earliest period; PPs chose not to calculate reductions for 25 Nov 2022 - 30 Sep 2023 as a result.` |
    | | Implementation of sampling plan | `Not applicable — full metering, no sampling required.` |
-   | 5 Calculation of Emission Reductions | Baseline Emissions | `Baseline emissions = grid emission factor × net electricity generated = 0.8541 × 24,000 = 20,498 tCO2e.` |
+   | 5 Calculation of Emission Reductions | Baseline Emissions | `Baseline emissions = net electricity generated × reference grid emission factor (0.68 tCO2/MWh). Actual yearly reductions: 2022 (partial): 0 tCO2e · 2023: 996 tCO2e · 2024: 5,727 tCO2e · 2025 (through 31 Jul): 3,824 tCO2e.` |
    | | Upload Documents — optional | leave blank for a clean demo |
-   | | Project Emissions / Leakage | `Zero, per AMS-I.D.` / `None.` |
-   | | *Estimated Emission Reduction table (one row)* | |
-   | | Year | `2027` |
-   | | Estimated Baseline / Project / Leakage Emissions (tCO2e) | `20498` / `0` / `0` (Net auto-calculates to `20498` — matches the yearly reductions row below once totals roll up) |
-   | | Yearly reductions row (vintage / net) | `2027-01-01` / `4500` — **matches the value the seeded Erdenet Solar project uses**, so it's known-good |
+   | | Project Emissions / Leakage | `Negligible (BESS auxiliary consumption only).` / `None.` |
+   | | *Estimated Emission Reduction table (one row per real vintage — enter all four if the wizard allows multiple rows, or the most recent if only one)* | |
+   | | Year | `2025` |
+   | | Estimated Baseline / Project / Leakage Emissions (tCO2e) | `3824` / `0` / `0` (Net auto-calculates to `3824`) |
    | | Total / Total number of crediting years / Annual average row | pre-filled/disabled — auto-calculated from the table above, no action |
    | | *Comparison of actual emission reductions with estimates in the PDD* | |
    | | Item | `Net GHG emission reductions` |
-   | | Values applied in ex-ante calculation of the registered PDD | `20,498 tCO2e` |
-   | | Actual values reached during the monitoring period | `18,448 tCO2e` |
-   | | Remarks on difference from PDD estimate | `Actual generation was slightly lower than ex-ante estimate due to a shorter-than-planned commissioning ramp-up.` |
-   | 6 Appendix | Appendix — optional | `Supporting calculation spreadsheets are attached.` |
+   | | Values applied in ex-ante calculation of the registered PDD | `5,727 tCO2e/year average (57,270 tCO2e over 10 years)` |
+   | | Actual values reached during the monitoring period | `10,547 tCO2e (25 Nov 2022 - 31 Jul 2025, ~2.7 years)` |
+   | | Remarks on difference from PDD estimate | `Lower than ex-ante annual pace, primarily because reductions were not calculated for the first ~10 months (25 Nov 2022 - 30 Sep 2023) due to monitoring-system instability during commissioning.` |
+   | 6 Appendix | Appendix — optional | `Supporting Monitoring Report Sheet (MRS) calculation tables are attached.` |
 
-9. **IC approves the Monitoring Report** — as the **IC**, **Approve**.
+9. **Verifier approves the Monitoring Report** — as the **verifier**, **Approve**.
    This unlocks Verification.
-10. **Verification Report** — as the **IC**, submit the Verification
+10. **Verification Report** — as the **verifier**, submit the Verification
     Report (a similarly-structured wizard: Basic Information, GHG
     Project Description, Executive Summary, Verification Team,
     Materiality, Means of Verification, Verification Findings, Internal
@@ -462,53 +508,67 @@ like one continuous project story rather than disconnected forms.
     | Step | Field | Value |
     | --- | --- | --- |
     | 0 Basic Information | Title / Scale of project activity / Version no. of monitoring report / Project Developer / Applied methodologies / Sectoral scopes (both) / Host Party / UNFCC ref no. / Monitoring period number / duration / Crediting period / Estimated GHG emission reductions | pre-filled/disabled — carried over, no action |
-    | | Completion date of the verification and certification report | today's date or later |
+    | | Completion date of the verification and certification report | today's date or later (real report completed 02/04/2026) |
     | | Version number of the verification and certification report | pre-filled/disabled — carried over, no action |
-    | | Certified amount of GHG emission reductions or removals for this monitoring period | `4500` (must be a positive integer — 0 fails validation) |
-    | 1 GHG Project Description | Project Emissions / Leakage | `Zero, per AMS-I.D.` / `None.` |
-    | | *Net emission reductions table (one row)* | |
-    | | Year | `2027` |
-    | | Baseline / Project / Leakage Emissions (tCO2e) | `20498` / `0` / `0` (Net auto-calculates) |
-    | | Net emission reductions row (vintage / net) | `2027-01-01` / `4500` — matches the Monitoring Report figure |
+    | | Certified amount of GHG emission reductions or removals for this monitoring period | `10547` (the real, publicly-issued total — must be a positive integer, 0 fails validation) |
+    | 1 GHG Project Description | Project Emissions / Leakage | `Negligible (BESS auxiliary consumption only).` / `None.` |
+    | | *Net emission reductions table (one row)* | pre-filled from the Monitoring Report (`2025`, `3824` / `0` / `0`); check it rather than retyping. The form rejects a total above the PDD's estimate (`5,727` with this guide's values) |
     | | Total / Total number of crediting years / Annual average row | pre-filled/disabled — auto-calculated, no action |
-    | 2 Executive Summary | Executive summary | `Steppe Verification Services performed an independent verification of the monitoring report for the period 1 January – 31 December 2027, confirming net emission reductions of 18,448 tCO2e.` |
-    | 3 Verification Team | *Verification Team Member table (one row)* — Role / Type of Resource / Last name / First name / Affiliation | `Team Leader` / `IR` / `Tuya` / `G.` / `Steppe Verification Services` |
+    | 2 Executive Summary | Executive summary | `Japan Quality Assurance Organization performed an independent verification of the monitoring report for the period 25 November 2022 - 31 July 2025, confirming net emission reductions of 10,547 tCO2e.` |
+    | 3 Verification Team | *Verification Team Member table (one row)* — Role / Type of Resource / Last name / First name / Affiliation | `Team Leader` / `IR` / `Hashizume` / `Sachiko` / `Japan Quality Assurance Organization` |
     | | Involvement in (at least one checkbox required per row) | check `Desk/Document Review` and `On-site inspection` |
-    | | *Technical Reviewer table (one row)* — Role / Type of Resource / Last name / First name / Affiliation | `Verifier` / `IR` / `Munkhbat` / `S.` / `Steppe Verification Services` |
-    | 4 Materiality | *Materiality table (one row)* — Risk that could lead to material errors / Risk Level / Justification / Response | `Metering data inaccuracy` / `Low` / `Revenue-grade meter is calibrated and cross-checked quarterly` / `No additional sampling required` |
-    | | Consideration of materiality | `A materiality threshold of 5% was applied; no material discrepancies were identified between reported and verified data.` |
-    | 5 Means of Verification | Desk/Document Review | `Desk review of the monitoring report and supporting metering data, followed by a site visit.` |
-    | | On-site inspection duration (start / end) | today's date or later / any later date |
-    | | *On-site Inspection table (one row)* — Activity / Site location / Date / Team member | `Meter reading verification` / `Erdenet Solar Power plant site` / today's date or later / `G. Tuya` |
-    | | *Interviewees table (one row)* — Last name / First name / Affiliation / Date / Subject / Team member | `Bat-Erdene` / `B.` / `Erdenet Solar LLC` / today's date or later / `Monitoring procedures` / `S. Munkhbat` |
+    | | *Technical Reviewer table (one row)* — Role / Type of Resource / Last name / First name / Affiliation | `Team Member` / `IR` / `Maki` / `Shingo` / `Japan Quality Assurance Organization` |
+    | 4 Materiality | *Materiality table (one row)* — Risk that could lead to material errors / Risk Level / Justification / Response | `Monitoring data completeness/reliability` / `Low` / `Electricity meters calibrated per Mongolian national regulation (8-year interval, certificate dated 30/12/2021); PPs conservatively excluded an unstable early period rather than estimating it.` / `Reviewed calibration certificate and cross-checked monthly/daily source data during the site visit.` |
+    | | Consideration of materiality | `A materiality threshold was applied; no material discrepancies were identified between reported and verified data.` |
+    | 5 Means of Verification | Desk/Document Review | `Desk review of the monitoring report and supporting metering data, followed by a site visit 09-10 December 2025.` |
+    | | On-site inspection duration (start / end) | `09 December 2025` / `10 December 2025` (real dates) |
+    | | *On-site Inspection table (one row)* — Activity / Site location / Date / Team member | `Meter reading and calibration verification` / `Solar PV and BESS sites, Zavkhan Province` / any date in range / `Sachiko Hashizume` |
+    | | *Interviewees table (one row)* — Last name / First name / Affiliation / Date / Subject / Team member | `Duger` / `Amartuvshin` / `Taishir Green Energy State-Owned JSC` / any date in range / `Monitoring and data-collection procedures` / `Sachiko Hashizume` |
     | | Sampling approach | `Not applicable — full metering data reviewed.` |
-    | | CL/CAR/FAR grid (60 boxes) | **every box must be a positive integer ≥ 1** — 0 or blank fails validation (a form bug: the guide previously said "leave blank," but the field validator rejects both 0 and empty). Enter `1` in every box for a clean demo, or flag this for a fix before a live demo. |
+    | | CL/CAR/FAR grid (60 boxes) | every box needs a number; blank fails validation, `0` is accepted. The real verification raised exactly **1 CL** (CL01: monitoring period not clearly described in the MRS, resolved): enter `1` in the CL column for "Compliance of monitoring report form" and `0` elsewhere. |
     | | Others row label | optional — leave blank |
-    | 6 Verification Findings | every `..._conclusions` box (~23 topics) | `No findings; requirement fully met.` (paste into every box) |
-    | 7 Internal Quality Control | Internal quality control | `Internal technical review completed per Steppe Verification Services' QMS procedures prior to report issuance.` |
-    | 8 Verification Opinion | Verification opinion | `Confirms net GHG emission reductions of 18,448 tCO2e, in conformance with the registered PDD and applied methodology.` |
-    | 9 Certification Statement | Certification statement | `Steppe Verification Services hereby certifies 18,448 tCO2e of emission reductions for the monitoring period 1 January – 31 December 2027.` |
+    | 6 Verification Findings | every `..._conclusions` box (~23 topics) | `No findings; requirement fully met.` for most topics; for "Compliance of monitoring report form" (matching the real CL01): `CL01 raised and closed: monitoring period was not clearly described in the MRS; PPs clarified the period in the resubmitted MRS.` |
+    | 7 Internal Quality Control | Internal quality control | `Internal technical review completed per Japan Quality Assurance Organization's QMS procedures prior to report issuance.` |
+    | 8 Verification Opinion | Verification opinion | `Based on the process and procedure conducted, Japan Quality Assurance Organization provides reasonable assurance that the emission reductions for Installation of 5MW solar PV system and 3.6MWh battery energy storage system in Zavkhan Province are free of material errors and are a fair representation of the GHG data and information, and are prepared in line with the related JCM rules, procedure, guidelines, forms and other relevant documents.` (real, quoted opinion language) |
+    | 9 Certification Statement | Certification statement | `Japan Quality Assurance Organization hereby certifies 10,547 tCO2e of emission reductions for the monitoring period 25 November 2022 to 31 July 2025.` |
     | 10 Appendix | Appendix 1 Comments | `Competence of team members summarized below.` |
     | | Appendix 1 Documents — optional | leave blank for a clean demo |
-    | | *Documents Reviewed table (one row)* — Author / Title / Reference to the document / Provider | `Erdenet Solar LLC` / `Monitoring Report v1` / `Monitoring Report, Section 3` / `Erdenet Solar LLC` |
+    | | *Documents Reviewed table (one row)* — Author / Title / Reference to the document / Provider | `Taishir Green Energy State-Owned JSC` / `Monitoring Report Sheet (MRS)` / `MRS, JCM_MN_AM004_ver01.0` / `Project Developer` |
     | | Appendix 3 (FAR ID, dates, descriptions, DOE assessment) | pre-filled/disabled or optional — no action needed for a clean demo |
 
-11. **DNA approves the Verification Report** — as **root**, **Approve**.
-    This is the **credit-issuance trigger**: go straight to
-    **Credits → Credit Balance** and show the new credit block with its
-    serial number. Point out explicitly: there is no separate "Issue
-    Credits" button anywhere in the platform — issuance is a side effect
-    of this one DNA approval. By default the block shows the full
-    verified amount — if a Reserve/Adaptation withholding percentage has
-    been configured (§8.5.2 national accounts, see `DEMO_GUIDE.md` Phase
-    7), the participant's block instead shows the **net** amount, with the
-    withheld share visible under **Credits → National Accounts**.
+11. **DNA approves the Verification Report** — the **credit-issuance
+    trigger**. In this fork it needs the dual sign-off first (Custom Build,
+    Phase D.1):
+    1. As **root**, open the Verification Report from the project page
+       (**VERIFY**), step through to the end and click **SIGN AS
+       PRIMARY**. **APPROVE** stays disabled until both signatures exist.
+    2. As the Ministry user (`d.narantsetseg@mecc.gov.mn`), open **Pending
+       Sign-offs** and click **SIGN AS SECONDARY** on the Verification
+       Issuance card.
+    3. As **root** again, open the report and click **APPROVE**.
 
-**Live-risk mitigation**: the pre-seeded Erdenet Solar project
-(`scripts/seed-demo-data.sh`) has already completed this exact 11-step
-chain. If a live step fails, or you want to skip ahead without redoing
-prior steps, switch to narrating the equivalent already-completed stage
-on the seeded project instead of debugging live in front of stakeholders.
+    Then go to **Credits → Credit Balance** and show the new credit block
+    with its serial number. There is no separate "Issue Credits" button —
+    issuance is a side effect of this approval.
+
+    The amount issued is the verification report's net emission
+    reductions for the vintages entered: with this guide's single 2025
+    row, **3,824**. On a standard seed the PD's block shows **3,060** of
+    them, because `scripts/seed-demo-data.sh` configures illustrative
+    10%/5%/5% Reserve/Adaptation/Government withholding (§8.5.2 national
+    accounts, `DEMO_GUIDE.md` Phase 7): 382, 191 and 191 go to those
+    accounts. MN007's real total for the period is **10,547** (996 for
+    2023, 5,727 for 2024, 3,824 for 2025; see
+    https://www.jcm.go.jp/jc/projects/mn007/). Reproducing that would take
+    all three vintage rows in the monitoring and verification reports,
+    and a PDD estimate high enough to allow the total.
+
+**If a live step fails**: MN007 itself is deliberately *not*
+pre-seeded, so this phase is genuinely live-only — switch to narrating
+the equivalent already-completed stage on one of the **5 real JCM
+projects** pre-seeded by `scripts/seed-demo-data-jcm.sh` (e.g. **MN005** —
+the simplest, a single monitoring period with a small, easy-to-follow
+1 tCO2e credit issuance) rather than debugging live.
 
 ---
 
@@ -519,27 +579,38 @@ Using the credits just issued at the end of Phase B:
 1. **Credit Balance** (`Credits → Credit Balance`) — show the new block
    sitting in the PD's balance.
 2. **Domestic Transfer** — as the **PD**, action menu on the credit row
-   → **Transfer**, send some to another Mongolian PD org. As **root**
-   (DNA), approve it. This is the native single-approval baseline — flag
-   explicitly that a **dual-signature** requirement on top of this same
-   action is a Custom Build (Phase D.1), not demoed twice here.
-3. **Retirement** — as the **PD**, action menu → **Retire**, retire a
-   small amount. As **root**, approve. Note: the native retirement type
-   is compliance retirement; a second **Voluntary Cancellation** type is
-   a Custom Build (Phase D.3).
+   → **Transfer**, choose another Mongolian PD org (e.g. Khangai Energy
+   Partners LLC from `scripts/seed-demo-data.sh`) and an amount. The
+   **Transfer** button stays disabled: this fork adds a dual sign-off
+   (Custom Build, Phase D.1), and opening the form registers the request.
+   Cancel, sign it as **root** (**Pending Sign-offs → SIGN AS PRIMARY**)
+   and as the Ministry user (**SIGN AS SECONDARY**), then as the PD open
+   **Transfer** again, enter the same recipient and amount, and submit.
+   The transfer completes at once; there is no separate DNA approval
+   step for a domestic transfer.
+3. **Retirement** — as the **PD**, action menu → **Retire**, choose a
+   type (**Cross-Border Transactions** needs a country and organisation;
+   **Voluntary Cancellations** is the Custom Build type, Phase D.3),
+   enter a small amount, tick the confirmation and submit. As **root**,
+   go to **Credits → Retirements**, open the row's menu and **Accept**.
+   The retired block's serial number changes its last letter to the use
+   code (`V` for a voluntary cancellation).
 4. **Reports** (`Reports`, visible only to DNA + Admin/Root) — open the
    AEF **Actions** and **Holdings** reports, export CSV/XLSX, and point
    out the transfer/retirement just performed are already reflected in
    the export.
 5. **Dashboard tour** — log in as each of the three actors in turn and
    look at `Dashboard`:
-   - **DNA**: registry-wide pending items (projects awaiting
-     authorisation, pending verifications, pending retirements), total
-     credits/projects by state, projects-by-sector, a location map.
+   - **DNA**: registry-wide pending items (organisations and documents
+     awaiting approval; retirement requests are handled on Credits →
+     Retirements and don't appear here), total
+     credits/projects by state, projects-by-sector, a location map — by
+     now 6 real JCM Mongolia projects (the 5 seeded plus MN007, entered
+     live in Phase B).
    - **PD**: the same stat categories, scoped to "your organisation
      only" — pending transfers received/initiated, own credit balance.
-   - **IC**: projects certified/uncertified by your org, credits
-     certified by your org.
+   - **Third-Party Verifier**: projects certified/certifiable by your
+     org, credits certified by your org (the dashboard's own labels).
 
    This is a good closing beat: it's the one screen every actor sees
    every day, and it visibly differs per role — a concrete answer to
@@ -560,20 +631,22 @@ evolve.
 
 Adds an eight-value `Designation` field on top of the native
 Role/CompanyRole model, and a Primary+Secondary sign-off gate on two
-irreversible actions (credit transfer, verification-report DNA
-approval — the same two you just saw single-approved in Phases B/C).
+irreversible actions (domestic credit transfer, verification-report DNA
+approval — the two you signed in Phases B/C).
 → `DEMO_GUIDE.md`, **Phase 1**.
 
 ### D.2 Cross-border ITMO transfer + Corresponding Adjustment **(Custom Build)**
 
 The report's single most-emphasized item: a genuine two-step
 Article 6.2 cross-border credit transfer, gated by the dual-signature
-mockup above plus a second, non-bypassable NDC ring-fence check. This is
-also the fastest way to show stakeholders the report's headline claim in
-one continuous flow.
-→ `DEMO_GUIDE.md`, **Priority Demo** (condensed, ~10 min, recommended if
-short on time) or the full **Phase 2** (more depth, includes demoing the
-ring-fence block live).
+mockup above plus a second, non-bypassable NDC ring-fence check. MN007
+itself is a real JCM project — the JCM is an Article 6.2 bilateral
+cooperative approach — making this
+a natural moment to point out that the platform's cross-border
+mockup generalizes the same bilateral-crediting mechanics MN007's real
+Japan-side credit issuance already relies on.
+→ `DEMO_GUIDE.md`, **Priority Demo** (~10 min, includes demoing the
+ring-fence block live), with **Phase 2** for the design detail.
 
 ### D.3 Lifecycle expansion **(Custom Build)**
 
@@ -587,12 +660,41 @@ from Phase B, none of it replacing existing fields.
 
 Simulated connectors for the external systems Mongolia doesn't have real
 credentials for yet (JCM/JCMA, CAD Trust, NDC/GHG tracking, KYC
-sanctions, MRV cryptographic gateway) — each makes a real network call
+sanctions, KHUR legal-entity lookup, MRV cryptographic gateway) — each makes a real network call
 to a fake responder so the connector screens are clickable rather than
-static placeholders. If short on time, the report's Executive Summary
-specifically calls out the **KYC badge** and **MRV gateway verification**
-as worth seeing (~1-2 min each).
+static placeholders. The JCM/JCMA connector in particular is a direct
+analogue of the real bilateral sync that issued MN007's actual Japan-side
+credits. If short on time, the report's Executive Summary specifically
+calls out the **KYC badge** and **MRV gateway verification** as worth
+seeing (~1-2 min each).
 → `DEMO_GUIDE.md`, **Phase 4**.
+
+### D.5 National registry accounts **(Custom Build)**
+
+The §8.5.2 national account types, with Reserve, Adaptation and
+Government shares withheld from each issuance and the Reserve balance
+disclosed on the public homepage (§8.14.6). This is why Phase B's
+issuance shows the net amount.
+→ `DEMO_GUIDE.md`, **Phase 7**.
+
+### D.6 §8.6 registration, KYC and KHUR **(Custom Build)**
+
+Already seen in Phase A: the three required registration documents, the
+admin's position, the three declarations, the KYC sanctions badge, and
+the KHUR lookup that confirms the company's legal status and retrieves
+its beneficial owner. For the flagged KYC case, see `DEMO_GUIDE.md`,
+**Phase 4.4**.
+
+### D.7 Authorisation chain **(Custom Build)**
+
+The Law on Climate Change describes a three-body authorisation: NAMEM
+evaluates, the Ministry of Economy and Development consents, and MECC
+issues the determination. The native platform has one DNA approval. The
+**Authorisation chain** page (sidebar, for Authority-designated users
+such as root and the Ministry user) shows each project's position in
+that three-body chain, with a button to record each body's step. It is
+display-only: the steps don't drive the real authorisation, which still
+happens on the validation report, and a page reload resets them.
 
 ---
 
@@ -600,10 +702,25 @@ as worth seeing (~1-2 min each).
 
 | Area | Native | Custom Build |
 | --- | --- | --- |
-| Org registration/approval, Users/Roles | ✅ | — |
+| Org registration/approval, Users/Roles | ✅ | §8.6 registration fields, KYC and KHUR checks (D.6) |
 | INF → PDD → Validation → Authorisation → Monitoring → Verification → Issuance | ✅ | Post-authorisation timeline rollup, serial number use-code suffix (Phase D.3) |
 | Domestic credit transfer, retirement | ✅ (single DNA approval) | Dual sign-off gate (D.1), Voluntary Cancellation type (D.3) |
 | Cross-border credit transfer | — | Entire flow (D.2) |
 | Corresponding Adjustment / NDC ring-fence | — | Entire module (D.2) |
+| National registry accounts, issuance withholding | — | Entire module (D.5) |
+| Three-body authorisation chain (NAMEM → MoED → MECC) | Single DNA approval | Display-only page (D.7) |
 | AEF Reports, role-differentiated Dashboards | ✅ | — |
-| JCM/JCMA, CAD Trust, NDC/GHG sync, KYC, MRV gateway | — | All fake-responder connectors (D.4) |
+| JCM/JCMA, CAD Trust, NDC/GHG sync, KYC, KHUR, MRV gateway | — | All fake-responder connectors (D.4) |
+
+---
+
+## Source data
+
+Every real-world value in this guide (title, participants, location,
+methodology, dates, emission-reduction figures, validation/verification
+findings, credit totals) is drawn from JCM project MN007's actual public
+filing, scraped from https://www.jcm.go.jp/jc/projects/mn007/ and saved
+locally in `context/jcm-mongolia-projects/MN007/` — see that folder's
+`summary.md` for a condensed fact sheet, and the original PDD/Validation
+Report/Monitoring Report/Verification Report PDFs (plus `pdftotext`
+extractions) for the full source text.

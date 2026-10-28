@@ -11,13 +11,24 @@ before any real use.
 
 - **`docs/HANDOVER.md`** — handover note: what is simulated, values to
   supply, credentials, secrets in history, known limitations. Start here.
+- **`docs/ORDA_MODIFICATIONS.md`** — every file ORDA added, modified or
+  removed relative to upstream, and how this fork relates to upstream v2.1.
 - **`docs/CUSTOM_FEATURES.md`** — catalogue of every feature added on top
   of upstream, with build status.
 - **`docs/README_feasibility.md`** — how to run, seed, reset and deploy
-  the demo.
-- **`docs/DEVELOPMENT_LOG.md`** — phase-by-phase build log.
+  the demo, including an offline install; demo credentials.
+- **`docs/STAKEHOLDER_DEMO_GUIDE.md`** — end-to-end walkthrough on real
+  JCM Mongolia data: registration, a project through to issuance, then the
+  custom features.
+- **`docs/DEMO_GUIDE.md`** — feature-by-feature detail for each custom
+  feature, with the design reasoning.
+- **`docs/DEVELOPMENT_LOG.md`** — phase-by-phase build log, including
+  design decisions and corrections made along the way.
 - **`context/`** — reference material (JCM project filings, Climate Law,
-  draft NCR regulation chapter, requirement memos).
+  draft NCR regulation chapter, requirement memos). `docs/HANDOVER.md`
+  describes each item.
+- **Phase 2 Technical Report** (June 2026) — the feasibility report this
+  demo is based on (delivered separately; not in this repository).
 
 ## Quick start
 

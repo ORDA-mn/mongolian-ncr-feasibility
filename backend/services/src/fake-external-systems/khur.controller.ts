@@ -33,7 +33,7 @@ interface DirectorRecord {
 }
 
 // 5010020 is the organisation registered through the public form at
-// /registerCompany in the documented demo (docs/STAKEHOLDER_DEMO_GUIDE_JCM.md;
+// /registerCompany in the documented demo (docs/STAKEHOLDER_DEMO_GUIDE.md;
 // Taishir Green Energy State-Owned JSC). It has to be in this register for the
 // demo to be truthful: the
 // registry claims to verify the applicant's legal identity against the

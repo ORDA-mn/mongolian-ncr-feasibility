@@ -39,7 +39,7 @@ export class ApprovalGateEntity {
   // Free-form summary of the pending action (e.g. transfer amount,
   // receiving org, block id) so an Authority user who isn't the
   // initiator can see what they're signing off on — see Pending
-  // Sign-offs (docs/DEVELOPMENT_LOG.md Phase 1 follow-up).
+  // Sign-offs (docs/DEVELOPMENT_LOG.md Phase 1, "Gap resolved").
   @Column({ type: "jsonb", nullable: true })
   payload: any;
 

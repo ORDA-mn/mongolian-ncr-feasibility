@@ -11,8 +11,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 git pull origin "${BRANCH:-main}"
 
-# seed-demo-data.sh hardcodes document ids that only line up on a fresh
-# sequence, so wipe any existing stack before rebuilding.
+# The seed scripts register organisations, and registration rejects
+# duplicate tax IDs and admin emails, so wipe any existing stack first.
 docker compose down -v
 # The database is empty after `down -v`, so this first boot has to build the
 # schema (see DB_SYNCHRONIZE in docker-compose.yml).

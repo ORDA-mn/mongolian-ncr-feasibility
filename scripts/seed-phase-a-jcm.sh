@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase A pre-seed — companion to docs/STAKEHOLDER_DEMO_GUIDE_JCM.md.
+# Phase A pre-seed — companion to docs/STAKEHOLDER_DEMO_GUIDE.md.
 #
 # Seeds exactly the one organisation Phase A walks through live (registration
 # -> DNA approval), so the ~20-minute demo timing (see that guide's
@@ -16,7 +16,7 @@
 # Seeds:
 #   - Taishir Green Energy State-Owned JSC (Project Developer), the real
 #     PD of JCM project MN007 (renamed from Bogd River Hydroelectric Power
-#     Plant LLC during validation) — see docs/STAKEHOLDER_DEMO_GUIDE_JCM.md
+#     Plant LLC during validation) — see docs/STAKEHOLDER_DEMO_GUIDE.md
 #     Phase A step 2 for the field values this mirrors.
 #   - Its first Admin login, A. Duger (the real Managing Director
 #     interviewed in MN007's validation report) — Phase A step 3.
@@ -24,7 +24,7 @@
 #     real TPE (Third-Party Entity) that validated/verified MN007, with
 #     its first Admin login, S. Hashizume (the real Team Leader named
 #     throughout the guide's Validation/Verification Report steps) — see
-#     Phase B step 1's "Select the independent certifiers" row, which
+#     Phase B step 1's "Select the third-party verifiers" row, which
 #     offers registering this exact org as an alternative to picking a
 #     pre-seeded IC.
 #   - DNA-approves both orgs (PENDING -> ACTIVE) — Phase A steps 4-5.
@@ -54,7 +54,6 @@
 set -euo pipefail
 
 BASE="http://localhost:3000/national"
-CONTAINER="mongolian-national-carbon-registry-national-1"
 DB_CONTAINER="db"
 DB_NAME="carbondev"
 DB_USER="root"
@@ -201,7 +200,7 @@ ROOT_TOKEN=$(login "$ROOT_EMAIL" "$DEMO_PASSWORD")
 # side and SUBMIT fails with a 400.
 #
 # A flag rather than a deletion, because the normal path this script exists to
-# serve — docs/STAKEHOLDER_DEMO_GUIDE_JCM.md Phase A — still wants the org
+# serve — docs/STAKEHOLDER_DEMO_GUIDE.md Phase A — still wants the org
 # pre-seeded and Active. Default is unchanged behaviour.
 #
 # The IC block below is deliberately NOT guarded: admission does not touch it
@@ -236,9 +235,9 @@ cat <<EOF
 
 For the ~20 min demo: skip the live /registerCompany walkthrough, narrate
 Phase A steps 1-5 from the already-Active PD org instead (open it under
-root -> Companies to show status=Active + the KYC badge), then still do
+root -> Organisations to show status=Active + the KYC badge), then still do
 step 6 (Users -> Add User) live on it before moving into Phase B. In
-Phase B step 1, pick "$IC_ORG_NAME" from the independent certifiers
+Phase B step 1, pick "$IC_ORG_NAME" from the third-party verifiers
 dropdown instead of registering it live.
 
 EOF

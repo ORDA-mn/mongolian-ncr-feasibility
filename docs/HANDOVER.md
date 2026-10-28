@@ -12,14 +12,14 @@ code further.
   platform is used as-is wherever it already met the requirement; custom
   work was added on top, additively (new tables, columns, enums, modules,
   pages) rather than by rewriting upstream code.
-- **`docs/CUSTOM_FEATURES.md`** — catalogue of every custom feature, its
-  build status, and how it maps to the Phase 2 Technical Report.
-- **`docs/README_feasibility.md`** — running, seeding, resetting and
-  deploying the stack; demo credentials.
-- **`docs/DEMO_GUIDE.md`, `docs/STAKEHOLDER_DEMO_GUIDE.md`,
-  `docs/STAKEHOLDER_DEMO_GUIDE_JCM.md`** — click-through demo scripts.
-- **`docs/DEVELOPMENT_LOG.md`** — the phase-by-phase build log, including
-  design decisions and corrections made along the way.
+- **Documentation:** the root `README.md` lists every document. UNDP has
+  since released v2.1, which overlaps several custom features;
+  `docs/ORDA_MODIFICATIONS.md`, "Relationship to upstream v2.1", recommends
+  how to continue from it. Custom features cite the Phase 2 Technical
+  Report (June 2026; delivered separately, not in this repository).
+- **Deployment:** `docs/README_feasibility.md` covers running the stack,
+  deploying to a server, and an offline install for a server without
+  internet access (`scripts/make-deploy-bundle.sh`).
 - **`context/`** — reference material used to build the demo:
   - `jcm-mongolia-projects/` — cached public filings for the seven JCM
     Mongolia projects (PDDs, monitoring plans, monitoring/verification
@@ -76,24 +76,25 @@ Everything runs locally in Docker; no real external system is called.
 ## Values the client must supply before real use
 
 These print on generated letters and documents, or configure the system.
-All are in `docker-compose.yml` unless noted.
+All are in `docker-compose.yml` unless noted. The `.env` mechanics are in
+`docs/README_feasibility.md`, "Running the stack".
 
 | Key | Current value | Notes |
 | --- | --- | --- |
 | `DB_PASSWORD` (`.env`) | — | Required; compose will not start without it. |
 | `USER_JWT_SECRET`, `REFRESH_TOKEN_JWT_SECRET`, `ADMIN_JWT_SECRET` (`.env`) | — | Required; backend throws at startup without them. |
 | `MAPBOX_ACCESS_TOKEN` (`.env`) | — | Map picker on the INF form. |
-| `countryClimateFundName`, `climateFundName` | `[Mongolia Climate Fund - TBD]` | No national climate-fund body identified yet; confirm whether this role applies. |
-| `exComName` | `[Mongolia Executive Committee - TBD]` | Confirm which body (if any) maps to upstream's `ExecutiveCommittee` role. |
+| `countryClimateFundName` | `[Mongolia Climate Fund - TBD]` | No national climate-fund body identified yet; confirm whether this role applies. |
+| `climateFundName`, `exComName`, `cfAdminEmail`, `exComAdminEmail` | `[… - TBD]` names, `*@localhost.test` emails | Currently unused: the setup code that would create the Climate Fund and Executive Committee organisations is commented out (`backend/services/libs/shared/src/setup/handler.ts`). Set them only if that code is re-enabled. |
 | `CONTACT_EMAIL` | `registry-contact@example.mn` | Printed on the letter of intent response. |
 | `MINISTER_NAME_AND_DESIGNATION` | the office: "State Secretary, Ministry of Environment and Climate Change" | Signs every generated letter. Confirm the signatory. |
 | `MINISTRY_NAME` | `Ministry of Environment and Climate Change` | Named on generated letters. |
 | `CREDIT_IDENTIFIER` | `MNCR` | Serial-number component; confirm against the regulation. |
 | `FIRST_TRANSFERRING_PARTY_ID` | `01` | Serial-number component. |
-| `SOURCE_EMAIL` | not set (defaults to empty) | Sender address; needed once email is enabled (`IS_EMAIL_DISABLED` is `true`). |
+| `SOURCE_EMAIL` | not set (defaults to empty) | Not in compose; add to the `national` service. Sender address; needed once email is enabled (`IS_EMAIL_DISABLED` is `true`). |
 | `SMTP_ENDPOINT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | upstream AWS SES endpoint, empty credentials | Replace with the registry's own mail service. |
-| `CADTRUST_ENDPOINT`, `MRV_ENDPOINT` | empty | Real endpoints when integrations go live. |
-| `rootEmail`, `cfAdminEmail`, `exComAdminEmail` | `*@localhost.test` | Real administrator addresses. |
+| `CADTRUST_ENDPOINT`, `MRV_ENDPOINT` | empty | Real endpoints when integrations go live. `CADTRUST_ENDPOINT` is not in compose; add it to the `national` service. |
+| `rootEmail` | `root@localhost.test` | Real administrator address. |
 | `logoBase64` | empty | Optional organisation logo for the root (NAMEM) company. |
 | `HOST`, `BACKEND_HOST`, `VITE_APP_BACKEND`, `VITE_APP_STAT_URL` | `localhost` URLs | Real domain once assigned. |
 
@@ -123,9 +124,23 @@ real, legally reviewed replacements rather than a find-and-replace.
   jcm.go.jp; `context/jcm-mongolia-projects/*/fact-check.md` records
   where seeded values were checked against those filings and which
   discrepancies remain.
+- Known differences between the seeded JCM projects and the filings:
+  - Every seeded project shows as **Authorised**. The platform accepts
+    monitoring and verification reports only after that step, so a
+    project with credits has to pass it. The JCM filings record no
+    Article 6 authorisation.
+  - MN004's validator is seeded as Lloyd's Register Quality Assurance;
+    the filings name Japan Management Association.
+  - Each project has one verifier for every monitoring period. In the
+    filings the verifier changed for MN002, MN003 and MN004.
+- Upstream's sample data also loads at startup from
+  `backend/services/organisations.csv` and `users.csv`: organisations
+  named "Org 2", "Org 3", "Org 4" and "Cert 2" (with upstream developer
+  email addresses) appear in the recipient and verifier dropdowns.
 - **Before any real use:** set `ENCODE_PASSWORD`, remove or replace all
-  seeded users and organisations, and generate fresh database and JWT
-  secrets.
+  seeded users and organisations (including the upstream sample ones
+  above, by emptying those two CSV files), and generate fresh database
+  and JWT secrets.
 
 ## Secrets in git history (upstream)
 
@@ -166,10 +181,14 @@ otherwise fail on the inherited history.
   errors.
 - All external integrations are simulated (see above).
 - No TLS, reverse proxy or login rate-limiting beyond upstream's
-  per-endpoint limits.
-- First boot needs `DB_SYNCHRONIZE=true`; there are no migrations. A
-  replicator start-up ordering issue occasionally needs
-  `docker compose restart replicator` (see `docs/README_feasibility.md`).
+  per-endpoint limits. The demo serves plain HTTP; acceptable for a
+  controlled demo audience with throwaway credentials, not for real user
+  data.
+- First boot needs `DB_SYNCHRONIZE=true`; there are no migrations. On a
+  first boot the replicator starts before the schema exists and exits;
+  `docker-compose.yml` restarts it on failure until the tables are there.
+  The seed scripts also restart it once, for a related case where its
+  loop stops while the container stays up.
 
 **Data model and logic**
 
@@ -180,6 +199,19 @@ otherwise fail on the inherited history.
   stops looking at later monitoring cycles. The project timeline UI works
   around this by reading `activities[]` directly; other consumers of
   `projectLifecycleStatus` should be checked.
+- *Project lifecycle status steps backwards during validation.* The same
+  function maps a DNA-approved PDD to `VALIDATION_COMPLETED`, then a
+  submitted validation report to `UNDER_VALIDATION`, so the lifecycle bar
+  moves back a step between PDD approval and authorisation.
+- *Dual sign-off is enforced server-side only for international
+  transfers.* For verification-report approval and domestic transfers
+  the gate is checked only in the web UI (the button stays disabled), so
+  a direct API call bypasses it. The signed request also isn't tied to
+  the transfer that follows: the developer re-enters recipient and
+  amount after the signatures.
+- *The Letter of Authorisation isn't linked in the UI.* It is generated
+  on authorisation and stored in `letterOfAuthorizationUrl`, as upstream
+  does, but the project page lists only the No Objection Letter.
 - *Four of the 14 Art. 8.7.2 statuses have no backing data:*
   `AUTHORIZATION_REQUESTED`, `REGISTERED`, `SUSPENDED`,
   `CANCELLED_OR_INVALIDATED`. They exist in the enum but are never
@@ -208,18 +240,20 @@ otherwise fail on the inherited history.
 
 **Leftovers from upstream and earlier country deployments**
 
-- Dead code: the legacy `Programme` entity/controller and
-  `CadtApiService`/`CadtModule` are unreachable from the live system. The
-  live project system is `documentManagement` →
-  `ProjectEntity`/`ActivityEntity`/`CreditBlocksEntity`.
+- Legacy code: the `Programme` entity/controller and
+  `CadtApiService`/`CadtModule` are not used by the live project and
+  credit flows. One `Programme` path, `addNDCAction`, is still reachable
+  from the NDC actions page. The live project system is
+  `documentManagement` → `ProjectEntity`/`ActivityEntity`/`CreditBlocksEntity`.
 - `SLCF` ("Sri Lanka Climate Fund") naming for the Climate Fund role runs
   through many backend and frontend identifiers.
 - `GovDepartment` enum (`backend/services/libs/shared/src/enum/govDep.enum.ts`)
   is a fixed list of Nigerian agencies; `Department` is left empty.
 - The PDD, Monitoring Report and Validation Report location blocks carry
   Sri Lankan `dsDivision`/`community` fields. `community` was removed
-  from the PDD form; decide whether to repurpose it as a Mongolian *bag*
-  field or delete both fields throughout.
+  from all three forms, but the stored data shapes still carry both
+  fields; decide whether to repurpose `community` as a Mongolian *bag*
+  field or delete both throughout.
 - The "Request Credits" button on Project Details opens the Monitoring
   Report form; the label is inherited upstream copy and may warrant
   renaming.
@@ -234,4 +268,5 @@ Several local-development fixes in this fork are generic (compose YAML
 quoting and paths, stale `REACT_APP_*` build args, a missing module import
 that crash-looped the `stats` service, logging of emails when email is
 disabled). They could be offered back to the UNDP repository as small,
-separate pull requests.
+separate pull requests; check each against upstream v2.1 first, since some
+may already be fixed there.
