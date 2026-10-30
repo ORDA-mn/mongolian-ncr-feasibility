@@ -46,7 +46,8 @@ before any real use.
    secrets. Generate each secret with
    `python3 -c "import secrets; print(secrets.token_hex(32))"`.
 
-2. First boot against an empty database must build the schema:
+2. Start the stack. The first boot against an empty database must also
+   build the schema:
 
    ```bash
    DB_SYNCHRONIZE=true docker compose up -d --build
@@ -54,7 +55,8 @@ before any real use.
 
    Without `DB_SYNCHRONIZE=true` the backend fails with
    `relation "counter" does not exist`. Later starts use
-   `docker compose up -d --build`.
+   `docker compose up -d --build`. Wait until http://localhost:3030 loads
+   before seeding.
 
 3. Seed demo data (runs `seed-demo-data.sh`, `seed-demo-data-jcm.sh` and
    `seed-phase-a-jcm.sh` in order; needs `curl`, `jq` and a freshly reset

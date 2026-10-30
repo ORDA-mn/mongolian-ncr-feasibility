@@ -3,8 +3,7 @@
 This repository is the code deliverable of a **feasibility study** for
 Mongolia's National Carbon Registry (NCR), prepared by ORDA for UNDP
 Mongolia and the Ministry of Environment and Climate Change (MECC). It is a
-working demo, not a production system. This note is for whoever takes the
-code further.
+working demo, not a production system.
 
 ## What's in this repository
 
