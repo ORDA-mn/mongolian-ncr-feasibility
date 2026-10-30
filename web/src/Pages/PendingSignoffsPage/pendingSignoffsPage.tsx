@@ -29,6 +29,8 @@ const targetTypeLabel = (targetType: string) => {
       return 'Verification Issuance';
     case 'CA_ENTRY':
       return 'Corresponding Adjustment Entry';
+    case 'INTERNATIONAL_TRANSFER':
+      return 'International Transfer';
     default:
       return targetType;
   }
@@ -82,16 +84,19 @@ export const PendingSignoffsPage = () => {
     }
     return (
       <div className="pending-signoff-payload">
-        {Object.entries(payload).map(([key, value]) => (
-          <div key={key} className="pending-signoff-payload-row">
-            <span className="pending-signoff-payload-key">{key}</span>
-            <span className="pending-signoff-payload-value">
-              {value === undefined || value === null || value === ''
-                ? '-'
-                : String(value)}
-            </span>
-          </div>
-        ))}
+        {/* Keys starting with "_" are for the initiator's form, not display. */}
+        {Object.entries(payload)
+          .filter(([key]) => !key.startsWith('_'))
+          .map(([key, value]) => (
+            <div key={key} className="pending-signoff-payload-row">
+              <span className="pending-signoff-payload-key">{key}</span>
+              <span className="pending-signoff-payload-value">
+                {value === undefined || value === null || value === ''
+                  ? '-'
+                  : String(value)}
+              </span>
+            </div>
+          ))}
       </div>
     );
   };
@@ -125,7 +130,8 @@ export const PendingSignoffsPage = () => {
             <Card
               key={key}
               size="small"
-              title={`${targetTypeLabel(gate.targetType)} #${gate.targetRef}`}
+              // A transfer request's ref is "<blockId>:<request>"; show the block.
+              title={`${targetTypeLabel(gate.targetType)} #${gate.targetRef.split(':')[0]}`}
               extra={
                 gate.ready ? (
                   <Tag icon={<CheckCircleFilled />} color="success">

@@ -48,3 +48,10 @@ export class ApprovalGateRegisterDto {
   @IsOptional()
   payload?: any;
 }
+
+export class ApprovalGateTransferRequestsDto {
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  blockId: string;
+}

@@ -178,7 +178,7 @@ the demo only), **security** and **fix** (corrections to upstream code),
 | `auth/strategies/jwt.strategy.ts` | Reads `designation` from the JWT onto the request user. | 5 |
 | `credit-blocks-management/credit-blocks-management.service.ts` | Issuance blocks take an owner override, an account tag and the domestic serial use code. | 3, 13, 19 |
 | `credit-transactions-management/credit-transactions-management.module.ts` | Registers new views/entities plus the CA, ApprovalGate and JCM modules. | 1, 3, 4, 5, 14, 19 |
-| `credit-transactions-management/credit-transactions-management.service.ts` | International ITMO transfer request/accept with sign-off, CA ring-fence and JCM sync; transactions and lifecycle queries; national accounts and withholding config. | 1, 3, 4, 5, 6, 13, 14, 19 |
+| `credit-transactions-management/credit-transactions-management.service.ts` | Domestic transfer checked against a signed, single-use sign-off request; international ITMO transfer request/accept with sign-off, CA ring-fence and JCM sync; transactions and lifecycle queries; national accounts and withholding config. | 1, 3, 4, 5, 6, 13, 14, 19 |
 | `document-management/document-management.module.ts` | Provides `MrvGatewayService` to document management. | 9 |
 | `document-management/document-management.service.ts` | Two changes: <ul><li>MRV signature check on monitoring reports flagged as MRV-sourced.</li><li>The authorisation step now generates the actual Letter of Authorisation, not the developer's request letter.</li></ul> | 9, bug fix |
 | `programme-ledger/programme-ledger.module.ts` | Registers the `RegistryAccountConfig` and `Company` repositories with the ledger module. | 13, 19 |
@@ -205,7 +205,7 @@ the demo only), **security** and **fix** (corrections to upstream code),
 
 | File | Change | Feature # |
 |---|---|---|
-| `dto/credit.transfer.dto.ts` | Removed an unused `IsIn` import. | cleanup |
+| `dto/credit.transfer.dto.ts` | Optional `approvalGateRef` naming the signed sign-off request; removed an unused `IsIn` import. | 1, cleanup |
 | `dto/jwt.payload.ts` | Adds an optional `dsg` (designation) claim. | 5 |
 | `dto/organisation.dto.ts` | Adds the three registration document uploads and beneficial owner; server-set KYC/KHUR fields. | 10, 17, 18 |
 | `dto/project.create.dto.ts` | Adds optional `startDate` and `estimatedProjectCost`. | 2 / demo data |

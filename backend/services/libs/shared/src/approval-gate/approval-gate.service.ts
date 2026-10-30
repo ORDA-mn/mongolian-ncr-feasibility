@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
+import { Like, Repository } from "typeorm";
 import {
   ApprovalGateEntity,
   ApprovalGateTargetType,
@@ -57,6 +57,15 @@ export class ApprovalGateService {
         targetRef,
         initiatorUserId: user.id,
       });
+    } else if (
+      targetType === ApprovalGateTargetType.CREDIT_TRANSFER &&
+      (gate.primaryUserId || gate.secondaryUserId)
+    ) {
+      // A signature covers the recipient and amount it was given.
+      throw new HttpException(
+        "This transfer request has already been signed and can't be changed. Request sign-off for a new transfer instead.",
+        HttpStatus.BAD_REQUEST
+      );
     }
     gate.payload = payload;
     await this.approvalGateRepo.save(gate);
@@ -75,6 +84,12 @@ export class ApprovalGateService {
     });
     return gates
       .filter((gate) => {
+        if (
+          gate.targetType === ApprovalGateTargetType.CREDIT_TRANSFER &&
+          !gate.targetRef.includes(":")
+        ) {
+          return false; // keyed by block only, from before per-request refs
+        }
         if (gate.primaryUserId && gate.secondaryUserId) {
           return false; // already fully signed
         }
@@ -83,6 +98,72 @@ export class ApprovalGateService {
           : !gate.secondaryUserId;
       })
       .map((gate) => this.toResponse(gate));
+  }
+
+  // A domestic transfer's sign-off requests are keyed "<blockId>:<request>",
+  // one per request, so several can be open on a block at once. Returns
+  // the ones not yet used by a transfer.
+  async listOpenTransferRequests(blockId: string) {
+    const gates = await this.approvalGateRepo.find({
+      where: {
+        targetType: ApprovalGateTargetType.CREDIT_TRANSFER,
+        targetRef: Like(`${blockId}:%`),
+      },
+      order: { createdTime: "DESC" },
+    });
+    return gates
+      .filter((gate) => !gate.payload?.consumedTime)
+      .map((gate) => this.toResponse(gate));
+  }
+
+  // Checks that a domestic transfer matches a fully signed, unused request
+  // for the same block, recipient and amount. Call `consumeTransferRequest`
+  // once the transfer has gone through, so the signatures can't be reused.
+  async checkTransferRequest(
+    targetRef: string | undefined,
+    blockId: string,
+    receiverOrgId: number,
+    amount: number
+  ) {
+    const gate = targetRef
+      ? await this.approvalGateRepo.findOneBy({
+          targetType: ApprovalGateTargetType.CREDIT_TRANSFER,
+          targetRef,
+        })
+      : null;
+    if (!gate || !targetRef.startsWith(`${blockId}:`)) {
+      throw new HttpException(
+        "A domestic transfer needs Registry Authority Primary and Secondary sign-off. Request sign-off first.",
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    if (!gate.primaryUserId || !gate.secondaryUserId) {
+      throw new HttpException(
+        "This transfer request is still waiting for Primary and Secondary sign-off.",
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    if (gate.payload?.consumedTime) {
+      throw new HttpException(
+        "This transfer request has already been used. Request sign-off for a new transfer.",
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    if (
+      Number(gate.payload?._toCompanyId) !== Number(receiverOrgId) ||
+      Number(gate.payload?.amount) !== Number(amount)
+    ) {
+      throw new HttpException(
+        "The recipient or amount differs from what was signed off.",
+        HttpStatus.BAD_REQUEST
+      );
+    }
+    return gate;
+  }
+
+  async consumeTransferRequest(gate: ApprovalGateEntity) {
+    gate.payload = { ...gate.payload, consumedTime: new Date().getTime() };
+    await this.approvalGateRepo.save(gate);
   }
 
   async getStatus(targetType: ApprovalGateTargetType, targetRef: string) {

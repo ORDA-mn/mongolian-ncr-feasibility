@@ -175,11 +175,20 @@ export class CreditTransactionsManagementService {
           HttpStatus.BAD_REQUEST
         );
       }
+      // Mongolia NCR dual sign-off: the transfer must match a request
+      // both Registry Authority signatories have signed, used only once.
+      const signoffRequest = await this.approvalGateService.checkTransferRequest(
+        creditTransferDto.approvalGateRef,
+        creditTransferDto.blockId,
+        creditTransferDto.receiverOrgId,
+        creditTransferDto.amount
+      );
       await this.programmeLedgerService.transferCredits(
         creditTransferDto,
         creditBlock.projectRefId,
         user
       );
+      await this.approvalGateService.consumeTransferRequest(signoffRequest);
       await this.documentManagementService.logProjectStage(
         creditBlock.projectRefId,
         ProjectAuditLogType.CREDIT_TRANSFERED,

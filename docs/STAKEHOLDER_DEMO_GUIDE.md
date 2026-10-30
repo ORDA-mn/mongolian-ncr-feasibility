@@ -580,14 +580,15 @@ Using the credits just issued at the end of Phase B:
    sitting in the PD's balance.
 2. **Domestic Transfer** — as the **PD**, action menu on the credit row
    → **Transfer**, choose another Mongolian PD org (e.g. Khangai Energy
-   Partners LLC from `scripts/seed-demo-data.sh`) and an amount. The
-   **Transfer** button stays disabled: this fork adds a dual sign-off
-   (Custom Build, Phase D.1), and opening the form registers the request.
-   Cancel, sign it as **root** (**Pending Sign-offs → SIGN AS PRIMARY**)
-   and as the Ministry user (**SIGN AS SECONDARY**), then as the PD open
-   **Transfer** again, enter the same recipient and amount, and submit.
-   The transfer completes at once; there is no separate DNA approval
-   step for a domestic transfer.
+   Partners LLC from `scripts/seed-demo-data.sh`) and an amount. This
+   fork adds a dual sign-off (Custom Build, Phase D.1), so the button
+   reads **Request sign-off**: click it. Sign the request as **root**
+   (**Pending Sign-offs → SIGN AS PRIMARY**) and as the Ministry user
+   (**SIGN AS SECONDARY**), then as the PD open **Transfer** on the same
+   block again. The form lists the block's sign-off requests and picks
+   the signed one: its recipient and amount are filled in and locked;
+   click **Transfer**. Each signed request covers one transfer. The transfer completes at once; there is
+   no separate DNA approval step for a domestic transfer.
 3. **Retirement** — as the **PD**, action menu → **Retire**, choose a
    type (**Cross-Border Transactions** needs a country and organisation;
    **Voluntary Cancellations** is the Custom Build type, Phase D.3),

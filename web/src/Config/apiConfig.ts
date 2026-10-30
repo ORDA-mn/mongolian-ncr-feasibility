@@ -20,6 +20,7 @@ export const API_PATHS = {
   APPROVAL_GATE_SIGNOFF: "national/approvalGate/signoff",
   APPROVAL_GATE_REGISTER: "national/approvalGate/register",
   APPROVAL_GATE_PENDING: "national/approvalGate/pending",
+  APPROVAL_GATE_TRANSFER_REQUESTS: "national/approvalGate/transferRequests",
   //CA MODULE (Mongolia NCR demo: Corresponding Adjustment mockup)
   CA_REGISTER: "national/ca/register",
   CA_HEADROOM: "national/ca/headroom",

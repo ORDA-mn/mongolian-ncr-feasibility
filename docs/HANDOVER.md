@@ -202,12 +202,17 @@ otherwise fail on the inherited history.
   function maps a DNA-approved PDD to `VALIDATION_COMPLETED`, then a
   submitted validation report to `UNDER_VALIDATION`, so the lifecycle bar
   moves back a step between PDD approval and authorisation.
-- *Dual sign-off is enforced server-side only for international
-  transfers.* For verification-report approval and domestic transfers
-  the gate is checked only in the web UI (the button stays disabled), so
-  a direct API call bypasses it. The signed request also isn't tied to
-  the transfer that follows: the developer re-enters recipient and
-  amount after the signatures.
+- *Dual sign-off on verification-report approval is checked only in the
+  web UI,* so a direct API call bypasses it. Domestic and international
+  transfers are checked server-side: a domestic transfer must match a
+  signed request's recipient and amount, and each request covers one
+  transfer.
+- *A signed domestic transfer doesn't run by itself.* After both
+  signatures the developer reopens the form and clicks Transfer, and the
+  credits aren't held while a request waits, so the block can run short
+  in the meantime (the transfer then fails with a balance error). A
+  production version would record the transfer as pending in the ledger,
+  reserve the credits, and execute it on the second signature.
 - *The Letter of Authorisation isn't linked in the UI.* It is generated
   on authorisation and stored in `letterOfAuthorizationUrl`, as upstream
   does, but the project page lists only the No Objection Letter.

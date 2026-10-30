@@ -184,8 +184,9 @@ approval).
 3. Fill in a receiving organization (e.g. Khangai Energy Partners LLC)
    and amount. Note the **Dual
    Sign-off (Registry Authority)** panel at the bottom — both Primary and
-   Secondary show "Pending", and the **Transfer** button is disabled.
-4. Leave the modal open (or just note the state) and switch users.
+   Secondary show "Pending", and the button reads **Request sign-off**.
+4. Click **Request sign-off**. The modal closes with a confirmation; switch
+   users.
 5. Log in as **root** (`AUTHORITY_PRIMARY`). Go to **Pending Sign-offs**
    (or the Dashboard's "My Pending Tasks" panel) — the transfer request
    appears there with its full context (from/to company, amount, block
@@ -194,9 +195,11 @@ approval).
 6. Log in as the **Ministry user** (`d.narantsetseg@mecc.gov.mn`,
    `AUTHORITY_SECONDARY`). Same Pending Sign-offs entry, click **Sign as
    Secondary**.
-7. Back as the Project Developer, reopen the transfer modal (or refresh)
-   — both rows now show "Signed" and the **Transfer** button is enabled.
-   Complete the transfer.
+7. Back as the Project Developer, reopen the transfer modal on the same
+   row — it lists the block's sign-off requests and selects the signed
+   one: both rows show "Signed", the recipient and amount are filled in
+   and locked, and the button reads **Transfer**. Complete the transfer;
+   the request is then used up, and the next transfer needs a new one.
 
 ### 3. Dual sign-off on verification-report approval (credit issuance)
 

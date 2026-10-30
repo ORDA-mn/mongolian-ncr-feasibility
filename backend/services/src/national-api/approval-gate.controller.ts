@@ -4,6 +4,7 @@ import {
   ApprovalGateRegisterDto,
   ApprovalGateSignoffDto,
   ApprovalGateStatusDto,
+  ApprovalGateTransferRequestsDto,
 } from "@app/shared/dto/approval.gate.signoff.dto";
 import { Body, Controller, Post, Request, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
@@ -45,6 +46,13 @@ export class ApprovalGateController {
       dto.payload,
       req.user
     );
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post("transferRequests")
+  async transferRequests(@Body() dto: ApprovalGateTransferRequestsDto) {
+    return this.approvalGateService.listOpenTransferRequests(dto.blockId);
   }
 
   @ApiBearerAuth()

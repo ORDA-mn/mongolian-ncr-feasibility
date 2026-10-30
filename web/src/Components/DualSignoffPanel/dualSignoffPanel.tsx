@@ -12,7 +12,9 @@ import './dualSignoffPanel.scss';
 // approvalGate endpoints; does not itself perform the real
 // documentManagement/verify or creditTransactionsManagement/transfer
 // call — the parent component should only enable its own approve/
-// transfer action once `onReadyChange` reports true.
+// transfer action once `onReadyChange` reports true. It only reads the
+// gate; the initiator registers the request itself (see creditActionModal's
+// "Request sign-off"), which puts it on the Pending Sign-offs page.
 export type ApprovalGateTargetType =
   | 'VERIFICATION_ISSUE'
   | 'CREDIT_TRANSFER'
@@ -20,18 +22,17 @@ export type ApprovalGateTargetType =
 
 export interface DualSignoffPanelProps {
   targetType: ApprovalGateTargetType;
-  targetRef: string;
+  // Absent when there's nothing to sign yet: both rows show Pending.
+  targetRef?: string;
   onReadyChange?: (ready: boolean) => void;
-  // When provided, registers this pending action (with a display payload)
-  // so it shows up on Authority-designated users' Pending Sign-offs page
-  // — needed because they otherwise have no path to this component (e.g.
-  // they don't own the credit block being transferred, so they can't
-  // open this same modal). Safe to pass on every render; the backend
-  // upserts. See docs/DEVELOPMENT_LOG.md Phase 1, "Gap resolved".
-  registerPayload?: Record<string, unknown>;
+  // Reports the whole gate, including the payload the request was
+  // registered with (absent if nobody has requested sign-off yet).
+  onStatusChange?: (status: GateStatus) => void;
 }
 
-interface GateStatus {
+export interface GateStatus {
+  targetRef?: string;
+  payload?: Record<string, unknown>;
   primarySigned: boolean;
   secondarySigned: boolean;
   ready: boolean;
@@ -41,7 +42,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   targetType,
   targetRef,
   onReadyChange,
-  registerPayload,
+  onStatusChange,
 }) => {
   const { post } = useConnection();
   const { userInfoState } = useUserContext();
@@ -49,21 +50,20 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   const [loading, setLoading] = useState(false);
 
   const fetchStatus = async () => {
+    if (!targetRef) {
+      setStatus(null);
+      return;
+    }
     try {
-      const response: any = registerPayload
-        ? await post(API_PATHS.APPROVAL_GATE_REGISTER, {
-            targetType,
-            targetRef,
-            payload: registerPayload,
-          })
-        : await post(API_PATHS.APPROVAL_GATE_STATUS, {
-            targetType,
-            targetRef,
-          });
+      const response: any = await post(API_PATHS.APPROVAL_GATE_STATUS, {
+        targetType,
+        targetRef,
+      });
       const data = response?.data;
       if (data) {
         setStatus(data);
         onReadyChange?.(data.ready);
+        onStatusChange?.(data);
       }
     } catch (error) {
       // demo-only feature — a failed status check shouldn't block the page
@@ -74,7 +74,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   useEffect(() => {
     fetchStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetType, targetRef, JSON.stringify(registerPayload)]);
+  }, [targetType, targetRef]);
 
   const signoff = async (signoffRole: 'PRIMARY' | 'SECONDARY') => {
     setLoading(true);
@@ -88,6 +88,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
       if (data) {
         setStatus(data);
         onReadyChange?.(data.ready);
+        onStatusChange?.(data);
       }
     } catch (error) {
       console.error('Signoff failed', error);
