@@ -158,7 +158,7 @@ export const ProjectActivityStep = (props: CustomStepsProps) => {
             province: values?.province,
             district: values?.district,
             city: values?.city,
-            community: values?.community,
+            // community: values?.community,
             geographicalLocationCoordinates:
               values?.geographicalLocationCoordinates,
             additionalDocuments: await (async function () {
@@ -192,7 +192,7 @@ export const ProjectActivityStep = (props: CustomStepsProps) => {
                 province: item.province,
                 district: item.district,
                 city: item.city,
-                community: item.community,
+                // community: item.community,
                 geographicalLocationCoordinates:
                   item.geographicalLocationCoordinates, // Use item, not values
                 additionalDocuments: await (async function () {
@@ -472,34 +472,6 @@ export const ProjectActivityStep = (props: CustomStepsProps) => {
                           </Select.Option>
                         ))}
                       </Select>
-                    </Form.Item>
-                    <Form.Item
-                      label={t("monitoringReport:community")}
-                      name="community"
-                      rules={[
-                        {
-                          required: true,
-                          message: ``,
-                        },
-                        {
-                          validator: async (rule, value) => {
-                            if (
-                              String(value).trim() === "" ||
-                              String(value).trim() === undefined ||
-                              value === null ||
-                              value === undefined
-                            ) {
-                              throw new Error(
-                                `${t("monitoringReport:community")} ${t(
-                                  "isRequired"
-                                )}`
-                              );
-                            }
-                          },
-                        },
-                      ]}
-                    >
-                      <Input size="large" disabled />
                     </Form.Item>
                   </Col>
 
@@ -829,34 +801,6 @@ export const ProjectActivityStep = (props: CustomStepsProps) => {
                                     )
                                   )}
                                 </Select>
-                              </Form.Item>
-                              <Form.Item
-                                label={t("monitoringReport:community")}
-                                name={[name, "community"]}
-                                rules={[
-                                  {
-                                    required: true,
-                                    message: ``,
-                                  },
-                                  {
-                                    validator: async (rule, value) => {
-                                      if (
-                                        String(value).trim() === "" ||
-                                        String(value).trim() === undefined ||
-                                        value === null ||
-                                        value === undefined
-                                      ) {
-                                        throw new Error(
-                                          `${t(
-                                            "monitoringReport:community"
-                                          )} ${t("isRequired")}`
-                                        );
-                                      }
-                                    },
-                                  },
-                                ]}
-                              >
-                                <Input size="large" disabled />
                               </Form.Item>
                             </Col>
 

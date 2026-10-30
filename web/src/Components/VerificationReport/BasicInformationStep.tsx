@@ -211,7 +211,7 @@ export const BasicInformationStep = (props: VerificationStepProps) => {
                         placeholder={t('verificationReport:telephone')}
                         international
                         value={formatPhoneNumberIntl(contactNoInput)}
-                        defaultCountry="LK"
+                        defaultCountry="MN"
                         disabled
                         countryCallingCodeEditable={false}
                         onChange={(v) => {}}

@@ -26,6 +26,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       companyRole: jwtPayload.cr,
       name: jwtPayload.n,
       companyState: jwtPayload.s,
+      designation: jwtPayload.dsg,
     };
   }
 }

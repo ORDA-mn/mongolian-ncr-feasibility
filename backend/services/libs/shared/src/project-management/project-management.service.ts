@@ -33,6 +33,7 @@ import { Role } from "../casl/role.enum";
 import { DataResponseMessageDto } from "../dto/data.response.message";
 import { ActivityViewEntity } from "../view-entities/activity.view.entity";
 import { FilterEntry } from "../dto/filter.entry";
+import { deriveProjectLifecycleStatus } from "./project-lifecycle-status.util";
 
 @Injectable()
 export class ProjectManagementService {
@@ -57,6 +58,22 @@ export class ProjectManagementService {
 
   async getLogs(refId: string) {
     return await this.auditLogService.getLogs(refId);
+  }
+
+  async getPublicProjects(): Promise<any[]> {
+    const projects = await this.projectViewRepo.find();
+    return projects.map((project) => ({
+      refId: project.refId,
+      title: project.title,
+      projectProposalStage: project.projectProposalStage,
+      createdTime: project.createdTime,
+      creditBalance: project.creditBalance,
+      creditRetired: project.creditRetired,
+      creditIssued: project.creditIssued,
+      sector: project.sector,
+      sectoralScope: project.sectoralScope,
+      developer: project.name,
+    }));
   }
 
   async query(
@@ -214,6 +231,7 @@ export class ProjectManagementService {
       ...infContent,
       documents,
       independentCertifiers,
+      projectLifecycleStatus: deriveProjectLifecycleStatus(project, activities),
     };
 
     return projectDetails;

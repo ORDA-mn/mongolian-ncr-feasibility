@@ -22,6 +22,10 @@ export class AuthorizationLetterGen {
     designDocUrl,
     methodologyDocUrl
   ) {
+    // Was hard-coded to the upstream fork's Namibian ministry; the letters
+    // name Mongolia's MECC, which issues these determinations under the
+    // Climate Law (Arts. 8.3.5-8.3.8).
+    const ministryName = this.configService.get("docGenerate.ministryName");
     const country = this.configService.get("systemCountryName");
     const minister = this.configService.get("docGenerate.ministerName");
     const ministry = this.configService.get("docGenerate.ministryName");
@@ -61,21 +65,25 @@ export class AuthorizationLetterGen {
     doc.font("fonts/Inter-Regular.ttf");
 
     doc.text(
-      `\n\n 1. The ${authorisedCompanyName} is the Government’s Ministry responsible for climate change in ${country}.`,
+      // Was ${authorisedCompanyName}, which put the project developer's name
+      // where the ministry belongs: "Taishir Green Energy State-Owned JSC is
+      // the Government's Ministry responsible for climate change". The
+      // authorised company is the developer; the mandate is the ministry's.
+      `\n\n 1. The ${ministryName} is the Government’s ministry responsible for climate change in ${country}.`,
       {
         indent: 15,
       }
     );
 
     doc.text(
-      `\n\n 2. The Government has mandated ${authorisedCompanyName} to oversee ${country}'s participation in Article 6.2 cooperative approach under the Paris Agreement and the relevant decisions adopted according to the United Nations Framework Convention on Climate Change (UNFCCC), particularly, Decision 2/CMA3.`,
+      `\n\n 2. The Government has mandated the ${ministryName} to oversee ${country}'s participation in Article 6.2 cooperative approach under the Paris Agreement and the relevant decisions adopted according to the United Nations Framework Convention on Climate Change (UNFCCC), particularly, Decision 2/CMA3.`,
       {
         indent: 15,
       }
     );
 
     doc.text(
-      `\n\n 3. The Ministry of Environment, Forestry and Tourism is also the designated competent authority for implementing the “Cooperation Agreement between the ${orgName} and the ${country} towards the implementation of the Paris Agreement (hereinafter referred to as the Cooperation Agreement with ${orgName}).`,
+      `\n\n 3. The ${ministryName} is also the designated competent authority for implementing the “Cooperation Agreement between the ${orgName} and the ${country} towards the implementation of the Paris Agreement (hereinafter referred to as the Cooperation Agreement with ${orgName}).`,
       {
         indent: 15,
       }

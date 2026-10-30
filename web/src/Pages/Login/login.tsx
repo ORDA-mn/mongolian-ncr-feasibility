@@ -15,6 +15,7 @@ import { useUserContext } from "../../Context/UserInformationContext/userInforma
 import { LoginProps } from "../../Definitions/Definitions/userLogin.definitions";
 import { API_PATHS } from "../../Config/apiConfig";
 import { ROUTES } from "../../Config/uiRoutingConfig";
+import FeasibilityBanner from "../../Components/FeasibilityBanner/feasibilityBanner";
 
 export interface LoginPageProps {
   forgotPassword?: boolean;
@@ -75,6 +76,7 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
           companyName: response.data.companyName,
           companyState: response.data.companyState,
           name: response.data.name,
+          designation: response.data.designation,
         });
         removeToken();
         setIsTokenExpired(false);
@@ -106,6 +108,7 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
   return (
     <Suspense fallback={<Spin />}>
       <div className="login-container">
+        <FeasibilityBanner />
         <Row>
           <Col md={24} lg={15} flex="auto">
             <div className="login-img-container container-image">
@@ -138,9 +141,10 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
                       />
                     </div>
                     <div className="login-country-name">
-                      <div className="title">{"CARBON MARKET"}</div>
-                      <div className="title-sub">{"DIGITAL PLATFORM"}</div>
-                      <span className="country-name">{countryName}</span>
+                      <div className="title">{countryName}</div>
+                      <span className="country-name">
+                        {"National Carbon Registry"}
+                      </span>
                     </div>
                   </Col>
                 </Row>

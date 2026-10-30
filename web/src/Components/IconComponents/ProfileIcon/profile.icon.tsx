@@ -1,4 +1,4 @@
-import React, { FC, useEffect } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { Buffer } from 'buffer';
 import './profile.icon.scss';
 
@@ -19,19 +19,28 @@ export const isBase64 = (str: string) => {
   }
 };
 
+const fallbackLetter = (name: string) => (name ? name.charAt(0).toUpperCase() : 'A');
+
 export const ProfileIcon: FC<ProfileIconProps> = (props: ProfileIconProps) => {
   const { icon, bg, name } = props;
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [icon]);
+
+  const showImg = !imgFailed && icon;
 
   return (
     <span className="profile-icon" style={{ backgroundColor: bg }}>
-      {isBase64(icon) ? (
-        <img alt="profile-icon" src={'data:image/jpeg;base64,' + icon} />
-      ) : icon ? (
-        <img alt="profile-icon" src={icon} />
-      ) : name ? (
-        name.charAt(0).toUpperCase()
+      {showImg ? (
+        <img
+          alt="profile-icon"
+          src={isBase64(icon) ? 'data:image/jpeg;base64,' + icon : icon}
+          onError={() => setImgFailed(true)}
+        />
       ) : (
-        'A'
+        fallbackLetter(name)
       )}
     </span>
   );

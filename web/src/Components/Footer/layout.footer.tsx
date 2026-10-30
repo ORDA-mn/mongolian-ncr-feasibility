@@ -18,10 +18,11 @@ const LayoutFooter = () => {
             </div>
             <div>
               <div style={{ display: "flex" }}>
-                <div className="title">{"CARBON MARKET DIGITAL PLATFORM"}</div>
-                {/* <div className="title-sub">{'REGISTRY'}</div> */}
+                <div className="title">{countryName}</div>
               </div>
-              <div className="footer-country-name">{countryName}</div>
+              <div className="footer-country-name">
+                {"National Carbon Registry"}
+              </div>
             </div>
           </div>
         </Col>

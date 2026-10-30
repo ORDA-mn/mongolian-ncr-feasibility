@@ -44,6 +44,13 @@ import ProgrammeManagement from "./Pages/ProgrammeManagement/programmeManagement
 import { CreditBalancePage } from "./Pages/CreditPages/creditBalancePage";
 import { CreditTransfersPage } from "./Pages/CreditPages/creditTransfersPage";
 import { CreditRetirementsPage } from "./Pages/CreditPages/creditRetirementsPage";
+import { CreditInternationalTransfersPage } from "./Pages/CreditPages/creditInternationalTransfersPage";
+import { CreditTransactionsPage } from "./Pages/CreditPages/creditTransactionsPage";
+import { CreditBlockStatusPage } from "./Pages/CreditPages/creditBlockStatusPage";
+import { NationalAccountsPage } from "./Pages/CreditPages/nationalAccountsPage";
+import { PendingSignoffsPage } from "./Pages/PendingSignoffsPage/pendingSignoffsPage";
+import { CARegisterPage } from "./Pages/CorrespondingAdjustment/caRegisterPage";
+import { AuthorisationChainPage } from "./Pages/Authorisation/authorisationChainPage";
 import Reports from "./Pages/Reports/Reports";
 
 const App = () => {
@@ -154,6 +161,22 @@ const App = () => {
                       path="retirements"
                       element={<CreditRetirementsPage />}
                     />
+                    <Route
+                      path="internationalTransfers"
+                      element={<CreditInternationalTransfersPage />}
+                    />
+                    <Route
+                      path="transactions"
+                      element={<CreditTransactionsPage />}
+                    />
+                    <Route
+                      path="blockStatuses"
+                      element={<CreditBlockStatusPage />}
+                    />
+                    <Route
+                      path="nationalAccounts"
+                      element={<NationalAccountsPage />}
+                    />
                   </Route>
                   <Route
                     path="/companyManagement"
@@ -188,6 +211,28 @@ const App = () => {
                     element={<CustomLayout selectedKey="reports" />}
                   >
                     <Route path="" element={<Reports />} />
+                  </Route>
+                  <Route
+                    path="/pendingSignoffs"
+                    element={<CustomLayout selectedKey="pendingSignoffs" />}
+                  >
+                    <Route path="" element={<PendingSignoffsPage />} />
+                  </Route>
+                  <Route
+                    path="/authorisationChain"
+                    element={
+                      <CustomLayout selectedKey="authorisationChain" />
+                    }
+                  >
+                    <Route path="" element={<AuthorisationChainPage />} />
+                  </Route>
+                  <Route
+                    path="/correspondingAdjustment"
+                    element={
+                      <CustomLayout selectedKey="correspondingAdjustment" />
+                    }
+                  >
+                    <Route path="" element={<CARegisterPage />} />
                   </Route>
                   <Route
                     path="/companyProfile"

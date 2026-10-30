@@ -1,0 +1,45 @@
+.ca-register {
+  .ca-register-title-bar {
+    margin-bottom: 16px;
+
+    .body-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+  }
+
+  .ca-headroom-card {
+    // 24 rather than 16 so the CA Register card's "Custom Build" pill
+    // (absolutely positioned 18px above its wrapper) clears this card.
+    margin-bottom: 24px;
+  }
+
+  // Synchronisation column: CAD Trust (real) plus the three presentational
+  // demo tags, wrapped two-per-line so nothing truncates at presentation
+  // resolutions (1920x960) and the tags stay legible on a projector.
+  .ca-sync-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    max-width: 344px;
+
+    .ant-tag {
+      margin-inline-end: 0;
+      margin-right: 0;
+    }
+  }
+
+  .ca-sync-retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ca-headroom-stats {
+    margin-top: 16px;
+
+    > div {
+      font-weight: 500;
+    }
+  }
+}

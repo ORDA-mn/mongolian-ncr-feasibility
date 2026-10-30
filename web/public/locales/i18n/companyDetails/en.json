@@ -22,5 +22,10 @@
   "province": "Province",
   "track1CreditBalance": "SLCER+ Credit Balance",
   "track2CreditBalance": "SLCER Credit Balance",
-  "totalRetiredCredits": "Retired Credit Balance"
+  "totalRetiredCredits": "Retired Credit Balance",
+  "beneficialOwnerInfo": "Beneficial Owner",
+  "registrationDocuments": "Registration Documents",
+  "stateRegistrationCertificate": "State Registration Certificate",
+  "charterDocument": "Charter / Founding Document",
+  "authorizedRepresentativeDecision": "Authorized Representative's Decision"
 }

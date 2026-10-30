@@ -6,6 +6,7 @@ import {
   InfoCircle,
   ChevronDoubleRight,
   ClipboardData,
+  PatchCheck,
 } from 'react-bootstrap-icons';
 import {
   ActivityEntityResponse,
@@ -13,19 +14,36 @@ import {
 } from '../../Definitions/InterfacesAndType/dashboard.interface';
 import { ProjectProposalStage } from '../../Definitions/Enums/projectProposalStage.enum';
 import { ActivityStateEnum } from '../../Definitions/Enums/activityStatus.enum';
+import { CompanyTableDataType } from '../../Definitions/Definitions/companyManagement.definitions';
 import { ROUTES } from '../../Config/uiRoutingConfig';
 import { useNavigate } from 'react-router-dom';
 
+// Mongolia NCR demo: a pending dual-signature gate (see approvalGate
+// register/pending endpoints and PendingSignoffsPage) surfaced here so
+// AUTHORITY_PRIMARY/AUTHORITY_SECONDARY users see it without navigating
+// away from the dashboard.
+export interface PendingApprovalGateItem {
+  targetType: string;
+  targetRef: string;
+  payload?: Record<string, unknown>;
+  signAs: 'Primary' | 'Secondary';
+}
+
 export interface PendingActionsCardItemProps {
   pendingActionData?: ProjectEntityResponse[];
+  approvalGatePending?: PendingApprovalGateItem[];
+  pendingOrganisations?: CompanyTableDataType[];
   loading: boolean;
   toolTipText: string;
   t: any;
 }
 
+const patchCheckColor = 'rgba(24, 144, 255, 1)';
+
 const clipBoardColor = 'rgba(133, 54, 255, 1)';
 const shieldPlusColor = 'rgba(223, 197, 0, 1)';
 const arrowRepeatColor = 'rgba(24, 144, 255, 1)';
+const orgApprovalColor = 'rgba(114, 46, 209, 1)';
 
 export function getNextTaskForProjectProposalStage(stage: ProjectProposalStage): {
   icon: JSX.Element;
@@ -117,6 +135,8 @@ export function getNextTaskForActivity(status: ActivityStateEnum): {
 
 export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
   pendingActionData,
+  approvalGatePending,
+  pendingOrganisations,
   loading,
   toolTipText,
   t,
@@ -134,7 +154,14 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
     );
   }
 
-  if (!pendingActionData || pendingActionData.length === 0) {
+  const hasApprovalGateItems = !!approvalGatePending && approvalGatePending.length > 0;
+  const hasPendingOrgItems = !!pendingOrganisations && pendingOrganisations.length > 0;
+
+  if (
+    (!pendingActionData || pendingActionData.length === 0) &&
+    !hasApprovalGateItems &&
+    !hasPendingOrgItems
+  ) {
     return (
       <div className="statistics-and-pie-card height-pie-rem">
         <div className="pending-task-section">
@@ -162,9 +189,11 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
     projectTitle: string;
     icon: JSX.Element;
     nextTask: string;
+    route?: string;
+    navState?: Record<string, unknown>;
   }> = [];
 
-  pendingActionData.forEach((project) => {
+  (pendingActionData ?? []).forEach((project) => {
     if (!project.activities || project.activities.length === 0) {
       const { icon, nextTask } = getNextTaskForProjectProposalStage(project.projectProposalStage);
 
@@ -185,6 +214,32 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
         });
       });
     }
+  });
+
+  (approvalGatePending ?? []).forEach((gate) => {
+    const projectTitle =
+      (gate.payload?.projectName as string) ||
+      (gate.payload?.blockId as string) ||
+      `${gate.targetType} #${gate.targetRef}`;
+
+    flattenedData.push({
+      id: `${gate.targetType}:${gate.targetRef}`,
+      projectTitle,
+      icon: <PatchCheck color={patchCheckColor} />,
+      nextTask: `Sign as ${gate.signAs}`,
+      route: ROUTES.PENDING_SIGNOFFS,
+    });
+  });
+
+  (pendingOrganisations ?? []).forEach((org) => {
+    flattenedData.push({
+      id: `org:${org.companyId}`,
+      projectTitle: org.name ?? `Organisation #${org.companyId}`,
+      icon: <PatchCheck color={orgApprovalColor} />,
+      nextTask: 'Approve/Reject Organisation',
+      route: ROUTES.VIEW_ORGANIZATION_PROFILE,
+      navState: { record: org },
+    });
   });
 
   return (
@@ -249,7 +304,10 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
                         />
                       }
                       onClick={() => {
-                        navigate(ROUTES.PROGRAMME_DETAILS_BY_ID(String(item.id)));
+                        navigate(
+                          item.route ?? ROUTES.PROGRAMME_DETAILS_BY_ID(String(item.id)),
+                          item.navState ? { state: item.navState } : undefined
+                        );
                       }}
                     />
                   </Col>

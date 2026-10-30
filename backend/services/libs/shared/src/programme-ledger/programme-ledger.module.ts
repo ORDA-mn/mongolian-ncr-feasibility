@@ -3,6 +3,8 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 import { CaslModule } from "../casl/casl.module";
 import { ConstantEntity } from "../entities/constants.entity";
 import { Programme } from "../entities/programme.entity";
+import { RegistryAccountConfigEntity } from "../entities/registry.account.config.entity";
+import { Company } from "../entities/company.entity";
 import { LedgerDbModule } from "../ledger-db/ledger-db.module";
 import { UtilModule } from "../util/util.module";
 import { ProgrammeLedgerService } from "./programme-ledger.service";
@@ -14,7 +16,12 @@ import { SerialNumberManagementModule } from "../serial-number-management/serial
     LedgerDbModule,
     ProgrammeLedgerModule,
     CaslModule,
-    TypeOrmModule.forFeature([Programme, ConstantEntity]),
+    TypeOrmModule.forFeature([
+      Programme,
+      ConstantEntity,
+      RegistryAccountConfigEntity,
+      Company,
+    ]),
     UtilModule,
     CreditBlocksManagementModule,
     SerialNumberManagementModule,

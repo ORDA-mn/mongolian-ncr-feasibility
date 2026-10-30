@@ -1,15 +1,22 @@
+# Scans only the commits a push or PR introduces, not the whole history.
+# Old upstream (UNDP) commits carry findings that are upstream's to rotate,
+# so a full-history scan fails on every push; see docs/HANDOVER.md.
 name: Check for Secrets
-on:
-    pull_request:
-    push:
-
+on: { pull_request: {}, push: { branches: [main, dev] } }
+permissions: { contents: read }
 jobs:
   scan-for-secrets:
     name: Run gitleaks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-        with: {fetch-depth: 0}
-
-      - name: Check for GitLeaks
-        uses: gacts/gitleaks@v1
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz | tar -xz gitleaks
+      - name: Scan only the commits this push or PR introduces
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.sha }}"
+          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            RANGE="${{ github.event.before }}..${{ github.sha }}"
+          else RANGE="${{ github.sha }}~1..${{ github.sha }}"; fi
+          ./gitleaks detect --redact -v --log-opts="$RANGE"

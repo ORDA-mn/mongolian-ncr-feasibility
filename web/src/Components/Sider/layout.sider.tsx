@@ -13,6 +13,7 @@ import {
   UnorderedListOutlined,
   UserOutlined,
   SwapOutlined,
+  SafetyCertificateOutlined,
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { LayoutSiderProps } from "../../Definitions/Definitions/layout.sider.definitions";
@@ -56,24 +57,54 @@ const LayoutSider = (props: LayoutSiderProps) => {
 
   const currentPage = location.pathname.replace(/^\/|\/$/g, "");
 
+  const isAuthoritySignoff =
+    userInfoState?.designation === "AUTHORITY_PRIMARY" ||
+    userInfoState?.designation === "AUTHORITY_SECONDARY";
+
   const items: MenuItem[] = [
     getItem(t("nav:dashboard"), "dashboard", <DashboardOutlined />),
+  ];
+
+  if (isAuthoritySignoff) {
+    items.push(
+      getItem(
+        t("nav:pendingSignoffs"),
+        "pendingSignoffs",
+        <SafetyCertificateOutlined />
+      )
+    );
+    items.push(
+      getItem(
+        t("nav:correspondingAdjustment"),
+        "correspondingAdjustment",
+        <SwapOutlined />
+      )
+    );
+    // The three-body authorisation chain the Climate Law describes
+    // (NAMEM evaluates -> MoED consents -> MECC determines). Built for the
+    // feasibility demo; see Pages/Authorisation/authorisationChainPage.tsx.
+    items.push(
+      getItem(
+        t("nav:authorisationChain", "Authorisation chain"),
+        "authorisationChain",
+        <SafetyCertificateOutlined />
+      )
+    );
+  }
+
+  items.push(
     getItem(
       t("nav:projectList"),
       "programmeManagement/viewAll",
       <UnorderedListOutlined />
-    ),
-    getItem(t("nav:companies"), "companyManagement/viewAll", <ShopOutlined />),
-    getItem(t("nav:users"), "userManagement/viewAll", <UserOutlined />),
-  ];
+    )
+  );
 
   if (
     userInfoState?.companyRole === CompanyRole.DESIGNATED_NATIONAL_AUTHORITY ||
     userInfoState?.companyRole === CompanyRole.PROJECT_DEVELOPER
   ) {
-    items.splice(
-      2,
-      0,
+    items.push(
       getItem(t("nav:credits"), "credits", <AppstoreOutlined />, [
         getItem(t("nav:creditBalance"), "credits/balance", <Icon.Wallet2 />),
         getItem(t("nav:transfers"), "credits/transfers", <SwapOutlined />),
@@ -82,24 +113,44 @@ const LayoutSider = (props: LayoutSiderProps) => {
           "credits/retirements",
           <Icon.ClockHistory />
         ),
+        getItem(
+          t("nav:internationalTransfers"),
+          "credits/internationalTransfers",
+          <Icon.Globe2 />
+        ),
+        getItem(
+          t("nav:creditTransactions"),
+          "credits/transactions",
+          <Icon.CardList />
+        ),
+        getItem(
+          t("nav:creditBlockStatuses"),
+          "credits/blockStatuses",
+          <Icon.BoxSeam />
+        ),
+        getItem(
+          t("nav:nationalAccounts"),
+          "credits/nationalAccounts",
+          <Icon.Bank />
+        ),
       ])
     );
   }
-
 
   if (
     userInfoState?.companyRole === CompanyRole.DESIGNATED_NATIONAL_AUTHORITY &&
     (userInfoState?.userRole === Role.Admin ||
       userInfoState?.userRole === Role.Root)
   ) {
-    items.splice(
-      3,
-      0,
-      getItem(t("nav:reports"), "reports", <Icon.ClipboardData />)
-    );
+    items.push(getItem(t("nav:reports"), "reports", <Icon.ClipboardData />));
   }
-  
-  
+
+  items.push(
+    getItem(t("nav:companies"), "companyManagement/viewAll", <ShopOutlined />),
+    getItem(t("nav:users"), "userManagement/viewAll", <UserOutlined />)
+  );
+
+
 
   useEffect(() => {
     setSelectKey(currentPage);
@@ -152,15 +203,10 @@ const LayoutSider = (props: LayoutSiderProps) => {
           </div>
           {!collapsed && (
             <div>
-              <div>
-                <div className="title">{collapsed ? "" : "CARBON MARKET"}</div>
-                <div className="title-sub">
-                  {collapsed ? "" : "DIGITAL PLATFORM"}
-                </div>
-              </div>
-              <div className="country-name">
+              <div className="title">
                 {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
               </div>
+              <div className="country-name">{"National Carbon Registry"}</div>
             </div>
           )}
           {collapsed && (

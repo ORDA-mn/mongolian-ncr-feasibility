@@ -8,6 +8,13 @@ import { GovDepartment } from '../../../Definitions/Enums/govDep.enum';
 import { SectoralScope } from '../../../Definitions/Enums/sectoralScope.enum';
 import CompanyRoleIcon from '../../IconComponents/CompanyRoleIcon/companyRoleIcon';
 
+// Registration document fields are meant to hold uploaded-file URLs only
+// (see UserService.create, which rejects non-base64 values for these
+// fields at registration time) — this guard is defense-in-depth against
+// rendering an unexpected scheme (e.g. `javascript:`) as a clickable link.
+const isSafeDocumentUrl = (url: any): boolean =>
+  typeof url === 'string' && /^https?:\/\//i.test(url);
+
 export const CompanyDetailsComponent = (props: any) => {
   const { t, companyDetails, userDetails, isLoading, regionField, systemType } = props;
 
@@ -161,6 +168,68 @@ export const CompanyDetailsComponent = (props: any) => {
               {companyDetails.address ? companyDetails.address : '-'}
             </Col>
           </Row>
+          {companyDetails.beneficialOwnerInfo && (
+            <Row className="field">
+              <Col span={12} className="field-key">
+                {t('companyDetails:beneficialOwnerInfo')}
+              </Col>
+              <Col span={12} className="field-value">
+                {companyDetails.beneficialOwnerInfo}
+              </Col>
+            </Row>
+          )}
+          {(companyDetails.stateRegistrationCertificate ||
+            companyDetails.charterDocument ||
+            companyDetails.authorizedRepresentativeDecision) && (
+            <Row className="field">
+              <Col span={12} className="field-key">
+                {t('companyDetails:registrationDocuments')}
+              </Col>
+              <Col span={12} className="field-value">
+                {companyDetails.stateRegistrationCertificate && (
+                  <div>
+                    {isSafeDocumentUrl(companyDetails.stateRegistrationCertificate) ? (
+                      <a
+                        href={companyDetails.stateRegistrationCertificate}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t('companyDetails:stateRegistrationCertificate')}
+                      </a>
+                    ) : (
+                      t('companyDetails:stateRegistrationCertificate')
+                    )}
+                  </div>
+                )}
+                {companyDetails.charterDocument && (
+                  <div>
+                    {isSafeDocumentUrl(companyDetails.charterDocument) ? (
+                      <a href={companyDetails.charterDocument} target="_blank" rel="noreferrer">
+                        {t('companyDetails:charterDocument')}
+                      </a>
+                    ) : (
+                      t('companyDetails:charterDocument')
+                    )}
+                  </div>
+                )}
+                {companyDetails.authorizedRepresentativeDecision && (
+                  <div>
+                    {isSafeDocumentUrl(companyDetails.authorizedRepresentativeDecision) ? (
+                      <a
+                        href={companyDetails.authorizedRepresentativeDecision}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t('companyDetails:authorizedRepresentativeDecision')}
+                      </a>
+                    ) : (
+                      t('companyDetails:authorizedRepresentativeDecision')
+                    )}
+                  </div>
+                )}
+              </Col>
+            </Row>
+          )}
           {regionField && (
             <Row className="field">
               <Col span={12} className="field-key">

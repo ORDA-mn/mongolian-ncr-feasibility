@@ -1,4 +1,3 @@
-version: "3.3"
 volumes:
   data:
     driver: local
@@ -9,10 +8,11 @@ services:
     container_name: db
     image: postgres
     restart: always
+    # Loopback only: nothing outside this host needs the database.
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
-      POSTGRES_PASSWORD: "<ANY PASSOWORD>"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       POSTGRES_USER: root
       PSQL_USERNAME: root
       # POSTGRES_HOST_AUTH_METHOD: trust
@@ -31,21 +31,37 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       RUN_MODULE: national-api
-      rootEmail: <ROOT EMAIL>
-      cfAdminEmail: <CLIMATE FUND ADMIN EMAIL>
-      exComAdminEmail: <EXCECUTIVE COMMITTEE ADMIN EMAIL>
-      Ministry: ""
+      # TypeORM schema sync (see app-config/configuration.ts). Off by default.
+      # Set DB_SYNCHRONIZE=true for the first boot against an empty database,
+      # or the backend fails with `relation "counter" does not exist`. Only
+      # this service gets it, so the services don't race to build the schema.
+      DB_SYNCHRONIZE: "${DB_SYNCHRONIZE:-false}"
+      FAKE_EXTERNAL_URL: "http://fake-external:3200/fake-external"
+      rootEmail: root@localhost.test
+      cfAdminEmail: cf-admin@localhost.test
+      exComAdminEmail: excom-admin@localhost.test
+      Ministry: "Environment"
       Department: ""
-      systemCountryCode: "NG"
-      systemCountryName: "CountryX"
-      systemContinentName: "CountryX"
-      countryClimateFundName: "CountryX Climate Fund (Pvt) Ltd"
-      name: "Antactic Region"
-      climateFundName: "Zimbabwe Climate Fund"
-      exComName: "Executive Committee"
-      logoBase64: "sss"
+      systemCountryCode: "MN"
+      systemCountryName: "Mongolia"
+      systemContinentName: "Asia"
+      # Serial-number parts. Left unset these fall back to the upstream
+      # PLACEHOLDERS "CA0NNN" and "XX" (app-config/configuration.ts), and the
+      # project page then renders "Registration Serial Number CA0NNN-MN-XX-6",
+      # which reads as an unfinished template rather than a registry.
+      #
+      # Note this only affects serials generated FROM NOW ON. Credit blocks
+      # already in the database keep their stored ids (CA0NNN-MN-XX-2-1 and so
+      # on); the project serial is computed at read time and does change.
+      CREDIT_IDENTIFIER: "MNCR"
+      FIRST_TRANSFERRING_PARTY_ID: "01"
+      countryClimateFundName: "[Mongolia Climate Fund - TBD]"
+      name: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
+      climateFundName: "[Mongolia Climate Fund - TBD]"
+      exComName: "[Mongolia Executive Committee - TBD]"
+      logoBase64: ""
       IS_EMAIL_DISABLED: "true"
       DISABLE_LOW_PRIORITY_EMAIL: "true"
       EMAILPREFIX: ""
@@ -55,9 +71,28 @@ services:
       DOMAIN_MAP: "true"
       EXPIRES_IN: "7200"
       REFRESH_TOKEN_EXPIRES_IN: "12h"
-      BACKEND_HOST: "http://192.168.1.16:3000"
-      CONTACT_EMAIL: countryx@email.com
-      MINISTER_NAME_AND_DESIGNATION: "\nHonorable Minister X\nMinister\nMinistry of Environment, Forestry & Tourism"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
+      BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
+      # Printed on the letter of intent response. The square brackets made it
+      # read as an unfilled placeholder wherever that letter is shown.
+      CONTACT_EMAIL: "registry-contact@example.mn"
+      # Signs every generated letter. Two things were wrong here, both
+      # visible on every letter: the name was the literal placeholder
+      # "[Director General Name - TBD]", and the block named NAMEM while
+      # the letter body says the undersigned represents MECC - which is
+      # what the comment below already said it should be.
+      #
+      # The office signs, not a person. Every other actor in the demo is a
+      # seeded persona, but those are companies and their staff; putting an
+      # invented individual's name on a letter from a real ministry claims
+      # something about a real institution that we have no business claiming.
+      MINISTER_NAME_AND_DESIGNATION: "\nState Secretary\nMinistry of Environment and Climate Change"
+      # Named on every generated letter. Under the Climate Law the
+      # determinations (Arts. 8.3.5-8.3.8) are MECC's to issue, on NAMEM's
+      # evaluation - so the letters carry MECC, not NAMEM.
+      MINISTRY_NAME: "Ministry of Environment and Climate Change"
       CACHE_PROJECT_TTL: 60000
       CACHE_PROJECT_MAX: 100
       CACHE_RETIREMENT_TTL: 60000
@@ -72,8 +107,8 @@ services:
       RATE_LIMIT_ORGANISATION_DURATION: 60
     volumes:
       - filestore:/app/backend/services/public
-      - ./users.csv:/app/backend/services/users.csv
-      - ./organisations.csv:/app/backend/services/organisations.csv
+      - ./backend/services/users.csv:/app/backend/services/users.csv
+      - ./backend/services/organisations.csv:/app/backend/services/organisations.csv
   stats:
     build:
       context: .
@@ -86,26 +121,32 @@ services:
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       RUN_PORT: 3100
       RUN_MODULE: analytics-api
       DOMAIN_MAP: "true"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
   replicator:
     build:
       context: .
       dockerfile: ./backend/services/Dockerfile
+    # On a first boot the replicator starts before `national` has built the
+    # schema, and exits; retry until the tables exist.
+    restart: on-failure
     depends_on:
       - db
       - national
     environment:
       DB_HOST: db
       DB_USER: root
-      DB_PASSWORD: "<ANY PASSOWORD>"
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
       # ,data-importer
       RUN_MODULE: replicator,async-operations-handler
       LOCATION_SERVICE: OPENSTREET
       SMTP_ENDPOINT: email-smtp.us-east-1.amazonaws.com
-      SMTP_USERNAME: ***REMOVED***
+      SMTP_USERNAME: ""
       SMTP_PASSWORD: ""
       IS_EMAIL_DISABLED: "true"
       DISABLE_LOW_PRIORITY_EMAIL: "true"
@@ -114,12 +155,38 @@ services:
       ITMO_API_KEY: ""
       ITMO_EMAIL: ""
       ITMO_PASSWORD: ""
-      MRV_ENDPOINT: "http://192.168.123.20:9000"
+      MRV_ENDPOINT: "${MRV_ENDPOINT:-}"
       SYNC_ENABLE: false
       MRV_API_TOKEN: ""
-      BACKEND_HOST: "http://192.168.1.16:3000"
+      BACKEND_HOST: "${BACKEND_HOST:-http://localhost:3000}"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
     volumes:
       - filestore:/app/backend/services/public
+  # SIMULATED external registries (KHUR, DAN, CAD Trust, JCM, NDC/GHG, KYC,
+  # MRV) for the feasibility demo. Replace with real integrations for any
+  # real deployment. Bound to loopback because it exposes unauthenticated
+  # _admin/toggle-failure endpoints.
+  fake-external:
+    build:
+      context: .
+      dockerfile: ./backend/services/Dockerfile
+    ports:
+      - "127.0.0.1:3200:3200"
+    depends_on:
+      - db
+      - national
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
+      RUN_PORT: 3200
+      RUN_MODULE: fake-external-systems
+      DOMAIN_MAP: "true"
+      USER_JWT_SECRET: "${USER_JWT_SECRET}"
+      REFRESH_TOKEN_JWT_SECRET: "${REFRESH_TOKEN_JWT_SECRET}"
+      ADMIN_JWT_SECRET: "${ADMIN_JWT_SECRET}"
   # async-operations-handler:
   #   build:
   #     context: .
@@ -130,10 +197,10 @@ services:
   #   environment:
   #     DB_HOST: db
   #     DB_USER: root
-  #     DB_PASSWORD: "<ANY PASSOWORD>"
+  #     DB_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
   #     RUN_MODULE: async-operations-handler
   #     SMTP_ENDPOINT: email-smtp.us-east-1.amazonaws.com
-  #     SMTP_PASSWORD: "<ANY PASSOWORD>"
+  #     SMTP_PASSWORD: ""
   #     ASYNC_OPERATIONS_TYPE: Database
   web:
     build:
@@ -141,14 +208,25 @@ services:
       dockerfile: ./web/Dockerfile
       args:
         PORT: 3030
-        REACT_APP_BACKEND: http://localhost:3000
-        REACT_APP_STAT_URL: http://localhost:3100
-        REACT_APP_COUNTRY_NAME: "CountryX"
-        REACT_APP_GOVERNMENT_MINISTRY: "Ministry Of Environment"
-        REACT_APP_COUNTRY_FLAG_URL: "https://carbon-common-dev.s3.amazonaws.com/flag.png"
-        REACT_APP_COUNTRY_CODE: "NG"
-        REACT_APP_MAP_TYPE: "None"
-        REACT_APP_MAPBOXGL_ACCESS_TOKEN: ""
+        VITE_APP_BACKEND: "${VITE_APP_BACKEND:-http://localhost:3000}"
+        VITE_APP_STAT_URL: "${VITE_APP_STAT_URL:-http://localhost:3100}"
+        VITE_APP_COUNTRY_NAME: "Mongolia"
+        VITE_APP_REGISTRY_NAME: "Mongolia National Carbon Registry"
+        VITE_APP_GOVERNMENT_MINISTRY: "National Agency for Meteorology and Environmental Monitoring (NAMEM)"
+        VITE_APP_COUNTRY_FLAG_URL: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Flag_of_Mongolia.svg"
+        VITE_APP_COUNTRY_CODE: "MN"
+        VITE_APP_MAP_TYPE: "Mapbox"
+        VITE_APP_MAPBOXGL_ACCESS_TOKEN: "${MAPBOX_ACCESS_TOKEN}"
+        VITE_APP_MAXIMUM_FILE_SIZE: 5242880
+        # "false" hides the "Custom Build" pills marking the Mongolia
+        # feasibility surfaces. Default on, since the demo guides rely on
+        # them to separate custom work from upstream. Set it to "false"
+        # for presentations, where the pills read as unfinished software.
+        VITE_APP_ENABLE_MOCKUP_BADGES: "${VITE_APP_ENABLE_MOCKUP_BADGES:-true}"
+        # "true" lets a presenter override displayed actors, timeline rows and
+        # chain stages from the browser console, each marked with a visible
+        # tag. Off by default: on a registry, display overrides must be opt-in.
+        VITE_APP_ENABLE_DEMO_OVERRIDES: "${VITE_APP_ENABLE_DEMO_OVERRIDES:-false}"
     ports:
       - "3030:3030"
     depends_on:

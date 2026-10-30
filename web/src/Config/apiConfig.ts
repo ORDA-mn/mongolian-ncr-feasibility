@@ -15,6 +15,18 @@ export const API_PATHS = {
   RESET_PASSWORD_USER: "national/user/resetPassword",
   USER_PROFILE_DETAILS: "national/user/profile",
   DOWNLOAD_USER_DATA: "national/user/download",
+  //APPROVAL GATE (Mongolia NCR demo: dual-signature mockup)
+  APPROVAL_GATE_STATUS: "national/approvalGate/status",
+  APPROVAL_GATE_SIGNOFF: "national/approvalGate/signoff",
+  APPROVAL_GATE_REGISTER: "national/approvalGate/register",
+  APPROVAL_GATE_PENDING: "national/approvalGate/pending",
+  APPROVAL_GATE_TRANSFER_REQUESTS: "national/approvalGate/transferRequests",
+  //CA MODULE (Mongolia NCR demo: Corresponding Adjustment mockup)
+  CA_REGISTER: "national/ca/register",
+  CA_HEADROOM: "national/ca/headroom",
+  CA_HEADROOM_UPDATE: "national/ca/headroom/update",
+  CA_HEADROOM_SYNC_NDC: "national/ca/headroom/syncFromNdcTracking",
+  CA_RETRY_CADTRUST_SYNC: "national/ca/register",
   //PROJECT
   PROJECT_CREATE: "national/projectManagement/create",
   GET_PROJECT: "national/projectManagement/query",
@@ -25,6 +37,7 @@ export const API_PATHS = {
   NEW_PROJECT: "national/programme/create",
   PROJECT_DOWNLOAD: "national/programme/download",
   PROGRAMME_BY_ID: "national/projectManagement/getProjectById", //Change this to project later
+  PUBLIC_PROJECTS: "national/projectManagement/public",
   PROJECT_HISTORY_BY_ID: (programmeId: string) =>
     `national/programme/getHistory?programmeId=${programmeId}`,
   PROJECT_BY_STATUS: "stats/programme/queryProgrammesByStatus",
@@ -43,6 +56,25 @@ export const API_PATHS = {
   CREDIT_RETIREMENT_PERFROM:
     "national/creditTransactionsManagement/performRetireAction",
   CREDIT_TRANSFER_REQUEST: "national/creditTransactionsManagement/transfer",
+  //INTERNATIONAL TRANSFER (Mongolia NCR demo: cross-border ITMO transfer)
+  INTERNATIONAL_TRANSFER_QUERY:
+    "national/creditTransactionsManagement/queryInternationalTransfers",
+  INTERNATIONAL_TRANSFER_REQUEST:
+    "national/creditTransactionsManagement/internationalTransferRequest",
+  INTERNATIONAL_TRANSFER_PERFORM:
+    "national/creditTransactionsManagement/performInternationalTransferAction",
+  INTERNATIONAL_TRANSFER_JCM_SYNC_STATUS:
+    "national/creditTransactionsManagement/jcmSyncStatus",
+  //Mongolia NCR demo: Phase 3 lifecycle-expansion mockup surfaces
+  CREDIT_TRANSACTIONS_QUERY:
+    "national/creditTransactionsManagement/queryCreditTransactions",
+  CREDIT_BLOCK_STATUSES_QUERY:
+    "national/creditTransactionsManagement/queryCreditBlockStatuses",
+  //Mongolia NCR §8.5.2 national registry accounts (Reserve, Adaptation, Government/OMGE)
+  NATIONAL_ACCOUNTS_QUERY: "national/creditTransactionsManagement/nationalAccounts",
+  NATIONAL_ACCOUNTS_PUBLIC: "national/creditTransactionsManagement/nationalAccounts/public",
+  NATIONAL_ACCOUNTS_CONFIG_UPDATE:
+    "national/creditTransactionsManagement/updateAccountConfig",
   //LOCATION
   PROVINCES: "national/location/province",
   DISTRICTS: "national/location/district",

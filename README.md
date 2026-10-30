@@ -1,3 +1,88 @@
+# Mongolia National Carbon Registry — Feasibility Study Demo
+
+This repository is a fork of UNDP's open-source National Carbon Registry
+(Digital Public Good, v2.0), customised by ORDA as a **feasibility-study
+demo** of Mongolia's National Carbon Registry for UNDP Mongolia and the
+Ministry of Environment and Climate Change (MECC). It demonstrates how the
+upstream platform could be extended to meet Mongolia's requirements. **It
+is not production-ready**: several external integrations are simulated,
+demo credentials are fixed, and some values must be supplied by the client
+before any real use.
+
+- **`docs/HANDOVER.md`** — handover note: what is simulated, values to
+  supply, credentials, secrets in history, known limitations. Start here.
+- **`docs/ORDA_MODIFICATIONS.md`** — every file ORDA added, modified or
+  removed relative to upstream, and how this fork relates to upstream v2.1.
+- **`docs/CUSTOM_FEATURES.md`** — catalogue of every feature added on top
+  of upstream, with build status.
+- **`docs/README_feasibility.md`** — how to run, seed, reset and deploy
+  the demo, including an offline install; demo credentials.
+- **`docs/STAKEHOLDER_DEMO_GUIDE.md`** — end-to-end walkthrough on real
+  JCM Mongolia data: registration, a project through to issuance, then the
+  custom features.
+- **`docs/DEMO_GUIDE.md`** — feature-by-feature detail for each custom
+  feature, with the design reasoning.
+- **`docs/DEVELOPMENT_LOG.md`** — phase-by-phase build log, including
+  design decisions and corrections made along the way.
+- **`context/`** — reference material (JCM project filings, Climate Law,
+  draft NCR regulation chapter, requirement memos). `docs/HANDOVER.md`
+  describes each item.
+- **Phase 2 Technical Report** (June 2026) — the feasibility report this
+  demo is based on (delivered separately; not in this repository).
+
+## Quick start
+
+1. Create `.env` in the repository root:
+
+   ```
+   DB_PASSWORD=<postgres password>            # required
+   USER_JWT_SECRET=<random hex>               # required
+   REFRESH_TOKEN_JWT_SECRET=<random hex>      # required
+   ADMIN_JWT_SECRET=<random hex>              # required
+   MAPBOX_ACCESS_TOKEN=<mapbox public token>  # map picker; blank map without it
+   ```
+
+   The stack does not start without `DB_PASSWORD` and the three JWT
+   secrets. Generate each secret with
+   `python3 -c "import secrets; print(secrets.token_hex(32))"`.
+
+2. Start the stack. The first boot against an empty database must also
+   build the schema:
+
+   ```bash
+   DB_SYNCHRONIZE=true docker compose up -d --build
+   ```
+
+   Without `DB_SYNCHRONIZE=true` the backend fails with
+   `relation "counter" does not exist`. Later starts use
+   `docker compose up -d --build`. Wait until http://localhost:3030 loads
+   before seeding.
+
+3. Seed demo data (runs `seed-demo-data.sh`, `seed-demo-data-jcm.sh` and
+   `seed-phase-a-jcm.sh` in order; needs `curl`, `jq` and a freshly reset
+   stack):
+
+   ```bash
+   ./scripts/seed-all.sh
+   ```
+
+   `./scripts/deploy-and-seed.sh` does steps 2–3 in one go, **wiping any
+   existing data**.
+
+4. Open http://localhost:3030 and sign in as `root@localhost.test` with
+   the demo password (`Demo1234!` unless `DEMO_PASSWORD` was set when
+   seeding). Rotate all demo credentials before any real use.
+
+See `docs/README_feasibility.md` for the full operating notes.
+
+---
+
+# Upstream: UNDP Carbon Registry (DPG v2.0)
+
+The rest of this file is the upstream UNDP README, unchanged apart from
+small link and formatting fixes. Instructions in it describe the upstream
+project and may not match this fork's setup.
+
 ![GitHub last commit](https://img.shields.io/github/last-commit/undp/carbon-registry)
 ![Uptime](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/undp/carbon-registry-status/master/api/carbon-registry/uptime.json)
 ![GitHub Workflow Status (with branch)](https://img.shields.io/github/actions/workflow/status/undp/carbon-registry/server-deployments.yml?branch=main&label=server%20build)
@@ -325,7 +410,7 @@ The main customization touchpoints in the repository are organized as follows:
 | **DTOs and validation** | `backend/services/libs/shared/src/dto/` — request/response shapes and validation rules that affect API contracts and form behaviour. |
 | **Reference data** | `backend/services/countries.json`, `backend/services/regions.csv` (or equivalent path) — countries and geographic regions used by setup and location services. |
 | **Service selection** | Environment variables (e.g. `RUN_MODULE`, `LEDGER_TYPE`, `LOCATION_SERVICE`, `FILE_SERVICE`) — which modules and implementations are active. |
-| **Deployment and infrastructure** | `docker-compose.yml`, `deployment/`, `backend/services/serverless.yml` — service composition and cloud/deployment configuration. |
+| **Deployment and infrastructure** | `docker-compose.yml`, `backend/services/serverless.yml` — service composition and cloud/deployment configuration. (Upstream's `deployment/` CloudFormation templates are not included in this fork.) |
 | **Localization** | `web/public/locales/` — translation files per language and namespace. |
 
 Schema definitions, entity and view definitions, and ledger interfaces live under `backend/services/libs/shared/src/` (entities, view-entities, ledger-db, etc.) and define the core data model; extensions or country-specific overrides can be introduced via configuration packages or additional modules that consume these interfaces.
@@ -391,6 +476,13 @@ For contribution and licensing terms, see [Standards and License](#standards) an
 <a name="cloud"></a>
 
 ## Deploy System on the AWS Cloud
+
+> **Upstream only.** This fork does not include upstream's `deployment/`
+> CloudFormation templates or its AWS deployment workflows, and the
+> serverless (AWS Lambda) path has not been used or tested here. The steps
+> below are kept for reference; use the upstream UNDP repository for them.
+> This fork is run with `docker-compose.yml` (see
+> `docs/README_feasibility.md`).
 
 - Execute to create all the required resources on the AWS.
   ```
@@ -610,102 +702,102 @@ Note: Above resource requirement mentioned for a single instance from each micro
 The United Nations Development Program (UNDP) is responsible for managing the application. To ensure alignment with international demand, Digital For Climate (D4C) will act as an advisory body to the Digital Public Good Carbon Registry codebase. D4C is a collaboration between [European Bank for Reconstruction and Development (EBRD)](https://www.ebrd.com), [United Nations Development Program (UNDP)](https://www.undp.org), [United Nations Framework Convention on Climate Change (UNFCCC)](https://www.unfccc.int), [International Emissions Trading Association (IETA)](https://www.ieta.org), [European Space Agency (ESA)](https://www.esa.int), and [World Bank Group](https://www.worldbank.org)  that aims to coordinate respective workflows and create a modular and interoperable end-to-end digital ecosystem for the carbon market. The overarching goal is to support a transparent, high integrity global carbon market that can channel capital for impactful climate action and low-carbon development.
 
 
-+This code is managed by [United Nations Development Programme](https://www.undp.org) as custodian, detailed in the press release. For technical questions, please visit the community of practice [‘Keeping Track of the Paris Agreement’](<https://unfccc.int/news/paris-agreement-progress-tracker](https://www.sparkblue.org/group/keeping-track-digital-public-goods-paris-agreement/content/fourth-community-practice-meeting)>) or submit through the [open forum](https://github.com/undp/carbon-registry/discussions). For any other questions, contact us at digital4planet@undp.org.
-+
-+## Project Vision
-+
-+Our long‑term vision is to empower every country to track and manage carbon credits transparently and efficiently.  By providing an open, interoperable and standards‑based registry, we aim to accelerate climate action and support sustainable development across the globe.
-+
-+## Project Mission
-+
-+The mission of the National Carbon Credit Registry is to deliver an open‑source, modular and extensible platform for recording the issuance, transfer and retirement of carbon credits.  Through collaboration with governments, standards bodies and the open‑source community we strive to ensure high‑integrity market infrastructure that anyone can deploy and adapt.
-+
-+## Agency Mission
-+
-+The United Nations Development Programme (UNDP) works to eradicate poverty, reduce inequalities and build resilience so countries can sustain progress.  This registry aligns with UNDP’s mission by enabling transparent reporting of mitigation activities and helping countries meet their obligations under the Paris Agreement.
-+
-+## Team Mission
-+
-+The Digital4Climate team within UNDP’s Digital Public Goods programme maintains this project.  Our team’s mission is to provide high‑quality software and documentation, to steward community contributions responsibly, and to foster an ecosystem of partners working towards equitable climate solutions.
-+
-+## Core Team
-+
-+The following individuals currently lead and maintain the project.  See [COMMUNITY.md](COMMUNITY.md) for additional roles and contributors.
-+
-+| Role | Name | GitHub |
-+| --- | --- | --- |
-+| Technical Lead | Mike Nolan | [@nolski](https://github.com/nolski) |
-+| Product Lead | Vu Hanh Dung Nguyen | [@zungundp](https://github.com/zungundp) |
-+
-+## Documentation Index
-+
-+Comprehensive developer and user documentation is maintained in the `documentation` directory.  You can find API references, architectural decision records and deployment guides in the relevant subfolders.  If you are new to the project, start with [backend/services/README.md](./backend/services/README.md) and [web/README.md](./web/README.md).
-+
-+## Repository Structure
-+
-+The repository is organised into several top‑level directories:
-+
-+- **backend/** – source code for the service‑oriented API and related libraries.
-+- **web/** – the React‑based frontend application.
-+- **documentation/** – design documents, API references and diagrams.
-+- **.github/** – GitHub workflows, issue templates and the [`CODEOWNERS.md`](.github/CODEOWNERS.md) file.
-+- **scripts/** – helper scripts for development and deployment.
-+
-+Refer to each directory’s README for details on its contents.
-+
-+## Development & Software Delivery Lifecycle
-+
-+We follow an agile development process with regular releases.  Changes are made on short‑lived feature branches and reviewed via pull requests.  Continuous integration (CI) workflows run automated tests and linters on every PR.  Once approved, changes are merged into the `main` branch and automatically deployed through our GitHub Actions pipelines.
-+
-+## Local Development
-+
-+To run the registry locally:
-+
-+1. Clone this repository.
-+2. Install dependencies in both the backend and web directories using `npm install`.
-+3. Start the services using Docker Compose (`docker compose up --build`) or by running each service individually as described in their READMEs.
-+4. Visit the frontend at `http://localhost:3000` and the API at `http://localhost:3001` (default ports) to verify everything is working.
-+
-+Detailed instructions for each component are provided in [backend/services/README.md](./backend/services/README.md) and [web/README.md](./web/README.md).
-+
-+## Coding Style & Linters
-+
-+We enforce consistent code style using [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/).  Run `npm run lint` in the respective service directory to check your changes locally.  Many formatting issues can be fixed automatically via `npm run lint -- --fix`.
-+
-+## Branching Model
-+
-+The `main` branch always contains the latest stable version of the code.  New work should be conducted on feature branches named according to the purpose of the change (e.g. `feature/add-new-endpoint`).  Keep your branch up to date with `main` and open a pull request when your work is ready.  We follow the standard GitHub flow; see [CONTRIBUTING.md](CONTRIBUTING.md#workflow--branching) for more information.
-+
-+## Contributing
-+
-+We welcome contributions of all kinds!  Read the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines on how to report issues, propose new features, improve documentation and submit pull requests.
-+
-+## Code Owners
-+
-+This repository uses a [`CODEOWNERS`](.github/CODEOWNERS.md) file to specify maintainers responsible for different parts of the codebase.  When opening a pull request, tag the relevant owners to ensure your changes are reviewed by the right people.
-+
-+## Community
-+
-+The registry is built by an open community of developers, researchers and policy makers.  Visit [COMMUNITY.md](COMMUNITY.md) to learn about our members, roles and ways to participate.
-+
-+## Community Guidelines
-+
-+Participation in this project is governed by our [Community Guidelines](COMMUNITY_GUIDELINES.md).  They outline expectations for respectful and inclusive communication and describe how to get help.
-+
-+## Governance
-+
-+The project is stewarded by UNDP in collaboration with Digital for Climate and other partners.  Governance policies, roles and escalation processes are described in [COMMUNITY.md](COMMUNITY.md).  Major decisions are made openly with community input.
-+
-+## Feedback
-+
-+We value your feedback!  Use the GitHub [Issues](https://github.com/undp/carbon-registry/issues) and [Discussions](https://github.com/undp/carbon-registry/discussions) tabs to report bugs, request features or ask questions.  For sensitive topics you can also reach us via the contact addresses listed above.
-+
-+## Glossary
-+
-+| Term | Definition |
-+| --- | --- |
-+| **AEF** | Agreed Electronic Format: a standardised reporting format for Article 6.2 credits. |
-+| **DNA** | Designated National Authority: national body responsible for approving projects and credit transfers. |
-+| **IC** | Independent Certifier: entity that validates and verifies mitigation projects. |
-+| **Serial Number** | Unique identifier assigned to a batch of credits or projects. |
-+| **MRV** | Monitoring, Reporting and Verification: the process used to track emission reductions. |
+This code is managed by [United Nations Development Programme](https://www.undp.org) as custodian, detailed in the press release. For technical questions, please visit the community of practice [‘Keeping Track of the Paris Agreement’](<https://unfccc.int/news/paris-agreement-progress-tracker](https://www.sparkblue.org/group/keeping-track-digital-public-goods-paris-agreement/content/fourth-community-practice-meeting)>) or submit through the [open forum](https://github.com/undp/carbon-registry/discussions). For any other questions, contact us at digital4planet@undp.org.
+
+## Project Vision
+
+Our long‑term vision is to empower every country to track and manage carbon credits transparently and efficiently.  By providing an open, interoperable and standards‑based registry, we aim to accelerate climate action and support sustainable development across the globe.
+
+## Project Mission
+
+The mission of the National Carbon Credit Registry is to deliver an open‑source, modular and extensible platform for recording the issuance, transfer and retirement of carbon credits.  Through collaboration with governments, standards bodies and the open‑source community we strive to ensure high‑integrity market infrastructure that anyone can deploy and adapt.
+
+## Agency Mission
+
+The United Nations Development Programme (UNDP) works to eradicate poverty, reduce inequalities and build resilience so countries can sustain progress.  This registry aligns with UNDP’s mission by enabling transparent reporting of mitigation activities and helping countries meet their obligations under the Paris Agreement.
+
+## Team Mission
+
+The Digital4Climate team within UNDP’s Digital Public Goods programme maintains this project.  Our team’s mission is to provide high‑quality software and documentation, to steward community contributions responsibly, and to foster an ecosystem of partners working towards equitable climate solutions.
+
+## Core Team
+
+The following individuals currently lead and maintain the project.  See [COMMUNITY.md](COMMUNITY.md) for additional roles and contributors.
+
+| Role | Name | GitHub |
+| --- | --- | --- |
+| Technical Lead | Mike Nolan | [@nolski](https://github.com/nolski) |
+| Product Lead | Vu Hanh Dung Nguyen | [@zungundp](https://github.com/zungundp) |
+
+## Documentation Index
+
+Comprehensive developer and user documentation is maintained in the `documention` directory (the upstream spelling).  You can find API references, architectural decision records and deployment guides in the relevant subfolders.  If you are new to the project, start with [backend/services/README.md](./backend/services/README.md) and [web/README.md](./web/README.md).
+
+## Repository Structure
+
+The repository is organised into several top‑level directories:
+
+- **backend/** – source code for the service‑oriented API and related libraries.
+- **web/** – the React‑based frontend application.
+- **documention/** – design documents, API references and diagrams.
+- **.github/** – GitHub workflows, issue templates and the [`CODEOWNERS.md`](.github/CODEOWNERS.md) file.
+- **scripts/** – helper scripts for development and deployment.
+
+Refer to each directory’s README for details on its contents.
+
+## Development & Software Delivery Lifecycle
+
+We follow an agile development process with regular releases.  Changes are made on short‑lived feature branches and reviewed via pull requests.  Continuous integration (CI) workflows run automated tests and linters on every PR.  Once approved, changes are merged into the `main` branch and automatically deployed through our GitHub Actions pipelines.
+
+## Local Development
+
+To run the registry locally:
+
+1. Clone this repository.
+2. Install dependencies in both the backend and web directories using `npm install`.
+3. Start the services using Docker Compose (`docker compose up --build`) or by running each service individually as described in their READMEs.
+4. Visit the frontend at `http://localhost:3000` and the API at `http://localhost:3001` (default ports) to verify everything is working.
+
+Detailed instructions for each component are provided in [backend/services/README.md](./backend/services/README.md) and [web/README.md](./web/README.md).
+
+## Coding Style & Linters
+
+We enforce consistent code style using [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/).  Run `npm run lint` in the respective service directory to check your changes locally.  Many formatting issues can be fixed automatically via `npm run lint -- --fix`.
+
+## Branching Model
+
+The `main` branch always contains the latest stable version of the code.  New work should be conducted on feature branches named according to the purpose of the change (e.g. `feature/add-new-endpoint`).  Keep your branch up to date with `main` and open a pull request when your work is ready.  We follow the standard GitHub flow; see [CONTRIBUTING.md](CONTRIBUTING.md#workflow--branching) for more information.
+
+## Contributing
+
+We welcome contributions of all kinds!  Read the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines on how to report issues, propose new features, improve documentation and submit pull requests.
+
+## Code Owners
+
+This repository uses a [`CODEOWNERS`](.github/CODEOWNERS.md) file to specify maintainers responsible for different parts of the codebase.  When opening a pull request, tag the relevant owners to ensure your changes are reviewed by the right people.
+
+## Community
+
+The registry is built by an open community of developers, researchers and policy makers.  Visit [COMMUNITY.md](COMMUNITY.md) to learn about our members, roles and ways to participate.
+
+## Community Guidelines
+
+Participation in this project is governed by our [Community Guidelines](COMMUNITY_GUIDELINES.md).  They outline expectations for respectful and inclusive communication and describe how to get help.
+
+## Governance
+
+The project is stewarded by UNDP in collaboration with Digital for Climate and other partners.  Governance policies, roles and escalation processes are described in [COMMUNITY.md](COMMUNITY.md).  Major decisions are made openly with community input.
+
+## Feedback
+
+We value your feedback!  Use the GitHub [Issues](https://github.com/undp/carbon-registry/issues) and [Discussions](https://github.com/undp/carbon-registry/discussions) tabs to report bugs, request features or ask questions.  For sensitive topics you can also reach us via the contact addresses listed above.
+
+## Glossary
+
+| Term | Definition |
+| --- | --- |
+| **AEF** | Agreed Electronic Format: a standardised reporting format for Article 6.2 credits. |
+| **DNA** | Designated National Authority: national body responsible for approving projects and credit transfers. |
+| **IC** | Independent Certifier: entity that validates and verifies mitigation projects. |
+| **Serial Number** | Unique identifier assigned to a batch of credits or projects. |
+| **MRV** | Monitoring, Reporting and Verification: the process used to track emission reductions. |

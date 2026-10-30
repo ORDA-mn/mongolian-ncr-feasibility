@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
-import { Row, Col, Button, Form, Input, message, Radio, Tooltip, Skeleton } from 'antd';
+import { Row, Col, Button, Form, Input, message, Radio, Select, Tooltip, Skeleton } from 'antd';
 import PhoneInput, {
   formatPhoneNumber,
   formatPhoneNumberIntl,
@@ -21,6 +21,7 @@ import { Role } from '../../../Definitions/Enums/role.enum';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../../Config/apiConfig';
+import { MockupBadge } from '../../MockupBadge/mockupBadge';
 
 export const AddNewUserComponent = (props: any) => {
   const {
@@ -370,6 +371,38 @@ export const AddNewUserComponent = (props: any) => {
                   </Radio.Group>
                 </Form.Item>
 
+                <div style={{ position: 'relative' }}>
+                  <MockupBadge label="Designation (RBAC)">
+                    <Form.Item
+                      // The "(demo: eight-role RBAC mockup)" qualifier that
+                      // used to be here is carried by MockupBadge instead, so
+                      // it appears or not with VITE_APP_ENABLE_MOCKUP_BADGES
+                      // like every other mockup marker — rather than being
+                      // baked into the label where the badge toggle cannot
+                      // reach it.
+                      label="Designation"
+                      initialValue={state?.record?.designation}
+                      name="designation"
+                    >
+                      <Select
+                        size="large"
+                        allowClear
+                        placeholder="None"
+                        options={[
+                          { value: 'REGISTRY_ADMIN', label: 'Registry Administrator' },
+                          { value: 'A6_COMPLIANCE_OFFICER', label: 'Article 6 Compliance Officer' },
+                          { value: 'DATA_REPORTING_OFFICER', label: 'Data & Reporting Officer' },
+                          { value: 'IT_SECURITY_OFFICER', label: 'IT Security Officer' },
+                          { value: 'AUTHORITY_PRIMARY', label: 'Registry Authority — Primary' },
+                          { value: 'AUTHORITY_SECONDARY', label: 'Registry Authority — Secondary' },
+                          { value: 'PROJECT_PARTICIPANT', label: 'Project Participant' },
+                          { value: 'VERIFIER', label: 'Third-Party Verifier' },
+                        ]}
+                      />
+                    </Form.Item>
+                  </MockupBadge>
+                </div>
+
                 <Form.Item
                   name="phoneNo"
                   label={t('addUser:phoneNo')}
@@ -404,7 +437,7 @@ export const AddNewUserComponent = (props: any) => {
                     placeholder={t('addUser:phoneNo')}
                     international
                     // value={contactNoInput}
-                    defaultCountry="LK"
+                    defaultCountry="MN"
                     countryCallingCodeEditable={false}
                     onChange={(v) => {}}
                     countries={countries}

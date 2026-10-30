@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Steps } from "antd";
 import { FileOutlined } from "@ant-design/icons";
+import { useLocation } from "react-router-dom";
 
 import * as Icon from "react-bootstrap-icons";
 
@@ -8,6 +9,10 @@ import "./programmeHistoryStepComponent.scss";
 import { DateTime } from "luxon";
 import { dateTimeFormat } from "../../../Definitions/Definitions/common.definitions";
 import { ProjectActivityStage } from "../../../Definitions/Enums/programmeStage.enum";
+import {
+  DemoOverrideTag,
+  demoOverridesEnabled,
+} from "../../DemoOverride/demoOverride";
 
 interface ProgrammeLog {
   id: number;
@@ -48,6 +53,117 @@ const logTypeIcons: Record<string, React.ReactNode> = {
   RETIRE_REJECTED: <Icon.FileX />,
   RETIRE_CANCELLED: <Icon.X />,
   DEFAULT: <FileOutlined />,
+};
+
+/**
+ * Display-only audit-trail override — DEMO ONLY, OFF BY DEFAULT.
+ *
+ * Only active when the web build sets VITE_APP_ENABLE_DEMO_OVERRIDES="true"
+ * (see ../../DemoOverride/demoOverride.tsx). Otherwise the localStorage key
+ * below is never read and the timeline shows exactly what was recorded. When
+ * active, every entry it rewrites carries a "Display override active" tag.
+ *
+ * Why it exists: under the Law on Climate Change the authorisation chain is
+ * validation report -> NAMEM evaluates -> the Ministry of Economy and
+ * Development consents -> MECC approves and issues the Letter of
+ * Authorisation. The prototype does not implement that chain: a single
+ * DNA_APPROVED on the validation report, taken by a NAMEM account, both
+ * authorises the project and generates the letter (it writes the AUTHORISED
+ * and CREDITS_AUTHORISED audit entries against that one NAMEM user). So the
+ * recorded trail names one national authority — and the AUTHORISED entry's
+ * stock wording even names UNDP — where the law assigns the determination to
+ * MECC. The demo presents the process as the law describes it, so the trail
+ * can be told which body acted at each step.
+ *
+ * This changes rendered text and NOTHING else. It does not alter what was
+ * recorded, what is fetched, or anything sent to the server; the audit rows
+ * themselves are untouched. Absent or empty, the timeline renders exactly as
+ * it did before. A malformed value is ignored silently — it must never take
+ * the page down.
+ *
+ * localStorage key: demoTimelineOverride
+ *   JSON object keyed by audit log type (e.g. "AUTHORISED") or, for a single
+ *   row, by that row's numeric entry id as a string (id wins over logType).
+ *   Each value is either
+ *     - a plain string, used as the acting body, or
+ *     - an object: {
+ *         body?:        acting organisation, substituted for the actor
+ *         name?:        acting officer; with body it renders "name, body"
+ *         title?:       replaces the step's title outright
+ *         description?: replaces the step's description sentence outright
+ *         time?:        replaces the rendered timestamp (verbatim string)
+ *       }
+ *   Any field left out falls through to the real value.
+ *
+ * Set / clear from the browser console:
+ *   localStorage.setItem('demoTimelineOverride', JSON.stringify({
+ *     VALIDATION_REPORT_APPROVED: { body: 'National Agency for Meteorology and Environmental Monitoring (NAMEM)' },
+ *     AUTHORISED: {
+ *       title: 'Project Authorised',
+ *       description: 'The Letter of Authorisation was issued by the Ministry of Environment and Climate Change (MECC), on NAMEM\u2019s evaluation and the Ministry of Economy and Development\u2019s consent',
+ *     },
+ *     CREDITS_AUTHORISED: { body: 'Ministry of Environment and Climate Change (MECC)' },
+ *   }));
+ *   localStorage.removeItem('demoTimelineOverride');
+ */
+interface DemoTimelineEntryOverride {
+  body?: string;
+  name?: string;
+  title?: string;
+  description?: string;
+  time?: string;
+}
+
+type DemoTimelineOverride = Record<string, DemoTimelineEntryOverride>;
+
+const readDemoTimelineOverride = (): DemoTimelineOverride => {
+  if (!demoOverridesEnabled()) return {};
+  try {
+    const raw = localStorage.getItem("demoTimelineOverride");
+    if (!raw || !raw.trim()) return {};
+    const parsed = JSON.parse(raw.trim());
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: DemoTimelineOverride = {};
+    for (const key of Object.keys(parsed)) {
+      const value = (parsed as Record<string, unknown>)[key];
+      if (typeof value === "string") {
+        out[key] = { body: value };
+      } else if (value && typeof value === "object" && !Array.isArray(value)) {
+        out[key] = value as DemoTimelineEntryOverride;
+      }
+      // Anything else (number, null, array) is ignored rather than thrown on.
+    }
+    return out;
+  } catch {
+    // A malformed value must never take the timeline down.
+    return {};
+  }
+};
+
+// Demo override only. Entry id is the more specific key, so it wins.
+const overrideForLog = (
+  overrides: DemoTimelineOverride,
+  log: any
+): DemoTimelineEntryOverride => {
+  if (!log) return {};
+  return (
+    (log.id !== undefined && log.id !== null && overrides[String(log.id)]) ||
+    (log.logType && overrides[log.logType]) ||
+    {}
+  );
+};
+
+// Demo override only. The stock descriptions interpolate log.name — the
+// signed-in officer's personal name — so naming a body is done by swapping
+// that value before the sentence is built, which covers every log type at
+// once. With both a name and a body the two read together, matching the
+// header's "name · org" chip.
+const displayActor = (
+  override: DemoTimelineEntryOverride,
+  realName: string
+): string => {
+  if (override.name && override.body) return `${override.name}, ${override.body}`;
+  return override.name || override.body || realName;
 };
 
 interface ProgrammeHistoryStepsProps {
@@ -491,32 +607,61 @@ const ProgrammeHistoryStepsComponent: React.FC<ProgrammeHistoryStepsProps> = ({
   translator,
 }) => {
   const t = translator;
+  const location = useLocation();
 
-  const items = historyData.map((log) => ({
-    title: t(getLogTitle(log.logType)),
-    subTitle: DateTime.fromMillis(Number(log.createdTime)).toFormat(
-      dateTimeFormat
-    ),
-    description: (
-      <div>
-        <div>{getLogDescription(log, t)}</div>
-        {log.data?.ref && (
-          <div>{`${t("slcfProgrammeTimeline:ref")} : ${log.data?.ref}`}</div>
-        )}
-        {log.data && log.data.remarks && (
-          <p className="remarks">
-            <span>{`${t("slcfProgrammeTimeline:remarks")}`}</span>:{" "}
-            {log.data.remarks}
-          </p>
-        )}
-      </div>
-    ),
-    icon: (
-      <span className={`${log.logType.toLowerCase()} timeline-icon`}>
-        {logTypeIcons[log.logType] || logTypeIcons.DEFAULT}
-      </span>
-    ),
-  }));
+  // Demo override only — see readDemoTimelineOverride above (returns {} unless
+  // the build flag is on). Keyed on the route so it is re-read on every
+  // navigation instead of being cached for the session.
+  const demoOverrides = useMemo(
+    () => readDemoTimelineOverride(),
+    [location.pathname, location.search]
+  );
+
+  const items = historyData.map((log) => {
+    // Demo override only. Everything below affects rendered text alone —
+    // `log` itself is never mutated and nothing is sent anywhere.
+    const demo = overrideForLog(demoOverrides, log);
+    const overridden = Boolean(
+      demo.name || demo.body || demo.title || demo.description || demo.time
+    );
+    const displayLog =
+      demo.name || demo.body
+        ? { ...log, name: displayActor(demo, log.name) }
+        : log;
+
+    return {
+      title: overridden ? (
+        <span>
+          {demo.title || t(getLogTitle(log.logType))}{" "}
+          <DemoOverrideTag style={{ marginLeft: 6 }} />
+        </span>
+      ) : (
+        t(getLogTitle(log.logType))
+      ),
+      subTitle:
+        demo.time ||
+        DateTime.fromMillis(Number(log.createdTime)).toFormat(dateTimeFormat),
+      description: (
+        <div>
+          <div>{demo.description || getLogDescription(displayLog, t)}</div>
+          {log.data?.ref && (
+            <div>{`${t("slcfProgrammeTimeline:ref")} : ${log.data?.ref}`}</div>
+          )}
+          {log.data && log.data.remarks && (
+            <p className="remarks">
+              <span>{`${t("slcfProgrammeTimeline:remarks")}`}</span>:{" "}
+              {log.data.remarks}
+            </p>
+          )}
+        </div>
+      ),
+      icon: (
+        <span className={`${log.logType.toLowerCase()} timeline-icon`}>
+          {logTypeIcons[log.logType] || logTypeIcons.DEFAULT}
+        </span>
+      ),
+    };
+  });
 
   return (
     <Steps

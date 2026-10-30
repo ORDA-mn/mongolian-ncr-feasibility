@@ -1,10 +1,23 @@
 Name,Country,Latitude,Longitude,Language
-Central,LK,7.291418,80.636696,en
-Eastern,LK,7.713054,81.674728,en
-Northern,LK,9.268255,80.814249,en
-Southern,LK,6.053519,80.220977,en
-Western,LK,6.927079,79.861243,en
-North Western,LK,7.940338,80.247860,en
-North Central,LK,8.311351,80.403650,en
-Uva,LK,6.971684,81.124128,en
-Sabaragamuwa,LK,6.705619,80.384738,en
+Ulaanbaatar,MN,47.9184676,106.9177016,en
+Orkhon,MN,49.0333,104.05,en
+Darkhan-Uul,MN,49.4867,105.9228,en
+Selenge,MN,49.9,106.0,en
+Tuv,MN,47.75,105.0,en
+Dornogovi,MN,43.5833,109.5,en
+Umnugovi,MN,43.15,104.4667,en
+Khentii,MN,47.2,110.65,en
+Bulgan,MN,48.8125,103.5347,en
+Arkhangai,MN,47.5,101.45,en
+Bayankhongor,MN,46.1927,100.7181,en
+Bayan-Ulgii,MN,48.97,89.9666,en
+Dornod,MN,48.0781,114.5352,en
+Dundgovi,MN,45.7625,106.2708,en
+Govi-Altai,MN,46.3722,96.2583,en
+Govisumber,MN,46.3611,108.3611,en
+Khovd,MN,48.0056,91.6419,en
+Khuvsgul,MN,49.6342,100.1625,en
+Uvurkhangai,MN,46.2639,102.775,en
+Sukhbaatar,MN,46.6708,113.2792,en
+Uvs,MN,49.9811,92.0667,en
+Zavkhan,MN,47.7417,96.8422,en

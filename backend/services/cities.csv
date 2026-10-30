@@ -1,84 +1,340 @@
 Name,Country,District,DS Division,Latitude,Longitude,Language
-Colombo 1 (Fort),LK,Colombo,Colombo 1 (Fort),6.9271,79.8612,en
-Colombo 2 (Slave Island),LK,Colombo,Colombo 2 (Slave Island),6.9271,79.8612,en
-Colombo 3 (Kollupitiya),LK,Colombo,Colombo 3 (Kollupitiya),6.9271,79.8612,en
-Colombo 4 (Bambalapitiya),LK,Colombo,Colombo 4 (Bambalapitiya),6.9271,79.8612,en
-Colombo 5 (Havelock Town),LK,Colombo,Colombo 5 (Havelock Town),6.9271,79.8612,en
-Colombo 6 (Wellawatte),LK,Colombo,Colombo 6 (Wellawatte),6.9271,79.8612,en
-Colombo 7 (Cinnamon Gardens),LK,Colombo,Colombo 7 (Cinnamon Gardens),6.9271,79.8612,en
-Colombo 8 (Borella),LK,Colombo,Colombo 8 (Borella),6.9271,79.8612,en
-Colombo 9 (Dematagoda),LK,Colombo,Colombo 9 (Dematagoda),6.9271,79.8612,en
-Colombo 10 (Maradana),LK,Colombo,Colombo 10 (Maradana),6.9271,79.8612,en
-Colombo 11 (Pettah),LK,Colombo,Colombo 11 (Pettah),6.9271,79.8612,en
-Colombo 12 (Hulftsdorp),LK,Colombo,Colombo 12 (Hulftsdorp),6.9271,79.8612,en
-Colombo 13 (Kotahena),LK,Colombo,Colombo 13 (Kotahena),6.9271,79.8612,en
-Colombo 14 (Grandpass),LK,Colombo,Colombo 14 (Grandpass),6.9271,79.8612,en
-Colombo 15 (Mutwal),LK,Colombo,Colombo 15 (Mutwal),6.9271,79.8612,en
-Dehiwala,LK,Colombo,Dehiwala,6.8444,79.8650,en
-Mount Lavinia,LK,Colombo,Mount Lavinia,6.8283,79.8630,en
-Moratuwa,LK,Colombo,Moratuwa,6.7730,79.8815,en
-Ratmalana,LK,Colombo,Ratmalana,6.8194,79.8802,en
-Gampaha,LK,Gampaha,Gampaha,7.0902,79.9940,en
-Negombo,LK,Gampaha,Negombo,7.2083,79.8358,en
-Kalutara,LK,Kalutara,Kalutara,6.5831,79.9607,en
-Horana,LK,Kalutara,Horana,6.7167,80.0667,en
-Kandy,LK,Kandy,Kandy,7.2906,80.6337,en
-Peradeniya,LK,Kandy,Peradeniya,7.2627,80.5981,en
-Gampola,LK,Kandy,Gampola,7.1646,80.5706,en
-Kadugannawa,LK,Kandy,Kadugannawa,7.2546,80.5239,en
-Digana,LK,Kandy,Digana,7.3005,80.7558,en
-Matale,LK,Matale,Matale,7.4675,80.6234,en
-Dambulla,LK,Matale,Dambulla,7.8717,80.6520,en
-Galewela,LK,Matale,Galewela,7.7833,80.5667,en
-Ukuwela,LK,Matale,Ukuwela,7.4167,80.6833,en
-Nuwara Eliya,LK,Nuwara Eliya,Nuwara Eliya,6.9708,80.7829,en
-Hatton,LK,Nuwara Eliya,Hatton,6.8994,80.5934,en
-Talawakele,LK,Nuwara Eliya,Talawakele,6.9340,80.6692,en
-Ginigathhena,LK,Nuwara Eliya,Ginigathhena,6.9633,80.5333,en
-Ampara,LK,Ampara,Ampara,7.2964,81.6745,en
-Kalmunai,LK,Ampara,Kalmunai,7.4167,81.8167,en
-Akkaraipattu,LK,Ampara,Akkaraipattu,7.2167,81.8500,en
-Sammanthurai,LK,Ampara,Sammanthurai,7.3667,81.8333,en
-Batticaloa,LK,Batticaloa,Batticaloa,7.7102,81.6924,en
-Kattankudy,LK,Batticaloa,Kattankudy,7.6833,81.7333,en
-Eravur,LK,Batticaloa,Eravur,7.7667,81.6000,en
-Valachchenai,LK,Batticaloa,Valachchenai,7.8994,81.5661,en
-Trincomalee,LK,Trincomalee,Trincomalee,8.5760,81.2330,en
-Kinniya,LK,Trincomalee,Kinniya,8.4833,81.1833,en
-Muttur,LK,Trincomalee,Muttur,8.4500,81.2667,en
-Anuradhapura,LK,Anuradhapura,Anuradhapura,8.3114,80.4037,en
-Mihintale,LK,Anuradhapura,Mihintale,8.3752,80.5070,en
-Kekirawa,LK,Anuradhapura,Kekirawa,8.0356,80.5950,en
-Polonnaruwa,LK,Polonnaruwa,Polonnaruwa,7.9403,81.0188,en
-Hingurakgoda,LK,Polonnaruwa,Hingurakgoda,8.0500,80.9500,en
-Medirigiriya,LK,Polonnaruwa,Medirigiriya,8.1833,80.9167,en
-Kurunegala,LK,Kurunegala,Kurunegala,7.4863,80.3621,en
-Kuliyapitiya,LK,Kurunegala,Kuliyapitiya,7.4667,80.0333,en
-Pannala,LK,Kurunegala,Pannala,7.3833,80.0333,en
-Puttalam,LK,Puttalam,Puttalam,8.0333,79.8333,en
-Chilaw,LK,Puttalam,Chilaw,7.5833,79.8000,en
-Wennappuwa,LK,Puttalam,Wennappuwa,7.3000,79.8500,en
-Jaffna,LK,Jaffna,Jaffna,9.6685,80.0074,en
-Point Pedro,LK,Jaffna,Point Pedro,9.8167,80.2333,en
-Mannar,LK,Mannar,Mannar,8.9833,79.9000,en
-Pesalai,LK,Mannar,Pesalai,9.0500,79.7333,en
-Mullaitivu,LK,Mullaitivu,Mullaitivu,9.2674,80.8128,en
-Puthukudiyiruppu,LK,Mullaitivu,Puthukudiyiruppu,9.3833,80.7667,en
-Vavuniya,LK,Vavuniya,Vavuniya,8.7500,80.5000,en
-Omanthai,LK,Vavuniya,Omanthai,8.8500,80.4667,en
-Kilinochchi,LK,Kilinochchi,Kilinochchi,9.4000,80.4000,en
-Paranthan,LK,Kilinochchi,Paranthan,9.4333,80.4167,en
-Kegalle,LK,Kegalle,Kegalle,7.2514,80.3464,en
-Warakapola,LK,Kegalle,Warakapola,7.1500,80.2500,en
-Ratnapura,LK,Ratnapura,Ratnapura,6.6828,80.3992,en
-Balangoda,LK,Ratnapura,Balangoda,6.6470,80.7042,en
-Galle,LK,Galle,Galle,6.0535,80.2210,en
-Ambalangoda,LK,Galle,Ambalangoda,6.2394,80.0533,en
-Matara,LK,Matara,Matara,5.9485,80.5353,en
-Weligama,LK,Matara,Weligama,5.9736,80.4292,en
-Hambantota,LK,Hambantota,Hambantota,6.1240,81.1185,en
-Tangalle,LK,Hambantota,Tangalle,6.0228,80.7916,en
-Badulla,LK,Badulla,Badulla,6.9896,81.0552,en
-Bandarawela,LK,Badulla,Bandarawela,6.8316,80.9936,en
-Monaragala,LK,Monaragala,Monaragala,6.8804,81.3509,en
-Wellawaya,LK,Monaragala,Wellawaya,6.7351,81.1015,en
+Baganuur,MN,Baganuur,Baganuur,47.9184676,106.9177016,en
+Bagakhangai,MN,Bagakhangai,Bagakhangai,47.9184676,106.9177016,en
+Bayangol (Ulaanbaatar),MN,Bayangol (Ulaanbaatar),Bayangol (Ulaanbaatar),47.9184676,106.9177016,en
+Bayanzurkh,MN,Bayanzurkh,Bayanzurkh,47.9184676,106.9177016,en
+Chingeltei,MN,Chingeltei,Chingeltei,47.9184676,106.9177016,en
+Khan-Uul,MN,Khan-Uul,Khan-Uul,47.9184676,106.9177016,en
+Nalaikh,MN,Nalaikh,Nalaikh,47.9184676,106.9177016,en
+Songinokhairkhan,MN,Songinokhairkhan,Songinokhairkhan,47.9184676,106.9177016,en
+Sukhbaatar (Ulaanbaatar),MN,Sukhbaatar (Ulaanbaatar),Sukhbaatar (Ulaanbaatar),47.9184676,106.9177016,en
+Erdenet,MN,Bayan-Ondor,Bayan-Ondor,49.0333,104.05,en
+Jargalant (Orkhon),MN,Jargalant (Orkhon),Jargalant (Orkhon),49.0333,104.05,en
+Darkhan (Darkhan-Uul),MN,Darkhan (Darkhan-Uul),Darkhan (Darkhan-Uul),49.4867,105.9228,en
+Khongor,MN,Khongor,Khongor,49.4867,105.9228,en
+Orkhon (Darkhan-Uul),MN,Orkhon (Darkhan-Uul),Orkhon (Darkhan-Uul),49.4867,105.9228,en
+Sharyngol,MN,Sharyngol,Sharyngol,49.4867,105.9228,en
+Altanbulag (Selenge),MN,Altanbulag (Selenge),Altanbulag (Selenge),49.9,106.0,en
+Baruunburen,MN,Baruunburen,Baruunburen,49.9,106.0,en
+Bayangol (Selenge),MN,Bayangol (Selenge),Bayangol (Selenge),49.9,106.0,en
+Javkhlant,MN,Javkhlant,Javkhlant,49.9,106.0,en
+Khuder,MN,Khuder,Khuder,49.9,106.0,en
+Khushaat,MN,Khushaat,Khushaat,49.9,106.0,en
+Mandal,MN,Mandal,Mandal,49.9,106.0,en
+Orkhon (Selenge),MN,Orkhon (Selenge),Orkhon (Selenge),49.9,106.0,en
+Orkhontuul,MN,Orkhontuul,Orkhontuul,49.9,106.0,en
+Sant,MN,Sant,Sant,49.9,106.0,en
+Saikhan (Selenge),MN,Saikhan (Selenge),Saikhan (Selenge),49.9,106.0,en
+Shaamar,MN,Shaamar,Shaamar,49.9,106.0,en
+Sukhbaatar (Selenge),MN,Sukhbaatar (Selenge),Sukhbaatar (Selenge),49.9,106.0,en
+Tsagaannuur,MN,Tsagaannuur,Tsagaannuur,49.9,106.0,en
+Tushig,MN,Tushig,Tushig,49.9,106.0,en
+Yeroo,MN,Yeroo,Yeroo,49.9,106.0,en
+Zuunburen,MN,Zuunburen,Zuunburen,49.9,106.0,en
+Altanbulag (Tuv),MN,Altanbulag (Tuv),Altanbulag (Tuv),47.75,105.0,en
+Argalant,MN,Argalant,Argalant,47.75,105.0,en
+Arkhust,MN,Arkhust,Arkhust,47.75,105.0,en
+Batsumber,MN,Batsumber,Batsumber,47.75,105.0,en
+Bayan,MN,Bayan,Bayan,47.75,105.0,en
+Bayan-Onjuul,MN,Bayan-Onjuul,Bayan-Onjuul,47.75,105.0,en
+Bayanchandmani,MN,Bayanchandmani,Bayanchandmani,47.75,105.0,en
+Bayandelger,MN,Bayandelger,Bayandelger,47.75,105.0,en
+Bayanjargalan,MN,Bayanjargalan,Bayanjargalan,47.75,105.0,en
+Bayankhangai,MN,Bayankhangai,Bayankhangai,47.75,105.0,en
+Bayantsagaan,MN,Bayantsagaan,Bayantsagaan,47.75,105.0,en
+Bayantsogt,MN,Bayantsogt,Bayantsogt,47.75,105.0,en
+Bornuur,MN,Bornuur,Bornuur,47.75,105.0,en
+Buren,MN,Buren,Buren,47.75,105.0,en
+Delgerkhaan (Tuv),MN,Delgerkhaan (Tuv),Delgerkhaan (Tuv),47.75,105.0,en
+Erdene (Tuv),MN,Erdene (Tuv),Erdene (Tuv),47.75,105.0,en
+Erdenesant,MN,Erdenesant,Erdenesant,47.75,105.0,en
+Jargalant (Tuv),MN,Jargalant (Tuv),Jargalant (Tuv),47.75,105.0,en
+Lun,MN,Lun,Lun,47.75,105.0,en
+Mongonmort,MN,Mongonmort,Mongonmort,47.75,105.0,en
+Ondorshireet,MN,Ondorshireet,Ondorshireet,47.75,105.0,en
+Sergelen,MN,Sergelen,Sergelen,47.75,105.0,en
+Sumber,MN,Sumber,Sumber,47.75,105.0,en
+Tseel,MN,Tseel,Tseel,47.75,105.0,en
+Ugtaal,MN,Ugtaal,Ugtaal,47.75,105.0,en
+Zaamar,MN,Zaamar,Zaamar,47.75,105.0,en
+Zuunmod,MN,Zuunmod,Zuunmod,47.75,105.0,en
+Altanshiree,MN,Altanshiree,Altanshiree,43.5833,109.5,en
+Airag,MN,Airag,Airag,43.5833,109.5,en
+Dalanjargalan,MN,Dalanjargalan,Dalanjargalan,43.5833,109.5,en
+Delgerekh,MN,Delgerekh,Delgerekh,43.5833,109.5,en
+Erdene (Dornogovi),MN,Erdene (Dornogovi),Erdene (Dornogovi),43.5833,109.5,en
+Khatanbulag,MN,Khatanbulag,Khatanbulag,43.5833,109.5,en
+Khuvsgul,MN,Khuvsgul,Khuvsgul,43.5833,109.5,en
+Ikhkhet,MN,Ikhkhet,Ikhkhet,43.5833,109.5,en
+Mandakh,MN,Mandakh,Mandakh,43.5833,109.5,en
+Urgun,MN,Urgun,Urgun,43.5833,109.5,en
+Saikhandulaan,MN,Saikhandulaan,Saikhandulaan,43.5833,109.5,en
+Sainshand,MN,Sainshand,Sainshand,43.5833,109.5,en
+Ulaanbadrakh,MN,Ulaanbadrakh,Ulaanbadrakh,43.5833,109.5,en
+Zamyn-Uud,MN,Zamyn-Uud,Zamyn-Uud,43.5833,109.5,en
+Bayan-Ovoo (Umnugovi),MN,Bayan-Ovoo (Umnugovi),Bayan-Ovoo (Umnugovi),43.15,104.4667,en
+Bayandalai,MN,Bayandalai,Bayandalai,43.15,104.4667,en
+Bulgan (Umnugovi),MN,Bulgan (Umnugovi),Bulgan (Umnugovi),43.15,104.4667,en
+Dalanzadgad,MN,Dalanzadgad,Dalanzadgad,43.15,104.4667,en
+Gurvantes,MN,Gurvantes,Gurvantes,43.15,104.4667,en
+Khanbogd,MN,Khanbogd,Khanbogd,43.15,104.4667,en
+Khankhongor,MN,Khankhongor,Khankhongor,43.15,104.4667,en
+Khurmen,MN,Khurmen,Khurmen,43.15,104.4667,en
+Mandal-Ovoo,MN,Mandal-Ovoo,Mandal-Ovoo,43.15,104.4667,en
+Manlai,MN,Manlai,Manlai,43.15,104.4667,en
+Nomgon,MN,Nomgon,Nomgon,43.15,104.4667,en
+Noyon,MN,Noyon,Noyon,43.15,104.4667,en
+Sevrei,MN,Sevrei,Sevrei,43.15,104.4667,en
+Tsogt-Ovoo,MN,Tsogt-Ovoo,Tsogt-Ovoo,43.15,104.4667,en
+Tsogttsetsii,MN,Tsogttsetsii,Tsogttsetsii,43.15,104.4667,en
+Batnorov,MN,Batnorov,Batnorov,47.2,110.65,en
+Bayan-Adarga,MN,Bayan-Adarga,Bayan-Adarga,47.2,110.65,en
+Bayankhutag,MN,Bayankhutag,Bayankhutag,47.2,110.65,en
+Bayanmonkh,MN,Bayanmonkh,Bayanmonkh,47.2,110.65,en
+Bayan-Ovoo (Khentii),MN,Bayan-Ovoo (Khentii),Bayan-Ovoo (Khentii),47.2,110.65,en
+Binder,MN,Binder,Binder,47.2,110.65,en
+Dadal,MN,Dadal,Dadal,47.2,110.65,en
+Darkhan (Khentii),MN,Darkhan (Khentii),Darkhan (Khentii),47.2,110.65,en
+Delgerkhaan (Khentii),MN,Delgerkhaan (Khentii),Delgerkhaan (Khentii),47.2,110.65,en
+Eg,MN,Eg,Eg,47.2,110.65,en
+Galshar,MN,Galshar,Galshar,47.2,110.65,en
+Undurkhaan,MN,Kherlen,Kherlen,47.2,110.65,en
+Jargaltkhaan,MN,Jargaltkhaan,Jargaltkhaan,47.2,110.65,en
+Murun,MN,Murun,Murun,47.2,110.65,en
+Norovlin,MN,Norovlin,Norovlin,47.2,110.65,en
+Omnodelger,MN,Omnodelger,Omnodelger,47.2,110.65,en
+Tsenkhermandal,MN,Tsenkhermandal,Tsenkhermandal,47.2,110.65,en
+Bayan-Agt,MN,Bayan-Agt,Bayan-Agt,48.8125,103.5347,en
+Bayannuur,MN,Bayannuur,Bayannuur,48.8125,103.5347,en
+Bugat,MN,Bugat,Bugat,48.8125,103.5347,en
+Bulgan (Bulgan),MN,Bulgan (Bulgan),Bulgan (Bulgan),48.8125,103.5347,en
+Buregkhangai,MN,Buregkhangai,Buregkhangai,48.8125,103.5347,en
+Dashinchilen,MN,Dashinchilen,Dashinchilen,48.8125,103.5347,en
+Gurvanbulag,MN,Gurvanbulag,Gurvanbulag,48.8125,103.5347,en
+Khangal,MN,Khangal,Khangal,48.8125,103.5347,en
+Khishig-Ondor,MN,Khishig-Ondor,Khishig-Ondor,48.8125,103.5347,en
+Khutag-Ondor,MN,Khutag-Ondor,Khutag-Ondor,48.8125,103.5347,en
+Mogod,MN,Mogod,Mogod,48.8125,103.5347,en
+Orkhon (Bulgan),MN,Orkhon (Bulgan),Orkhon (Bulgan),48.8125,103.5347,en
+Rashaant,MN,Rashaant,Rashaant,48.8125,103.5347,en
+Saikhan (Bulgan),MN,Saikhan (Bulgan),Saikhan (Bulgan),48.8125,103.5347,en
+Selenge,MN,Selenge,Selenge,48.8125,103.5347,en
+Teshig,MN,Teshig,Teshig,48.8125,103.5347,en
+Battsengel,MN,Battsengel,Battsengel,47.5,101.45,en
+Bulgan (Arkhangai),MN,Bulgan (Arkhangai),Bulgan (Arkhangai),47.5,101.45,en
+Chuluut,MN,Chuluut,Chuluut,47.5,101.45,en
+Erdenebulgan,MN,Erdenebulgan,Erdenebulgan,47.5,101.45,en
+Erdenemandal,MN,Erdenemandal,Erdenemandal,47.5,101.45,en
+Ikh-Tamir,MN,Ikh-Tamir,Ikh-Tamir,47.5,101.45,en
+Jargalant (Arkhangai),MN,Jargalant (Arkhangai),Jargalant (Arkhangai),47.5,101.45,en
+Khangai,MN,Khangai,Khangai,47.5,101.45,en
+Khashaat,MN,Khashaat,Khashaat,47.5,101.45,en
+Khairkhan,MN,Khairkhan,Khairkhan,47.5,101.45,en
+Khotont,MN,Khotont,Khotont,47.5,101.45,en
+Ogiinuur,MN,Ogiinuur,Ogiinuur,47.5,101.45,en
+Olziit,MN,Olziit,Olziit,47.5,101.45,en
+Ondor-Ulaan,MN,Ondor-Ulaan,Ondor-Ulaan,47.5,101.45,en
+Tariat,MN,Tariat,Tariat,47.5,101.45,en
+Tsakhir,MN,Tsakhir,Tsakhir,47.5,101.45,en
+Tsenkher,MN,Tsenkher,Tsenkher,47.5,101.45,en
+Tsetserleg,MN,Tsetserleg,Tsetserleg,47.5,101.45,en
+Tuvshruulekh,MN,Tuvshruulekh,Tuvshruulekh,47.5,101.45,en
+Baatsagaan,MN,Baatsagaan,Baatsagaan,46.1927,100.7181,en
+Bayan-Ondor (Bayankhongor),MN,Bayan-Ondor (Bayankhongor),Bayan-Ondor (Bayankhongor),46.1927,100.7181,en
+Bayan-Ovoo,MN,Bayan-Ovoo,Bayan-Ovoo,46.1927,100.7181,en
+Bayanbulag,MN,Bayanbulag,Bayanbulag,46.1927,100.7181,en
+Bayangovi,MN,Bayangovi,Bayangovi,46.1927,100.7181,en
+Bayankhongor,MN,Bayankhongor,Bayankhongor,46.1927,100.7181,en
+Bayanlig,MN,Bayanlig,Bayanlig,46.1927,100.7181,en
+Bayantsagaan (Bayankhongor),MN,Bayantsagaan (Bayankhongor),Bayantsagaan (Bayankhongor),46.1927,100.7181,en
+Bogd,MN,Bogd,Bogd,46.1927,100.7181,en
+Bombogor,MN,Bombogor,Bombogor,46.1927,100.7181,en
+Buutsagaan,MN,Buutsagaan,Buutsagaan,46.1927,100.7181,en
+Erdenetsogt,MN,Erdenetsogt,Erdenetsogt,46.1927,100.7181,en
+Galuut,MN,Galuut,Galuut,46.1927,100.7181,en
+Gurvanbulag (Bayankhongor),MN,Gurvanbulag (Bayankhongor),Gurvanbulag (Bayankhongor),46.1927,100.7181,en
+Jargalant,MN,Jargalant,Jargalant,46.1927,100.7181,en
+Jinst,MN,Jinst,Jinst,46.1927,100.7181,en
+Khureemaral,MN,Khureemaral,Khureemaral,46.1927,100.7181,en
+Olziit (Bayankhongor),MN,Olziit (Bayankhongor),Olziit (Bayankhongor),46.1927,100.7181,en
+Shinejinst,MN,Shinejinst,Shinejinst,46.1927,100.7181,en
+Zag,MN,Zag,Zag,46.1927,100.7181,en
+Altai,MN,Altai,Altai,48.97,89.9666,en
+Altantsogts,MN,Altantsogts,Altantsogts,48.97,89.9666,en
+Bayannuur (Bayan-Ulgii),MN,Bayannuur (Bayan-Ulgii),Bayannuur (Bayan-Ulgii),48.97,89.9666,en
+Bugat (Bayan-Ulgii),MN,Bugat (Bayan-Ulgii),Bugat (Bayan-Ulgii),48.97,89.9666,en
+Bulgan,MN,Bulgan,Bulgan,48.97,89.9666,en
+Buyant,MN,Buyant,Buyant,48.97,89.9666,en
+Deluun,MN,Deluun,Deluun,48.97,89.9666,en
+Nogoonnuur,MN,Nogoonnuur,Nogoonnuur,48.97,89.9666,en
+Ulgii,MN,Ulgii,Ulgii,48.97,89.9666,en
+Sagsai,MN,Sagsai,Sagsai,48.97,89.9666,en
+Tolbo,MN,Tolbo,Tolbo,48.97,89.9666,en
+Tsengel,MN,Tsengel,Tsengel,48.97,89.9666,en
+Ulaankhus,MN,Ulaankhus,Ulaankhus,48.97,89.9666,en
+Bayandun,MN,Bayandun,Bayandun,48.0781,114.5352,en
+Bayantumen,MN,Bayantumen,Bayantumen,48.0781,114.5352,en
+Bayan-Uul,MN,Bayan-Uul,Bayan-Uul,48.0781,114.5352,en
+Bulgan (Dornod),MN,Bulgan (Dornod),Bulgan (Dornod),48.0781,114.5352,en
+Choibalsan,MN,Choibalsan,Choibalsan,48.0781,114.5352,en
+Chuluunkhoroot,MN,Chuluunkhoroot,Chuluunkhoroot,48.0781,114.5352,en
+Dashbalbar,MN,Dashbalbar,Dashbalbar,48.0781,114.5352,en
+Gurvanzagal,MN,Gurvanzagal,Gurvanzagal,48.0781,114.5352,en
+Khalkhgol,MN,Khalkhgol,Khalkhgol,48.0781,114.5352,en
+Kherlen (Dornod),MN,Kherlen (Dornod),Kherlen (Dornod),48.0781,114.5352,en
+Kholonbuir,MN,Kholonbuir,Kholonbuir,48.0781,114.5352,en
+Matad,MN,Matad,Matad,48.0781,114.5352,en
+Sergelen (Dornod),MN,Sergelen (Dornod),Sergelen (Dornod),48.0781,114.5352,en
+Tsagaan-Ovoo,MN,Tsagaan-Ovoo,Tsagaan-Ovoo,48.0781,114.5352,en
+Adaatsag,MN,Adaatsag,Adaatsag,45.7625,106.2708,en
+Bayanjargalan (Dundgovi),MN,Bayanjargalan (Dundgovi),Bayanjargalan (Dundgovi),45.7625,106.2708,en
+Delgerkhangai,MN,Delgerkhangai,Delgerkhangai,45.7625,106.2708,en
+Delgertsogt,MN,Delgertsogt,Delgertsogt,45.7625,106.2708,en
+Deren,MN,Deren,Deren,45.7625,106.2708,en
+Erdenedalai,MN,Erdenedalai,Erdenedalai,45.7625,106.2708,en
+Govi-Ugtaal,MN,Govi-Ugtaal,Govi-Ugtaal,45.7625,106.2708,en
+Gurvansaikhan,MN,Gurvansaikhan,Gurvansaikhan,45.7625,106.2708,en
+Khuld,MN,Khuld,Khuld,45.7625,106.2708,en
+Luus,MN,Luus,Luus,45.7625,106.2708,en
+Olziit (Dundgovi),MN,Olziit (Dundgovi),Olziit (Dundgovi),45.7625,106.2708,en
+Ondorshil,MN,Ondorshil,Ondorshil,45.7625,106.2708,en
+Saikhan-Ovoo,MN,Saikhan-Ovoo,Saikhan-Ovoo,45.7625,106.2708,en
+Saintsagaan,MN,Saintsagaan,Saintsagaan,45.7625,106.2708,en
+Tsagaandelger,MN,Tsagaandelger,Tsagaandelger,45.7625,106.2708,en
+Altai (Govi-Altai),MN,Altai (Govi-Altai),Altai (Govi-Altai),46.3722,96.2583,en
+Bayan-Uul (Govi-Altai),MN,Bayan-Uul (Govi-Altai),Bayan-Uul (Govi-Altai),46.3722,96.2583,en
+Biger,MN,Biger,Biger,46.3722,96.2583,en
+Bugat (Govi-Altai),MN,Bugat (Govi-Altai),Bugat (Govi-Altai),46.3722,96.2583,en
+Chandmani,MN,Chandmani,Chandmani,46.3722,96.2583,en
+Darvi,MN,Darvi,Darvi,46.3722,96.2583,en
+Delger,MN,Delger,Delger,46.3722,96.2583,en
+Erdene,MN,Erdene,Erdene,46.3722,96.2583,en
+Khaliun,MN,Khaliun,Khaliun,46.3722,96.2583,en
+Khokhmorit,MN,Khokhmorit,Khokhmorit,46.3722,96.2583,en
+Jargalan,MN,Jargalan,Jargalan,46.3722,96.2583,en
+Sharga,MN,Sharga,Sharga,46.3722,96.2583,en
+Taishir,MN,Taishir,Taishir,46.3722,96.2583,en
+Togrog,MN,Togrog,Togrog,46.3722,96.2583,en
+Tonkhil,MN,Tonkhil,Tonkhil,46.3722,96.2583,en
+Tseel (Govi-Altai),MN,Tseel (Govi-Altai),Tseel (Govi-Altai),46.3722,96.2583,en
+Tsogt,MN,Tsogt,Tsogt,46.3722,96.2583,en
+Yesonbulag,MN,Yesonbulag,Yesonbulag,46.3722,96.2583,en
+Bayantal,MN,Bayantal,Bayantal,46.3611,108.3611,en
+Shiveegovi,MN,Shiveegovi,Shiveegovi,46.3611,108.3611,en
+Sumber (Govisumber),MN,Sumber (Govisumber),Sumber (Govisumber),46.3611,108.3611,en
+Altai (Khovd),MN,Altai (Khovd),Altai (Khovd),48.0056,91.6419,en
+Bulgan (Khovd),MN,Bulgan (Khovd),Bulgan (Khovd),48.0056,91.6419,en
+Buyant (Khovd),MN,Buyant (Khovd),Buyant (Khovd),48.0056,91.6419,en
+Chandmani (Khovd),MN,Chandmani (Khovd),Chandmani (Khovd),48.0056,91.6419,en
+Darvi (Khovd),MN,Darvi (Khovd),Darvi (Khovd),48.0056,91.6419,en
+Dorgon,MN,Dorgon,Dorgon,48.0056,91.6419,en
+Duut,MN,Duut,Duut,48.0056,91.6419,en
+Erdeneburen,MN,Erdeneburen,Erdeneburen,48.0056,91.6419,en
+Jargalant (Khovd),MN,Jargalant (Khovd),Jargalant (Khovd),48.0056,91.6419,en
+Khovd,MN,Khovd,Khovd,48.0056,91.6419,en
+Mankhan,MN,Mankhan,Mankhan,48.0056,91.6419,en
+Monkhkhairkhan,MN,Monkhkhairkhan,Monkhkhairkhan,48.0056,91.6419,en
+Most,MN,Most,Most,48.0056,91.6419,en
+Myangad,MN,Myangad,Myangad,48.0056,91.6419,en
+Tsetseg,MN,Tsetseg,Tsetseg,48.0056,91.6419,en
+Uyench,MN,Uyench,Uyench,48.0056,91.6419,en
+Zereg,MN,Zereg,Zereg,48.0056,91.6419,en
+Alag-Erdene,MN,Alag-Erdene,Alag-Erdene,49.6342,100.1625,en
+Arbulag,MN,Arbulag,Arbulag,49.6342,100.1625,en
+Bayanzurkh (Khuvsgul),MN,Bayanzurkh (Khuvsgul),Bayanzurkh (Khuvsgul),49.6342,100.1625,en
+Burentogtokh,MN,Burentogtokh,Burentogtokh,49.6342,100.1625,en
+Chandmani-Ondor,MN,Chandmani-Ondor,Chandmani-Ondor,49.6342,100.1625,en
+Erdenebulgan (Khuvsgul),MN,Erdenebulgan (Khuvsgul),Erdenebulgan (Khuvsgul),49.6342,100.1625,en
+Galt,MN,Galt,Galt,49.6342,100.1625,en
+Ikh-Uul,MN,Ikh-Uul,Ikh-Uul,49.6342,100.1625,en
+Jargalant (Khuvsgul),MN,Jargalant (Khuvsgul),Jargalant (Khuvsgul),49.6342,100.1625,en
+Khankh,MN,Khankh,Khankh,49.6342,100.1625,en
+Khatgal,MN,Khatgal,Khatgal,49.6342,100.1625,en
+Murun (Khuvsgul),MN,Murun (Khuvsgul),Murun (Khuvsgul),49.6342,100.1625,en
+Rashaant (Khuvsgul),MN,Rashaant (Khuvsgul),Rashaant (Khuvsgul),49.6342,100.1625,en
+Renchinlhumbe,MN,Renchinlhumbe,Renchinlhumbe,49.6342,100.1625,en
+Shine-Ider,MN,Shine-Ider,Shine-Ider,49.6342,100.1625,en
+Tarialan,MN,Tarialan,Tarialan,49.6342,100.1625,en
+Tomorbulag,MN,Tomorbulag,Tomorbulag,49.6342,100.1625,en
+Tosontsengel,MN,Tosontsengel,Tosontsengel,49.6342,100.1625,en
+Tsagaannuur (Khuvsgul),MN,Tsagaannuur (Khuvsgul),Tsagaannuur (Khuvsgul),49.6342,100.1625,en
+Tsagaan-Uul,MN,Tsagaan-Uul,Tsagaan-Uul,49.6342,100.1625,en
+Tsagaan-Uur,MN,Tsagaan-Uur,Tsagaan-Uur,49.6342,100.1625,en
+Tsetserleg (Khuvsgul),MN,Tsetserleg (Khuvsgul),Tsetserleg (Khuvsgul),49.6342,100.1625,en
+Tunel,MN,Tunel,Tunel,49.6342,100.1625,en
+Ulaan-Uul,MN,Ulaan-Uul,Ulaan-Uul,49.6342,100.1625,en
+Arvaikheer,MN,Arvaikheer,Arvaikheer,46.2639,102.775,en
+Baruun Bayan-Ulaan,MN,Baruun Bayan-Ulaan,Baruun Bayan-Ulaan,46.2639,102.775,en
+Bat-Olzii,MN,Bat-Olzii,Bat-Olzii,46.2639,102.775,en
+Bayan-Ondor (Uvurkhangai),MN,Bayan-Ondor (Uvurkhangai),Bayan-Ondor (Uvurkhangai),46.2639,102.775,en
+Bayangol,MN,Bayangol,Bayangol,46.2639,102.775,en
+Bogd (Uvurkhangai),MN,Bogd (Uvurkhangai),Bogd (Uvurkhangai),46.2639,102.775,en
+Burd,MN,Burd,Burd,46.2639,102.775,en
+Guchin-Us,MN,Guchin-Us,Guchin-Us,46.2639,102.775,en
+Khairkhandulaan,MN,Khairkhandulaan,Khairkhandulaan,46.2639,102.775,en
+Kharkhorin,MN,Kharkhorin,Kharkhorin,46.2639,102.775,en
+Khujirt,MN,Khujirt,Khujirt,46.2639,102.775,en
+Nariinteel,MN,Nariinteel,Nariinteel,46.2639,102.775,en
+Olziit (Uvurkhangai),MN,Olziit (Uvurkhangai),Olziit (Uvurkhangai),46.2639,102.775,en
+Sant (Uvurkhangai),MN,Sant (Uvurkhangai),Sant (Uvurkhangai),46.2639,102.775,en
+Taragt,MN,Taragt,Taragt,46.2639,102.775,en
+Togrog (Uvurkhangai),MN,Togrog (Uvurkhangai),Togrog (Uvurkhangai),46.2639,102.775,en
+Uyanga,MN,Uyanga,Uyanga,46.2639,102.775,en
+Yesonzuil,MN,Yesonzuil,Yesonzuil,46.2639,102.775,en
+Zuunbayan-Ulaan,MN,Zuunbayan-Ulaan,Zuunbayan-Ulaan,46.2639,102.775,en
+Asgat,MN,Asgat,Asgat,46.6708,113.2792,en
+Baruun-Urt,MN,Baruun-Urt,Baruun-Urt,46.6708,113.2792,en
+Bayandelger (Sukhbaatar),MN,Bayandelger (Sukhbaatar),Bayandelger (Sukhbaatar),46.6708,113.2792,en
+Dariganga,MN,Dariganga,Dariganga,46.6708,113.2792,en
+Erdenetsagaan,MN,Erdenetsagaan,Erdenetsagaan,46.6708,113.2792,en
+Khalzan,MN,Khalzan,Khalzan,46.6708,113.2792,en
+Monkhkhaan,MN,Monkhkhaan,Monkhkhaan,46.6708,113.2792,en
+Naran,MN,Naran,Naran,46.6708,113.2792,en
+Ongon,MN,Ongon,Ongon,46.6708,113.2792,en
+Sukhbaatar,MN,Sukhbaatar,Sukhbaatar,46.6708,113.2792,en
+Tumentsogt,MN,Tumentsogt,Tumentsogt,46.6708,113.2792,en
+Tuvshinshiree,MN,Tuvshinshiree,Tuvshinshiree,46.6708,113.2792,en
+Uulbayan,MN,Uulbayan,Uulbayan,46.6708,113.2792,en
+Baruunturuun,MN,Baruunturuun,Baruunturuun,49.9811,92.0667,en
+Bokhmoron,MN,Bokhmoron,Bokhmoron,49.9811,92.0667,en
+Davst,MN,Davst,Davst,49.9811,92.0667,en
+Khovd (Uvs),MN,Khovd (Uvs),Khovd (Uvs),49.9811,92.0667,en
+Khyargas,MN,Khyargas,Khyargas,49.9811,92.0667,en
+Malchin,MN,Malchin,Malchin,49.9811,92.0667,en
+Naranbulag,MN,Naranbulag,Naranbulag,49.9811,92.0667,en
+Olgii,MN,Olgii,Olgii,49.9811,92.0667,en
+Omnogovi,MN,Omnogovi,Omnogovi,49.9811,92.0667,en
+Ondorkhangai,MN,Ondorkhangai,Ondorkhangai,49.9811,92.0667,en
+Sagil,MN,Sagil,Sagil,49.9811,92.0667,en
+Tarialan (Uvs),MN,Tarialan (Uvs),Tarialan (Uvs),49.9811,92.0667,en
+Tes,MN,Tes,Tes,49.9811,92.0667,en
+Tsagaankhairkhan,MN,Tsagaankhairkhan,Tsagaankhairkhan,49.9811,92.0667,en
+Turgen,MN,Turgen,Turgen,49.9811,92.0667,en
+Ulaangom,MN,Ulaangom,Ulaangom,49.9811,92.0667,en
+Zavkhan,MN,Zavkhan,Zavkhan,49.9811,92.0667,en
+Zuungovi,MN,Zuungovi,Zuungovi,49.9811,92.0667,en
+Zuunkhangai,MN,Zuunkhangai,Zuunkhangai,49.9811,92.0667,en
+Aldarkhaan,MN,Aldarkhaan,Aldarkhaan,47.7417,96.8422,en
+Asgat (Zavkhan),MN,Asgat (Zavkhan),Asgat (Zavkhan),47.7417,96.8422,en
+Bayankhairkhan,MN,Bayankhairkhan,Bayankhairkhan,47.7417,96.8422,en
+Bayantes,MN,Bayantes,Bayantes,47.7417,96.8422,en
+Dorvoljin,MN,Dorvoljin,Dorvoljin,47.7417,96.8422,en
+Erdenekhairkhan,MN,Erdenekhairkhan,Erdenekhairkhan,47.7417,96.8422,en
+Ider,MN,Ider,Ider,47.7417,96.8422,en
+Ikh-Uul (Zavkhan),MN,Ikh-Uul (Zavkhan),Ikh-Uul (Zavkhan),47.7417,96.8422,en
+Nomrog,MN,Nomrog,Nomrog,47.7417,96.8422,en
+Otgon,MN,Otgon,Otgon,47.7417,96.8422,en
+Santmargats,MN,Santmargats,Santmargats,47.7417,96.8422,en
+Shiluustei,MN,Shiluustei,Shiluustei,47.7417,96.8422,en
+Songino,MN,Songino,Songino,47.7417,96.8422,en
+Telmen,MN,Telmen,Telmen,47.7417,96.8422,en
+Tes (Zavkhan),MN,Tes (Zavkhan),Tes (Zavkhan),47.7417,96.8422,en
+Tosontsengel (Zavkhan),MN,Tosontsengel (Zavkhan),Tosontsengel (Zavkhan),47.7417,96.8422,en
+Tsagaanchuluut,MN,Tsagaanchuluut,Tsagaanchuluut,47.7417,96.8422,en
+Tsagaankhairkhan (Zavkhan),MN,Tsagaankhairkhan (Zavkhan),Tsagaankhairkhan (Zavkhan),47.7417,96.8422,en
+Tsetsen-Uul,MN,Tsetsen-Uul,Tsetsen-Uul,47.7417,96.8422,en
+Tudevtei,MN,Tudevtei,Tudevtei,47.7417,96.8422,en
+Uliastai,MN,Uliastai,Uliastai,47.7417,96.8422,en
+Urgamal,MN,Urgamal,Urgamal,47.7417,96.8422,en
+Yaruu,MN,Yaruu,Yaruu,47.7417,96.8422,en
+Zavkhanmandal,MN,Zavkhanmandal,Zavkhanmandal,47.7417,96.8422,en

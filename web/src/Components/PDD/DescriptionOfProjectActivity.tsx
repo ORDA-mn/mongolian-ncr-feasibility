@@ -261,7 +261,7 @@ const DescriptionOfProjectActivity = (props: CustomStepsProps) => {
           district: values?.district,
           // dsDivision: values?.dsDivision,
           city: values?.city,
-          community: values?.community,
+          // community: values?.community,
           geographicalLocationCoordinates: values?.location,
           additionalDocuments: await (async function () {
             const base64Docs: string[] = [];
@@ -298,7 +298,7 @@ const DescriptionOfProjectActivity = (props: CustomStepsProps) => {
               district: item?.district,
               // dsDivision: item?.dsDivision,
               city: item?.city,
-              community: item?.community,
+              // community: item?.community,
               geographicalLocationCoordinates: item?.location,
               additionalDocuments: await (async function () {
                 const base64Docs: string[] = [];
@@ -675,32 +675,6 @@ const DescriptionOfProjectActivity = (props: CustomStepsProps) => {
                           ))}
                         </Select>
                       </Form.Item>
-                      <Form.Item
-                        label={t("PDD:community")}
-                        name="community"
-                        rules={[
-                          {
-                            required: true,
-                            message: ``,
-                          },
-                          {
-                            validator: async (rule, value) => {
-                              if (
-                                String(value).trim() === "" ||
-                                String(value).trim() === undefined ||
-                                value === null ||
-                                value === undefined
-                              ) {
-                                throw new Error(
-                                  `${t("PDD:community")} ${t("isRequired")}`
-                                );
-                              }
-                            },
-                          },
-                        ]}
-                      >
-                        <Input size="large" disabled={disableFields} />
-                      </Form.Item>
                     </Col>
 
                     <Col xl={12} md={24}>
@@ -1071,37 +1045,6 @@ const DescriptionOfProjectActivity = (props: CustomStepsProps) => {
                                       )
                                     )}
                                   </Select>
-                                </Form.Item>
-                                <Form.Item
-                                  label={t("PDD:community")}
-                                  name={[name, "community"]}
-                                  rules={[
-                                    {
-                                      required: true,
-                                      message: ``,
-                                    },
-                                    {
-                                      validator: async (rule, value) => {
-                                        if (
-                                          String(value).trim() === "" ||
-                                          String(value).trim() === undefined ||
-                                          value === null ||
-                                          value === undefined
-                                        ) {
-                                          throw new Error(
-                                            `${t("PDD:community")} ${t(
-                                              "isRequired"
-                                            )}`
-                                          );
-                                        }
-                                      },
-                                    },
-                                  ]}
-                                >
-                                  <Input
-                                    size="large"
-                                    disabled={disableFields}
-                                  />
                                 </Form.Item>
                               </Col>
 

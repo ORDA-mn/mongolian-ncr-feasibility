@@ -1,0 +1,39 @@
+.feasibility-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  background-color: #2f5fd6;
+  color: #ffffff;
+  text-align: center;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  // 12px was unreadable on a projected screen at a seated distance, and
+  // stakeholders asked for it "big enough for people to see". It sits over the 90px
+  // header, so growing it needs the header offset below rather than more top
+  // padding, which would push it onto the page content.
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 10px 20px 10px 26px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(47, 95, 214, 0.35);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .feasibility-banner-close {
+    pointer-events: auto;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1;
+    opacity: 0.8;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

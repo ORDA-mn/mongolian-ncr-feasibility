@@ -35,10 +35,17 @@ import { CreditTransferDto } from "../dto/credit.transfer.dto";
 import { CreditRetireRequestDto } from "../dto/credit.retire.request.dto";
 import { CreditTransactionTypesEnum } from "../enum/credit.transaction.types.enum";
 import { CreditTransactionStatusEnum } from "../enum/credit.transaction.status.enum";
+import { CreditRetirementTypeEnum } from "../enum/credit.retirement.type.enum";
+import { CreditSerialUseCode } from "../enum/credit.serial.use.code.enum";
 import { CreditTransactionsEntity } from "../entities/credit.transactions.entity";
 import { CreditRetireActionDto } from "../dto/credit.retire.action.dto";
 import { RetirementACtionEnum } from "../enum/retirement.action.enum";
+import { CreditInternationalTransferRequestDto } from "../dto/credit.international.transfer.request.dto";
+import { CreditInternationalTransferActionDto } from "../dto/credit.international.transfer.action.dto";
 import { SerialNumberManagementService } from "../serial-number-management/serial-number-management.service";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+import { RegistryAccountConfigEntity } from "../entities/registry.account.config.entity";
 
 @Injectable()
 export class ProgrammeLedgerService {
@@ -48,7 +55,10 @@ export class ProgrammeLedgerService {
     private ledger: LedgerDBInterface,
     private helperService: HelperService,
     private readonly creditBlocksManagementService: CreditBlocksManagementService,
-    private readonly serialNumberManagementService: SerialNumberManagementService
+    private readonly serialNumberManagementService: SerialNumberManagementService,
+    @InjectRepository(Company) private companyRepo: Repository<Company>,
+    @InjectRepository(RegistryAccountConfigEntity)
+    private registryAccountConfigRepo: Repository<RegistryAccountConfigEntity>
   ) {}
 
   public async createProgramme(programme: Programme): Promise<Programme> {
@@ -315,6 +325,61 @@ export class ProgrammeLedgerService {
   ) {
     const companyAccount = companyId + "#";
 
+    // §8.10.4 / §8.14 / §8.15 — a configurable share of every issuance is
+    // withheld to the national Reserve, Adaptation, and Government accounts
+    // before the participant receives their net credit. Config/company
+    // lookups happen here because the ledger's getAndUpdateTx callback
+    // below is synchronous.
+    const [reserveConfig, adaptationConfig, governmentConfig, ministryCompany] =
+      await Promise.all([
+        this.registryAccountConfigRepo.findOne({
+          where: { accountType: GovernmentCreditAccounts.RESERVE },
+        }),
+        this.registryAccountConfigRepo.findOne({
+          where: { accountType: GovernmentCreditAccounts.ADAPTATION },
+        }),
+        this.registryAccountConfigRepo.findOne({
+          where: { accountType: GovernmentCreditAccounts.LOCAL },
+        }),
+        this.companyRepo.findOne({
+          where: { companyRole: CompanyRole.MINISTRY },
+        }),
+      ]);
+    if (
+      !ministryCompany &&
+      (reserveConfig || adaptationConfig || governmentConfig)
+    ) {
+      this.logger.warn(
+        "Registry account withholding percentages are configured but no Ministry company exists to hold the Reserve/Adaptation/Government accounts — issuing full amount to participant without withholding."
+      );
+    }
+    let reservePercentage =
+      ministryCompany && reserveConfig
+        ? Number(reserveConfig.withholdingPercentage)
+        : 0;
+    let adaptationPercentage =
+      ministryCompany && adaptationConfig
+        ? Number(adaptationConfig.withholdingPercentage)
+        : 0;
+    let governmentPercentage =
+      ministryCompany && governmentConfig
+        ? Number(governmentConfig.withholdingPercentage)
+        : 0;
+    // Defensive: updateAccountConfig rejects a combined total over 100%,
+    // but this guards against stale/out-of-band config rows so netAmount
+    // below can never go negative. Cap in §8.10.4.1's deduction order:
+    // buffer/reserve, then adaptation share, then national retention.
+    if (reservePercentage + adaptationPercentage + governmentPercentage > 100) {
+      this.logger.warn(
+        "Combined Reserve/Adaptation/Government withholding percentages exceed 100 — capping to what remains after Reserve, then Adaptation."
+      );
+      adaptationPercentage = Math.max(0, Math.min(adaptationPercentage, 100 - reservePercentage));
+      governmentPercentage = Math.max(
+        0,
+        Math.min(governmentPercentage, 100 - reservePercentage - adaptationPercentage)
+      );
+    }
+
     const getQueries = {};
     getQueries[this.ledger.projectTable] = {
       refId: activity.projectRefId,
@@ -441,19 +506,97 @@ export class ProgrammeLedgerService {
         };
 
         let alreadyIssuedCredits = project.creditIssued - totalCreditsToVerify;
+        let netTotalCreditsToVerify = 0;
         for (const verfiedCredits of creditVerified) {
-          const newBlock = this.creditBlocksManagementService.getNewCreditBlock(
-            verfiedCredits.creditAmount,
-            verfiedCredits.vintage,
-            project,
-            alreadyIssuedCredits,
-            project.txTime,
-            user
+          const reserveAmount = Math.floor(
+            (verfiedCredits.creditAmount * reservePercentage) / 100
           );
-          insertMap[
-            this.ledger.creditBlocksTable + "#" + newBlock.creditBlockId
-          ] = newBlock;
-          alreadyIssuedCredits += verfiedCredits.creditAmount;
+          const adaptationAmount = Math.floor(
+            (verfiedCredits.creditAmount * adaptationPercentage) / 100
+          );
+          const governmentAmount = Math.floor(
+            (verfiedCredits.creditAmount * governmentPercentage) / 100
+          );
+          const netAmount =
+            verfiedCredits.creditAmount -
+            reserveAmount -
+            adaptationAmount -
+            governmentAmount;
+
+          // netAmount can be 0 when withholding percentages sum to exactly
+          // 100 — skip block creation like the withheld amounts below do,
+          // since getCreditBlockSerialNumber(0) produces an inverted
+          // blockEnd < blockStart range for a garbage 0-credit block.
+          if (netAmount > 0) {
+            const newBlock =
+              this.creditBlocksManagementService.getNewCreditBlock(
+                netAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + newBlock.creditBlockId
+            ] = newBlock;
+            alreadyIssuedCredits += netAmount;
+          }
+          netTotalCreditsToVerify += netAmount;
+
+          if (reserveAmount > 0) {
+            const reserveBlock =
+              this.creditBlocksManagementService.getNewCreditBlock(
+                reserveAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user,
+                ministryCompany.companyId,
+                GovernmentCreditAccounts.RESERVE
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + reserveBlock.creditBlockId
+            ] = reserveBlock;
+            alreadyIssuedCredits += reserveAmount;
+          }
+
+          if (adaptationAmount > 0) {
+            const adaptationBlock =
+              this.creditBlocksManagementService.getNewCreditBlock(
+                adaptationAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user,
+                ministryCompany.companyId,
+                GovernmentCreditAccounts.ADAPTATION
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + adaptationBlock.creditBlockId
+            ] = adaptationBlock;
+            alreadyIssuedCredits += adaptationAmount;
+          }
+
+          if (governmentAmount > 0) {
+            const governmentBlock =
+              this.creditBlocksManagementService.getNewCreditBlock(
+                governmentAmount,
+                verfiedCredits.vintage,
+                project,
+                alreadyIssuedCredits,
+                project.txTime,
+                user,
+                ministryCompany.companyId,
+                GovernmentCreditAccounts.LOCAL
+              );
+            insertMap[
+              this.ledger.creditBlocksTable + "#" + governmentBlock.creditBlockId
+            ] = governmentBlock;
+            alreadyIssuedCredits += governmentAmount;
+          }
         }
 
         let companyCreditBalances = {};
@@ -469,12 +612,14 @@ export class ProgrammeLedgerService {
           companyCreditBalances[company.txId] = company.credit;
         }
 
-        // Increase Company credits
+        // Increase Company credits — net of Reserve/Adaptation withholding,
+        // so this stays consistent with what the participant's credit
+        // blocks (CreditBlocksEntity.ownerCompanyId) actually hold.
         if (companyCreditBalances[companyAccount] != undefined) {
           updateMap[this.ledger.companyTableName + "#" + companyAccount] = {
             credit:
               companyCreditBalances[companyAccount] +
-              Number(totalCreditsToVerify),
+              Number(netTotalCreditsToVerify),
             txRef: activity.id + "#" + project.refId,
             txType: TxType.ISSUE,
           };
@@ -484,7 +629,7 @@ export class ProgrammeLedgerService {
             };
         } else {
           insertMap[this.ledger.companyTableName + "#" + companyAccount] = {
-            credit: totalCreditsToVerify,
+            credit: netTotalCreditsToVerify,
             txRef: activity.id + "#" + project.refId,
             txType: TxType.ISSUE,
             txId: companyAccount,
@@ -693,7 +838,11 @@ export class ProgrammeLedgerService {
             ...creditBlock.transactionRecords,
             {
               id: newRetireId,
-              type: CreditTransactionTypesEnum.RETIRED,
+              type:
+                creditRetireReqDto.retirementType ===
+                CreditRetirementTypeEnum.VOLUNTARY_CANCELLATIONS
+                  ? CreditTransactionTypesEnum.VOLUNTARY_CANCELLATION
+                  : CreditTransactionTypesEnum.RETIRED,
               status: CreditTransactionStatusEnum.PENDING,
               amount: creditRetireReqDto.amount,
             },
@@ -797,6 +946,11 @@ export class ProgrammeLedgerService {
         let updateWhereMap = {};
         let insertMap = {};
         if (retirementAction.action == RetirementACtionEnum.ACCEPT) {
+          const retireUseCode =
+            retireRequestRecord.type ===
+            CreditTransactionTypesEnum.VOLUNTARY_CANCELLATION
+              ? CreditSerialUseCode.VOLUNTARY
+              : CreditSerialUseCode.DOMESTIC;
           if (
             creditBlock.reservedCreditAmount == retireRequestRecord.amount &&
             creditBlock.creditAmount == retireRequestRecord.amount
@@ -815,6 +969,10 @@ export class ProgrammeLedgerService {
               ownerCompanyId: 0,
               isNotTransferred: false,
               reservedCreditAmount: 0,
+              serialNumber: this.serialNumberManagementService.withUseCode(
+                creditBlock.serialNumber,
+                retireUseCode
+              ),
               transactionRecords: creditBlock.transactionRecords,
             };
           } else {
@@ -859,14 +1017,17 @@ export class ProgrammeLedgerService {
                 previousOwnerCompanyId: creditBlock.ownerCompanyId,
                 ownerCompanyId: 0,
                 projectRefId: creditBlock.projectRefId,
-                serialNumber: secondSerialNumber,
+                serialNumber: this.serialNumberManagementService.withUseCode(
+                  secondSerialNumber,
+                  retireUseCode
+                ),
                 vintage: creditBlock.vintage,
                 creditAmount: retireRequestRecord.amount,
                 reservedCreditAmount: 0,
                 transactionRecords: [
                   {
                     id: retireRequestRecord.id,
-                    type: CreditTransactionTypesEnum.RETIRED,
+                    type: retireRequestRecord.type,
                     status: CreditTransactionStatusEnum.COMPLETED,
                     amount: retireRequestRecord.amount,
                   },
@@ -912,6 +1073,325 @@ export class ProgrammeLedgerService {
         }
         updateWhereMap[this.ledger.creditBlocksTable] = {
           creditBlockId: creditRetirementRequest.creditBlockId,
+        };
+
+        return [updateMap, updateWhereMap, insertMap];
+      }
+    );
+  }
+
+  // Mongolia NCR demo: cross-border ITMO transfer — modeled closely on
+  // addRetireRequest/retirementRequestAction above (same reservation +
+  // whole-block-burn/split mechanics), but kept as a distinct event: a
+  // live credit leaving Mongolia's domestic stock via a bilateral
+  // Article 6.2 transfer, not a permanent cancellation. See docs/DEVELOPMENT_LOG.md's
+  // Corresponding Adjustment correction note. Deliberately NOT sharing
+  // code with the retirement methods above, so retirement's behavior is
+  // provably unaffected by this addition.
+  public async addInternationalTransferRequest(
+    newTransferId: string,
+    dto: CreditInternationalTransferRequestDto,
+    user: User
+  ) {
+    const getQueries = {};
+    getQueries[this.ledger.creditBlocksTable] = {
+      creditBlockId: dto.blockId,
+    };
+    await this.ledger.getAndUpdateTx(
+      getQueries,
+      (results: Record<string, dom.Value[]>) => {
+        const creditBlocks: CreditBlocksEntity[] = results[
+          this.ledger.creditBlocksTable
+        ].map((domValue) => {
+          return plainToClass(
+            CreditBlocksEntity,
+            JSON.parse(JSON.stringify(domValue))
+          );
+        });
+        if (creditBlocks.length <= 0) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.creditBlockNotExistWIthCreditBlockId",
+              [dto.blockId]
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        const creditBlock = creditBlocks[0];
+        if (user.companyId != creditBlock.ownerCompanyId) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.creditBlockNotBelongsToOwner",
+              [dto.blockId]
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        if (
+          creditBlock.creditAmount - creditBlock.reservedCreditAmount <
+          dto.amount
+        ) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.notEnoughCreditAmount",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        let updateMap = {};
+        let updateWhereMap = {};
+        let insertMap = {};
+        updateMap[this.ledger.creditBlocksTable] = {
+          txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
+            TxType.TRANSFER_INTL_REQ,
+            user.companyId,
+            0,
+            user.id
+          ),
+          txData: dto,
+          txType: TxType.TRANSFER_INTL_REQ,
+          txTime: new Date().getTime(),
+          reservedCreditAmount: creditBlock.reservedCreditAmount + dto.amount,
+          transactionRecords: [
+            ...creditBlock.transactionRecords,
+            {
+              id: newTransferId,
+              type: CreditTransactionTypesEnum.INTERNATIONAL_TRANSFER,
+              status: CreditTransactionStatusEnum.PENDING,
+              amount: dto.amount,
+            },
+          ],
+        };
+        updateWhereMap[this.ledger.creditBlocksTable] = {
+          creditBlockId: dto.blockId,
+        };
+
+        return [updateMap, updateWhereMap, insertMap];
+      }
+    );
+  }
+
+  public async internationalTransferRequestAction(
+    internationalTransferRequest: CreditTransactionsEntity,
+    transferAction: CreditInternationalTransferActionDto,
+    user: User
+  ) {
+    const getQueries = {};
+    getQueries[this.ledger.creditBlocksTable] = {
+      creditBlockId: internationalTransferRequest.creditBlockId,
+    };
+    getQueries[this.ledger.projectTable] = {
+      refId: internationalTransferRequest.projectRefId,
+    };
+    await this.ledger.getAndUpdateTx(
+      getQueries,
+      (results: Record<string, dom.Value[]>) => {
+        const projects: ProjectEntity[] = results[this.ledger.projectTable].map(
+          (domValue) => {
+            return plainToClass(
+              ProjectEntity,
+              JSON.parse(JSON.stringify(domValue))
+            );
+          }
+        );
+        if (projects.length <= 0) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.programmeNotExistWIthId",
+              [internationalTransferRequest.projectRefId]
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        const project = projects[0];
+        const creditBlocks: CreditBlocksEntity[] = results[
+          this.ledger.creditBlocksTable
+        ].map((domValue) => {
+          return plainToClass(
+            CreditBlocksEntity,
+            JSON.parse(JSON.stringify(domValue))
+          );
+        });
+        if (creditBlocks.length <= 0) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.creditBlockNotExistWIthCreditBlockId",
+              [internationalTransferRequest.creditBlockId]
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        const creditBlock = creditBlocks[0];
+        const transactionRecordIndex = creditBlock.transactionRecords.findIndex(
+          (e) => e.id == transferAction.transactionId
+        );
+        if (transactionRecordIndex < 0) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.noTransactionRecord",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        const transferRequestRecord =
+          creditBlock.transactionRecords[transactionRecordIndex];
+        if (
+          transferRequestRecord.status != CreditTransactionStatusEnum.PENDING
+        ) {
+          throw new HttpException(
+            this.helperService.formatReqMessagesString(
+              "project.noPendingTransactionRecord",
+              []
+            ),
+            HttpStatus.BAD_REQUEST
+          );
+        }
+        const txTime = new Date().getTime();
+        if (transferAction.action == RetirementACtionEnum.ACCEPT) {
+          creditBlock.transactionRecords[transactionRecordIndex].status =
+            CreditTransactionStatusEnum.COMPLETED;
+        } else if (transferAction.action == RetirementACtionEnum.REJECT) {
+          creditBlock.transactionRecords[transactionRecordIndex].status =
+            CreditTransactionStatusEnum.REJECTED;
+        } else if (transferAction.action == RetirementACtionEnum.CANCEL) {
+          creditBlock.transactionRecords[transactionRecordIndex].status =
+            CreditTransactionStatusEnum.CANCELLED;
+        }
+        let updateMap = {};
+        let updateWhereMap = {};
+        let insertMap = {};
+        if (transferAction.action == RetirementACtionEnum.ACCEPT) {
+          if (
+            creditBlock.reservedCreditAmount ==
+              transferRequestRecord.amount &&
+            creditBlock.creditAmount == transferRequestRecord.amount
+          ) {
+            updateMap[this.ledger.creditBlocksTable] = {
+              txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
+                TxType.TRANSFER_INTL,
+                creditBlock.ownerCompanyId,
+                0,
+                user.id
+              ),
+              txData: transferAction,
+              txTime: txTime,
+              txType: TxType.TRANSFER_INTL,
+              previousOwnerCompanyId: creditBlock.ownerCompanyId,
+              ownerCompanyId: 0,
+              isNotTransferred: false,
+              reservedCreditAmount: 0,
+              serialNumber: this.serialNumberManagementService.withUseCode(
+                creditBlock.serialNumber,
+                CreditSerialUseCode.ARTICLE_6_2
+              ),
+              transactionRecords: creditBlock.transactionRecords,
+            };
+          } else {
+            const { firstSerialNumber, secondSerialNumber } =
+              this.serialNumberManagementService.splitCreditBlockSerialNumber(
+                creditBlock.serialNumber,
+                transferRequestRecord.amount
+              );
+            updateMap[this.ledger.creditBlocksTable] = {
+              txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
+                TxType.CREDIT_BLOCK_SPLIT,
+                creditBlock.ownerCompanyId,
+                0,
+                user.id
+              ),
+              txData: transferAction,
+              txType: TxType.CREDIT_BLOCK_SPLIT,
+              txTime: txTime,
+              reservedCreditAmount:
+                creditBlock.reservedCreditAmount -
+                transferRequestRecord.amount,
+              transactionRecords: creditBlock.transactionRecords,
+              serialNumber: firstSerialNumber,
+              creditAmount:
+                creditBlock.creditAmount - transferRequestRecord.amount,
+            };
+            const newBlockId =
+              this.serialNumberManagementService.getCreditBlockId(
+                secondSerialNumber
+              );
+            insertMap[this.ledger.creditBlocksTable + "#" + newBlockId] =
+              plainToClass(CreditBlocksEntity, {
+                creditBlockId: newBlockId,
+                txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
+                  TxType.TRANSFER_INTL,
+                  creditBlock.ownerCompanyId,
+                  0,
+                  user.id
+                ),
+                txTime: txTime,
+                txType: TxType.TRANSFER_INTL,
+                txData: transferAction,
+                previousOwnerCompanyId: creditBlock.ownerCompanyId,
+                ownerCompanyId: 0,
+                projectRefId: creditBlock.projectRefId,
+                serialNumber: this.serialNumberManagementService.withUseCode(
+                  secondSerialNumber,
+                  CreditSerialUseCode.ARTICLE_6_2
+                ),
+                vintage: creditBlock.vintage,
+                creditAmount: transferRequestRecord.amount,
+                reservedCreditAmount: 0,
+                transactionRecords: [
+                  {
+                    id: transferRequestRecord.id,
+                    type: CreditTransactionTypesEnum.INTERNATIONAL_TRANSFER,
+                    status: CreditTransactionStatusEnum.COMPLETED,
+                    amount: transferRequestRecord.amount,
+                  },
+                ],
+                isNotTransferred: false,
+              });
+          }
+          if (creditBlock.isNotTransferred) {
+            updateMap[this.ledger.projectTable] = {
+              creditBalance:
+                project.creditBalance - transferRequestRecord.amount,
+              creditChange: transferRequestRecord.amount,
+              creditTransferred: project.creditTransferred
+                ? project.creditTransferred + transferRequestRecord.amount
+                : transferRequestRecord.amount,
+              creditInternationallyTransferred: project.creditInternationallyTransferred
+                ? project.creditInternationallyTransferred +
+                  transferRequestRecord.amount
+                : transferRequestRecord.amount,
+              txTime: txTime,
+              txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
+                TxType.TRANSFER_INTL,
+                creditBlock.ownerCompanyId,
+                0,
+                user.id
+              ),
+              txType: TxType.TRANSFER_INTL,
+            };
+            updateWhereMap[this.ledger.projectTable] = {
+              refId: creditBlock.projectRefId,
+            };
+          }
+        } else {
+          updateMap[this.ledger.creditBlocksTable] = {
+            txRef: this.creditBlocksManagementService.getCreditBlockTxRef(
+              TxType.TRANSFER_INTL,
+              creditBlock.ownerCompanyId,
+              0,
+              user.id
+            ),
+            txData: transferAction,
+            txType: TxType.TRANSFER_INTL,
+            txTime: txTime,
+            reservedCreditAmount:
+              creditBlock.reservedCreditAmount - transferRequestRecord.amount,
+            transactionRecords: creditBlock.transactionRecords,
+          };
+        }
+        updateWhereMap[this.ledger.creditBlocksTable] = {
+          creditBlockId: internationalTransferRequest.creditBlockId,
         };
 
         return [updateMap, updateWhereMap, insertMap];

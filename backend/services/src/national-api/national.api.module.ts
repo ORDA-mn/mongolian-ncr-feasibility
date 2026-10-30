@@ -15,6 +15,8 @@ import { DocumentManagementController } from "./document.controller";
 import { AnalyticsController } from "./analytics.controller";
 import { CreditTransactionsManagementController } from "./credit.transactions.management.controller";
 import { ReportsManagementController } from "./reports.management.controller";
+import { ApprovalGateController } from "./approval-gate.controller";
+import { CaController } from "./ca.controller";
 
 @Module({
   imports: [
@@ -37,6 +39,8 @@ import { ReportsManagementController } from "./reports.management.controller";
     AnalyticsController,
     CreditTransactionsManagementController,
     ReportsManagementController,
+    ApprovalGateController,
+    CaController,
   ],
   providers: [NationalAPIService, Logger],
 })

@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable no-use-before-define */
 import {
+  BankOutlined,
   CheckCircleOutlined,
   ExclamationCircleTwoTone,
   FileSyncOutlined,
@@ -16,6 +17,9 @@ import UserActionConfirmationModel from '../../Models/userActionConfirmationMode
 import './companyProfileComponent.scss';
 import * as Icon from 'react-bootstrap-icons';
 import { OrganisationStatus } from '../../OrganisationStatus/organisationStatus';
+import { KycStatusBadge } from '../../IconComponents/KycStatusBadge/kycStatusBadge';
+import { KhurStatusBadge } from '../../IconComponents/KhurStatusBadge/khurStatusBadge';
+import { MockupBadge } from '../../MockupBadge/mockupBadge';
 import { CompanyDetailsComponent } from '../CompanyDetails/companyDetailsComponent';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import {
@@ -462,7 +466,11 @@ export const CompanyProfileComponent = (props: any) => {
               <Card className="card-container">
                 <Skeleton loading={isLoading} active>
                   <Row justify="center">
-                    <img className="profile-img" alt="profile image" src={companyDetails.logo} />
+                    {companyDetails.logo ? (
+                      <img className="profile-img" alt="profile image" src={companyDetails.logo} />
+                    ) : (
+                      <BankOutlined className="profile-img-placeholder" />
+                    )}
                   </Row>
                   <Row justify="center">
                     <div className="padding-top-1 company-name">{companyDetails.name}</div>
@@ -472,6 +480,22 @@ export const CompanyProfileComponent = (props: any) => {
                       t={t}
                       organisationStatus={parseInt(companyDetails.state)}
                     ></OrganisationStatus>
+                  </Row>
+                  <Row justify="center" className="padding-top-1">
+                    <MockupBadge label="KYC Sanctions Screening">
+                      <KycStatusBadge
+                        kycStatus={companyDetails.kycStatus}
+                        kycScreenedAt={companyDetails.kycScreenedAt}
+                      ></KycStatusBadge>
+                    </MockupBadge>
+                  </Row>
+                  <Row justify="center" className="padding-top-1">
+                    <MockupBadge label="KHUR Legal Entity Check">
+                      <KhurStatusBadge
+                        khurStatus={companyDetails.khurStatus}
+                        khurCheckedAt={companyDetails.khurCheckedAt}
+                      ></KhurStatusBadge>
+                    </MockupBadge>
                   </Row>
                 </Skeleton>
               </Card>
@@ -645,6 +669,16 @@ export const CompanyProfileComponent = (props: any) => {
                         {userDetails?.phoneNo ? userDetails?.phoneNo : '-'}
                       </Col>
                     </Row>
+                    {userDetails?.position && (
+                      <Row className="field">
+                        <Col span={12} className="field-key">
+                          {t('companyProfile:adminPosition')}
+                        </Col>
+                        <Col span={12} className="field-value">
+                          {userDetails.position}
+                        </Col>
+                      </Row>
+                    )}
                   </div>
                 </Card>
               )}

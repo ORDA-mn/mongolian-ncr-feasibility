@@ -32,7 +32,12 @@ import { ROUTES } from "../../Config/uiRoutingConfig";
 import { OverallMineButtons } from "../../Definitions/Enums/overallMineButton.enum";
 import { ProjectEntityResponse } from "../../Definitions/InterfacesAndType/dashboard.interface";
 import { ProjectSectorEnum } from "../../Definitions/Enums/projectSector.enum";
-import { PendingActionsComponent } from "./pendingActionsComponent";
+import { CompanyTableDataType } from "../../Definitions/Definitions/companyManagement.definitions";
+import { CompanyState } from "../../Definitions/Enums/company.state.enum";
+import {
+  PendingActionsComponent,
+  PendingApprovalGateItem,
+} from "./pendingActionsComponent";
 import { SectorPieChart } from "./SectorPieChart";
 import { SECTOR_TO_SCOPES_MAP } from "../AddNewProgramme/ProgrammeCreationComponent";
 
@@ -50,10 +55,21 @@ export const DashboardComponent = (props: any) => {
   const { userInfoState } = useUserContext();
   const isAdminOrManager =
     userInfoState?.userRole === "Admin" || userInfoState?.userRole === "Root";
+  const isAuthoritySignoff =
+    userInfoState?.designation === "AUTHORITY_PRIMARY" ||
+    userInfoState?.designation === "AUTHORITY_SECONDARY";
+  const isDna =
+    userInfoState?.companyRole === CompanyRole.DESIGNATED_NATIONAL_AUTHORITY;
 
   // Dashboard Endpoint Data
   const [pendingActions, setPendingActions] =
     useState<ProjectEntityResponse[]>();
+  const [approvalGatePending, setApprovalGatePending] = useState<
+    PendingApprovalGateItem[]
+  >([]);
+  const [pendingOrganisations, setPendingOrganisations] = useState<
+    CompanyTableDataType[]
+  >([]);
   const [projectSummary, setProjectSummary] = useState<{
     total_pending_projects: number;
     total_credits_issued: number;
@@ -227,6 +243,50 @@ export const DashboardComponent = (props: any) => {
       });
     } finally {
       setLoadingPendingActions(false);
+    }
+  };
+
+  const getApprovalGatePending = async () => {
+    if (
+      userInfoState?.designation !== "AUTHORITY_PRIMARY" &&
+      userInfoState?.designation !== "AUTHORITY_SECONDARY"
+    ) {
+      return;
+    }
+    try {
+      const response: any = await post(API_PATHS.APPROVAL_GATE_PENDING, {});
+      const signAs =
+        userInfoState?.designation === "AUTHORITY_PRIMARY"
+          ? "Primary"
+          : "Secondary";
+      setApprovalGatePending(
+        (response?.data ?? []).map((gate: any) => ({ ...gate, signAs }))
+      );
+    } catch (error) {
+      console.error("Failed to fetch pending sign-offs", error);
+    }
+  };
+
+  const getPendingOrganisations = async () => {
+    if (!isDna) {
+      return;
+    }
+    try {
+      const response: any = await post(API_PATHS.ORGANIZATION_DETAILS, {
+        page: 1,
+        size: 50,
+        filterAnd: [
+          {
+            key: "state",
+            operation: "=",
+            value: String(CompanyState.PENDING),
+          },
+        ],
+        sort: { key: "companyId", order: "DESC" },
+      });
+      setPendingOrganisations(response?.data ?? []);
+    } catch (error) {
+      console.error("Failed to fetch pending organisations", error);
     }
   };
 
@@ -1043,6 +1103,8 @@ export const DashboardComponent = (props: any) => {
 
   useEffect(() => {
     getPendingActions();
+    getApprovalGatePending();
+    getPendingOrganisations();
     getProjectSummary();
   }, []);
 
@@ -1129,9 +1191,11 @@ export const DashboardComponent = (props: any) => {
               className="statistic-card-col retirements-by-date-chart-col"
               style={{ width: "100%" }}
             >
-              {isAdminOrManager && (
+              {(isAdminOrManager || isAuthoritySignoff) && (
                 <PendingActionsComponent
                   pendingActionData={pendingActions}
+                  approvalGatePending={approvalGatePending}
+                  pendingOrganisations={pendingOrganisations}
                   loading={loadingPendingActions}
                   toolTipText={t("pendingTaskTooltip")}
                   t={t}

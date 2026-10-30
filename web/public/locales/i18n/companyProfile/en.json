@@ -38,6 +38,7 @@
     "adminName": "Name",
     "adminEmail": "Email",
     "adminPhone": "Phone",
+    "adminPosition": "Position",
     "carbonNeutralCertificates": "Carbon Neutral Certificate Requests",
     "btnDownload": "Download",
     "btnReject": "Reject",

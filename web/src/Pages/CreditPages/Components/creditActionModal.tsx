@@ -27,6 +27,10 @@ import {
 import { CreditRetirementTypeEmnum } from "../Enums/creditRetirementType.enum";
 import { COLOR_CONFIGS } from "../../../Config/colorConfigs";
 import { CreditEventStatusEnum } from "../Enums/creditEventEnum";
+import {
+  DualSignoffPanel,
+  GateStatus,
+} from "../../../Components/DualSignoffPanel/dualSignoffPanel";
 
 interface CreditActionModalProps {
   icon?: any;
@@ -82,6 +86,63 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
   const [dropDownList, setDropDownList] = useState<
     { value: string; label: string }[]
   >([]);
+  // Mongolia NCR demo: dual sign-off on domestic transfers — see
+  // docs/DEVELOPMENT_LOG.md Phase 1. Each transfer is first sent for sign-off ("Request sign-off"), which
+  // records the recipient and amount as its own request on this block.
+  // Once both have signed, the developer picks that request here: the form
+  // fills in its recipient and amount, locks them, and the button becomes
+  // the real Transfer. The backend checks the transfer against the request
+  // and marks it used, so its signatures cover exactly one transfer.
+  const [transferRequests, setTransferRequests] = useState<GateStatus[]>([]);
+  const [selectedRef, setSelectedRef] = useState<string | undefined>();
+  const [requestingSignoff, setRequestingSignoff] = useState(false);
+  const selectedRequest = transferRequests.find(
+    (request) => request.targetRef === selectedRef
+  );
+  const signedPayload = selectedRequest?.ready
+    ? selectedRequest.payload
+    : undefined;
+  const awaitingSignoff =
+    type === CreditActionType.TRANSFER && !isProceed && !signedPayload;
+
+  const fetchTransferRequests = async () => {
+    if (data?.id === undefined) {
+      return;
+    }
+    try {
+      const response: any = await post(
+        API_PATHS.APPROVAL_GATE_TRANSFER_REQUESTS,
+        { blockId: String(data.id) }
+      );
+      const requests: GateStatus[] = response?.data ?? [];
+      setTransferRequests(requests);
+      setSelectedRef(requests.find((request) => request.ready)?.targetRef);
+    } catch (error) {
+      console.error("Failed to fetch transfer sign-off requests", error);
+    }
+  };
+
+  const describeRequest = (request: GateStatus) =>
+    `${addCommSep(Number(request.payload?.amount))} to ${
+      request.payload?.toCompany
+    }`;
+
+  const requestState = (request: GateStatus) =>
+    request.ready
+      ? "signed"
+      : request.primarySigned
+      ? "awaiting Secondary"
+      : request.secondarySigned
+      ? "awaiting Primary"
+      : "awaiting Primary and Secondary";
+
+  const startNewRequest = () => {
+    setSelectedRef(undefined);
+    form.setFieldsValue({ toCompanyId: undefined, creditAmount: undefined });
+    recivePartyRef.current = undefined;
+    creditAmountRef.current = undefined;
+    setActionDisable(true);
+  };
 
   const getDropDownList = async () => {
     setListLoading(true);
@@ -217,6 +278,61 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
     setActionDisable(!valid);
   };
 
+  useEffect(() => {
+    if (!signedPayload || !data) {
+      return;
+    }
+    const amount = Number(signedPayload.amount);
+    form.setFieldsValue({
+      toCompanyId: signedPayload._toCompanyId,
+      creditAmount: amount,
+    });
+    recivePartyRef.current = signedPayload._toCompanyId;
+    creditAmountRef.current = amount;
+    setActionDisable(!(amount > 0 && amount <= data.creditAmount));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRef, signedPayload]);
+
+  const requestSignoff = async () => {
+    if (data?.id === undefined) {
+      return;
+    }
+    setRequestingSignoff(true);
+    try {
+      await post(API_PATHS.APPROVAL_GATE_REGISTER, {
+        targetType: "CREDIT_TRANSFER",
+        targetRef: `${data.id}:${Date.now()}`,
+        payload: {
+          fromCompany: userInfoState?.companyName,
+          toCompany:
+            dropDownList.find((item) => item.value === recivePartyRef.current)
+              ?.label ?? recivePartyRef.current,
+          amount: Number(creditAmountRef.current),
+          blockId: data.id,
+          projectName: data.projectName,
+          _toCompanyId: recivePartyRef.current,
+        },
+      });
+      message.open({
+        type: "success",
+        content:
+          "Sent for Primary and Secondary sign-off. Open Transfer again once both have signed.",
+        duration: 5,
+        style: { textAlign: "right", marginRight: 15, marginTop: 10 },
+      });
+      onCancel();
+    } catch (error: any) {
+      message.open({
+        type: "error",
+        content: error.message,
+        duration: 3,
+        style: { textAlign: "right", marginRight: 15, marginTop: 10 },
+      });
+    } finally {
+      setRequestingSignoff(false);
+    }
+  };
+
   // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
   const handleSubmit = (_: any) => {
     if (isProceed) {
@@ -238,7 +354,8 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
         data?.id,
         creditAmountRef.current,
         remarkRef.current,
-        undefined
+        undefined,
+        selectedRef
       );
     } else if (type === CreditActionType.RETIREMENT) {
       const retType =
@@ -295,6 +412,11 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
 
       setRetirementType(retirementTypeRef);
       setActionDisable(true);
+      setTransferRequests([]);
+      setSelectedRef(undefined);
+      if (type === CreditActionType.TRANSFER && !isProceed) {
+        fetchTransferRequests();
+      }
     }
   }, [openModal]);
 
@@ -389,7 +511,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                         label: item.label,
                         value: item.value,
                       }))}
-                      disabled={isProceed}
+                      disabled={isProceed || !!signedPayload}
                     />
                   </Form.Item>
                 </Col>
@@ -581,7 +703,11 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                                   : ""
                               }
                               style={{ flex: 1, marginRight: 8 }}
-                              disabled={isProceed}
+                              key={selectedRef ?? "new"}
+                              disabled={isProceed || !!signedPayload}
+                              {...(signedPayload
+                                ? { value: Number(signedPayload.amount) }
+                                : {})}
                               // onChange={(value) => {
                               //   form.setFieldsValue({ creditAmount: value });
                               // }}
@@ -659,6 +785,58 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
               </Row>
             )}
 
+            {type === CreditActionType.TRANSFER && data?.id !== undefined && (
+              <DualSignoffPanel
+                targetType="CREDIT_TRANSFER"
+                targetRef={selectedRef}
+              />
+            )}
+            {type === CreditActionType.TRANSFER &&
+              transferRequests.length > 0 && (
+                <div style={{ fontSize: 12, margin: "8px 0 0" }}>
+                  <div style={{ opacity: 0.7 }}>
+                    Sign-off requests on this block:
+                  </div>
+                  {transferRequests.map((request) => (
+                    <div key={request.targetRef}>
+                      {describeRequest(request)}, {requestState(request)}
+                      {request.targetRef === selectedRef ? (
+                        <>
+                          {" "}
+                          (selected){" "}
+                          <Button
+                            type="link"
+                            size="small"
+                            style={{ fontSize: 12, padding: 0, height: "auto" }}
+                            onClick={startNewRequest}
+                          >
+                            New request instead
+                          </Button>
+                        </>
+                      ) : (
+                        request.ready && (
+                          <>
+                            {" "}
+                            <Button
+                              type="link"
+                              size="small"
+                              style={{
+                                fontSize: 12,
+                                padding: 0,
+                                height: "auto",
+                              }}
+                              onClick={() => setSelectedRef(request.targetRef)}
+                            >
+                              Use
+                            </Button>
+                          </>
+                        )
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
             <Form.Item className="footer">
               <Button htmlType="button" onClick={onCancel}>
                 {t("view:cancel")}
@@ -686,11 +864,12 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                 }
                 className="mg-left-2"
                 type="primary"
-                htmlType="submit"
-                loading={loading}
+                htmlType={awaitingSignoff ? "button" : "submit"}
+                onClick={awaitingSignoff ? requestSignoff : undefined}
+                loading={awaitingSignoff ? requestingSignoff : loading}
                 disabled={actionDisable}
               >
-                {actionBtnText}
+                {awaitingSignoff ? "Request sign-off" : actionBtnText}
               </Button>
             </Form.Item>
           </Form>

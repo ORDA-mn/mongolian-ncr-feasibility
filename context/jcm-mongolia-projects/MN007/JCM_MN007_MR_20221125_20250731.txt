@@ -1,0 +1,1017 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                    Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                                                                                                                                                                           Reference Number: MN007
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+
+Table 1: Parameters monitored ex post
+          (a)                  (b)                  (c)                     (d)                         (e)          (f)               (g)                                    (h)                                                                                                             (i)                                                             (j)                                             (k)
+      Monitoring            Monitoring                                                              Monitored
+                                            Parameters             Description of data                             Units       Monitoring option                        Source of data                                                                            Measurement methods and procedures                                                 Monitoring frequency                              Other comments
+       period                point No.                                                               Values
+
+
+
+
+                                                             Quantity of electricity supplied
+                                                             from the solar PV-BESS
+         N/A                   (1)       EGi,pv,bess,p                                                   -        MWh/p       Option C             -                                                                 N/A ("Option 2" is applied to the project)                                                                         -                                                  Input on MRS(input_separate)_Option1
+                                                             system i to the grid during the
+                                                             period p
+
+
+
+
+                                                                                                                                                                                                                     The AC output of the inverters is measured to determine the amount of net electricity generation by Solar PV
+                                                                                                                                                                                                                     system.
+                                                             Quantity of electricity generated
+     25/11/2022-                                                                                                                                                                                                     The data is taken from the electricity meters for Solar PV system, then data is sent to the SCADA system by
+                               (2)       EGi,pv,p            by Solar PV system i during                 -        MWh/p       Option C             Measured data                                                                                                                                                                  Continuous                                               Input on MRS(input_separate)_Option2
+     31/12/2022                                                                                                                                                                                                      using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             the period p
+                                                                                                                                                                                                                     main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured charging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity derived from Solar PV system to the BESS.
+     25/11/2022-                                             electricity sent from the grid to                                                                                                                       The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (3)       ECj,pv,p                                                        -        MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/12/2022                                              BESS j for charging during the                                                                                                                          using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured discharging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity discharged from the BESS.
+     25/11/2022-                                             electricity discharged from                                                                                                                             The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (4)       EDj,pv,p                                                        -        MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/12/2022                                              BESS j to the grid during the                                                                                                                           using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                             Quantity of auxiliary electricity
+                                                                                                                                                                                                                     N/A (equal to Zero. Discharged electricity from BESS (EDj,pv,p) at monitoring point (4) is quantity of electricity                                                    Input on MRS(input_separate)_Option1,
+         N/A                   (5)       ECj,AC,p            to maintain BESS j during the               -        MWh/p       Option C             -                                                                                                                                                                                    -
+                                                                                                                                                                                                                     subtracted for auxiliary electricity consumption to operate BESS.)                                                                                                    Input on MRS(input_separate)_Option2
+                                                             period p
+
+
+
+
+Table 2: Project-specific parameters fixed ex ante
+                    (a)                                           (b)                                   (c)         (d)                                                                                                                 (e)                                                                                                                                          (f)
+                                                                                                    Monitored
+                Parameters                                Description of data                                      Units                                                                                                       Source of data                                                                                                                                 Other comments
+                                                                                                     Values
+
+
+
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to the national grid (CES, WES, AUES, EES, and/or SES) including through internal grid which is not
+                                                                                                                              connected to a captive power generator, EF, 0.68 tCO2/MWh is applied.
+                                            The reference CO2 emission factor of grid and                                                                                                                                                                                                                                                                           Input on MPS(input_separate)_Option1,
+                   Efgrid                                                                                -        tCO2/p      In case the renewable energy system in a proposed project activity is connected to internal grid which is connected to both the national grid (CES, WES, AUES, EES, and/or SES) and a
+                                                          captive electricity                                                                                                                                                                                                                                                                                        Input on MPS(input_separate)_Option2
+                                                                                                                              captive power generator, EF, 0.533 tCO2/MWh is applied.
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to an internal grid which is not connected to the national grid, EF, 0.533 tCO2/MWh is applied.
+
+
+
+
+Table3: Ex-post calculation of CO2 emission reductions
+           Monitoring Period                   CO2 emission reductions                                 Units
+        25/11/2022-31/12/2022                                                                    0 tCO2/MWh
+
+
+[Monitoring option]
+   Option A                              Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+   Option B                              Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+   Option C                              Based on the actual measurement using measuring equipments (Data used: measured values)
+
+
+
+
+                                                                                                                                                                                               #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                 Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                        Reference Number: MN007
+Monitoring Report Sheet (Separate Input Sheet) [For Verification]
+
+                                                                                                        Parameters monitored ex post                                                                                                                              Project-specific parameters fixed ex post
+       ｊ                               EGpv,p                                                ECj,pv,p                                                              EDj,pv,p                                                                    ECj,AC,p                             EFgrid
+
+                 Quantity of electricity generated by Solar PV        Quantity of PV-derived electricity charged to                 Quantity of PV-derived electricity discharged                               Quantity of auxiliary electricity to maintain   The reference CO2 emission factor of grid and
+    BESS
+                         system during the period p                           BESS j during the period p                             from BESS j to the grid during the period p                                       BESS j during the period p                            captive electricity
+   number
+                                      MWh/p                                                  MWh/p                                                                MWh/p                                                                        MWh/p                             tCO2/MWh
+       1                                                       0.00                                                       0.00                                                                        0.00                                                                                                0.680
+
+Table: Each quantity of the electricity generated by solar PV system i during the period p
+                          Parameters monitored ex post
+       i                                 EGi,pv,p
+  Solar PV        Quantity of the electricity generated by the
+   system       project solar PV system i during the period p
+   number                                MWh/p
+       1                                                        0.00
+       2
+       3
+       4
+       5
+       6
+       7
+       8
+       9
+      10
+      11
+      12
+      13
+      14
+      15
+      16
+      17
+      18
+      19
+      20
+      21
+      22
+      23
+      24
+      25
+      26
+      27
+      28
+      29
+      30
+      31
+      32
+      33
+      34
+      35
+      36
+      37
+      38
+      39
+      40
+      41
+      42
+      43
+      44
+      45
+      46
+      47
+      48
+      49
+      50
+      51
+      52
+      53
+      54
+      55
+      56
+      57
+      58
+      59
+      60
+      61
+      62
+      63
+      64
+      65
+      66
+      67
+      68
+      69
+      70
+      71
+      72
+      73
+      74
+      75
+      76
+      77
+      78
+      79
+      80
+      81
+      82
+      83
+      84
+      85
+      86
+      87
+      88
+      89
+      90
+      91
+      92
+      93
+      94
+      95
+      96
+      97
+      98
+      99
+     100
+
+
+
+
+                                                                                                         #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                             Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                   Reference Number: MN007
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                                                    Fuel type               Value              Units   Parameter
+    Emission reductions during the period p                                                                    N/A                             0 tCO2/p         ERp
+2. Selected default values, etc.
+    The reference CO2 emission factor of electricity                                                           N/A
+        The reference CO2 emission factor based on the national grid                                          Mixed                       0.68 tCO2/MWh       EFRE,grid
+        The reference CO2 emission factor based on the captive power
+                                                                                                              Diesel                     0.533 tCO2/MWh       EFRE,cap
+        generator
+3. Calculations for reference emissions
+    Reference emissions during the period p                                                                    N/A                             0 tCO2/p         REp
+4. Calculations of the project emissions
+    Project emissions during the period p                                                                      N/A                             0 tCO2/p         PEp
+
+                [List of Default Values]
+                The reference CO2 emission factor based on the national
+                                                                                                              Mixed                 0.68
+                grid (CES, WES, AUES, EES, SES)
+                The reference CO2 emission factor based on the captive
+                                                                                                              Diesel               0.533
+                power generator
+
+
+
+
+                       #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                                                                                                                                                                    Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                                                                                                                                                                           Reference Number: MN007
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+
+Table 1: Parameters monitored ex post
+          (a)                  (b)                  (c)                     (d)                     (e)              (f)               (g)                                    (h)                                                                                                             (i)                                                             (j)                                             (k)
+      Monitoring            Monitoring                                                           Monitored
+                                            Parameters             Description of data                             Units       Monitoring option                        Source of data                                                                            Measurement methods and procedures                                                 Monitoring frequency                              Other comments
+       period                point No.                                                            Values
+
+
+
+
+                                                             Quantity of electricity supplied
+                                                             from the solar PV-BESS
+         N/A                   (1)       EGi,pv,bess,p                                               -            MWh/p       Option C             -                                                                 N/A ("Option 2" is applied to the project)                                                                         -                                                  Input on MRS(input_separate)_Option1
+                                                             system i to the grid during the
+                                                             period p
+
+
+
+
+                                                                                                                                                                                                                     The AC output of the inverters is measured to determine the amount of net electricity generation by Solar PV
+                                                                                                                                                                                                                     system.
+                                                             Quantity of electricity generated
+     01/01/2023-                                                                                                                                                                                                     The data is taken from the electricity meters for Solar PV system, then data is sent to the SCADA system by
+                               (2)       EGi,pv,p            by Solar PV system i during             -            MWh/p       Option C             Measured data                                                                                                                                                                  Continuous                                               Input on MRS(input_separate)_Option2
+     31/12/2023                                                                                                                                                                                                      using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             the period p
+                                                                                                                                                                                                                     main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured charging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity derived from Solar PV system to the BESS.
+     01/01/2023-                                             electricity sent from the grid to                                                                                                                       The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (3)       ECj,pv,p                                                    -            MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/12/2023                                              BESS j for charging during the                                                                                                                          using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured discharging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity discharged from the BESS.
+     01/01/2023-                                             electricity discharged from                                                                                                                             The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (4)       EDj,pv,p                                                    -            MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/12/2023                                              BESS j to the grid during the                                                                                                                           using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                             Quantity of auxiliary electricity
+                                                                                                                                                                                                                     N/A (equal to Zero. Discharged electricity from BESS (EDj,pv,p) at monitoring point (4) is quantity of electricity                                                    Input on MRS(input_separate)_Option1,
+         N/A                   (5)       ECj,AC,p            to maintain BESS j during the           -            MWh/p       Option C             -                                                                                                                                                                                    -
+                                                                                                                                                                                                                     subtracted for auxiliary electricity consumption to operate BESS.)                                                                                                    Input on MRS(input_separate)_Option2
+                                                             period p
+
+
+
+
+Table 2: Project-specific parameters fixed ex ante
+                    (a)                                           (b)                               (c)             (d)                                                                                                                 (e)                                                                                                                                          (f)
+                                                                                                 Monitored
+                Parameters                                Description of data                                      Units                                                                                                       Source of data                                                                                                                                 Other comments
+                                                                                                  Values
+
+
+
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to the national grid (CES, WES, AUES, EES, and/or SES) including through internal grid which is not
+                                                                                                                              connected to a captive power generator, EF, 0.68 tCO2/MWh is applied.
+                                            The reference CO2 emission factor of grid and                                                                                                                                                                                                                                                                           Input on MPS(input_separate)_Option1,
+                   Efgrid                                                                            -            tCO2/p      In case the renewable energy system in a proposed project activity is connected to internal grid which is connected to both the national grid (CES, WES, AUES, EES, and/or SES) and a
+                                                          captive electricity                                                                                                                                                                                                                                                                                        Input on MPS(input_separate)_Option2
+                                                                                                                              captive power generator, EF, 0.533 tCO2/MWh is applied.
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to an internal grid which is not connected to the national grid, EF, 0.533 tCO2/MWh is applied.
+
+
+
+
+Table3: Ex-post calculation of CO2 emission reductions
+           Monitoring Period                   CO2 emission reductions                             Units
+        01/01/2023-31/12/2023                                                              996 tCO2/MWh
+
+
+[Monitoring option]
+   Option A                              Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+   Option B                              Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+   Option C                              Based on the actual measurement using measuring equipments (Data used: measured values)
+
+
+
+
+                                                                                                                                                                                               #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                 Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                        Reference Number: MN007
+Monitoring Report Sheet (Separate Input Sheet) [For Verification]
+
+                                                                                                        Parameters monitored ex post                                                                                                                              Project-specific parameters fixed ex post
+       ｊ                               EGpv,p                                                ECj,pv,p                                                              EDj,pv,p                                                                    ECj,AC,p                             EFgrid
+
+                 Quantity of electricity generated by Solar PV        Quantity of PV-derived electricity charged to                 Quantity of PV-derived electricity discharged                               Quantity of auxiliary electricity to maintain   The reference CO2 emission factor of grid and
+    BESS
+                         system during the period p                           BESS j during the period p                             from BESS j to the grid during the period p                                       BESS j during the period p                            captive electricity
+   number
+                                      MWh/p                                                  MWh/p                                                                MWh/p                                                                        MWh/p                             tCO2/MWh
+       1                                                   1606.00                                                    399.80                                                                      259.40                                                                                                  0.680
+
+Table: Each quantity of the electricity generated by solar PV system i during the period p
+                          Parameters monitored ex post
+       i                                 EGi,pv,p
+  Solar PV        Quantity of the electricity generated by the
+   system       project solar PV system i during the period p
+   number                                MWh/p
+       1                                                    1,606.00
+       2
+       3
+       4
+       5
+       6
+       7
+       8
+       9
+      10
+      11
+      12
+      13
+      14
+      15
+      16
+      17
+      18
+      19
+      20
+      21
+      22
+      23
+      24
+      25
+      26
+      27
+      28
+      29
+      30
+      31
+      32
+      33
+      34
+      35
+      36
+      37
+      38
+      39
+      40
+      41
+      42
+      43
+      44
+      45
+      46
+      47
+      48
+      49
+      50
+      51
+      52
+      53
+      54
+      55
+      56
+      57
+      58
+      59
+      60
+      61
+      62
+      63
+      64
+      65
+      66
+      67
+      68
+      69
+      70
+      71
+      72
+      73
+      74
+      75
+      76
+      77
+      78
+      79
+      80
+      81
+      82
+      83
+      84
+      85
+      86
+      87
+      88
+      89
+      90
+      91
+      92
+      93
+      94
+      95
+      96
+      97
+      98
+      99
+     100
+
+
+
+
+                                                                                                         #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                             Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                   Reference Number: MN007
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                                                    Fuel type               Value          Units      Parameter
+    Emission reductions during the period p                                                                    N/A                   996.608 tCO2/p            ERp
+2. Selected default values, etc.
+    The reference CO2 emission factor of electricity                                                           N/A
+        The reference CO2 emission factor based on the national grid                                          Mixed                       0.68 tCO2/MWh      EFRE,grid
+        The reference CO2 emission factor based on the captive power
+                                                                                                              Diesel                     0.533 tCO2/MWh      EFRE,cap
+        generator
+3. Calculations for reference emissions
+    Reference emissions during the period p                                                                    N/A                    996.608 tCO2/p           REp
+4. Calculations of the project emissions
+    Project emissions during the period p                                                                      N/A                             0 tCO2/p        PEp
+
+                [List of Default Values]
+                The reference CO2 emission factor based on the national
+                                                                                                              Mixed                 0.68
+                grid (CES, WES, AUES, EES, SES)
+                The reference CO2 emission factor based on the captive
+                                                                                                              Diesel               0.533
+                power generator
+
+
+
+
+                       #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                                                                                                                                                                    Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                                                                                                                                                                           Reference Number: MN007
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+
+Table 1: Parameters monitored ex post
+          (a)                  (b)                  (c)                     (d)                     (e)              (f)               (g)                                    (h)                                                                                                             (i)                                                             (j)                                             (k)
+      Monitoring            Monitoring                                                           Monitored
+                                            Parameters             Description of data                             Units       Monitoring option                        Source of data                                                                            Measurement methods and procedures                                                 Monitoring frequency                              Other comments
+       period                point No.                                                            Values
+
+
+
+
+                                                             Quantity of electricity supplied
+                                                             from the solar PV-BESS
+         N/A                   (1)       EGi,pv,bess,p                                               -            MWh/p       Option C             -                                                                 N/A ("Option 2" is applied to the project)                                                                         -                                                  Input on MRS(input_separate)_Option1
+                                                             system i to the grid during the
+                                                             period p
+
+
+
+
+                                                                                                                                                                                                                     The AC output of the inverters is measured to determine the amount of net electricity generation by Solar PV
+                                                                                                                                                                                                                     system.
+                                                             Quantity of electricity generated
+     01/01/2024-                                                                                                                                                                                                     The data is taken from the electricity meters for Solar PV system, then data is sent to the SCADA system by
+                               (2)       EGi,pv,p            by Solar PV system i during             -            MWh/p       Option C             Measured data                                                                                                                                                                  Continuous                                               Input on MRS(input_separate)_Option2
+     31/12/2024                                                                                                                                                                                                      using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             the period p
+                                                                                                                                                                                                                     main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured charging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity derived from Solar PV system to the BESS.
+     01/01/2024-                                             electricity sent from the grid to                                                                                                                       The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (3)       ECj,pv,p                                                    -            MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/12/2024                                              BESS j for charging during the                                                                                                                          using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured discharging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity discharged from the BESS.
+     01/01/2024-                                             electricity discharged from                                                                                                                             The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (4)       EDj,pv,p                                                    -            MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/12/2024                                              BESS j to the grid during the                                                                                                                           using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                             Quantity of auxiliary electricity
+                                                                                                                                                                                                                     N/A (equal to Zero. Discharged electricity from BESS (EDj,pv,p) at monitoring point (4) is quantity of electricity                                                    Input on MRS(input_separate)_Option1,
+         N/A                   (5)       ECj,AC,p            to maintain BESS j during the           -            MWh/p       Option C             -                                                                                                                                                                                    -
+                                                                                                                                                                                                                     subtracted for auxiliary electricity consumption to operate BESS.)                                                                                                    Input on MRS(input_separate)_Option2
+                                                             period p
+
+
+
+
+Table 2: Project-specific parameters fixed ex ante
+                    (a)                                           (b)                               (c)             (d)                                                                                                                 (e)                                                                                                                                          (f)
+                                                                                                 Monitored
+                Parameters                                Description of data                                      Units                                                                                                       Source of data                                                                                                                                 Other comments
+                                                                                                  Values
+
+
+
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to the national grid (CES, WES, AUES, EES, and/or SES) including through internal grid which is not
+                                                                                                                              connected to a captive power generator, EF, 0.68 tCO2/MWh is applied.
+                                            The reference CO2 emission factor of grid and                                                                                                                                                                                                                                                                           Input on MPS(input_separate)_Option1,
+                   Efgrid                                                                            -            tCO2/p      In case the renewable energy system in a proposed project activity is connected to internal grid which is connected to both the national grid (CES, WES, AUES, EES, and/or SES) and a
+                                                          captive electricity                                                                                                                                                                                                                                                                                        Input on MPS(input_separate)_Option2
+                                                                                                                              captive power generator, EF, 0.533 tCO2/MWh is applied.
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to an internal grid which is not connected to the national grid, EF, 0.533 tCO2/MWh is applied.
+
+
+
+
+Table3: Ex-post calculation of CO2 emission reductions
+           Monitoring Period                   CO2 emission reductions                             Units
+        01/01/2024-31/12/2024                                                            5,727 tCO2/MWh
+
+
+[Monitoring option]
+   Option A                              Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+   Option B                              Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+   Option C                              Based on the actual measurement using measuring equipments (Data used: measured values)
+
+
+
+
+                                                                                                                                                                                               #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                 Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                        Reference Number: MN007
+Monitoring Report Sheet (Separate Input Sheet) [For Verification]
+
+                                                                                                        Parameters monitored ex post                                                                                                                              Project-specific parameters fixed ex post
+       ｊ                               EGpv,p                                                ECj,pv,p                                                              EDj,pv,p                                                                    ECj,AC,p                             EFgrid
+
+                 Quantity of electricity generated by Solar PV        Quantity of PV-derived electricity charged to                 Quantity of PV-derived electricity discharged                               Quantity of auxiliary electricity to maintain   The reference CO2 emission factor of grid and
+    BESS
+                         system during the period p                           BESS j during the period p                             from BESS j to the grid during the period p                                       BESS j during the period p                            captive electricity
+   number
+                                      MWh/p                                                  MWh/p                                                                MWh/p                                                                        MWh/p                             tCO2/MWh
+       1                                                   8899.00                                                  1311.60                                                                       834.90                                                                                                  0.680
+
+Table: Each quantity of the electricity generated by solar PV system i during the period p
+                          Parameters monitored ex post
+       i                                 EGi,pv,p
+  Solar PV        Quantity of the electricity generated by the
+   system       project solar PV system i during the period p
+   number                                MWh/p
+       1                                                    8,899.00
+       2
+       3
+       4
+       5
+       6
+       7
+       8
+       9
+      10
+      11
+      12
+      13
+      14
+      15
+      16
+      17
+      18
+      19
+      20
+      21
+      22
+      23
+      24
+      25
+      26
+      27
+      28
+      29
+      30
+      31
+      32
+      33
+      34
+      35
+      36
+      37
+      38
+      39
+      40
+      41
+      42
+      43
+      44
+      45
+      46
+      47
+      48
+      49
+      50
+      51
+      52
+      53
+      54
+      55
+      56
+      57
+      58
+      59
+      60
+      61
+      62
+      63
+      64
+      65
+      66
+      67
+      68
+      69
+      70
+      71
+      72
+      73
+      74
+      75
+      76
+      77
+      78
+      79
+      80
+      81
+      82
+      83
+      84
+      85
+      86
+      87
+      88
+      89
+      90
+      91
+      92
+      93
+      94
+      95
+      96
+      97
+      98
+      99
+     100
+
+
+
+
+                                                                                                         #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                             Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                   Reference Number: MN007
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                                                    Fuel type               Value          Units      Parameter
+    Emission reductions during the period p                                                                    N/A                  5727.164 tCO2/p            ERp
+2. Selected default values, etc.
+    The reference CO2 emission factor of electricity                                                           N/A
+        The reference CO2 emission factor based on the national grid                                          Mixed                       0.68 tCO2/MWh      EFRE,grid
+        The reference CO2 emission factor based on the captive power
+                                                                                                              Diesel                     0.533 tCO2/MWh      EFRE,cap
+        generator
+3. Calculations for reference emissions
+    Reference emissions during the period p                                                                    N/A                  5727.164 tCO2/p            REp
+4. Calculations of the project emissions
+    Project emissions during the period p                                                                      N/A                             0 tCO2/p        PEp
+
+                [List of Default Values]
+                The reference CO2 emission factor based on the national
+                                                                                                              Mixed                 0.68
+                grid (CES, WES, AUES, EES, SES)
+                The reference CO2 emission factor based on the captive
+                                                                                                              Diesel               0.533
+                power generator
+
+
+
+
+                       #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                                                                                                                                                                    Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                                                                                                                                                                           Reference Number: MN007
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+
+Table 1: Parameters monitored ex post
+          (a)                  (b)                  (c)                     (d)                     (e)              (f)               (g)                                    (h)                                                                                                             (i)                                                             (j)                                             (k)
+      Monitoring            Monitoring                                                           Monitored
+                                            Parameters             Description of data                             Units       Monitoring option                        Source of data                                                                            Measurement methods and procedures                                                 Monitoring frequency                              Other comments
+       period                point No.                                                            Values
+
+
+
+
+                                                             Quantity of electricity supplied
+                                                             from the solar PV-BESS
+         N/A                   (1)       EGi,pv,bess,p                                               -            MWh/p       Option C             -                                                                 N/A ("Option 2" is applied to the project)                                                                         -                                                  Input on MRS(input_separate)_Option1
+                                                             system i to the grid during the
+                                                             period p
+
+
+
+
+                                                                                                                                                                                                                     The AC output of the inverters is measured to determine the amount of net electricity generation by Solar PV
+                                                                                                                                                                                                                     system.
+                                                             Quantity of electricity generated
+     01/01/2025-                                                                                                                                                                                                     The data is taken from the electricity meters for Solar PV system, then data is sent to the SCADA system by
+                               (2)       EGi,pv,p            by Solar PV system i during             -            MWh/p       Option C             Measured data                                                                                                                                                                  Continuous                                               Input on MRS(input_separate)_Option2
+     31/07/2025                                                                                                                                                                                                      using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             the period p
+                                                                                                                                                                                                                     main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured charging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity derived from Solar PV system to the BESS.
+     01/01/2025-                                             electricity sent from the grid to                                                                                                                       The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (3)       ECj,pv,p                                                    -            MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/07/2025                                              BESS j for charging during the                                                                                                                          using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                                                                                                                                                                                     The measured discharging amount by the EMS connected to BESS is used to determine the amount of the
+                                                             Quantity of PV-derived                                                                                                                                  electricity discharged from the BESS.
+     01/01/2025-                                             electricity discharged from                                                                                                                             The data is taken from the electricity meters for BESS system, then data is sent to the SCADA system by
+                               (4)       EDj,pv,p                                                    -            MWh/p       Option C             Measured data                                                                                                                                                                        Continuous                                         Input on MRS(input_separate)_Option2
+     31/07/2025                                              BESS j to the grid during the                                                                                                                           using a data logger, and the reading of data is taken from the SCADA system electronically (which is the
+                                                             period p                                                                                                                                                main data souces for emission reduction calculation). The reading is taken manually for self-check.
+                                                                                                                                                                                                                     The electricity meter is replaced or calibrated at an interval following the national regulations in Mongolia.
+
+
+
+
+                                                             Quantity of auxiliary electricity
+                                                                                                                                                                                                                     N/A (equal to Zero. Discharged electricity from BESS (EDj,pv,p) at monitoring point (4) is quantity of electricity                                                    Input on MRS(input_separate)_Option1,
+         N/A                   (5)       ECj,AC,p            to maintain BESS j during the           -            MWh/p       Option C             -                                                                                                                                                                                    -
+                                                                                                                                                                                                                     subtracted for auxiliary electricity consumption to operate BESS.)                                                                                                    Input on MRS(input_separate)_Option2
+                                                             period p
+
+
+
+
+Table 2: Project-specific parameters fixed ex ante
+                    (a)                                           (b)                               (c)             (d)                                                                                                                 (e)                                                                                                                                          (f)
+                                                                                                 Monitored
+                Parameters                                Description of data                                      Units                                                                                                       Source of data                                                                                                                                 Other comments
+                                                                                                  Values
+
+
+
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to the national grid (CES, WES, AUES, EES, and/or SES) including through internal grid which is not
+                                                                                                                              connected to a captive power generator, EF, 0.68 tCO2/MWh is applied.
+                                            The reference CO2 emission factor of grid and                                                                                                                                                                                                                                                                           Input on MPS(input_separate)_Option1,
+                   Efgrid                                                                            -            tCO2/p      In case the renewable energy system in a proposed project activity is connected to internal grid which is connected to both the national grid (CES, WES, AUES, EES, and/or SES) and a
+                                                          captive electricity                                                                                                                                                                                                                                                                                        Input on MPS(input_separate)_Option2
+                                                                                                                              captive power generator, EF, 0.533 tCO2/MWh is applied.
+                                                                                                                              In case the renewable energy system in a proposed project activity is connected to an internal grid which is not connected to the national grid, EF, 0.533 tCO2/MWh is applied.
+
+
+
+
+Table3: Ex-post calculation of CO2 emission reductions
+           Monitoring Period                   CO2 emission reductions                             Units
+        01/01/2025-31/07/2025                                                            3,824 tCO2/MWh
+
+
+[Monitoring option]
+   Option A                              Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+   Option B                              Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+   Option C                              Based on the actual measurement using measuring equipments (Data used: measured values)
+
+
+
+
+                                                                                                                                                                                               #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                                                                                                                                                                                 Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                                                                                                                                                                        Reference Number: MN007
+Monitoring Report Sheet (Separate Input Sheet) [For Verification]
+
+                                                                                                        Parameters monitored ex post                                                                                                                              Project-specific parameters fixed ex post
+       ｊ                               EGpv,p                                                ECj,pv,p                                                              EDj,pv,p                                                                    ECj,AC,p                             EFgrid
+
+                 Quantity of electricity generated by Solar PV        Quantity of PV-derived electricity charged to                 Quantity of PV-derived electricity discharged                               Quantity of auxiliary electricity to maintain   The reference CO2 emission factor of grid and
+    BESS
+                         system during the period p                           BESS j during the period p                             from BESS j to the grid during the period p                                       BESS j during the period p                            captive electricity
+   number
+                                      MWh/p                                                  MWh/p                                                                MWh/p                                                                        MWh/p                             tCO2/MWh
+       1                                                   5952.70                                                    967.70                                                                      639.00                                                                                                  0.680
+
+Table: Each quantity of the electricity generated by solar PV system i during the period p
+                          Parameters monitored ex post
+       i                                 EGi,pv,p
+  Solar PV        Quantity of the electricity generated by the
+   system       project solar PV system i during the period p
+   number                                MWh/p
+       1                                                    5,952.70
+       2
+       3
+       4
+       5
+       6
+       7
+       8
+       9
+      10
+      11
+      12
+      13
+      14
+      15
+      16
+      17
+      18
+      19
+      20
+      21
+      22
+      23
+      24
+      25
+      26
+      27
+      28
+      29
+      30
+      31
+      32
+      33
+      34
+      35
+      36
+      37
+      38
+      39
+      40
+      41
+      42
+      43
+      44
+      45
+      46
+      47
+      48
+      49
+      50
+      51
+      52
+      53
+      54
+      55
+      56
+      57
+      58
+      59
+      60
+      61
+      62
+      63
+      64
+      65
+      66
+      67
+      68
+      69
+      70
+      71
+      72
+      73
+      74
+      75
+      76
+      77
+      78
+      79
+      80
+      81
+      82
+      83
+      84
+      85
+      86
+      87
+      88
+      89
+      90
+      91
+      92
+      93
+      94
+      95
+      96
+      97
+      98
+      99
+     100
+
+
+
+
+                                                                                                         #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+                                                                                                             Monitoring Spreadsheet: JCM_MN_AM004_ver01.0
+                                                                                                                                   Reference Number: MN007
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                                                    Fuel type               Value          Units      Parameter
+    Emission reductions during the period p                                                                    N/A                   3824.32 tCO2/p            ERp
+2. Selected default values, etc.
+    The reference CO2 emission factor of electricity                                                           N/A
+        The reference CO2 emission factor based on the national grid                                          Mixed                       0.68 tCO2/MWh      EFRE,grid
+        The reference CO2 emission factor based on the captive power
+                                                                                                              Diesel                     0.533 tCO2/MWh      EFRE,cap
+        generator
+3. Calculations for reference emissions
+    Reference emissions during the period p                                                                    N/A                    3824.32 tCO2/p           REp
+4. Calculations of the project emissions
+    Project emissions during the period p                                                                      N/A                             0 tCO2/p        PEp
+
+                [List of Default Values]
+                The reference CO2 emission factor based on the national
+                                                                                                              Mixed                 0.68
+                grid (CES, WES, AUES, EES, SES)
+                The reference CO2 emission factor based on the captive
+                                                                                                              Diesel               0.533
+                power generator
+
+
+
+
+                       #   INTERNAL. This information is accessible to ADB Management and staff. It may be shared outside ADB with appropriate permission.
+

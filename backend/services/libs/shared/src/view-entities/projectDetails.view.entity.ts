@@ -15,8 +15,12 @@ import { ActivityEntity } from "../entities/activity.entity";
       p."creditBalance",
       p."creditRetired",
       p."creditTransferred",
+      p."creditInternationallyTransferred",
+      p."creditIssued",
       p."independentCertifiers" as "certifierId",
       p."noObjectionLetterUrl",
+      p."startDate",
+      p."estimatedProjectCost",
       jsonb_build_object(
         'name', c."name",
         'logo', c."logo",
@@ -58,6 +62,12 @@ export class ProjectDetailsViewEntity {
   creditTransferred: number;
 
   @ViewColumn()
+  creditInternationallyTransferred: number;
+
+  @ViewColumn()
+  creditIssued: number;
+
+  @ViewColumn()
   certifierId: number[];
 
   @ViewColumn()
@@ -72,6 +82,12 @@ export class ProjectDetailsViewEntity {
 
   @ViewColumn()
   noObjectionLetterUrl: string;
+
+  @ViewColumn()
+  startDate: number;
+
+  @ViewColumn()
+  estimatedProjectCost: number;
 
   activities: ActivityEntity[];
 }

@@ -21,6 +21,10 @@ export class LetterOfIntentRequestGen {
     designDocUrl
   ) {
     const filepath = `REQUEST_FOR_LETTER_OF_INTENT_${programmeId}.pdf`;
+    // Was hard-coded to the upstream fork's Namibian ministry; the letters
+    // name Mongolia's MECC, which issues these determinations under the
+    // Climate Law (Arts. 8.3.5-8.3.8).
+    const ministryName = this.configService.get("docGenerate.ministryName");
     const country = this.configService.get("systemCountryName");
     const continent = this.configService.get("systemContinentName");
     const date = new Date().toDateString();
@@ -51,7 +55,7 @@ export class LetterOfIntentRequestGen {
       align: "right",
     });
 
-    doc.text(`\n\nDear Ministry of Environment, Forestry and Tourism,`, {
+    doc.text(`\n\nDear ${ministryName},`, {
       align: "left",
     });
 

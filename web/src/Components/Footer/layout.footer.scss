@@ -101,14 +101,16 @@
 
   .logocontainer {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: 10px;
+    // Matches the 60px gutter used by .divider and .footertext. Previously this
+    // inset lived on the logo <img> as margin-left, which pushed the image out
+    // of its own fixed-width .logo box and over the title text.
+    padding-left: 60px;
 
     @media (max-width: 645px) {
-      margin-left: -3.5rem;
-    }
-
-    @media (max-width: 576px) {
-      align-items: center;
+      padding-left: 10px;
     }
 
     .title {
@@ -116,8 +118,6 @@
       font-size: 2rem;
       color: variables.$dark-text-color;
       font-weight: 700;
-      margin-right: 0.5rem;
-      margin-left: 0.5rem;
 
       @media (max-width: 645px) {
         font-size: 1.8rem;
@@ -147,14 +147,18 @@
     }
 
     .logo {
+      // width sizes to the image so it can never overrun the box and collide
+      // with the title beside it.
       height: 97px;
-      width: 110px;
+      width: auto;
+      flex: none;
+      display: flex;
+      align-items: center;
 
       img {
-        object-fit: cover;
-        height: auto;
+        object-fit: contain;
         height: 70%;
-        margin-left: 60px;
+        width: auto;
       }
     }
 
@@ -162,7 +166,6 @@
       font-size: 0.875rem;
       color: variables.$dark-text-color;
       font-family: 'MuseoSans';
-      margin-left: 0.6rem;
     }
   }
 }

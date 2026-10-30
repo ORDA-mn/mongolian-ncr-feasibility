@@ -1,10 +1,20 @@
+const requireEnv = (name: string): string => {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `Missing required environment variable ${name} — refusing to start with a guessable default secret.`
+    );
+  }
+  return value;
+};
+
 export default () => ({
   stage: process.env.STAGE || "local",
-  systemCountry: process.env.systemCountryCode || "NG",
-  systemCountryName: process.env.systemCountryName || "CountryX",
-  systemContinentName: process.env.systemContinentName || "CountryX",
+  systemCountry: process.env.systemCountryCode || "MN",
+  systemCountryName: process.env.systemCountryName || "Mongolia",
+  systemContinentName: process.env.systemContinentName || "Asia",
   countryClimateFundName:
-    process.env.countryClimateFundName || "CountryX Climate Fund (Pvt) Ltd",
+    process.env.countryClimateFundName || "[Mongolia Climate Fund - TBD]",
   defaultCreditUnit: process.env.defaultCreditUnit || "ITMO",
   year: parseInt(process.env.REPORT_YEAR),
   dateTimeFormat: "DD LLLL yyyy @ HH:mm",
@@ -16,16 +26,37 @@ export default () => ({
     username: process.env.DB_USER || "hquser",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "carbondev",
-    synchronize: process.env.NODE_ENV == "prod" ? true : true,
+    // TypeORM schema sync. The ternary this replaces read
+    //   process.env.NODE_ENV == "prod" ? true : true
+    // which is unconditionally true, in production included — a leftover
+    // rather than a decision.
+    //
+    // Why it defaults OFF: on every boot, sync drops and recreates all 19
+    // views, so a single stray row in `typeorm_metadata` (e.g. a duplicate
+    // view entry) makes the second DROP of an already-dropped view abort the
+    // transaction, and the backend crash-loops instead of starting. Sync will
+    // also silently alter tables when an entity changes, which is a real
+    // data-loss risk against a database holding registry records.
+    //
+    // FIRST BOOT: an empty database has no schema, so the first boot must run
+    // with DB_SYNCHRONIZE=true (otherwise it fails with `relation "counter"
+    // does not exist`). docker-compose.yml passes it to the `national`
+    // service only; scripts/deploy-and-seed.sh sets it, since it always
+    // starts from an empty volume. Leave it off afterwards. If you change a
+    // *.view.entity.ts, drop that view and let it rebuild, or write a
+    // migration.
+    synchronize: process.env.DB_SYNCHRONIZE === "true",
     autoLoadEntities: true,
     logging: ["error"],
   },
   jwt: {
     expiresIn: process.env.EXPIRES_IN || "7200",
     refreshTokenExpiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN || "12h",
-    userSecret: process.env.USER_JWT_SECRET || "1324",
-    refreshTokenSecret: process.env.REFRESH_TOKEN_JWT_SECRET || "9823",
-    adminSecret: process.env.ADMIN_JWT_SECRET || "8654",
+    userSecret: requireEnv("USER_JWT_SECRET"),
+    refreshTokenSecret: requireEnv("REFRESH_TOKEN_JWT_SECRET"),
+    adminSecret: requireEnv("ADMIN_JWT_SECRET"),
+    // Demo only — not for production: when ENCODE_PASSWORD is unset, user
+    // passwords are stored in plaintext.
     encodePassword: process.env.ENCODE_PASSWORD || false,
     saltRounds: process.env.SALT_ROUNDS || 10,
   },
@@ -38,11 +69,11 @@ export default () => ({
     creditBlocksTable: "credit_blocks",
   },
   email: {
-    source: process.env.SOURCE_EMAIL || "info@xeptagon.xyz",
+    source: process.env.SOURCE_EMAIL || "",
     endpoint:
       process.env.SMTP_ENDPOINT ||
       "vpce-02cef9e74f152b675-b00ybiai.email-smtp.us-east-1.vpce.amazonaws.com",
-    username: process.env.SMTP_USERNAME || "AKIAUMXKTXDJIOFY2QXL",
+    username: process.env.SMTP_USERNAME || "",
     password: process.env.SMTP_PASSWORD,
     disabled: process.env.IS_EMAIL_DISABLED === "true" ? true : false,
     disableLowPriorityEmails:
@@ -89,15 +120,35 @@ export default () => ({
     ministerName: process.env.MINISTER_NAME || "Minister X",
     ministerNameAndDesignation:
       process.env.MINISTER_NAME_AND_DESIGNATION ||
-      "\nHonorable Minister X\nMinister\nMinistry of Environment, Forestry & Tourism",
-    ministryName: "Ministry of Environment, Forestry & Tourism",
-    countryCapital: process.env.COUNTRY_CAPITAL || "Capital X",
+      "\nHonorable Minister X\nMinister\nMinistry of Environment and Climate Change",
+    // The upstream fork shipped Namibia's "Ministry of Environment, Forestry &
+    // Tourism" here, hard-coded with no override, so every generated letter
+    // named the wrong country's ministry. Mongolia's determinations under the
+    // Climate Law (Arts. 8.3.5-8.3.8) are issued by MECC.
+    ministryName:
+      process.env.MINISTRY_NAME || "Ministry of Environment and Climate Change",
+    countryCapital: process.env.COUNTRY_CAPITAL || "Ulaanbaatar",
     contactEmailForQuestions:
       process.env.CONTACT_EMAIL || "contactus@email.com",
   },
   cadTrust: {
     enable: process.env.CADTRUST_ENABLE === "true" ? true : false,
-    endpoint: process.env.CADTRUST_ENDPOINT || "http://44.212.139.61:31310/",
+    endpoint: process.env.CADTRUST_ENDPOINT || "",
+  },
+  // Mongolia NCR demo Phase 4: fake responders standing in for external
+  // systems Mongolia doesn't have real credentials for yet (JCM/JCMA, CAD
+  // Trust, NDC/GHG tracking, KYC sanctions, MRV gateway) — see docs/DEVELOPMENT_LOG.md
+  // Phase 4. All point at the fake-external-systems container by default;
+  // each sub-system has its own enable flag so it can be individually
+  // toggled off without touching the others.
+  fakeExternal: {
+    baseUrl: process.env.FAKE_EXTERNAL_URL || "http://fake-external:3200/fake-external",
+    cadTrustEnable: process.env.FAKE_CADTRUST_ENABLE !== "false",
+    jcmEnable: process.env.FAKE_JCM_ENABLE !== "false",
+    ndcGhgEnable: process.env.FAKE_NDC_GHG_ENABLE !== "false",
+    kycEnable: process.env.FAKE_KYC_ENABLE !== "false",
+    khurEnable: process.env.FAKE_KHUR_ENABLE !== "false",
+    mrvEnable: process.env.FAKE_MRV_ENABLE !== "false",
   },
   systemType: process.env.SYSTEM_TYPE || "CARBON_UNIFIED_SYSTEM",
   systemName: process.env.SYSTEM_NAME || "SystemX",
@@ -145,15 +196,15 @@ export default () => ({
     metric: process.env.EMISSION_METRIC || "tCO2",
     quantityInMetric: process.env.NOT_APPLICABLE_LABEL || "NA",
     conversionFactor: process.env.NOT_APPLICABLE_LABEL || "NA",
-    firstTransferingParty: process.env.systemCountryCode || "NG",
+    firstTransferingParty: process.env.systemCountryCode || "MN",
     purposeForAuthorization: process.env.ACTION_TYPE_LABEL_LABEL || "NDC",
     OIMP: process.env.NOT_APPLICABLE_LABEL || "NA",
     firstTransferDefinition:
       process.env.FIRST_TRANSFER_DEFINITION || "Authorization",
-    transferingParty: process.env.systemCountryCode || "NG",
-    defaultAquiringParty: process.env.systemCountryCode || "NG",
+    transferingParty: process.env.systemCountryCode || "MN",
+    defaultAquiringParty: process.env.systemCountryCode || "MN",
     purposeForCancellation: process.env.ACTION_TYPE_LABEL_LABEL || "NDC",
     actionBy: process.env.NOT_APPLICABLE_LABEL || "NA",
-    party: process.env.PARTY || "Sri Lanka",
+    party: process.env.PARTY || "Mongolia",
   },
 });

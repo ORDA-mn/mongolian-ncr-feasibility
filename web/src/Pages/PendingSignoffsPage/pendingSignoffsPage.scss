@@ -1,0 +1,35 @@
+.pending-signoffs {
+  .pending-signoffs-title-bar {
+    margin-bottom: 16px;
+
+    .body-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+  }
+}
+
+.pending-signoff-payload {
+  margin-bottom: 12px;
+
+  .pending-signoff-payload-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+
+    .pending-signoff-payload-key {
+      color: rgba(0, 0, 0, 0.45);
+      text-transform: capitalize;
+    }
+
+    .pending-signoff-payload-value {
+      font-weight: 500;
+    }
+  }
+}
+
+.pending-signoff-status {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}

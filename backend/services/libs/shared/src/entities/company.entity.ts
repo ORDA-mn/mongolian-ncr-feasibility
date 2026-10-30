@@ -6,6 +6,16 @@ import { SectoralScope } from "@undp/serial-number-gen";
 import { Ministry } from "../enum/ministry.enum";
 import { GovDepartment } from "../enum/govDep.enum";
 
+// Mongolia NCR demo Phase 4.4: KYC sanctions screening result (report
+// Module 1 KYC layer / §7.3 GASR legal-entity-register data source) — see
+// kyc-screening.service.ts. Screened once at registration, never blocks
+// registration itself — this is a demo-scale screening surface, not a
+// blocking KYC gate.
+export enum KycStatus {
+  CLEAR = "CLEAR",
+  FLAGGED = "FLAGGED",
+}
+
 @Entity()
 export class Company implements EntitySubject {
   @PrimaryColumn()
@@ -37,6 +47,29 @@ export class Company implements EntitySubject {
 
   @Column({ nullable: true })
   logo: string;
+
+  // Mongolia NCR demo Phase 5: Chapter 8.6.2 registration documents — same
+  // base64-upload/URL-store pattern as logo above. See docs/DEVELOPMENT_LOG.md Phase 5.
+  @Column({ nullable: true })
+  stateRegistrationCertificate: string;
+
+  @Column({ nullable: true })
+  charterDocument: string;
+
+  @Column({ nullable: true })
+  authorizedRepresentativeDecision: string;
+
+  @Column({ nullable: true })
+  beneficialOwnerInfo: string;
+
+  // Mongolia NCR demo Phase 5: KHUR legal-entity lookup (getLegalEntityInfo,
+  // WS100301) — screened once at registration, recorded for display, never
+  // blocks registration itself. Same non-blocking shape as kycStatus below.
+  @Column({ nullable: true })
+  khurStatus: string;
+
+  @Column({ type: "bigint", nullable: true })
+  khurCheckedAt: number;
 
   @Column({ nullable: true })
   country: string;
@@ -128,6 +161,16 @@ export class Company implements EntitySubject {
     array: false,
   })
   govDep: GovDepartment;
+
+  @Column({
+    nullable: true,
+    type: "enum",
+    enum: KycStatus,
+  })
+  kycStatus?: KycStatus;
+
+  @Column({ type: "bigint", nullable: true })
+  kycScreenedAt?: number;
 
   @BeforeInsert()
   setDefaultState() {

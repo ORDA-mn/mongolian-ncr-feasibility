@@ -1,0 +1,2 @@
+# Known false positive: a table column key ('caQuantityTco2e'), not a secret.
+web/src/Pages/CorrespondingAdjustment/caRegisterPage.tsx:generic-api-key:346

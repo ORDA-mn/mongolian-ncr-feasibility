@@ -84,7 +84,11 @@ export const UserProfileComponent = (props: any) => {
               <Card className="card-container">
                 <Row justify="center">
                   <Skeleton loading={isLoading} active>
-                    <img className="profile-img" alt="profile-img" src={organisationDetails.logo} />
+                    {organisationDetails.logo ? (
+                      <img className="profile-img" alt="profile-img" src={organisationDetails.logo} />
+                    ) : (
+                      <BankOutlined className="profile-img-placeholder" />
+                    )}
                   </Skeleton>
                 </Row>
                 <Row justify="center">

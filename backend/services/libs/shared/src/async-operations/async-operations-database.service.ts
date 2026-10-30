@@ -51,7 +51,12 @@ export class AsyncOperationsDatabaseService implements AsyncOperationsInterface 
     }
 
     if (action.actionType === AsyncActionType.Email) {
-      if (this.emailDisabled) return false;
+      if (this.emailDisabled) {
+        this.logger.log(
+          `Email disabled, printing payload instead: ${JSON.stringify(action.actionProps)}`
+        );
+        return false;
+      }
     }
 
     if (

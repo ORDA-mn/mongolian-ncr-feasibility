@@ -31,9 +31,7 @@ import LayoutFooter from "../../Components/Footer/layout.footer";
 // import { ImgWithFallback } from '@undp/carbon-library';
 import "./homepage.scss";
 import ProcessFlow from "../../Components/Homepage/Howdoesitwork";
-import PartnershipBanner from "../../Components/Homepage/Partners";
 import FAQ from "../../Components/Homepage/Faq";
-import MapAnimation from "../../Components/Homepage/MapAnimation";
 import {
   GlobeAmericas,
   ShieldCheck,
@@ -47,6 +45,9 @@ import CarbonDashboard from "../../Components/Homepage/CarbonDashboard";
 import DigitalPublicGood from "../../Components/Homepage/DigitalPublic";
 import DemoSite from "../../Components/Homepage/DemoSite";
 import FeatureCards from "../../Components/Homepage/Keyfeatures";
+import FeasibilityBanner from "../../Components/FeasibilityBanner/feasibilityBanner";
+import PublicProjects from "../../Components/Homepage/PublicProjects";
+import PublicReserveAccount from "../../Components/Homepage/PublicReserveAccount";
 
 const Homepage = () => {
   const { i18n, t } = useTranslation(["common", "homepage"]);
@@ -110,6 +111,7 @@ const Homepage = () => {
 
   return (
     <div className="homepage-container">
+      <FeasibilityBanner />
       <Row>
         <Col md={24} lg={24} flex="auto">
           <div
@@ -150,11 +152,11 @@ const Homepage = () => {
                   <div>
                     <div style={{ display: "flex" }}>
                       <div className="title">
-                        {"CARBON MARKET DIGITAL PLATFORM"}
+                        {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
                       </div>
                     </div>
                     <div className="country-name">
-                      {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
+                      {"National Carbon Registry"}
                     </div>
                   </div>
                 </div>
@@ -182,7 +184,6 @@ const Homepage = () => {
                     }}
                   />
                 </span>
-                <div className="subhome">{t("homepage:subHeading")}</div>
               </div>
             </Row>
             <Row className="arrow-ctn">
@@ -659,43 +660,19 @@ const Homepage = () => {
           </div>
         </Col>
       </Row> */}
+      {/*
       <CarbonDashboard />
       <DigitalPublicGood />
-      <MapAnimation />
       <DemoSite />
       <ProcessFlow />
       <FeatureCards />
-      <PartnershipBanner />
       <FAQ />
+      */}
 
-      <Row className="developer-resources-row">
-        <Col xs={24} sm={12} md={8} lg={4} xl={4} className="Devresources">
-          <div className="resource-item">
-            <b>Developer Resources:</b>
-          </div>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <u>
-            <a href="https://github.com/undp/carbon-registry" target="_blank">
-              {" "}
-              <div className="resource-item connects">GitHub site</div>
-            </a>
-          </u>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <div className="resource-item connects">
-            Guidance to serial number
-          </div>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <div className="resource-item connects">
-            Guidance for AEF reporting
-          </div>
-        </Col>
-        <Col xs={24} sm={12} md={8} lg={5} xl={5} className="Devresources">
-          <div className="resource-item connects">Cad Trust data model</div>
-        </Col>
-      </Row>
+      <PublicProjects />
+
+      <PublicReserveAccount />
+
       <LayoutFooter />
     </div>
   );

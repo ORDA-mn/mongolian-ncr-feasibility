@@ -1,0 +1,545 @@
+                                                                                                                                                                                           Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                                                                                                                                                Sectoral scope: 01
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)       (b)         (c)                    (d)               (e)          (f)         (g)            (h)                                                   (i)                                                   (j)              (k)
+   Monitorin Monitoring                                Monitored                           Monitoring     Source of                                                                                                  Monitoring           Other
+                        Parameters Description of data                           Units                                                        Measurement methods and procedures
+   g period point No.                                   Values                              option          data                                                                                                     frequency          comments
+                                                                                                                                                                                                                                 Trouble
+                                                                                                                        Measurement methods which are using a heatmeter meet the industrial standards
+                                                                                                                                                                                                                                 shooting
+                                                                                                                        (host country or international standard).
+                                                                                                                                                                                                                                 procedure of
+                                                                                                                        Monitoring data is the amount of heat supplied from the project HOB.
+                                                                                                                                                                                                                                 missing data;
+                                                                                                                        This monitoring data is recorded in the data logger that is built into the heat meter.
+                                                                                                                                                                                                                                 Completed by
+                                                                                                                        Electric data recorded on the data logger is input to the spreadsheet properly. In          Measuring
+                                                                                                        Logged data                                                                                                              the hourly
+                                                                                                                        these monitoring activities, QA/QC be implemented.                                          frequency:
+  15/9/2018                               Net heat quantity                                             of net heat                                                                                                              minimum
+                                                                                                                        - In the case that heatmeter with verification is used, the verification validity for the   Continuously
+  -                                       supplied by the                                               quantity                                                                                                                 value
+                       1    PHp                                       1,602 GJ/p          Option C                      heatmeter does not expire till the last date of the monitoring period.
+  31/12/201                               project HOB during                                            supplied by                                                                                                              (excluding
+                                                                                                                        - If the heatmeter with the verification is not required in the industrial standard,        Recording
+  8                                       the period p .                                                the project                                                                                                              abnormal
+                                                                                                                        uncertainty of the calibration data of the monitoring equipment meet the following          frequency:
+                                                                                                        HOB                                                                                                                      value) of
+                                                                                                                        conditions;                                                                                 Hourly
+                                                                                                                                                                                                                                 available
+                                                                                                                        - It is within accepted level of the verification.
+                                                                                                                                                                                                                                 recorded data
+                                                                                                                        - It is within the accuracy level of industry standard requires.
+                                                                                                                                                                                                                                 during the
+                                                                                                                        Required calibration frequency is the frequency which can be confirmed to be within
+                                                                                                                                                                                                                                 monitoring
+                                                                                                                        the accuracy level of the requirement of industrial standard.
+                                                                                                                                                                                                                                 period.
+  15/9/2018                               Total hours of the
+                                                                                                        Identified by
+  -                                       project HOB
+                       2    HMPp                                      5,148 hours/p       Option C      monitoring      Total time from the start time of monitoring to the end time of monitoring                  ---            ---
+  31/12/201                               operation during the
+                                                                                                        period
+  8                                       period p
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                         (c)          (d)                                                              (e)                                                                           (f)
+                                                                  Estimated
+        Parameters                  Description of data                          Units                                                       Source of data                                                               Other comments
+                                                                   Values
+                            Rated power consumption of the
+         RPCPJ,HOB                                                          1 kW          Catalog value provided by the manufacturer of the project HOB
+                            project HOB
+                            CO2 emission factor of the grid
+                                                                                          The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter.
+          EFCO2,grid        electricity consumed by the project      1.1030 tCO2/MWh
+                                                                                          The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.
+                            HOB
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions            Units
+   15/9/2018 - 31/12/2018                                    26 tCO2/p
+
+
+[Monitoring option]
+  Option A                  Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                  Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                  Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                           Sectoral scope: 01
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                Fuel type       Value           Units      Parameter
+    Emission reductions during the period p                                 N/A                26 tCO2/p             ERp
+2. Selected default values, etc.
+    CO2 emission factor of coal                                      Coal               0.0909 tCO2/GJ            EFCO2, coal
+    Boiler efficiency of the reference HOB                                  N/A          0.533 -                    ηRE,HOB
+    Boiler efficiency of the project HOB                                    N/A          0.610 -                    ηPJ,HOB
+3. Calculations for reference emissions
+    Reference emissions during the period p                                 N/A               273 tCO2/p             REp
+        Reference Emissions                                                 N/A               273 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,602 GJ/p                  PHp
+            Boiler efficiency of the reference HOB                          N/A          0.533 -                    ηRE,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+4. Calculations of the project emissions
+    Project emissions during the period p                                   N/A               247 tCO2/p             PEp
+        Project emissions (Fossil fuel consumption)                         N/A               239 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,602 GJ/p                  PHp
+            Boiler efficiency of the project HOB                            N/A          0.610 -                    ηPJ,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+        Project emissions (Electricity consumption)                         N/A                 8 tCO2/p
+            Electricity consumption of the project HOB               Electricity                7 MWh/p              ECp
+            Total hours of the project HOB operation                        N/A          5,148 h/p                  HMPp
+            Rated power consumption of the project HOB                      N/A                 1 kW              RPCPJ,HOB
+            CO2 emission factor of the grid                          Electricity        1.1030 tCO2/MWh            EFCO2,grid
+
+                [List of Default Values]
+                CO2 Emission Factor of Coal used in HOBs               EFCO2, coal     unit
+                Default emission factor applied to Lignite in fuel
+                according to “2006 IPCC Guidelines for National             0.0909 tCO2/GJ
+                Greenhouse Gas Inventory”
+
+                Boiler Efficiency of coal-fired HOB in Mongolia             η          unit
+                Boiler Efficiency of Reference the HOB                       0.533 -
+                Boiler Efficiency of the Project HOB                         0.610 -
+                                                                                                                                                                                          Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                                                                                                                                               Sectoral scope: 01
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)       (b)         (c)                   (d)               (e)          (f)         (g)            (h)                                                   (i)                                                   (j)              (k)
+   Monitorin Monitoring                                Monitored                          Monitoring     Source of                                                                                                  Monitoring           Other
+                        Parameters Description of data                          Units                                                        Measurement methods and procedures
+   g period point No.                                   Values                             option          data                                                                                                     frequency          comments
+                                                                                                                                                                                                                                Trouble
+                                                                                                                       Measurement methods which are using a heatmeter meet the industrial standards
+                                                                                                                                                                                                                                shooting
+                                                                                                                       (host country or international standard).
+                                                                                                                                                                                                                                procedure of
+                                                                                                                       Monitoring data is the amount of heat supplied from the project HOB.
+                                                                                                                                                                                                                                missing data;
+                                                                                                                       This monitoring data is recorded in the data logger that is built into the heat meter.
+                                                                                                                                                                                                                                Completed by
+                                                                                                                       Electric data recorded on the data logger is input to the spreadsheet properly. In          Measuring
+                                                                                                       Logged data                                                                                                              the hourly
+                                                                                                                       these monitoring activities, QA/QC be implemented.                                          frequency:
+                                         Net heat quantity                                             of net heat                                                                                                              minimum
+                                                                                                                       - In the case that heatmeter with verification is used, the verification validity for the   Continuously
+  1/1/2019 -                             supplied by the                                               quantity                                                                                                                 value
+                       1   PHp                                       2,005 GJ/p          Option C                      heatmeter does not expire till the last date of the monitoring period.
+  15/5/2019                              project HOB during                                            supplied by                                                                                                              (excluding
+                                                                                                                       - If the heatmeter with the verification is not required in the industrial standard,        Recording
+                                         the period p .                                                the project                                                                                                              abnormal
+                                                                                                                       uncertainty of the calibration data of the monitoring equipment meet the following          frequency:
+                                                                                                       HOB                                                                                                                      value) of
+                                                                                                                       conditions;                                                                                 Hourly
+                                                                                                                                                                                                                                available
+                                                                                                                       - It is within accepted level of the verification.
+                                                                                                                                                                                                                                recorded data
+                                                                                                                       - It is within the accuracy level of industry standard requires.
+                                                                                                                                                                                                                                during the
+                                                                                                                       Required calibration frequency is the frequency which can be confirmed to be within
+                                                                                                                                                                                                                                monitoring
+                                                                                                                       the accuracy level of the requirement of industrial standard.
+                                                                                                                                                                                                                                period.
+                                         Total hours of the
+                                                                                                       Identified by
+  1/1/2019 -                             project HOB
+                       2   HMPp                                      6,460 hours/p       Option C      monitoring      Total time from the start time of monitoring to the end time of monitoring                  ---            ---
+  15/5/2019                              operation during the
+                                                                                                       period
+                                         period p
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                        (c)          (d)                                                              (e)                                                                           (f)
+                                                                 Estimated
+        Parameters                 Description of data                          Units                                                       Source of data                                                               Other comments
+                                                                  Values
+                           Rated power consumption of the
+         RPCPJ,HOB                                                         1 kW          Catalog value provided by the manufacturer of the project HOB
+                           project HOB
+                           CO2 emission factor of the grid
+                                                                                         The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter.
+          EFCO2,grid       electricity consumed by the project      1.1030 tCO2/MWh
+                                                                                         The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.
+                           HOB
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions           Units
+    1/1/2019 - 15/5/2019                                    33 tCO2/p
+
+
+[Monitoring option]
+  Option A                 Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                 Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                 Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                           Sectoral scope: 01
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                Fuel type       Value           Units      Parameter
+    Emission reductions during the period p                                 N/A                33 tCO2/p             ERp
+2. Selected default values, etc.
+    CO2 emission factor of coal                                      Coal               0.0909 tCO2/GJ            EFCO2, coal
+    Boiler efficiency of the reference HOB                                  N/A          0.533 -                    ηRE,HOB
+    Boiler efficiency of the project HOB                                    N/A          0.610 -                    ηPJ,HOB
+3. Calculations for reference emissions
+    Reference emissions during the period p                                 N/A               341 tCO2/p             REp
+        Reference Emissions                                                 N/A               341 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          2,005 GJ/p                  PHp
+            Boiler efficiency of the reference HOB                          N/A          0.533 -                    ηRE,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+4. Calculations of the project emissions
+    Project emissions during the period p                                   N/A               308 tCO2/p             PEp
+        Project emissions (Fossil fuel consumption)                         N/A               299 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          2,005 GJ/p                  PHp
+            Boiler efficiency of the project HOB                            N/A          0.610 -                    ηPJ,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+        Project emissions (Electricity consumption)                         N/A                 9 tCO2/p
+            Electricity consumption of the project HOB               Electricity                8 MWh/p              ECp
+            Total hours of the project HOB operation                        N/A          6,460 h/p                  HMPp
+            Rated power consumption of the project HOB                      N/A                 1 kW              RPCPJ,HOB
+            CO2 emission factor of the grid                          Electricity        1.1030 tCO2/MWh            EFCO2,grid
+
+                [List of Default Values]
+                CO2 Emission Factor of Coal used in HOBs               EFCO2, coal     unit
+                Default emission factor applied to Lignite in fuel
+                according to “2006 IPCC Guidelines for National             0.0909 tCO2/GJ
+                Greenhouse Gas Inventory”
+
+                Boiler Efficiency of coal-fired HOB in Mongolia             η          unit
+                Boiler Efficiency of Reference the HOB                       0.533 -
+                Boiler Efficiency of the Project HOB                         0.610 -
+                                                                                                                                                                                           Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                                                                                                                                                Sectoral scope: 01
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)       (b)         (c)                    (d)               (e)          (f)         (g)            (h)                                                   (i)                                                   (j)              (k)
+   Monitorin Monitoring                                Monitored                           Monitoring     Source of                                                                                                  Monitoring           Other
+                        Parameters Description of data                           Units                                                        Measurement methods and procedures
+   g period point No.                                   Values                              option          data                                                                                                     frequency          comments
+                                                                                                                                                                                                                                 Trouble
+                                                                                                                        Measurement methods which are using a heatmeter meet the industrial standards
+                                                                                                                                                                                                                                 shooting
+                                                                                                                        (host country or international standard).
+                                                                                                                                                                                                                                 procedure of
+                                                                                                                        Monitoring data is the amount of heat supplied from the project HOB.
+                                                                                                                                                                                                                                 missing data;
+                                                                                                                        This monitoring data is recorded in the data logger that is built into the heat meter.
+                                                                                                                                                                                                                                 Completed by
+                                                                                                                        Electric data recorded on the data logger is input to the spreadsheet properly. In          Measuring
+                                                                                                        Logged data                                                                                                              the hourly
+                                                                                                                        these monitoring activities, QA/QC be implemented.                                          frequency:
+  15/9/2019                               Net heat quantity                                             of net heat                                                                                                              minimum
+                                                                                                                        - In the case that heatmeter with verification is used, the verification validity for the   Continuously
+  -                                       supplied by the                                               quantity                                                                                                                 value
+                       1    PHp                                       1,660 GJ/p          Option C                      heatmeter does not expire till the last date of the monitoring period.
+  31/12/201                               project HOB during                                            supplied by                                                                                                              (excluding
+                                                                                                                        - If the heatmeter with the verification is not required in the industrial standard,        Recording
+  9                                       the period p .                                                the project                                                                                                              abnormal
+                                                                                                                        uncertainty of the calibration data of the monitoring equipment meet the following          frequency:
+                                                                                                        HOB                                                                                                                      value) of
+                                                                                                                        conditions;                                                                                 Hourly
+                                                                                                                                                                                                                                 available
+                                                                                                                        - It is within accepted level of the verification.
+                                                                                                                                                                                                                                 recorded data
+                                                                                                                        - It is within the accuracy level of industry standard requires.
+                                                                                                                                                                                                                                 during the
+                                                                                                                        Required calibration frequency is the frequency which can be confirmed to be within
+                                                                                                                                                                                                                                 monitoring
+                                                                                                                        the accuracy level of the requirement of industrial standard.
+                                                                                                                                                                                                                                 period.
+  15/9/2019                               Total hours of the
+                                                                                                        Identified by
+  -                                       project HOB
+                       2    HMPp                                      5,144 hours/p       Option C      monitoring      Total time from the start time of monitoring to the end time of monitoring                  ---            ---
+  31/12/201                               operation during the
+                                                                                                        period
+  9                                       period p
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                         (c)          (d)                                                              (e)                                                                           (f)
+                                                                  Estimated
+        Parameters                  Description of data                          Units                                                       Source of data                                                               Other comments
+                                                                   Values
+                            Rated power consumption of the
+         RPCPJ,HOB                                                          1 kW          Catalog value provided by the manufacturer of the project HOB
+                            project HOB
+                            CO2 emission factor of the grid
+                                                                                          The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter.
+          EFCO2,grid        electricity consumed by the project      1.1030 tCO2/MWh
+                                                                                          The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.
+                            HOB
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions            Units
+   15/9/2019 - 31/12/2019                                    27 tCO2/p
+
+
+[Monitoring option]
+  Option A                  Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                  Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                  Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                           Sectoral scope: 01
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                Fuel type       Value           Units      Parameter
+    Emission reductions during the period p                                 N/A                27 tCO2/p             ERp
+2. Selected default values, etc.
+    CO2 emission factor of coal                                      Coal               0.0909 tCO2/GJ            EFCO2, coal
+    Boiler efficiency of the reference HOB                                  N/A          0.533 -                    ηRE,HOB
+    Boiler efficiency of the project HOB                                    N/A          0.610 -                    ηPJ,HOB
+3. Calculations for reference emissions
+    Reference emissions during the period p                                 N/A               283 tCO2/p             REp
+        Reference Emissions                                                 N/A               283 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,660 GJ/p                  PHp
+            Boiler efficiency of the reference HOB                          N/A          0.533 -                    ηRE,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+4. Calculations of the project emissions
+    Project emissions during the period p                                   N/A               256 tCO2/p             PEp
+        Project emissions (Fossil fuel consumption)                         N/A               248 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,660 GJ/p                  PHp
+            Boiler efficiency of the project HOB                            N/A          0.610 -                    ηPJ,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+        Project emissions (Electricity consumption)                         N/A                 8 tCO2/p
+            Electricity consumption of the project HOB               Electricity                7 MWh/p              ECp
+            Total hours of the project HOB operation                        N/A          5,144 h/p                  HMPp
+            Rated power consumption of the project HOB                      N/A                 1 kW              RPCPJ,HOB
+            CO2 emission factor of the grid                          Electricity        1.1030 tCO2/MWh            EFCO2,grid
+
+                [List of Default Values]
+                CO2 Emission Factor of Coal used in HOBs               EFCO2, coal     unit
+                Default emission factor applied to Lignite in fuel
+                according to “2006 IPCC Guidelines for National             0.0909 tCO2/GJ
+                Greenhouse Gas Inventory”
+
+                Boiler Efficiency of coal-fired HOB in Mongolia             η          unit
+                Boiler Efficiency of Reference the HOB                       0.533 -
+                Boiler Efficiency of the Project HOB                         0.610 -
+                                                                                                                                                                                          Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                                                                                                                                               Sectoral scope: 01
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)       (b)         (c)                   (d)               (e)          (f)         (g)            (h)                                                   (i)                                                   (j)              (k)
+   Monitorin Monitoring                                Monitored                          Monitoring     Source of                                                                                                  Monitoring           Other
+                        Parameters Description of data                          Units                                                        Measurement methods and procedures
+   g period point No.                                   Values                             option          data                                                                                                     frequency          comments
+                                                                                                                       Measurement methods which are using a heatmeter meet the industrial standards
+                                                                                                                                                                                                                                Trouble
+                                                                                                                       (host country or international standard).
+                                                                                                                                                                                                                                shooting
+                                                                                                                       Monitoring data is the amount of heat supplied from the project HOB.
+                                                                                                                                                                                                                                procedure of
+                                                                                                                       This monitoring data is recorded in the data logger that is built into the heat meter.
+                                                                                                                                                                                                                                missing data;
+                                                                                                                       Electric data recorded on the data logger is input to the spreadsheet properly. In
+                                                                                                                                                                                                                                Completed by
+                                                                                                                       these monitoring activities, QA/QC be implemented.                                          Measuring
+                                                                                                       Logged data                                                                                                              the hourly
+                                                                                                                       - In the case that heatmeter with verification is used, the verification validity for the   frequency:
+                                         Net heat quantity                                             of net heat                                                                                                              minimum
+                                                                                                                       heatmeter does not expire till the last date of the monitoring period.                      Continuously
+  1/1/2020 -                             supplied by the                                               quantity                                                                                                                 value
+                       1   PHp                                       1,819 GJ/p          Option C                      - If the heatmeter with the verification is not required in the industrial standard,
+  20/4/2020                              project HOB during                                            supplied by                                                                                                              (excluding
+                                                                                                                       uncertainty of the calibration data of the monitoring equipment meet the following          Recording
+                                         the period p .                                                the project                                                                                                              abnormal
+                                                                                                                       conditions;                                                                                 frequency:
+                                                                                                       HOB                                                                                                                      value) of
+                                                                                                                       - It is within accepted level of the verification.                                          Hourly
+                                                                                                                                                                                                                                available
+                                                                                                                       - It is within the accuracy level of industry standard requires.
+                                                                                                                                                                                                                                recorded data
+                                                                                                                       Required calibration frequency is the frequency which can be confirmed to be within
+                                                                                                                                                                                                                                during the
+                                                                                                                       the accuracy level of the requirement of industrial standard.
+                                                                                                                                                                                                                                monitoring
+                                                                                                                       In 2020, since there was the pandemic of COVID-19, the school operation was
+                                                                                                                                                                                                                                period.
+                                                                                                                       finished in 20th April 2020.
+                                         Total hours of the
+                                                                                                       Identified by
+  1/1/2020 -                             project HOB
+                       2   HMPp                                      5,280 hours/p       Option C      monitoring      Total time from the start time of monitoring to the end time of monitoring                  ---            ---
+  20/4/2020                              operation during the
+                                                                                                       period
+                                         period p
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                        (c)          (d)                                                              (e)                                                                           (f)
+                                                                 Estimated
+        Parameters                 Description of data                          Units                                                       Source of data                                                               Other comments
+                                                                  Values
+                           Rated power consumption of the
+         RPCPJ,HOB                                                         1 kW          Catalog value provided by the manufacturer of the project HOB
+                           project HOB
+                           CO2 emission factor of the grid
+                                                                                         The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter.
+          EFCO2,grid       electricity consumed by the project      1.1030 tCO2/MWh
+                                                                                         The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.
+                           HOB
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions           Units
+    1/1/2020 - 20/4/2020                                    30 tCO2/p
+
+
+[Monitoring option]
+  Option A                 Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                 Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                 Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                           Sectoral scope: 01
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                Fuel type       Value           Units      Parameter
+    Emission reductions during the period p                                 N/A                30 tCO2/p             ERp
+2. Selected default values, etc.
+    CO2 emission factor of coal                                      Coal               0.0909 tCO2/GJ            EFCO2, coal
+    Boiler efficiency of the reference HOB                                  N/A          0.533 -                    ηRE,HOB
+    Boiler efficiency of the project HOB                                    N/A          0.610 -                    ηPJ,HOB
+3. Calculations for reference emissions
+    Reference emissions during the period p                                 N/A               310 tCO2/p             REp
+        Reference Emissions                                                 N/A               310 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,819 GJ/p                  PHp
+            Boiler efficiency of the reference HOB                          N/A          0.533 -                    ηRE,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+4. Calculations of the project emissions
+    Project emissions during the period p                                   N/A               280 tCO2/p             PEp
+        Project emissions (Fossil fuel consumption)                         N/A               272 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,819 GJ/p                  PHp
+            Boiler efficiency of the project HOB                            N/A          0.610 -                    ηPJ,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+        Project emissions (Electricity consumption)                         N/A                 8 tCO2/p
+            Electricity consumption of the project HOB               Electricity                7 MWh/p              ECp
+            Total hours of the project HOB operation                        N/A          5,280 h/p                  HMPp
+            Rated power consumption of the project HOB                      N/A                 1 kW              RPCPJ,HOB
+            CO2 emission factor of the grid                          Electricity        1.1030 tCO2/MWh            EFCO2,grid
+
+                [List of Default Values]
+                CO2 Emission Factor of Coal used in HOBs               EFCO2, coal     unit
+                Default emission factor applied to Lignite in fuel
+                according to “2006 IPCC Guidelines for National             0.0909 tCO2/GJ
+                Greenhouse Gas Inventory”
+
+                Boiler Efficiency of coal-fired HOB in Mongolia             η          unit
+                Boiler Efficiency of Reference the HOB                       0.533 -
+                Boiler Efficiency of the Project HOB                         0.610 -
+                                                                                                                                                                                           Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                                                                                                                                                Sectoral scope: 01
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+       (a)       (b)         (c)                    (d)               (e)          (f)         (g)            (h)                                                   (i)                                                   (j)              (k)
+   Monitorin Monitoring                                Monitored                           Monitoring     Source of                                                                                                  Monitoring           Other
+                        Parameters Description of data                           Units                                                        Measurement methods and procedures
+   g period point No.                                   Values                              option          data                                                                                                     frequency          comments
+                                                                                                                        Measurement methods which are using a heatmeter meet the industrial standards
+                                                                                                                                                                                                                                 Trouble
+                                                                                                                        (host country or international standard).
+                                                                                                                                                                                                                                 shooting
+                                                                                                                        Monitoring data is the amount of heat supplied from the project HOB.
+                                                                                                                                                                                                                                 procedure of
+                                                                                                                        This monitoring data is recorded in the data logger that is built into the heat meter.
+                                                                                                                                                                                                                                 missing data;
+                                                                                                                        Electric data recorded on the data logger is input to the spreadsheet properly. In
+                                                                                                                                                                                                                                 Completed by
+                                                                                                                        these monitoring activities, QA/QC be implemented.                                          Measuring
+                                                                                                        Logged data                                                                                                              the hourly
+                                                                                                                        - In the case that heatmeter with verification is used, the verification validity for the   frequency:
+  15/9/2020                               Net heat quantity                                             of net heat                                                                                                              minimum
+                                                                                                                        heatmeter does not expire till the last date of the monitoring period.                      Continuously
+  -                                       supplied by the                                               quantity                                                                                                                 value
+                       1    PHp                                       1,656 GJ/p          Option C                      - If the heatmeter with the verification is not required in the industrial standard,
+  31/12/202                               project HOB during                                            supplied by                                                                                                              (excluding
+                                                                                                                        uncertainty of the calibration data of the monitoring equipment meet the following          Recording
+  0                                       the period p .                                                the project                                                                                                              abnormal
+                                                                                                                        conditions;                                                                                 frequency:
+                                                                                                        HOB                                                                                                                      value) of
+                                                                                                                        - It is within accepted level of the verification.                                          Hourly
+                                                                                                                                                                                                                                 available
+                                                                                                                        - It is within the accuracy level of industry standard requires.
+                                                                                                                                                                                                                                 recorded data
+                                                                                                                        Required calibration frequency is the frequency which can be confirmed to be within
+                                                                                                                                                                                                                                 during the
+                                                                                                                        the accuracy level of the requirement of industrial standard.
+                                                                                                                                                                                                                                 monitoring
+                                                                                                                        The school is not general operation because of COVID-19. Since the new school
+                                                                                                                                                                                                                                 period.
+                                                                                                                        building was already constructed, the heating supply area increase.
+  15/9/2020                               Total hours of the
+                                                                                                        Identified by
+  -                                       project HOB
+                       2    HMPp                                      7,746 hours/p       Option C      monitoring      Total time from the start time of monitoring to the end time of monitoring                  ---            ---
+  31/12/202                               operation during the
+                                                                                                        period
+  0                                       period p
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                         (c)          (d)                                                              (e)                                                                           (f)
+                                                                  Estimated
+        Parameters                  Description of data                          Units                                                       Source of data                                                               Other comments
+                                                                   Values
+                            Rated power consumption of the
+         RPCPJ,HOB                                                          1 kW          Catalog value provided by the manufacturer of the project HOB
+                            project HOB
+                            CO2 emission factor of the grid
+                                                                                          The most recent value available at the time of validation is applied and fixed for the monitoring period thereafter.
+          EFCO2,grid        electricity consumed by the project      1.1030 tCO2/MWh
+                                                                                          The data is sourced from CDM Mongolia unless otherwise instructed by the Joint Committee.
+                            HOB
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions            Units
+   15/9/2020 - 31/12/2020                                    23 tCO2/p
+
+
+[Monitoring option]
+  Option A                  Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                  Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                  Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                                        Monitoring Spreadsheet: JCM_MN_AM002_ver01.0
+                                                                                                           Sectoral scope: 01
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                                Fuel type       Value           Units      Parameter
+    Emission reductions during the period p                                 N/A                23 tCO2/p             ERp
+2. Selected default values, etc.
+    CO2 emission factor of coal                                      Coal               0.0909 tCO2/GJ            EFCO2, coal
+    Boiler efficiency of the reference HOB                                  N/A          0.533 -                    ηRE,HOB
+    Boiler efficiency of the project HOB                                    N/A          0.610 -                    ηPJ,HOB
+3. Calculations for reference emissions
+    Reference emissions during the period p                                 N/A               282 tCO2/p             REp
+        Reference Emissions                                                 N/A               282 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,656 GJ/p                  PHp
+            Boiler efficiency of the reference HOB                          N/A          0.533 -                    ηRE,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+4. Calculations of the project emissions
+    Project emissions during the period p                                   N/A               259 tCO2/p             PEp
+        Project emissions (Fossil fuel consumption)                         N/A               247 tCO2/p
+            Net heat quantity supplied by the project HOB                   N/A          1,656 GJ/p                  PHp
+            Boiler efficiency of the project HOB                            N/A          0.610 -                    ηPJ,HOB
+            CO2 emission factor of coal                              Coal               0.0909 tCO2/GJ             EFCO2,coal
+        Project emissions (Electricity consumption)                         N/A                12 tCO2/p
+            Electricity consumption of the project HOB               Electricity               10 MWh/p              ECp
+            Total hours of the project HOB operation                        N/A          7,746 h/p                  HMPp
+            Rated power consumption of the project HOB                      N/A                 1 kW              RPCPJ,HOB
+            CO2 emission factor of the grid                          Electricity        1.1030 tCO2/MWh            EFCO2,grid
+
+                [List of Default Values]
+                CO2 Emission Factor of Coal used in HOBs               EFCO2, coal     unit
+                Default emission factor applied to Lignite in fuel
+                according to “2006 IPCC Guidelines for National             0.0909 tCO2/GJ
+                Greenhouse Gas Inventory”
+
+                Boiler Efficiency of coal-fired HOB in Mongolia             η          unit
+                Boiler Efficiency of Reference the HOB                       0.533 -
+                Boiler Efficiency of the Project HOB                         0.610 -
+

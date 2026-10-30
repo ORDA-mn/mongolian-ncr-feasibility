@@ -1,5 +1,11 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsIn, IsInt, IsNotEmpty, IsPositive, IsString } from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import {
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsPositive,
+  IsString,
+} from "class-validator";
 
 export class CreditTransferDto {
   @ApiProperty()
@@ -18,4 +24,11 @@ export class CreditTransferDto {
   @IsPositive()
   @IsNotEmpty()
   amount: number;
+
+  // The signed sign-off request this transfer carries out (Mongolia NCR
+  // dual sign-off). Checked and used up in transferCredits.
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  approvalGateRef?: string;
 }

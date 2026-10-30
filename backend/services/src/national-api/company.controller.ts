@@ -216,6 +216,7 @@ export class CompanyController {
   }
 
   @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
   @Get("getMinistries")
   getMinistryUser(@Request() req) {
     return this.companyService.getMinistries();

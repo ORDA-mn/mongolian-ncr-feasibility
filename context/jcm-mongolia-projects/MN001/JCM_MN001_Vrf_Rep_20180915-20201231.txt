@@ -1,0 +1,558 @@
+                                                                       JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+                                JCM Verification Report Form
+
+
+A. Summary of verification
+A.1. General Information
+Title of the project                              Installation    of   high-efficiency   Heat   Only
+                                                  Boilers    in   118th   School    of   Ulaanbaatar
+                                                  City
+Reference number                                  MN001
+Monitoring period                                 15/09/2018 - 31/12/2020
+Date of completion of the monitoring report       01/09/2021
+Third-party entity (TPE)                          Low Carbon Technology Center (LCTC),
+                                                  Mongolia
+Project participant contracting the TPE           Suuri-Keikaku        Co.,Ltd     and     Overseas
+                                                  Environmental Cooperation Center, Japan
+Date of completion of this report                 10/01/2022
+
+
+A.2 Conclusion of verification and level of assurance
+Overall verification opinion                Positive
+                                            Negative
+    Unqualified opinion              Based on the process and procedure conducted, Low
+                                     Carbon Technology Center, Mongolia (TPE’s name)
+                                     provides reasonable assurance that the emission reductions
+                                     for "Installation of high-efficiency Heat Only Boilers in
+                                     118th School of Ulaanbaatar City" project (project name)
+                                           Are free of material errors and are a fair representation
+                                            of the GHG data and information, and
+                                           Are prepared in line with the related JCM rules,
+                                            procedure, guidelines, forms and other relevant
+                                            documents
+(If overall verification opinion is <State the reasons>
+negative, please check below and
+state its reasons.)                 N/A
+    Qualified Opinion
+    Adverse opinion
+    Disclaimer
+
+
+A.3. Overview of the verification results
+
+
+                                                   1
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+B. Verification team and other experts
+
+
+                                                         Scheme          Technical        On-sit
+           Name           Company         Function*
+                                                         competence*     competence*      e visit
+Mr.       M.Natsagba                      Team                           Sectoral
+                          LCTC
+Ms.       dam                             leader                         scope 1, 2, 3
+Mr.                                       Team                           Sectoral
+          S.Taivan        LCTC
+Ms.                                       member                         scope 1, 2, 3
+Mr.       D.Baasansu                      Technical                      Sectoral
+                          LCTC
+Ms.       ren                             reviewer                       scope 1, 2, 3
+Mr.
+Ms.
+Please specify the following for each item.
+* Function: Indicate the role of the personnel in the validation activity such as team leader, team
+   member, technical expert, or internal reviewer.
+* Scheme competence: Check the boxes if the personnel have sufficient knowledge on the JCM.
+* Technical competence: Indicate if the personnel have sufficient technical competence related
+   to the project under validation.
+
+
+
+C. Means of verification, findings and conclusions based on reporting requirements
+C.1. Compliance of the project implementation and operation with the eligibility criteria of the
+applied methodology
+<Means of verification>
+This project was implemented by Suuri Keikaku Co.,Ltd as the Japanese side and Anu Service
+Co.,Ltd as the Mongolian side. New high-efficiency Heat only Boilers of "CARBOROBOT"
+type were installed and commissioned as a result of Project implementation and the project
+operation has started on 1st October 2014.
+
+
+The Verification team has verified whether the project implementation and operation after the
+starting date of project operation is complying with the eligibility criteria of the applied
+methodology ( JCM_AM_MN_AM002 “Replacement and Installation of High Efficiency Heat
+Only Boiler (HOB) for Hot Water Supply Systems”) during the monitoring period, through the
+Document review and Follow up actions (on-site visit assessment) with Evidence: Ref.01,
+Ref.02, Ref.09, Ref.10, Ref.17, Ref.18, Ref.22, Ref.24. The document review was conducted on
+08 November 2021, the on-site assessment conducted on 09 November 2021.
+
+
+Verification assessment results regarding the eligibility criteria of the Applied methodology
+JCM_MN_AM002_ver01.0, “Replacement and Installation of High Efficiency Heat Only
+
+
+                                                3
+                                                                JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+Boiler (HOB) for Hot Water Supply Systems” are summarized as below:
+1. Two HOBs “CARBOROBOT C300”, which were installed and operated at the project site,
+were coal-fired heat only boilers for hot water supply system, it complied with Criterion #1 of
+above-mentioned methodology,
+2.   Capacity of the HOB is 300kW, it complied with Criterion #2 of above-mentioned
+methodology,
+3.   As a result of project implementation, two new HOB's were installed, it complied with
+Criterion #3 of above- mentioned methodology,
+4. The operation and maintenance manual in Mongolian has provided by Suuri - Keikaku
+Co.,Ltd, it complied with Criterion #4 of above mentioned methodology,
+5. Catalogue value of Boiler Efficiency of the project HOB is 85-90%, which complied with
+Criterion # 5 of above- mentioned methodology,
+6. The project HOB has the function to feed coal on the stoker uniformly and is equipped with
+dust collector, which complied with Criterion # 6 of above- mentioned methodology.
+
+
+Verification team determined that the project HOBs with above mentioned features are in place
+up to date, through the On-site assessment.
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No issue was raised to the requirement.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The Verification team confirmed fully compliance of the project implementation and
+operation with the eligibility criteria of the Applied methodology - JCM_MN_AM002_ver01.0,
+"Replacement and Installation of High-Efficient Heat Only Boiler for Hot Water Supply
+Systems", approved on 28 Jan 2015, under the scheme of JCM between Mongolia and Japan.
+
+
+C.2. Assessment of the project implementation against the registered PDD or any approved
+revised PDD
+<Means of verification>
+Verification team assessed whether the project implementation was complied with the PDD of
+the JCM project MN001 registered in 30 June 2015 by the Joint Committee of the JCM between
+Mongolia and Japan, through Document review on PDD, project operation documents and
+Follow-up actions (on-site visit and interviews)   with the Evidence: Ref.02, Ref.03, Ref.04,
+Ref.05, Ref.06, Ref.07, Ref.08, Ref.09, Ref.11, Ref.14, Ref.15, Ref.17, Ref.18, Ref.19, Ref.20,
+Ref.21, Ref.23, Ref.24, Ref.25
+1.    Physical features of the project was checked through the on-site visit on 09 Nov 2021 and
+
+                                               4
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+two HOBs of CARBOROBOT C300 type, with serial number of 2014/580 and 2014/585 were
+in place as per registered PDD. The School #118 and Kindergarten # 209 were supplied with a
+heat energy produced by the project HOBs, from October 2014 until 15 May 2021,
+2.   The monitoring was based on the actual measurement using measuring equipment
+(Monitoring Option C), was performed, according to the registered PDD.
+3.     Measuring equipment of the parameters to be monitored, is the Heatmeter, The Heatmeter
+consists of 1 flow sensor, 2 temperature sensors, calculation unit with display and datalogger
+according to the registered PDD. Verification team confirmed the existence of two Heat meters
+Multical- 602C type, with serial numbers of 69710720 and 69710721, which were installed at
+the monitoring points as per the registered PDD and the Monitoring plan sheet.
+4. Parameters monitored ex-post are the net heat quantity supplied by the project HOB during
+the monitoring period - PHp and total hours of project HOB operation during the monitoring
+period-HMPp. The verification team determined that the measuring of the heat quantity was
+continuously done by the heatmeter, recording of measured values (data) in the datalogger were
+every hour. The data input in the computer's database was daily. Total hours of project HOB
+operation were identified by the monitoring period. Thus the measurement's method and
+procedure were performed appropriately in line with the registered PDD.
+5.     Monitoring Structure of Project participants was identified through the interview with the
+Project Manager, with officers of Anu Service Co.,Ltd and review on MoC submitted to the
+TPE by the Project participant on 01 November 2021. The monitoring structure is as below:
+1)        Mr. Tabata Toru - Project Manager
+2)        Mr. Kuwahara Fumihiko - Project Manager
+3)        Mr. T.Narankhuu - Senior engineer
+4)        Mrs. D.Gantsetseg - Civil engineer and QA/QC team officer
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No issues were raised.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team confirmed, the Project implementation was in accordance with the
+registered PDD during the monitoring period, and no change was found from the registered
+PDD.
+
+
+C.3. Compliance of calibration frequency and correction of measured values with related
+requirements
+<Means of verification>
+The Verification team assessed whether the calibration frequency and correction of measured
+
+                                                5
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+values comply with the related requirements through Document review and Follow-up actions
+(on-site visit and interviews) with Evidences: Ref.13, Ref.25, Ref.26, Ref.28
+
+
+1. The parameters were measured by the Heatmeter, Multical-602 C. Verifier determined that
+the Heat meters were calibrated on 14 September 2018 by the Certification Laboratory of
+Mongolian Agency for Standard, Metrology. The validity period of this verification is the 14
+September 2022. The Heatmeter's installation has verified and sealed by the Authorized
+inspector, as required by the related standard of Mongolia,
+2. The verification team assessed the measured values in the database of the Project participant
+(Anu Service Co., Ltd) and determined that the set of measured data were within acceptable
+range including Heat energy, flow rate, hot water temperatures in the pipes and confirmed
+absence of missed data values during the monitoring period, thus the correction of measured
+values was not required.
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No CARs, CLs, FARs have been raised by Verification team.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team confirms compliance of the calibration frequency of the monitoring
+equipment with related requirements of the "Law on Guarantee the Uniformity of
+Measurement" and requirements of the rule "List of measuring instruments subject compulsory
+metrological control"(Order #A/384/2014) of Chairman of the Mongolian Agency for
+Standardization and Metrology. Verification team confirms the correction of measured values
+was not required.
+
+
+C.4. Assessment of data and calculation of GHG emission reductions
+<Means of verification>
+The verification team assessed data and calculation of GHG emission reductions through
+Document review and Follow-up actions (on-site visit and interviews) with Evidences: Ref.04,
+Ref.05, Ref.06, Ref.07, Ref.08, Ref.11, Ref.16 and Ref.25.
+
+
+1.Monitoring period
+The verification team determined the monitoring periods relating to this Verification, for
+2018-2020 years were as follow:
+- from 15 September 2018 till 31 December 2018,
+- from 01 January 2019 till 15 May 2019,
+- from 15 September 2019 till 31 December 2019,
+
+                                                6
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+- from 01 January 2020 till 21 April 2020,
+- from 15 September 2020 till 31 December 2020
+
+
+2. Data assessment
+The data was checked through a review of the database of the PP (Anu Service Co.,Ltd),
+periodic review notes of the HOB manager. There were used means of data audit, including
+comparing data of certain days with data of similar date of the previous year, checking variation
+and range of data value within days and months and checking an abnormal values.
+
+
+The total heat quantity produced by project HOB is measured every 15 minutes and recorded in
+the data logger built in the heat meter, thus the Datalogger calculates and records the total heat
+quantity produced by the HOB from the start of monitoring to the moment of a particular
+measurement. Measured parameters of the Heat meter are: Meter Number, Readout date &
+time, Heat energy quantity (GJ), Volume of water, Hour counter (hrs), Current flow
+temperature, Current return temperature, Comsumed power (MW), Current flow rate (m3/h).
+
+
+The Datalogger's display shows measured values, which can be observed by the Fireman and
+other responsible officers. Direct transmission of data from data logger of the Heat meter to the
+office of Anu Service Co., Ltd., through the internet was available during the whole monitoring
+period. The received data were exported into Excel sheet in the database of PP (Anu Service
+Co.,Ltd were stored, set of 24 hrs data has been transferred to the office of Suuri Keikaku
+Co.,Ltd in Tokyo.
+
+
+The Verification team determined that the measuring and data recording of the monitored
+parameters were continuous, without interrupt due to the heat meter's data logger with a battery
+and no data missing and no abnormal values were found,
+
+
+3.   Calculation of GHG Emission Reductions
+     The verification team verified the corresponding Monitoring Report sheet and calculation
+formulas of the GHG emission reductions of the applied methodology and determined that they
+were used without modification and alteration for the calculation of GHG ER. The ex-ante
+parameters used in the calculation were correct, without any errors, omissions or
+misrepresentations.
+       Ex-ante parameters used for calculation are:
+RPC p=1.0 kW-Rated power consumption of the project HOB,
+EF CO2, grid =1.1030 tCO2/MWh (CO2 emission factor of the Grid electricity consumed by
+project HOB)
+
+                                                7
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+EF CO2, coal = 0.0909 tCO/GJ        (CO2 Emission factor of coal used in HOB),
+ƞ = 0.533 - (Boiler-efficiency of Reference HOB)
+ƞ = 0.610 - ( Boiler-efficiency of Project HOB)
+
+
+4. The verified amount of ERs
+The verified amount of Emission reductions achieved during the monitoring periods are:
+-     26 tons of CO2e for the period from 15 September 2018 till 31December 2018,
+-     33 tons of CO2e for the period from 01 January 2019 till 15 May 2019,
+-     27 tons of CO2e for the period from 15 September 2019 till 31 December 2019,
+-     30 tons of CO2e for the period from 01 January 2020 till 21 April 2020,
+-     23 tons of CO2e for the period from 15 September 2020 till 31 December 2020
+
+
+5.    Monitored values provided in the Monitoring report has been checked as listed below:
+
+
+
+    Parameters   Monitored values   Method to check values in the monitoring report with sources
+    PHp          1) 1602 GJ for 1. Assessment of monitored values against values on data
+                 Second half of sheets in the Project Participants database and values of
+                 2018,              Heat meter's display during on-site visit assessment,
+                 2) 3665 GJ for 2. Comparison the value of Heat meter's installed in the
+                 2019,              main outgoing hot water pipe with the sum of values of the
+                 3) 3475 GJ for Heat meter's of two separate HOBs,
+                 2020
+    HMPp         1) 5148 hrs for 1. Assessment of monitored values against values on data
+                 Second half of sheets in the Project Participants database,
+                 2018,              2. Calculation of worked hrs of the HOB, from heating
+                 2) 11604 hrs for supply start till heating stop date (time).
+                 2019,              3. Assessment of information of the Heating supply
+                 3) 13026 hrs for contracts,          interview with the related persons and
+                 2020               consumer's representative about HOB operation period.
+    NA           NA                 NA
+
+
+
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+CAR01. The total hours of the project HOBs operation (HMPp) for the monitoring period 2020
+Second half was not determined correctly and accordingly, the ER was not determined
+
+                                                  8
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+correctly.
+CAR01 was closed out because the PP has performed the requested correction.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The Verification team confirmed the fair representation of reported values and calculation of
+GHG emission reductions in the monitoring report and has no material errors.
+
+
+C.5. Assessment of avoidance of double registration
+<Means of verification>
+The verification team checked whether the project has not been registered under other
+international climate mitigation mechanisms through document review and website review,
+with Evidence: Ref.15 and Ref.27.
+Project participant was submitted the declaration letter for avoidance of double registration of
+the project in other international climate mitigation mechanisms in the Modalities of
+Communication Statement to the Joint committee and written confirmation to the TPE.
+Verification team cross-checked it through the review on websites of Clean Development
+Mechanism (CDM), Verified Carbon Standard Association (VCSA) and Gold Standard
+Foundation (GSF) and determined that no project with similar technology had registered in an
+international climate mitigation mechanisms, from Mongolia.
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No issue was raised by Verifiers.
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+The verification team confirmed that the project had not registered under other international
+climate mitigation mechanisms.
+
+
+C.6. Post registration changes
+<Means of verification>
+Verifiers assessed whether the Project has been changed from the registered PDD through
+Document review and Follow-up action (on-site visit and interviews ) with Evidence: Ref.02,
+Ref.14, Ref.17, Ref.18, Ref.19, Ref.20, Ref.21 and Ref.27.
+the verification team identified that the Project has not changed after its registration through the
+review on PDD, written confirmation of the PP, on-site assessment and interviews.
+<Findings>
+Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+No issue was raised by TPE.
+
+                                                 9
+                                                                   JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+<Conclusion based on reporting requirements>
+Please state conclusion based on reporting requirements.
+Verification team confirmed that the project has not changed from the registered PDD and
+Methodology.
+
+
+
+
+D. Assessment of response to remaining issues
+An assessment of response to the remaining issues including FARs from the validation and/or
+previous verification period, if appropriate
+No FAR was raised from the previous verification of the project.
+
+
+
+
+                                               10
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+
+E. Verified amount of emission reductions achieved
+
+Year       Verified       Reference Verified Project Emissions Verified       Emission
+           Emissions (tCO2e)        (tCO2e)                    Reductions (tCO2e)
+2013
+2014
+2015
+2016
+2017
+2018       273 for the Second half of    247 for the Second half of   26 for the Second half of
+                                  2018                        2018                        2018
+2019                              624                          564                          60
+2020                              592                          539                          53
+2021
+2022
+2023
+2024
+2025
+2026
+2027
+2028
+2029
+2030
+Total (tCO2e)                                                                              139
+
+
+
+F. List of interviewees and documents received
+F.1. List of interviewees
+1. Kuwahara Fumihiko, Project Manager , Suuri Keikaku Co.,Ltd , Japan, interviewed
+on 08 November 2021,
+2. D.Gantsetseg, Civil Engineer, Anu Service Co., Ltd, interviewed on 08 June 2018,
+3. Ts. Munkhtor, Director of School #118, Ulaanbaatar city, Interviewed on 09 November 2021,
+4. D.Bideriya, HOB''s Guard, Anu Service Co.,Ltd, interviewed on 09 November 2021,
+
+
+
+
+F.2. List of documents received
+
+                                               11
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+1.    Ref.01; JCM Approved Methodology _MN_AM002_ver01.0
+2.    Ref.02; JCM_MN_F_PDD_ver01.0_MN001
+3.    Ref.03; Validation Report_MN001_118th school HOB_ ver02.0_20150627
+4.    Ref.04; JCM_MN_AM002_ver01.0_MN001_YR2018SecondHalf
+5.    Ref.05; JCM_MN_AM002_ver01.0_MN001_YR2019FirstHalf
+6.    Ref.06; JCM_MN_AM002_ver01.0_MN001_YR2019SecondHalf
+7.    Ref.07; JCM_MN_AM002_ver01.0_MN001_YR2020FirstHalf
+8.    Ref.08; JCM_MN_AM002_ver01.0_MN001_YR2020SecondHalf
+9.    Ref.09; [confidential] HOB Operation and Maintenance Manual
+10.   Ref.10; [confidential]_Maintenance Manual_CARBOROBOT
+11.   Ref.11; Heat supply contract 118th school
+12.   Ref.11; Heat supply contract 209th kindergarten
+13    Ref.12; Heat service valuation by customers
+14.   Ref.13; Calibration certificate of the Heatmeters
+15.   Ref.14; Letter (valuation ) of 118th school's Director
+16.   Ref.15; JCM_MN_F_MoC_ver01.0_SUR_118thSchool_20211101
+17.   Ref.16; Recommendation letter for Heating service stoppage 2020.04.20
+18.   Ref.17; Document review report
+19.   Ref.18; On-site assessment report
+20.   Ref.19; Minute of interview Mr.F.Kuwahara 2021_11_08
+21.   Ref.20; Minute of interview Ms.D.Gantsetseg 2021_11_08
+22.   Ref.21; Minute of interview Mr. Biderya 2021_11_09
+23.   Ref.22; [confidential] Improvement Manual of HOB from SUR_MN
+24    Ref.23; Minutes of interview Mr.Ts.Munktur 2021_11_09
+25.   Ref.24; Specifications of HOBs
+26.   Ref.25; MN001_Heatmeter Data 2018-2021
+27.   Ref.26; Report for installation of Heatmeter
+28.   Ref.27; Confirmation letter for the avoidance of double registration&no change
+29.   Ref.28; "List of measuring instruments subject compulsory metrological control"
+      Order #A/384/2014, Chairman of the MASM
+30.   Ref.29; JCM_MN_Vrf_Rep 118th school HOB 2018 First half
+31.   Ref.30; Letter (valuation) of 209th kindergarten's Chief
+
+
+
+
+                                            12
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+
+Annex Certificates or curricula vitae of TPE’s verification team members, technical
+experts and internal technical reviewers
+
+
+Please attach certificates or curricula vitae of TPE’s validation team members, technical experts
+and internal technical reviewers.
+
+
+
+
+                                               13
+        CURRICULUM VITAE OF THE VERIFICATION TEAM MEMBERS
+
+
+1. Myatraaz NATSAGBADAM
+
+Academic Background:
+   • Master’s degree on Information technology, Mongolian University of Sciences and
+       Technology, 1999,
+   • Diploma on Electronic Engineer, Technical University of Bulgaria, 1982,
+Work Experiences:
+2015- Present: Director of Low Carbon Technology Center, NGO;
+2009-2014:     Head of Research and Project’s Division, National Renewable Energy Center;
+2000-2005: Engineer of information technology, Cultural Heritage Center;
+1982-1999:     Researcher, Institute of Physics and Technology, Mongolian Academy of
+Sciences
+
+She has involved in Demonstration Projects for Monitoring Reporting and Verification of
+GHG ERs implemented in Mongolia with the support of the Ministry of Environment of
+Japan and Japanese Companies in 2012-2013. She has been worked as the Team leader in the
+Validation activity of the JCM’s project MN001. Installation of high-efficiency Heat Only
+Boilers in 118th School of Ulaanbaatar City” in 2015. After she has worked as the consultant
+for MRV system establishment of the project “Nationally Appropriate Mitigation Action of
+Construction Sector in Mongolia” during 2017-2019.
+
+
+2. Sukhee TAIVAN
+
+Academic Background:
+   • Certificate on the Basic Hardware Engineering course for the Honeywell –DCS
+      System Plant Scape, Brandenburg, Germany, Jan.- March, 1999;
+   • Diploma on Automation Engineer, Technical University in Dresden, Germany 1974-
+      1981;
+Work Experiences:
+2015-Present: Freelancer Consultant;
+2003-2015: Project Manager, Mongol Erdem Co., Ltd, Mongolia;
+1997-2003: Senior Engineer, Measurement &Automation Division of the MCS
+              International Co., Ltd, Mongolia;
+1982-1997: Senior Engineer of Department for Printed Circled Board / PCB/ Production,
+              Monel Co., Ltd, Mongolia;
+
+He has been worked as the Project manager and Consultant for the projects: “ Rehabilitation
+of the Choibalsan Heat and Power Plant“ Stage 1 and 2 (1998-2002), “Ukhaa Hudag 18MW
+Power Plant”(2010-2011), Oyu Tolgoi LLC financed Project “SG PP (2011-2012). Also he
+has worked as the Local consultant for the projects “Rehabilitation of the 110kV Switchyards
+in the Power Plant 3 and Power Plant 4 of Ulaanbaatar”(2003-2005), “Rehabilitation of the
+110kV Switchyard in the Power Plant Darkhan”(2005-2009).
+3. Danzanshadav BAASANSUREN
+
+Academic Background:
+    • Master of science in Engineering, Ural State Technical University, Russia 2014;
+    • Diploma in Engineering, Ural State Technical University, 1995;
+Work Experiences:
+2018- Present: Energy auditor;
+2014-2019:     Researcher, Mongolian Energy Economics Institute;
+2010-2014:     Dispatcher engineer of distribution grid, Erchim Suljee LLC;
+1997-2010:     Dispatcher engineer of transmission grid, National Power Transmission Grid
+State Owned Stock Company
+

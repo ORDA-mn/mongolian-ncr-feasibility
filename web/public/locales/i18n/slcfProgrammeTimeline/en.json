@@ -17,11 +17,11 @@
   "pddSubmttedTitle": "Project Design Document Created",
   "pddSubmittedDescription": "Project Design Document was created by {}",
 
-  "pddRejectedICTitle": "Project Design Document Rejected by Independent Certifier",
+  "pddRejectedICTitle": "Project Design Document Rejected by Third-Party Verifier",
   "pddRejectedDNATitle": "Project Design Document Rejected by DNA",
   "pddRejectedDescription": "Project Design Document was rejected by {}",
 
-  "pddApprovedICTitle": "Project Design Document Accepted by Independent Certifier",
+  "pddApprovedICTitle": "Project Design Document Accepted by Third-Party Verifier",
   "pddApprovedDNATitle": "Project Design Document Accepted by DNA",
   "pddApprovedDescription": "Project Designed Document was approved by {}",
 
@@ -31,8 +31,8 @@
   "validationReportRejectedTitle": "Validation Report Rejected",
   "validationReportRejectedDescription": "The Validation Report was rejected by {}",
 
-  "validationReportApprovedTitle": "Validation Report Rejected",
-  "validationReportApprovedDescription": "The Validation Report was rejected by {}",
+  "validationReportApprovedTitle": "Validation Report Approved",
+  "validationReportApprovedDescription": "The Validation Report was approved by {}",
 
   "authorisedTitle": "Project Registered",
   "authorisedDescription": "The project was registered under UNDP",

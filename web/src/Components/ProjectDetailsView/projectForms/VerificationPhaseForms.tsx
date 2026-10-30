@@ -1,7 +1,6 @@
 import { Button, Col, Row, Steps, Tag } from "antd";
 import "./projectForms.scss";
 import * as Icon from "react-bootstrap-icons";
-import { ActivityStateEnum } from "../../../Definitions/Enums/programmeStage.enum";
 import moment from "moment";
 import { FormMode } from "../../../Definitions/Enums/formMode.enum";
 import { CompanyRole } from "../../../Definitions/Enums/company.role.enum";
@@ -16,10 +15,11 @@ import { DocumentEnum } from "../../../Definitions/Enums/document.enum";
 import { useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "../../../Config/uiRoutingConfig";
 import {
-  CloseCircleFilled,
-  CloseCircleOutlined,
-  CloseOutlined,
-} from "@ant-design/icons";
+  getCycleCurrentStep,
+  getMonitoringStepIcon,
+  getVerificationStepIcon,
+  isCycleCreditIssued,
+} from "../activityCycleSteps.util";
 
 export interface Iactivity {
   stage: string;
@@ -91,6 +91,9 @@ const VerificationPhaseForms = (props: IVerificationPhaseForms) => {
 
         // verificationPermissions.push(tempVerificationReportPermissions as IPermissionsState);
 
+        const monitoringIcon = getMonitoringStepIcon(activity.stage);
+        const verificationIcon = getVerificationStepIcon(activity.stage);
+
         const temp = [
           {
             title: (
@@ -128,26 +131,8 @@ const VerificationPhaseForms = (props: IVerificationPhaseForms) => {
               </>
             ),
             icon: (
-              <span
-                className={
-                  activity.stage ===
-                  ActivityStateEnum.MONITORING_REPORT_UPLOADED
-                    ? "step-icon-submitted"
-                    : activity.stage ===
-                      ActivityStateEnum.MONITORING_REPORT_REJECTED
-                    ? "step-icon-rejected"
-                    : "step-icon-completed"
-                }
-              >
-                {activity.stage ===
-                ActivityStateEnum.MONITORING_REPORT_UPLOADED ? (
-                  <Icon.FileText />
-                ) : activity.stage ===
-                  ActivityStateEnum.MONITORING_REPORT_REJECTED ? (
-                  <CloseOutlined />
-                ) : (
-                  <Icon.Check />
-                )}
+              <span className={monitoringIcon.className}>
+                {monitoringIcon.icon}
               </span>
             ),
           },
@@ -187,32 +172,8 @@ const VerificationPhaseForms = (props: IVerificationPhaseForms) => {
               </>
             ),
             icon: (
-              <span
-                className={
-                  activity.stage ===
-                  ActivityStateEnum.VERIFICATION_REPORT_UPLOADED
-                    ? "step-icon-submitted"
-                    : activity.stage ===
-                      ActivityStateEnum.VERIFICATION_REPORT_REJECTED
-                    ? "step-icon-rejected"
-                    : activity.stage ===
-                      ActivityStateEnum.VERIFICATION_REPORT_VERIFIED
-                    ? "step-icon-completed"
-                    : "step-icon-pending"
-                }
-              >
-                {activity.stage ===
-                ActivityStateEnum.VERIFICATION_REPORT_UPLOADED ? (
-                  <Icon.FileText />
-                ) : activity.stage ===
-                  ActivityStateEnum.VERIFICATION_REPORT_REJECTED ? (
-                  <CloseOutlined />
-                ) : activity.stage ===
-                  ActivityStateEnum.VERIFICATION_REPORT_VERIFIED ? (
-                  <Icon.Check />
-                ) : (
-                  <Icon.Hourglass />
-                )}
+              <span className={verificationIcon.className}>
+                {verificationIcon.icon}
               </span>
             ),
           },
@@ -251,8 +212,7 @@ const VerificationPhaseForms = (props: IVerificationPhaseForms) => {
               </span>
             </Col>
             <Col md={6} className="tag-col">
-              {activity.stage ===
-              ActivityStateEnum.VERIFICATION_REPORT_VERIFIED ? (
+              {isCycleCreditIssued(activity.stage) ? (
                 <Tag color="blue">Credit Issued</Tag>
               ) : (
                 <Tag color="gold">Pending</Tag>
@@ -262,19 +222,7 @@ const VerificationPhaseForms = (props: IVerificationPhaseForms) => {
             <div className="activity-container">
               <Steps
                 direction="vertical"
-                current={
-                  activity.stage ===
-                    ActivityStateEnum.MONITORING_REPORT_REJECTED ||
-                  activity.stage ===
-                    ActivityStateEnum.MONITORING_REPORT_UPLOADED ||
-                  activity.stage ===
-                    ActivityStateEnum.MONITORING_REPORT_VERIFIED
-                    ? 0
-                    : activity.stage ===
-                      ActivityStateEnum.VERIFICATION_REPORT_VERIFIED
-                    ? 2
-                    : 1
-                }
+                current={getCycleCurrentStep(activity.stage)}
                 items={items[index]}
               />
             </div>

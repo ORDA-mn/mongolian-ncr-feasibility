@@ -67,6 +67,13 @@ const StepperComponent = (props: CustomStepsProps) => {
 
   const [disableFields, setDisableFields] = useState<boolean>(false);
 
+  // Phase 4.5: MRV Gateway Verification result, loaded from the
+  // document's content in VIEW/VERIFY mode. Deliberately kept as
+  // component state rather than a Form field — Form.useWatch does not
+  // reliably pick up a value that was never associated with a rendered
+  // Form.Item anywhere in the form (see AppendixStep.tsx).
+  const [mrvGatewayVerification, setMrvGatewayVerification] = useState<any>();
+
   const [values, setValues] = useState({
     projectRefId: id,
     name: "monitoringReport",
@@ -268,57 +275,102 @@ const StepperComponent = (props: CustomStepsProps) => {
               data.data.basicInformation
             );
 
-            let basicInformation = basicInformationMapDataToFields(
-              data.data.projectDetails
-            );
-            console.log(
-              "-----------state getview monitoring-----------",
-              state
-            );
-            const docVersions =
-              state?.documents?.[DocumentEnum.MONITORING as any]?.version;
-            const latestVersion = docVersions ? docVersions + 1 : 1;
-            console.log("------------latest version-----------", latestVersion);
-            if (state?.mode === FormMode.EDIT) {
-              basicInformation = {
-                ...basicInformation,
-                bi_versionNoOfMR: latestVersion,
-              };
-            }
-            basicInformationForm.setFieldsValue(basicInformation);
-
-            const projectActivity = projectActivityMapDataToFields(
-              data.data.projectActivityDetails
-            );
-            projectActivityForm.setFieldsValue(projectActivity);
-
-            const implementationOfProjectActivityDetails =
-              implementationOfProjectAcitivityMapDataToFields(
-                data.data.implementationOfProjectActivityDetails
+            // One try/catch per section on purpose: a throw in any single mapper
+            // must cost that section only, and say so, instead of blanking the
+            // whole report the way a shared catch did.
+            try {
+              let basicInformation = basicInformationMapDataToFields(
+                data.data.projectDetails
               );
-            implementationStatusForm.setFieldsValue(
-              implementationOfProjectActivityDetails
-            );
+              console.log(
+                "-----------state getview monitoring-----------",
+                state
+              );
+              const docVersions =
+                state?.documents?.[DocumentEnum.MONITORING as any]?.version;
+              const latestVersion = docVersions ? docVersions + 1 : 1;
+              console.log(
+                "------------latest version-----------",
+                latestVersion
+              );
+              if (state?.mode === FormMode.EDIT) {
+                basicInformation = {
+                  ...basicInformation,
+                  bi_versionNoOfMR: latestVersion,
+                };
+              }
+              basicInformationForm.setFieldsValue(basicInformation);
+            } catch (error) {
+              console.error("error mapping basicInformation", error);
+            }
 
-            const descriptionOfMonitoringReport = descriptionOfMMapDataToFields(
-              data.data.descriptionOfMonitoringReport
-            );
-            descriptionOfMonitoringForm.setFieldsValue(
-              descriptionOfMonitoringReport
-            );
+            try {
+              const projectActivity = projectActivityMapDataToFields(
+                data.data.projectActivityDetails
+              );
+              projectActivityForm.setFieldsValue(projectActivity);
+            } catch (error) {
+              console.error("error mapping projectActivity", error);
+            }
 
-            const dataAndParameterDetails = dataAndParametersMapDataToFields(
-              data.data.dataAndParameterDetails
-            );
-            dataAndParametersForm.setFieldsValue(dataAndParameterDetails);
+            try {
+              const implementationOfProjectActivityDetails =
+                implementationOfProjectAcitivityMapDataToFields(
+                  data.data.implementationOfProjectActivityDetails
+                );
+              implementationStatusForm.setFieldsValue(
+                implementationOfProjectActivityDetails
+              );
+            } catch (error) {
+              console.error(
+                "error mapping implementationOfProjectActivityDetails",
+                error
+              );
+            }
 
-            const calcEmissionReductions = calcEmissionReductionMapDataToFields(
-              data.data.calcEmissionReductions
-            );
-            qualificationForm.setFieldsValue(calcEmissionReductions);
+            try {
+              const descriptionOfMonitoringReport =
+                descriptionOfMMapDataToFields(
+                  data.data.descriptionOfMonitoringReport
+                );
+              descriptionOfMonitoringForm.setFieldsValue(
+                descriptionOfMonitoringReport
+              );
+            } catch (error) {
+              console.error(
+                "error mapping descriptionOfMonitoringReport",
+                error
+              );
+            }
 
-            const appendix = AnnexureMapDataToFields(data.data.appendix);
-            annexuresForm.setFieldsValue(appendix);
+            try {
+              const dataAndParameterDetails = dataAndParametersMapDataToFields(
+                data.data.dataAndParameterDetails
+              );
+              dataAndParametersForm.setFieldsValue(dataAndParameterDetails);
+            } catch (error) {
+              console.error("error mapping dataAndParameterDetails", error);
+            }
+
+            try {
+              const calcEmissionReductions =
+                calcEmissionReductionMapDataToFields(
+                  data.data.calcEmissionReductions
+                );
+              qualificationForm.setFieldsValue(calcEmissionReductions);
+            } catch (error) {
+              console.error("error mapping calcEmissionReductions", error);
+            }
+
+            try {
+              const appendix = AnnexureMapDataToFields(data.data.appendix);
+              annexuresForm.setFieldsValue(appendix);
+            } catch (error) {
+              console.error("error mapping appendix", error);
+            }
+
+            annexuresForm.setFieldsValue({ mrvSourced: data.data.mrvSourced });
+            setMrvGatewayVerification(data.data.mrvGatewayVerification);
           }
         } catch (error: any) {
           console.log("-------error--------", error);
@@ -339,6 +391,13 @@ const StepperComponent = (props: CustomStepsProps) => {
         data: {
           ...safeClone(values.data),
           appendix: appendixVals,
+          // Phase 4.5: the MRV gateway check reads `content.mrvSourced` at the
+          // TOP level (document-management.service.ts:549), but the appendix
+          // step nests the flag under `appendix`. Without this line the
+          // condition is always undefined, the gateway never runs, and every
+          // report stores {verified: null, source: null, checkedAt: null} —
+          // the badge reads N/A even when the submitter ticked the box.
+          mrvSourced: appendixVals?.mrvSourced,
         },
       };
 
@@ -546,6 +605,7 @@ const StepperComponent = (props: CustomStepsProps) => {
           handleValuesUpdate={submitForm}
           documentId={documentId}
           handleLoading={handleLoading}
+          mrvGatewayVerification={mrvGatewayVerification}
         />
       ),
     },

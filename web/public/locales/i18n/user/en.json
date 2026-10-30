@@ -14,13 +14,13 @@
   "filterByRole": "Filter by Role",
   "filterByCompanyRole": "Filter by Organisation Type",
   "gov": "Government",
-  "certifier": "Certifier (VVB)",
+  "certifier": "Third-Party Verifier (VVB)",
   "all": "All",
   "developer": "Project Developer",
   "min": "Ministry",
   "ClimateFund": "{{countryName}} Climate Fund",
   "ExecutiveCommittee": "Executive Committee",
-  "ic": "Independent Certifier",
+  "ic": "Third-Party Verifier",
   "dna": "Designated National Authority",
   "pd": "Project Developer"
 }

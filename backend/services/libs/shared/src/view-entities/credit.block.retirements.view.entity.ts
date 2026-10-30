@@ -23,7 +23,7 @@ import { CreditTransactionStatusEnum } from "../enum/credit.transaction.status.e
       LEFT JOIN project_entity p ON ct."projectRefId" = p."refId"
       LEFT JOIN company s ON ct."senderId" = s."companyId"
       LEFT JOIN country ON ct."country" = country."alpha2"
-      WHERE ct."type" = 'Retired'
+      WHERE ct."type" IN ('Retired', 'VoluntaryCancellation')
     `,
 })
 export class CreditBlockRetirementsViewEntity {

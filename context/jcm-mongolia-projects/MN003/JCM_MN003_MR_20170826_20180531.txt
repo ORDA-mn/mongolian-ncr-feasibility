@@ -1,0 +1,376 @@
+                                                                                                                                                                                      Monitoring Spreadsheet: JCM_MN_AM003_ver02.0
+                                                                                                                                                                                                            Reference Number: MN003
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+      (a)        (b)         (c)                  (d)               (e)         (f)          (g)           (h)                                                 (i)                                               (j)              (k)
+   Monitorin Monitoring                                Monitored                        Monitoring      Source of                                                                                           Monitoring           Other
+                        Parameters Description of data                         Units                                                       Measurement methods and procedures
+   g period point No.                                   Values                           option           data                                                                                              frequency          comments
+
+
+
+
+                                        Quantity of the                                                              The amount of electricity generation by the solar PV system is measured by the
+                                                                                                                                                                                                                         Input on
+                                        electricity generated                                                        electricity meter installed at the project site of the solar PV system.
+  26/08/2017~                                                                                        Measured                                                                                               Monthly      "MRS(input_s
+                    (1)   EGi,p         by the project solar         2,396 MWh/p        Option C                     The electricity meter is selected according to the Power Purchase Agreement. The
+  31/12/2017                                                                                         data                                                                                                   recording    eparate)"
+                                        PV system i during                                                           electricity meter has certification issued by the corresponding agency of Mongolia.
+                                                                                                                                                                                                                         sheet
+                                        the period p                                                                 The reading of electricity meter is recorded manually by operator.
+                                                                                                                     Facility manager carries out the double check of input data every month.
+
+
+
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                       (c)         (d)                                                              (e)                                                                     (f)
+                                                                Estimated
+        Parameters                Description of data                          Units                                                      Source of data                                                         Other comments
+                                                                 Values
+
+
+
+                                                                                        The PV system of the proposed project activity is connected to the national grid (CES) including through internal
+                                                                                        grid which is not connected to a captive power generator, EFREgrid, 0.797 tCO2/MWh is applied based on the
+                                                                                        applied methodology.
+                          Reference CO2 emission factor for                                                                                                                                                          Input on
+           EFRE,i                                                         - tCO2/MWh
+                          the project solar PV system i                                                                                                                                                     "MPS(input_separate)" sheet
+
+
+
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions       Units
+  26/08/2017〜31/12/2017                              1,909 tCO2/p
+
+
+[Monitoring option]
+  Option A                Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                            Monitoring Spreadsheet: JCM_MN_AM003_ver02.0
+                                                                                    Reference Number: MN003
+           Parameters monitored ex post                     Project-specific parameters fixed ex ante
+    i                            EGi,p                                             EFRE,i
+Solar PV     Quantity of the electricity generated by the    Reference CO2 emission factor for the project
+ system     project solar PV system i during the period p                   solar PV system i
+number                          MWh/p                                           tCO2/MWh
+    1                                               2,396.4                                           0.797
+    2                                                                                                 0.000
+    3                                                                                                 0.000
+    4                                                                                                 0.000
+    5                                                                                                 0.000
+    6                                                                                                 0.000
+    7                                                                                                 0.000
+    8                                                                                                 0.000
+    9                                                                                                 0.000
+   10                                                                                                 0.000
+   11                                                                                                 0.000
+   12                                                                                                 0.000
+   13                                                                                                 0.000
+   14                                                                                                 0.000
+   15                                                                                                 0.000
+   16                                                                                                 0.000
+   17                                                                                                 0.000
+   18                                                                                                 0.000
+   19                                                                                                 0.000
+   20                                                                                                 0.000
+   21                                                                                                 0.000
+   22                                                                                                 0.000
+   23                                                                                                 0.000
+   24                                                                                                 0.000
+   25                                                                                                 0.000
+   26                                                                                                 0.000
+   27                                                                                                 0.000
+   28                                                                                                 0.000
+   29                                                                                                 0.000
+   30                                                                                                 0.000
+   31                                                                                                 0.000
+   32                                                                                                 0.000
+   33                                                                                                 0.000
+   34                                                                                                 0.000
+   35                                                                                                 0.000
+   36                                                                                                 0.000
+   37                                                                                                 0.000
+   38                                                                                                 0.000
+   39                                                                                                 0.000
+   40                                                                                                 0.000
+   41                                                                                                 0.000
+   42                                                                                                 0.000
+   43                                                                                                 0.000
+   44                                                                                                 0.000
+   45                                                                                                 0.000
+   46                                                                                                 0.000
+   47                                                                                                 0.000
+   48                                                                                                 0.000
+   49                                                                                                 0.000
+   50                                                                                                 0.000
+ 51   0.000
+ 52   0.000
+ 53   0.000
+ 54   0.000
+ 55   0.000
+ 56   0.000
+ 57   0.000
+ 58   0.000
+ 59   0.000
+ 60   0.000
+ 61   0.000
+ 62   0.000
+ 63   0.000
+ 64   0.000
+ 65   0.000
+ 66   0.000
+ 67   0.000
+ 68   0.000
+ 69   0.000
+ 70   0.000
+ 71   0.000
+ 72   0.000
+ 73   0.000
+ 74   0.000
+ 75   0.000
+ 76   0.000
+ 77   0.000
+ 78   0.000
+ 79   0.000
+ 80   0.000
+ 81   0.000
+ 82   0.000
+ 83   0.000
+ 84   0.000
+ 85   0.000
+ 86   0.000
+ 87   0.000
+ 88   0.000
+ 89   0.000
+ 90   0.000
+ 91   0.000
+ 92   0.000
+ 93   0.000
+ 94   0.000
+ 95   0.000
+ 96   0.000
+ 97   0.000
+ 98   0.000
+ 99   0.000
+100   0.000
+                                                                          Monitoring Spreadsheet: JCM_MN_AM003_ver02.0
+                                                                                                Reference Number: MN003
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                               Fuel type       Value        Units     Parameter
+    Emission reductions during the period p                         N/A             1909.94833 tCO2/p           ERp
+2. Selected default values, etc.
+    The reference CO2 emission factor of electricity
+
+        The reference CO2 emission factor based on the national grid Mixed               0.797 tCO2/MWh       EFRE,grid
+
+        The reference CO2 emission factor based on the captive
+                                                                    Diesel               0.533 tCO2/MWh       EFRE,cap
+        power generator
+3. Calculations for reference emissions
+    Reference emissions during the period p                         N/A             1909.94833 tCO2/p           REp
+4. Calculations of the project emissions
+    Project emissions during the period p                           N/A                       0 tCO2/p          PEp
+
+                [List of Default Values]
+                The reference CO2 emission factor based on the
+                national grid                                             Mixed       0.797
+                (CES, WES, AUES, EES, SES)
+                The reference CO2 emission factor based on the
+                                                                       Diesel         0.533
+                captive power generator
+                                                                                                                                                                                       Monitoring Spreadsheet: JCM_MN_AM003_ver02.0
+                                                                                                                                                                                                             Reference Number: MN003
+Monitoring Report Sheet (Input Sheet) [For Verification]
+
+Table 1: Parameters monitored ex post
+      (a)        (b)         (c)                   (d)               (e)         (f)          (g)           (h)                                                 (i)                                               (j)              (k)
+   Monitorin Monitoring                                Monitored                         Monitoring      Source of                                                                                           Monitoring           Other
+                        Parameters Description of data                          Units                                                       Measurement methods and procedures
+   g period point No.                                   Values                            option           data                                                                                              frequency          comments
+
+
+
+
+                                                                                                                      The amount of electricity generation by the solar PV system is measured by the
+                                         Quantity of the
+                                                                                                                      electricity meter installed at the project site of the solar PV system.                             Input on
+                                         electricity generated
+  01/01/2018~                                                                                         Measured        The electricity meter is selected according to the Power Purchase Agreement. The       Monthly      "MRS(input_s
+                    (1)    EGi,p         by the project solar         8,748 MWh/p        Option C
+  31/05/2018                                                                                          data            electricity meter has certification issued by the corresponding agency of Mongolia.    recording    eparate)"
+                                         PV system i during
+                                                                                                                      The reading of electricity meter is recorded manually by operator.                                  sheet
+                                         the period p
+                                                                                                                      Facility manager carries out the double check of input data every month.
+
+
+
+
+Table 2: Project-specific parameters fixed ex ante
+             (a)                          (b)                        (c)         (d)                                                              (e)                                                                     (f)
+                                                                 Estimated
+        Parameters                 Description of data                          Units                                                      Source of data                                                         Other comments
+                                                                  Values
+
+
+
+                                                                                         The PV system of the proposed project activity is connected to the national grid (CES) including through internal
+                                                                                         grid which is not connected to a captive power generator, EFREgrid, 0.797 tCO2/MWh is applied based on the
+                                                                                         applied methodology.
+                           Reference CO2 emission factor for                                                                                                                                                          Input on
+           EFRE,i                                                          - tCO2/MWh
+                           the project solar PV system i                                                                                                                                                     "MPS(input_separate)" sheet
+
+
+
+
+Table3: Ex-post calculation of CO2 emission reductions
+     Monitoring Period         CO2 emission reductions           Units
+   01/01/2018〜31/05/2018                                 6,971 tCO2/p
+
+
+[Monitoring option]
+  Option A                 Based on public data which is measured by entities other than the project participants (Data used: publicly recognized data such as statistical data and specifications)
+  Option B                 Based on the amount of transaction which is measured directly using measuring equipments (Data used: commercial evidence such as invoices)
+  Option C                 Based on the actual measurement using measuring equipments (Data used: measured values)
+                                                            Monitoring Spreadsheet: JCM_MN_AM003_ver02.0
+                                                                                    Reference Number: MN003
+           Parameters monitored ex post                     Project-specific parameters fixed ex ante
+    i                            EGi,p                                             EFRE,i
+Solar PV     Quantity of the electricity generated by the    Reference CO2 emission factor for the project
+ system     project solar PV system i during the period p                   solar PV system i
+number                          MWh/p                                           tCO2/MWh
+    1                                               8,747.6                                           0.797
+    2                                                                                                 0.000
+    3                                                                                                 0.000
+    4                                                                                                 0.000
+    5                                                                                                 0.000
+    6                                                                                                 0.000
+    7                                                                                                 0.000
+    8                                                                                                 0.000
+    9                                                                                                 0.000
+   10                                                                                                 0.000
+   11                                                                                                 0.000
+   12                                                                                                 0.000
+   13                                                                                                 0.000
+   14                                                                                                 0.000
+   15                                                                                                 0.000
+   16                                                                                                 0.000
+   17                                                                                                 0.000
+   18                                                                                                 0.000
+   19                                                                                                 0.000
+   20                                                                                                 0.000
+   21                                                                                                 0.000
+   22                                                                                                 0.000
+   23                                                                                                 0.000
+   24                                                                                                 0.000
+   25                                                                                                 0.000
+   26                                                                                                 0.000
+   27                                                                                                 0.000
+   28                                                                                                 0.000
+   29                                                                                                 0.000
+   30                                                                                                 0.000
+   31                                                                                                 0.000
+   32                                                                                                 0.000
+   33                                                                                                 0.000
+   34                                                                                                 0.000
+   35                                                                                                 0.000
+   36                                                                                                 0.000
+   37                                                                                                 0.000
+   38                                                                                                 0.000
+   39                                                                                                 0.000
+   40                                                                                                 0.000
+   41                                                                                                 0.000
+   42                                                                                                 0.000
+   43                                                                                                 0.000
+   44                                                                                                 0.000
+   45                                                                                                 0.000
+   46                                                                                                 0.000
+   47                                                                                                 0.000
+   48                                                                                                 0.000
+   49                                                                                                 0.000
+   50                                                                                                 0.000
+ 51   0.000
+ 52   0.000
+ 53   0.000
+ 54   0.000
+ 55   0.000
+ 56   0.000
+ 57   0.000
+ 58   0.000
+ 59   0.000
+ 60   0.000
+ 61   0.000
+ 62   0.000
+ 63   0.000
+ 64   0.000
+ 65   0.000
+ 66   0.000
+ 67   0.000
+ 68   0.000
+ 69   0.000
+ 70   0.000
+ 71   0.000
+ 72   0.000
+ 73   0.000
+ 74   0.000
+ 75   0.000
+ 76   0.000
+ 77   0.000
+ 78   0.000
+ 79   0.000
+ 80   0.000
+ 81   0.000
+ 82   0.000
+ 83   0.000
+ 84   0.000
+ 85   0.000
+ 86   0.000
+ 87   0.000
+ 88   0.000
+ 89   0.000
+ 90   0.000
+ 91   0.000
+ 92   0.000
+ 93   0.000
+ 94   0.000
+ 95   0.000
+ 96   0.000
+ 97   0.000
+ 98   0.000
+ 99   0.000
+100   0.000
+                                                                          Monitoring Spreadsheet: JCM_MN_AM003_ver02.0
+                                                                                                Reference Number: MN003
+Monitoring Report Sheet (Calculation Process Sheet) [For Verification]
+
+1. Calculations for emission reductions                               Fuel type       Value        Units     Parameter
+    Emission reductions during the period p                         N/A             6971.80851 tCO2/p           ERp
+2. Selected default values, etc.
+    The reference CO2 emission factor of electricity
+
+        The reference CO2 emission factor based on the national grid Mixed               0.797 tCO2/MWh       EFRE,grid
+
+        The reference CO2 emission factor based on the captive
+                                                                    Diesel               0.533 tCO2/MWh       EFRE,cap
+        power generator
+3. Calculations for reference emissions
+    Reference emissions during the period p                         N/A             6971.80851 tCO2/p           REp
+4. Calculations of the project emissions
+    Project emissions during the period p                           N/A                       0 tCO2/p          PEp
+
+                [List of Default Values]
+                The reference CO2 emission factor based on the
+                national grid                                             Mixed       0.797
+                (CES, WES, AUES, EES, SES)
+                The reference CO2 emission factor based on the
+                                                                       Diesel         0.533
+                captive power generator
+

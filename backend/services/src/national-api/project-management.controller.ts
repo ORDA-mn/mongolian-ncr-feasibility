@@ -53,11 +53,18 @@ export class ProjectManagementController {
     return this.projectManagementService.getProjectById(programmeId, req.user);
   }
 
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, PoliciesGuard)
   @CheckPolicies((ability: AppAbility) =>
     ability.can(Action.Read, ProjectEntity)
   )
   @Get("logs")
   getLogs(@Query("refId") refId: string, @Request() req) {
     return this.projectManagementService.getLogs(refId);
+  }
+
+  @Get("public")
+  async getPublicProjects() {
+    return this.projectManagementService.getPublicProjects();
   }
 }

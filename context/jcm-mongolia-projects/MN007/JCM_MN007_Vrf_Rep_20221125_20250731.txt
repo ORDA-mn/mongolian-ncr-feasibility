@@ -1,0 +1,511 @@
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+                                JCM Verification Report Form
+
+
+ A. Summary of verification
+A.1. General Information
+ Title of the project                           Installation of 5MW solar PV system and
+                                                3.6MWh battery energy storage system in
+                                                Zavkhan Province
+ Reference number                               MN007
+ Monitoring period                              25/11/2022 - 31/07/2025
+ Date of completion of the monitoring report    03/03/2026
+ Third-party entity (TPE)                       TPE-MN-003         Japan     Quality    Assurance
+                                                Organization
+ Project participant contracting the TPE        Bodg River Hydroelectric Power Plant LLC
+ Date of completion of this report              02/04/2026
+
+
+A.2 Conclusion of verification and level of assurance
+ Overall verification opinion              Positive
+                                           Negative
+     Unqualified opinion             Based on the process and procedure conducted, Japan
+                                     Quality Assurance Organization (TPE’s name) provides
+                                     reasonable assurance that the emission reductions for
+                                     Installation of 5MW solar PV system and 3.6MWh battery
+                                     energy storage system in Zavkhan Province (project name)
+                                     ✓     Are free of material errors and are a fair representation
+                                           of the GHG data and information, and
+                                     ✓     Are prepared in line with the related JCM rules,
+                                           procedure, guidelines, forms and other relevant
+                                           documents
+ (If overall verification opinion is <State the reasons>
+ negative, please check below and
+ state its reasons.)
+      Qualified Opinion
+     Adverse opinion
+     Disclaimer
+
+
+
+
+                                                1
+                                                                    JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ B. Verification team and other experts
+
+
+                                                                                             On-
+                                                           Scheme           Technical
+            Name           Company           Function*                                       site
+                                                           competence*      competence*
+                                                                                             visit
+ Mr.        Sachiko                         Team
+                           JQA                                              Authorized
+ Ms.        Hashizume                       Leader
+ Mr.        Shingo                          Team
+                           JQA
+ Ms.        Maki                            Member
+ Mr.        Tadashi                         Internal
+                           JQA                                              Authorized
+ Ms.        Yoshida                         Reviewer
+Please specify the following for each item.
+* Function: Indicate the role of the personnel in the validation activity such as team leader, team
+   member, technical expert, or internal reviewer.
+* Scheme competence: Check the boxes if the personnel have sufficient knowledge on the JCM.
+* Technical competence: Indicate if the personnel have sufficient technical competence related
+   to the project under validation.
+
+
+
+ C. Means of verification, findings and conclusions based on reporting requirements
+C.1. Compliance of the project implementation and operation with the eligibility criteria of the
+applied methodology
+ <Means of verification>
+ The verification team (hereinafter “team”) assessed the conformity of the actual project and its
+ operation with the eligibility criteria of the applied methodology.
+
+
+ The JCM project “Installation of 5MW solar PV system and 3.6MWh battery energy storage
+ system in Zavkhan Province” (hereinafter “the project”) applied JCM approved methodology
+ MN_AM004_ver01.0 "Installation of solar photovoltaic system and battery energy storage
+ system" under the scheme of Joint Crediting Mechanism between Mongolia and Japan.
+  The project participants (hereinafter "PPs") are Ministry of Energy and Taishir Green Energy
+ State-Owned JSC from Mongolia. There are no participants from Japan.
+  The purpose of the project is to reduce GHG emissions by replacing electricity from fossil
+ fuel thermal power unit with renewable energy generation. The project installed a 5 MW solar
+ PV system, 3.6 MWh battery energy storage system (BESS) and energy management system
+ (EMS) connecting to the Altai-Uliastai Energy System (AUES), in Zavkhan Province. The
+ electricity generated by this solar PV system is charged to the BESS via the grid every day
+ during the day, and the rest of the electricity is supplied to the grid. The electricity charged in
+ the BESS is supplied to the grid at night when solar PV does not generate electricity.
+
+
+                                                 3
+                                                                    JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ The starting date of the project operation is 25/11/2022 and its expected operational lifetime
+is 25 years. The first monitoring period is from 25/11/2022 to 31/07/2025.
+ The verification team has assessed through the review of the sufficient documents and on-site
+visit during 09-10/12/2025 whether physical features of the project are in place and the PPs
+have operated the project as per the eligibility criteria of the applied methodology during the
+first monitoring period.
+
+
+The assessment result regarding the eligibility criteria is summarized as below:
+
+
+Criterion 1: EMS(s), BESS(s) and a solar PV system(s) are newly installed to replace a grid
+and/or captive electricity that is sourced at least from, but not limited to, one fossil fuel thermal
+power unit.
+  By reviewing the brochure and specifications of EMS, BESS and solar PV system and
+inspecting the site, it is confirmed that the EMS, BESS and solar PV system is installed in the
+project site. By reviewing the energy mix before the project implementation, it was confirmed
+that the Project replaced a grid electricity that is sourced from fossil fuel thermal power unit.
+
+
+ Criterion 2: The equipment to monitor the output power of the solar PV system(s) and
+BESS(s) is installed at the project site.
+  By reviewing the single-line diagram of the project, specifications of the monitoring
+equipment and on-site inspection, it is confirmed that the equipment to monitor the output
+power of the solar PV system(s) and BESS(s) is installed at the project site.
+
+
+ Criterion 3: The PV modules need to be certified for design qualifications (IEC 61215, IEC
+61646 or IEC 62108) and safety qualification (IEC 61730-1 and IEC 61730-2).
+  By reviewing the certificates of the PV modules, it is confirmed that the PV modules
+installed by the project have been certified for IEC 61215, IEC61730-1 and IEC 61730-2.
+
+
+ Criterion 4: In case the BESS(s) and the solar PV system(s) are not co-located, the
+transmission loss ratio between the solar PV system(s) and BESS(s) is less than 0.01 based on
+the transmission loss ratio formula derived from Ohm's law as shown below:
+
+
+TRgrid=TLgrid÷CEgrid÷CTgrid
+TLgrid=PLgrid×CTgrid
+PLgrid=3×LCgrid^2×LRgrid
+LCgrid=CEgrid÷LVgrid
+LRgrid=CRgrid×TDgrid
+
+                                                 4
+                                                                    JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+   By reviewing single-line diagram, relevant documents and on-site inspection, it was
+ confirmed that the BESS and the solar PV system are not co-located and that the transmission
+ loss ratio is 0.00053 which is less than 0.01.
+
+
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No issue raised.
+
+
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ The team concludes that the project implementation and operation complied with all eligibility
+ criteria of the applied methodology during the first monitoring period.
+
+
+C.2. Assessment of the project implementation against the registered PDD or any approved
+revised PDD
+ <Means of verification>
+ The team assessed the project implementation against the validated PDD through the review
+ of relevant documents, interview with the PPs and on-site visit.
+
+
+ The assessment results are summarized as follows:
+
+
+ [Physical features of the project]
+  It is confirmed through the review of relevant documents and on-site inspection that a 5 MW
+ solar PV system, 3.6 MWh battery energy storage system (BESS), and energy management
+ system (EMS) were installed at the project site. Start of crediting period was 25/11/2022 which
+ is the date the project started the commissioning.
+
+
+ [Monitoring points]
+ Three monitoring parameters, (2), (3) and (4), described below, are measured by the EMS, in
+ accordance with the monitoring plan.
+ (2) EG,pv: Quantity of electricity generated by Solar PV system.
+ (3) EC,pv: Quantity of PV-derived electricity sent from the grid to BESS.
+ (4) ED,pv: Quantity of PV-derived electricity discharged from BESS
+
+
+ Three monitoring parameters are measured through 2 electricity meters, one at the solar PV
+ site measuring (2) and another at the BESS measuring (3) and (4). Through document review
+ and on-site visit, the verification team confirmed that the calibrated electricity meters are in
+
+                                                  5
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ place, in line with the PDD.
+
+
+ [Monitoring structure]
+  The monitoring structure is established, and the roles and responsibilities of the personnel are
+ consistent with the description in Monitoring Structure Sheet. It is confirmed through the
+ review of relevant documents and the interview with the PPs during the site visit that the
+ monitoring activity has been implemented during the first monitoring period, in line with the
+ monitoring plan of the PDD.
+
+
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No issue raised.
+
+
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+  The team concludes that the project has been implemented and operated in accordance with
+ the PDD and monitoring plan during the first monitoring period.
+
+
+C.3. Compliance of calibration frequency and correction of measured values with related
+requirements
+ <Means of verification>
+ The electricity meters, ALPHA A1802RAL-P4GB-DW-4 accuracy 0.5S, are calibrated
+ following national regulations as stipulated in the monitoring plan. The team confirmed the
+ electricity meter calibration national law and requirement for calibration frequency of 8 year
+ interval. The calibration certificate for the electricity meters was dated 30/12/2021. Therefore,
+ the calibration of electricity meters complies with national regulations during the first
+ monitoring period of 25/11/2022-31/07/2025.
+
+
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No issue raised.
+
+
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+  The team concludes that the calibrations of the measuring equipment are properly conducted
+ in line with the monitoring plan.
+
+
+
+                                                6
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+C.4. Assessment of data and calculation of GHG emission reductions
+ <Means of verification>
+ The team has assessed the data and calculation of GHG emission reductions achieved by the
+ project activity as follow:
+
+
+ (1) Confirmation that appropriate Monitoring Report Sheet (hereinafter "MRS") of the applied
+ methodology has been used;
+ Option 2 was selected and it was confirmed through document review and on-site visit that the
+ PV system and BESS are not co-located. Through the review of MRS, it is confirmed that the
+ MRS of applied methodology is appropriately used.
+
+
+ An issue was raised and closed as mentioned in the following findings section.
+
+
+ (2) Confirmation that a set of data for the specified monitoring period was complete;
+ MRS submitted by PPs provides a set of data including the three monitoring parameters. PPs
+ explained that in the early stage of the project operation, the monitoring system was not stable
+ and many errors in the data derived from EMS were observed. Therefore, PPs decided not to
+ calculate the emission reductions for the period from 25/11/2022 to 30/09/2023. The team
+ confirms that the monitored data for the period from 01/10/2023 to 31/07/2025 provided by
+ PPs is complete.
+
+
+ (3) Description of how the TPE checked reported data;
+ The team has reviewed the correctness of monitored data in the MRS for 2022-2025, as shown
+ in Table 1. It is confirmed through the check of monitored data that the value in the MRS is
+ fully consistent with the monitored data. Emission reductions, reference emissions and project
+ emissions in the MRS are also correctly calculated.
+
+
+ (4) Assumptions used in emission calculations;
+ No assumptions have been used in emission calculations.
+
+
+ (5) Appropriate emission factors, default values, and other reference values that were applied
+ in the calculations have been justified;
+ The reference emission factor defined in the MPS was appropriately applied in the MRS which
+ was confirmed by means of document review, interview and on-site visit.
+
+
+  Parameters     Monitored values           Method to check values in the monitoring report
+                                            with sources
+
+                                                7
+                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+EG,pv,p      (25/11/2022-   Parameter values in the MRSs were cross-checked
+Monitoring   31/12/2022)    with its monthly data and daily data.
+point (2)    0 .00MWh
+             (01/01/2023-
+             31/12/2023)
+             1,606.00 MWh
+             (01/01/2024-
+             31/12/2024)
+             8,899.00 MWh
+             (01/01/2025-
+             31/07/2025)
+             5,952.70 MWh
+ECj,pv,p     (25/11/2022-   Same as above
+Monitoring   31/12/2022)
+point (3)    0 .00MWh
+             (01/01/2023-
+             31/12/2023)
+             399.80 MWh
+             (01/01/2024-
+             31/12/2024)
+             1,311.60 MWh
+             (01/01/2025-
+             31/07/2025)
+             967.70 MWh
+EDj,pv,p     (25/11/2022-   Same as above
+Monitoring   31/12/2022)
+point (4)    0.00 MWh
+             (01/10/2023-
+             31/12/2023)
+             259.40MWh
+             (01/01/2024-
+             31/12/2024)
+             834.90MWh
+             (01/01/2025-
+             31/07/2025)
+             639.00MWh
+
+
+
+                               8
+                                                                  JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ CL01: Monitoring period was not clearly described in the MRS.
+ Response by PPs: The period was clearly stated in the MRS.
+ Means of verification: Through document review, the team confirmed that the PPs stated the
+ monitoring period appropriately.
+
+
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ The team concludes that the monitored data and project-specific parameters fixed ex-ante are
+ correctly applied in the calculation of emission reductions achieved during the first monitoring
+ period, in accordance with the applied methodology and the monitoring plan of the PDD.
+
+
+C.5. Assessment of avoidance of double registration
+ <Means of verification>
+ The team received a written confirmation as MoC from the PPs which is signed by Dugar
+ Amartuvshin, Taishir Green Energy State-Owned JSC. It declares that the registered JCM
+ project is not registered under any international climate mitigation mechanisms other than
+ JCM. Therefore, the project will not result in double counting of the GHG emission reductions.
+  It is confirmed through the review of the written confirmation, the check of the relevant
+ website and the interview with the PPs that the JCM project is not registered under any
+ international climate mitigation mechanisms other than JCM.
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ No issue raised.
+ <Conclusion based on reporting requirements>
+ Please state conclusion based on reporting requirements.
+ The team concludes that the project is not registered under other international climate
+ mitigation mechanisms.
+
+
+C.6. Post registration changes
+ <Means of verification>
+ Not applicable.
+ <Findings>
+ Please state if CARs, CLs, or FARs are raised, and how they are resolved.
+ Not applicable.
+ <Conclusion based on reporting requirements>
+
+                                                9
+                                                             JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ Please state conclusion based on reporting requirements.
+ Not applicable.
+
+
+
+ D. Assessment of response to remaining issues
+An assessment of response to the remaining issues including FARs from the validation and/or
+previous verification period, if appropriate
+ No FAR was issued in the validation.
+
+
+
+
+ E. Verified amount of emission reductions achieved
+
+ Year       Verified       Reference Verified Project Emissions Verified       Emission
+            Emissions (tCO2e)        (tCO2e)                    Reductions (tCO2e)
+ 2013                              -                          -                       -
+ 2014                                  -                      -                           -
+ 2015                                  -                      -                           -
+ 2016                                  -                      -                           -
+ 2017                                  -                      -                           -
+ 2018                                  -                      -                           -
+ 2019                                  -                      -                           -
+ 2020                                  -                      -                           -
+ 2021                                  -                      -                           -
+ 2022                                 0                       0                          0
+ 2023                               996                       0                        996
+ 2024                             5,727                       0                      5,727
+ 2025                             3,824                       0                      3,824
+ 2026                                  -                      -                           -
+ 2027                                  -                      -                           -
+ 2028                                  -                      -                           -
+ 2029                                  -                      -                           -
+ 2030                                  -                      -                           -
+ Total (tCO2e)                                                                      10,547
+
+
+
+
+                                               10
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ F. List of interviewees and documents received
+F.1. List of interviewees
+ -PMU of Ministry of Energy, Mongolia
+  -Mr. Bayanjargal Sugar
+  -Mr. Altai Erdenebaatar
+  -Ms. Tserenjargal Adiyasuren
+  -Mr. Naranbat Mendsaikhan
+  -Ms. Dulguun Enkhbold
+
+
+ - Bogd River Hydroelectric Power Plant LLC
+  -Mr. Bayarmagnai Dagva, Executive director
+  -Mr. Nyamdorj Amgalanbaatar, Chief engineer
+  -Ms. Odgerel Battur, Occupational safety and health engineer
+
+
+ - Taishir Green Energy State-Owned JSC
+  -Mr. Amartuvshin Duger, Managing Director
+  -Ms. Oyun-Erdene Dagvadorj, Operations Engineer
+  -Mr. Lundeejantsan Duger, Repair part
+
+
+
+F.2. List of documents received
+ 1.   Validated PDD
+ 2.   MPS
+ 3.   MoC
+ 4.   MRS
+ 5.   JCM Project Design Document Form (JCM_MN_F_PDD_ver04.0)
+ 6.   JCM Modalities of Communication Statement Form (JCM_MN_F_MoC_ver02.0.pdf)
+ 7.   Joint Crediting Mechanism Approved Methodology MN_AM004
+      “Installation of solar photovoltaic system and battery energy storage system”
+ 8.   MPS including MSS (format) (JCM_MN_AM004_ver01.0)
+ 9.   JCM Glossary of Terms (JCM_MN_Glossary_ver02.0)
+ 10. JCM Project Cycle Procedure (JCM_MN_PCP_ver07.0)
+ 11. JCM Guidelines for Developing Project Design Document and Monitoring Report
+      (JCM_MN_GL_PDD_MR_ver04.0)
+ 12. JCM Guidelines for Validation and Verification (JCM_MN_VV_ver01.0)
+ 13. JCM Verification Report Form (JCM_MN_F_Ver_Rep_ver02.1)
+ 14. Electricity meter specification
+
+                                              11
+                                                        JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+15. Electricity meter calibration national regulation
+16. Calibration certificate
+17. Calibration frequency
+18. JCM_MNPM001_01.0_additional_information
+19. Single line diagram PV
+20. Single line diagram BESS
+21. Monthly/daily source data
+
+
+
+
+                                              12
+                                                                 JCM_MN_F_Vrf_Rep_ver02.1
+
+
+
+ Annex Certificates or curricula vitae of TPE’s verification team members, technical
+ experts and internal technical reviewers
+
+
+Please attach certificates or curricula vitae of TPE’s validation team members, technical experts
+and internal technical reviewers.
+
+
+
+
+                                               13
+

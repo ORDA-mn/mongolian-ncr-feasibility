@@ -18,6 +18,7 @@ import { SectoralScope } from "@undp/serial-number-gen";
 import { CompanyState } from "../enum/company.state.enum";
 import { GovDepartment } from "../enum/govDep.enum";
 import { Ministry } from "../enum/ministry.enum";
+import { KycStatus } from "../entities/company.entity";
 import { IsValidProvince } from "../decorators/validProvince.decorator";
 
 export class OrganisationDto {
@@ -122,11 +123,46 @@ export class OrganisationDto {
   @ApiPropertyOptional()
   address: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
   @ApiPropertyOptional()
   @MaxLength(1048576, { message: "Logo cannot exceed 1MB" })
   logo: string;
+
+  // Chapter 8.6.2 of the draft NCR regulation
+  // (context/БҮЛЭГ 8. ҮНДЭСНИЙ НҮҮРСТӨРӨГЧИЙН БҮРТГЭЛ (1).docx.md) registration
+  // document uploads — same base64-in/URL-out pattern as logo above, see
+  // docs/DEVELOPMENT_LOG.md Phase 5.
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  @MaxLength(5242880, { message: "Document cannot exceed 5MB" })
+  stateRegistrationCertificate?: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  @MaxLength(5242880, { message: "Document cannot exceed 5MB" })
+  charterDocument?: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional()
+  @MaxLength(5242880, { message: "Document cannot exceed 5MB" })
+  authorizedRepresentativeDecision?: string;
+
+  // §8.6.2.6: "хэрэв шаардлагатай бол" (if required) — optional free text.
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  @ApiPropertyOptional()
+  beneficialOwnerInfo?: string;
+
+  // Server-set only by UserService.create from KhurExchangeService, never
+  // client-supplied — same pattern as kycStatus/kycScreenedAt above.
+  khurStatus?: string;
+
+  khurCheckedAt?: number;
 
   @IsValidCountry()
   @IsOptional()
@@ -186,6 +222,13 @@ export class OrganisationDto {
   createdTime: number;
 
   geographicalLocationCordintes?: any;
+
+  // Phase 4.4: set server-side by UserService.create from
+  // KycScreeningService, never client-supplied — same pattern as
+  // createdTime/geographicalLocationCordintes above.
+  kycStatus?: KycStatus;
+
+  kycScreenedAt?: number;
 
   @IsOptional()
   @IsEnum(CompanyState, {

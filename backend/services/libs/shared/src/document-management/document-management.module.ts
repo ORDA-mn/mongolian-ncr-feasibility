@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { Logger, Module } from "@nestjs/common";
 import { DocumentManagementService } from "./document-management.service";
 import { UtilModule } from "../util/util.module";
 import { TypeOrmModule } from "@nestjs/typeorm";
@@ -14,6 +14,7 @@ import { SerialNumberManagementModule } from "../serial-number-management/serial
 import { UserCompanyViewEntity } from "../view-entities/userCompany.view.entity";
 import { DocumentsViewEntity } from "../view-entities/documents.view.entity";
 import { ActivityViewEntity } from "../view-entities/activity.view.entity";
+import { MrvGatewayService } from "../mrv/mrv-gateway.service";
 
 @Module({
   imports: [
@@ -33,7 +34,7 @@ import { ActivityViewEntity } from "../view-entities/activity.view.entity";
     UserModule,
     SerialNumberManagementModule,
   ],
-  providers: [DocumentManagementService],
+  providers: [DocumentManagementService, MrvGatewayService, Logger],
   exports: [DocumentManagementService],
 })
 export class DocumentManagementModule {}

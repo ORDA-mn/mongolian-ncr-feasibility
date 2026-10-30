@@ -1,14 +1,17 @@
 import { ViewColumn, ViewEntity } from "typeorm";
 import { ActivityStateEnum } from "../enum/activity.state.enum";
 import { DocumentTypeEnum } from "../enum/document.type.enum";
+import { ActivityVintageCreditsDto } from "../dto/activty.vintage.credits.dto";
 
 @ViewEntity({
   expression: `
-    SELECT 
+    SELECT
       a."refId",
       a."projectRefId",
       a."state" AS "stage",
       a."updatedTime" AS "activityLastUpdatedDate",
+      a."version",
+      a."creditIssued",
       jsonb_object_agg(
         d."type", 
         jsonb_build_object(
@@ -26,7 +29,7 @@ import { DocumentTypeEnum } from "../enum/document.type.enum";
       AND d1."type" IN ('MONITORING', 'VERIFICATION')
       ORDER BY d1."type", d1."version" DESC
     ) d ON true
-    GROUP BY a."refId",a."projectRefId", a."updatedTime", a."state"
+    GROUP BY a."refId",a."projectRefId", a."updatedTime", a."state", a."version", a."creditIssued"
   `,
 })
 export class ActivityViewEntity {
@@ -41,6 +44,12 @@ export class ActivityViewEntity {
 
   @ViewColumn()
   activityLastUpdatedDate: number;
+
+  @ViewColumn()
+  version: number;
+
+  @ViewColumn()
+  creditIssued: ActivityVintageCreditsDto[];
 
   @ViewColumn()
   documents: {

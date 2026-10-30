@@ -136,6 +136,16 @@ const MeansOfValidation = (props: ValidationStepsProps) => {
     return Promise.resolve();
   };
 
+  const validateOptionalPositiveNumber = async (rule, value) => {
+    const valStr = String(value).trim();
+
+    if (valStr === "" || value === null || value === undefined) {
+      return Promise.resolve();
+    }
+
+    return validatePositiveNumber(rule, value);
+  };
+
   const onFinish = async (values: any) => {
     const body: any = {
       ...values,
@@ -2113,15 +2123,7 @@ const MeansOfValidation = (props: ValidationStepsProps) => {
 
                   <Row>
                     <Col xl={15} className="col col-1">
-                      <Form.Item
-                        name="clarificationOthers"
-                        rules={[
-                          {
-                            required: true,
-                            message: "",
-                          },
-                        ]}
-                      >
+                      <Form.Item name="clarificationOthers">
                         <Input
                           placeholder={t("validationReport:others")}
                           disabled={disableFields}
@@ -2133,11 +2135,7 @@ const MeansOfValidation = (props: ValidationStepsProps) => {
                         name="finding-cl-20"
                         rules={[
                           {
-                            required: true,
-                            message: "",
-                          },
-                          {
-                            validator: validatePositiveNumber,
+                            validator: validateOptionalPositiveNumber,
                           },
                         ]}
                       >
@@ -2154,11 +2152,7 @@ const MeansOfValidation = (props: ValidationStepsProps) => {
                         name="finding-car-20"
                         rules={[
                           {
-                            required: true,
-                            message: "",
-                          },
-                          {
-                            validator: validatePositiveNumber,
+                            validator: validateOptionalPositiveNumber,
                           },
                         ]}
                       >
@@ -2175,11 +2169,7 @@ const MeansOfValidation = (props: ValidationStepsProps) => {
                         name="finding-far-20"
                         rules={[
                           {
-                            required: true,
-                            message: "",
-                          },
-                          {
-                            validator: validatePositiveNumber,
+                            validator: validateOptionalPositiveNumber,
                           },
                         ]}
                       >

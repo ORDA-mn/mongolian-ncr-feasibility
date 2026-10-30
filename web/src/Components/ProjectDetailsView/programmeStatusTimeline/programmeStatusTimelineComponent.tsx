@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { Steps } from 'antd';
+import { Collapse, Steps, Tag } from 'antd';
 import {
   CloseCircleFilled,
   NotificationOutlined,
@@ -16,7 +16,23 @@ import {
 import './programmeStatusTimelineComponent.scss';
 import * as Icon from 'react-bootstrap-icons';
 import { getProjectProposalStageEnumVal } from '../../../Definitions/Definitions/programme.definitions';
-import { ProjectProposalStage } from '../../../Definitions/Enums/programmeStage.enum';
+import {
+  ProjectProposalStage,
+  ProjectLifecycleStatus,
+} from '../../../Definitions/Enums/programmeStage.enum';
+import MockupBadge from '../../MockupBadge/mockupBadge';
+import {
+  STATUS_LABELS,
+  STATUS_TAG_COLORS,
+  isPostAuthorisationStage,
+  getPostAuthorisationStepStatus,
+  getCycleCurrentStep,
+  getCycleTag,
+  getCycleVintageYear,
+  buildCycleSteps,
+  getDispositionTags,
+  isCycleCreditIssued,
+} from '../postAuthorisationStatus.util';
 
 interface ProgrammeStatusTimelineComponentProps {
   programmeDetails: any;
@@ -263,9 +279,37 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
   const pddContent = getPDDContent(programmeDetails.projectProposalStage, t); // need to update
   const validationContent = getValidationContent(programmeDetails.projectProposalStage, t); // need to update
 
+  const projectLifecycleStatus: ProjectLifecycleStatus | undefined =
+    programmeDetails.projectLifecycleStatus;
+  const postAuthReached = isPostAuthorisationStage(projectLifecycleStatus);
+  const postAuthStepStatus = getPostAuthorisationStepStatus(projectLifecycleStatus);
+  const postAuthLabel =
+    (projectLifecycleStatus && STATUS_LABELS[projectLifecycleStatus]) ||
+    'Pending Authorisation';
+  const postAuthTagColor =
+    (projectLifecycleStatus && STATUS_TAG_COLORS[projectLifecycleStatus]) || 'default';
+  const effectiveCurrentStep = postAuthReached ? 5 : currentStep;
+
+  const activities: any[] = programmeDetails.activities || [];
+  const cyclesMostRecentFirst = [...activities].sort(
+    (a, b) => Number(b.activityLastUpdatedDate || 0) - Number(a.activityLastUpdatedDate || 0)
+  );
+  const dispositionTags = getDispositionTags(programmeDetails);
+
+  // projectLifecycleStatus (and postAuthLabel derived from it) goes stale once a
+  // later cycle starts after credits have ever been issued (see the known-limitation
+  // note on backend deriveProjectLifecycleStatus) — while
+  // the latest cycle is still in progress, prefer its own real status over the
+  // stale enum so the step subtitle doesn't contradict the accordion below it.
+  const latestCycle = cyclesMostRecentFirst[0];
+  const effectivePostAuthSubTitle =
+    latestCycle && !isCycleCreditIssued(latestCycle.stage)
+      ? getCycleTag(latestCycle).label
+      : postAuthLabel;
+
   return (
     <Steps
-      current={currentStep}
+      current={effectiveCurrentStep}
       items={[
         {
           title: t('slcfRoadmapTimeline:infTitle'),
@@ -607,6 +651,69 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
             </div>
           ),
           status: currentStep === 3 ? 'process' : currentStep > 3 ? 'finish' : 'wait',
+        },
+        {
+          title: 'Monitoring, Verification & Issuance',
+          description: (
+            <MockupBadge label="Monitoring, Verification, Issuance & Disposition Timeline">
+              <div className="item-description post-auth-badge-wrap">
+                {postAuthReached && cyclesMostRecentFirst.length > 0 ? (
+                  <>
+                    <Collapse
+                      className="cycle-accordion"
+                      defaultActiveKey={[cyclesMostRecentFirst[0].refId || '0']}
+                    >
+                      {cyclesMostRecentFirst.map((activity, index) => {
+                        const cycleNumber = cyclesMostRecentFirst.length - index;
+                        const vintage = getCycleVintageYear(activity);
+                        const cycleTag = getCycleTag(activity);
+                        return (
+                          <Collapse.Panel
+                            key={activity.refId || String(index)}
+                            header={
+                              <span className="cycle-panel-header">
+                                <span className="cycle-panel-title">
+                                  Cycle {cycleNumber}
+                                  {vintage ? ` — Vintage ${vintage}` : ''}
+                                </span>
+                                <Tag color={cycleTag.color}>{cycleTag.label}</Tag>
+                              </span>
+                            }
+                          >
+                            <Steps
+                              size="small"
+                              direction="vertical"
+                              current={getCycleCurrentStep(activity.stage)}
+                              items={buildCycleSteps(activity)}
+                            />
+                          </Collapse.Panel>
+                        );
+                      })}
+                    </Collapse>
+                    {dispositionTags.length > 0 && (
+                      <div className="disposition-summary">
+                        <span className="disposition-summary-label">Credit Disposition:</span>
+                        {dispositionTags.map((tag) => (
+                          <Tag color={tag.color} key={tag.label}>
+                            {tag.label}
+                          </Tag>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Tag color={postAuthTagColor}>{postAuthLabel}</Tag>
+                )}
+              </div>
+            </MockupBadge>
+          ),
+          subTitle: effectivePostAuthSubTitle,
+          icon: (
+            <div className="timeline-icon">
+              <LikeOutlined />
+            </div>
+          ),
+          status: postAuthStepStatus,
         },
       ]}
     />
