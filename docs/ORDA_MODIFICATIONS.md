@@ -45,9 +45,9 @@ code.
 
 | | Files |
 |---|---|
-| Added by ORDA | 275 |
+| Added by ORDA | 276 |
 | Upstream files modified by ORDA | 160 |
-| Upstream files removed by ORDA | 14 |
+| Upstream files removed by ORDA | 15 |
 
 Of the added files, 182 are reference documents in `context/`
 (public JCM project filings, the Climate Change Law, the draft NCR
@@ -128,12 +128,14 @@ the demo only), **security** and **fix** (corrections to upstream code),
 
 | File | Change | Feature # |
 |---|---|---|
+| `.github/dependabot.yml` (D) | Removed. It looked for a `package.json` at the repo root, where there is none, so every run failed. Dependency upgrades are the maintainers' call. | infra |
 | `.github/workflows/contributors.yml` (D) | Removed. It auto-generated a contributors list via upstream's bot. | infra |
 | `.github/workflows/deployment-demo.yml` (D) | Removed. It deployed to UNDP's AWS EC2/ECR with secrets this fork doesn't have. | infra |
 | `.github/workflows/deployment-test.yml` (D) | Removed for the same reason (UNDP AWS test deploy). | infra |
 | `.github/workflows/repoHygieneCheck.yml` (D) | Removed upstream's repolinter hygiene check. | infra |
 | `.github/workflows/gitleaks.yml` | Scans only the commits a push or PR adds. Upstream's history has findings, so a full scan fails every time. | infra/security |
-| `.gitignore` | Ignores `.env`, local working directories (`demo/`, `web/public/choreo/`) and `*.tsbuildinfo`. | infra |
+| `.gitleaksignore` (added) | Marks one gitleaks false positive: a table column key in `caRegisterPage.tsx`. | infra/security |
+| `.gitignore` | Ignores `.env`, `*.tsbuildinfo` and offline install bundles (`dist-deploy/`). | infra |
 | `COMMUNITY.md` | Contributors link now points at the upstream UNDP repo, not the removed workflow. | infra |
 | `README.md` | Adds a fork section and a quick start; upstream README kept below its own heading. | docs |
 | `docker-compose.yml` | Covers secrets, ports and the new service: <ul><li>Secrets come from `.env` and are required, including the DB password and JWT secrets.</li><li>Postgres binds to loopback only.</li><li>Adds a `DB_SYNCHRONIZE` switch.</li><li>The replicator restarts on failure, so a first boot recovers on its own.</li><li>Mongolian country, ministry and serial values.</li><li>Adds the `fake-external` service.</li><li>Web build args renamed from `REACT_APP_*` to `VITE_*`.</li></ul> | infra, branding, 7–10/14/15/18 |
@@ -403,6 +405,7 @@ baseline; those are where the rebase will need manual merging.
 Except the 182 reference documents in `context/`.
 
 ```
+.gitleaksignore
 docs/CUSTOM_FEATURES.md
 docs/Carbon Registry Architecture (with external systems).drawio
 docs/DEMO_GUIDE.md
