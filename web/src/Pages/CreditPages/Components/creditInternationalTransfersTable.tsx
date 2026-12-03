@@ -64,6 +64,15 @@ enum StatusOptions {
   CANCELLED = "Cancelled",
 }
 
+// Display labels for the persisted status strings; keys under
+// registry:creditTables.transactionStatus.
+const STATUS_LABEL_KEYS: Record<string, string> = {
+  [StatusOptions.ACCEPTED]: "completed",
+  [StatusOptions.REJECTED]: "rejected",
+  [StatusOptions.PENDING]: "pending",
+  [StatusOptions.CANCELLED]: "cancelled",
+};
+
 export const getStatusColor = (status: string) => {
   switch (status) {
     case StatusOptions.ACCEPTED:
@@ -82,6 +91,11 @@ export const getStatusColor = (status: string) => {
 export const CreditInternationalTransfersTableComponent = (props: any) => {
   const { t } = props;
 
+  const statusLabel = (status: string) =>
+    STATUS_LABEL_KEYS[status]
+      ? t(`registry:creditTables.transactionStatus.${STATUS_LABEL_KEYS[status]}`)
+      : status;
+
   const { post } = useConnection();
   const { userInfoState } = useUserContext();
   const isInitialRender = useRef(false);
@@ -98,7 +112,7 @@ export const CreditInternationalTransfersTableComponent = (props: any) => {
   const [indeterminate, setIndeterminate] = useState(false);
   const [checkAllBox, setCheckAllBox] = useState<boolean>(true);
   const checkBoxMenu = Object.keys(StatusOptions).map((k, index) => ({
-    label: Object.values(StatusOptions)[index],
+    label: statusLabel(Object.values(StatusOptions)[index]),
     value: Object.values(StatusOptions)[index],
   }));
   const [checkBoxOptions, setCheckBoxOptions] = useState<any[]>(
@@ -342,11 +356,13 @@ export const CreditInternationalTransfersTableComponent = (props: any) => {
       sorter: true,
       align: "center" as const,
       render: (item: InternationalTransferInterface) => {
-        return <Tag color={getStatusColor(item.status)}>{item.status}</Tag>;
+        return (
+          <Tag color={getStatusColor(item.status)}>{statusLabel(item.status)}</Tag>
+        );
       },
     },
     {
-      title: "JCM Sync",
+      title: t("registry:creditTables.jcmSync"),
       key: InternationalTransfersColumns.JCM_SYNC,
       align: "center" as const,
       render: (item: InternationalTransferInterface) => {

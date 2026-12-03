@@ -1,0 +1,12 @@
+{
+  "uploadMonitoringReportWrongUser": "Хяналт-шинжилгээний тайланг зөвхөн төслийн оролцогч байршуулах боломжтой",
+  "verifyMonitoringReportWrongUser": "Хяналт-шинжилгээний тайланг зөвхөн 6.2 дугаар зүйлийн эрх бүхий байгууллага нотлох боломжтой",
+  "uploadVerificationReportWrongUser": "Нотолгооны тайланг зөвхөн 6.2 дугаар зүйлийн эрх бүхий байгууллага байршуулах боломжтой",
+  "verifyVerificationReportWrongUser": "Нотолгооны тайланг зөвхөн Гүйцэтгэх зөвлөл баталгаажуулах боломжтой",
+  "creditIssuanceCertificateWrongUser": "Кредит олголтын гэрчилгээг зөвхөн Гүйцэтгэх зөвлөл олгох боломжтой",
+  "issueCreditsWrongUser": "Кредитийг зөвхөн Гүйцэтгэх зөвлөл олгох боломжтой",
+  "monitoringReportDoesNotExists": "Өгөгдсөн ID-тай хяналт-шинжилгээний тайлан байхгүй байна",
+  "verificationReportDoesNotExists": "Өгөгдсөн ID-тай нотолгооны тайлан байхгүй байна",
+  "verificationRequestDoesNotExists": "Өгөгдсөн ID-тай нотолгооны хүсэлт байхгүй байна",
+  "cannotIssueMoreThanEstimatedCredits": "Олгох кредитийн нийт хэмжээ төслийн тооцоолсон кредитийн хэмжээнээс хэтрэх ёсгүй"
+}

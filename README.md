@@ -29,6 +29,22 @@ before any real use.
   describes each item.
 - **Phase 2 Technical Report** (June 2026) — the feasibility report this
   demo is based on (delivered separately; not in this repository).
+- **`docs/i18n/glossary-mn.md`** — Mongolian interface: terminology and
+  known limitations.
+
+## Languages
+
+The interface is available in **English** (the default) and **Mongolian
+(Монгол)**; switch with the language selector on the login page or in the
+user profile. The choice is remembered by the browser.
+
+**The Mongolian translation is a machine translation, offered for
+convenience** so that domestic stakeholders can try the demo in their own
+language. It has not been reviewed by a professional translator and may
+contain errors. The English interface is the tested, authoritative version.
+Terminology follows the draft NCR regulation (Chapter 8) where it defines a
+term; see `docs/i18n/glossary-mn.md`. To check that every English string has
+a Mongolian counterpart, run `yarn i18n:check` in `web/`.
 
 ## Quick start
 
@@ -145,7 +161,9 @@ The tool is developed and maintained by UNDP and is licensed under the GNU Affer
 
 We kindly ask users to inform us of your usage by contacting digital4planet@undp.org, as this helps us track the tool’s impact and guide future improvements.
 
-Under AGPL-3.0, any modifications to the code must be made publicly available by creating a new branch on GitHub. The software cannot be relicensed under more restrictive terms without adhering to the AGPL-3.0 guidelines. Developers may anonymyse or remove any sensitive or identifiable data (customisations) before resubmitting code.
+Under AGPL-3.0, anyone who distributes a modified version must provide its complete corresponding source code under the same licence (section 6), and anyone who runs a modified version as a network service must offer that source to the service's users (section 13). The software cannot be relicensed under more restrictive terms.
+
+**Modification notice (AGPL-3.0 section 5(a)).** This repository is a modified version of the UNDP National Carbon Registry. ORDA modified it between July and December 2026, starting from upstream commit `771b7ce7d` (tagged `upstream-771b7ce7d`). Every change is recorded in the git history after that commit and listed in `CHANGES.md` and `docs/ORDA_MODIFICATIONS.md`. The licence is unchanged; see `LICENSE` and `NOTICE`.
 
 <a name="changelog"></a>
 

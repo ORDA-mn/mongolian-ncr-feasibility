@@ -67,25 +67,27 @@ export const AnnexureStep = (props: CustomStepsProps) => {
   // that's never associated with a rendered Form.Item.
   const renderMrvGatewayBadge = () => {
     if (!mrvGatewayVerification || mrvGatewayVerification.verified === null) {
-      return <Tag color="default">N/A</Tag>;
+      return <Tag color="default">{t("registry:mrvGateway.notApplicable")}</Tag>;
     }
     if (mrvGatewayVerification.verified) {
       return (
         <Tooltip
-          title={`${mrvGatewayVerification.source} — checked ${new Date(
-            Number(mrvGatewayVerification.checkedAt)
-          ).toLocaleString()}`}
+          title={t("registry:mrvGateway.checkedTooltip", {
+            source: mrvGatewayVerification.source,
+            date: new Date(Number(mrvGatewayVerification.checkedAt)).toLocaleString(),
+            interpolation: { escapeValue: false },
+          })}
         >
           <Tag icon={<CheckCircleOutlined />} color="success">
-            Verified
+            {t("registry:mrvGateway.verified")}
           </Tag>
         </Tooltip>
       );
     }
     return (
-      <Tooltip title="Signature did not match — see MrvGatewayService for reconciliation.">
+      <Tooltip title={t("registry:mrvGateway.failedTooltip")}>
         <Tag icon={<CloseCircleOutlined />} color="error">
-          Failed
+          {t("registry:mrvGateway.failed")}
         </Tag>
       </Tooltip>
     );
@@ -336,13 +338,13 @@ export const AnnexureStep = (props: CustomStepsProps) => {
                     state?.mode === FormMode.EDIT) && (
                     <Form.Item name="mrvSourced" valuePropName="checked">
                       <Checkbox disabled={disableFields}>
-                        Sourced from a national MRV framework
+                        {t("registry:mrvGateway.sourcedFromNationalMrv")}
                       </Checkbox>
                     </Form.Item>
                   )}
                   {state?.mode !== FormMode.CREATE && (
                     <div className="custom-label-monitoring">
-                      MRV Gateway Verification: {renderMrvGatewayBadge()}
+                      {t("registry:mrvGateway.label")} {renderMrvGatewayBadge()}
                     </div>
                   )}
                 </Col>

@@ -7,6 +7,7 @@ import {
 } from "../entities/approval.gate.entity";
 import { Designation } from "../enum/designation.enum";
 import { User } from "../entities/user.entity";
+import { registryMessage } from "../util/registry-message";
 
 export enum SignoffRole {
   PRIMARY = "PRIMARY",
@@ -63,7 +64,10 @@ export class ApprovalGateService {
     ) {
       // A signature covers the recipient and amount it was given.
       throw new HttpException(
-        "This transfer request has already been signed and can't be changed. Request sign-off for a new transfer instead.",
+        registryMessage(
+          "signoff.alreadySigned",
+          "This transfer request has already been signed and can't be changed. Request sign-off for a new transfer instead."
+        ),
         HttpStatus.BAD_REQUEST
       );
     }
@@ -133,19 +137,28 @@ export class ApprovalGateService {
       : null;
     if (!gate || !targetRef.startsWith(`${blockId}:`)) {
       throw new HttpException(
-        "A domestic transfer needs Registry Authority Primary and Secondary sign-off. Request sign-off first.",
+        registryMessage(
+          "signoff.needsSignoff",
+          "A domestic transfer needs Registry Authority Primary and Secondary sign-off. Request sign-off first."
+        ),
         HttpStatus.BAD_REQUEST
       );
     }
     if (!gate.primaryUserId || !gate.secondaryUserId) {
       throw new HttpException(
-        "This transfer request is still waiting for Primary and Secondary sign-off.",
+        registryMessage(
+          "signoff.stillWaiting",
+          "This transfer request is still waiting for Primary and Secondary sign-off."
+        ),
         HttpStatus.BAD_REQUEST
       );
     }
     if (gate.payload?.consumedTime) {
       throw new HttpException(
-        "This transfer request has already been used. Request sign-off for a new transfer.",
+        registryMessage(
+          "signoff.alreadyUsed",
+          "This transfer request has already been used. Request sign-off for a new transfer."
+        ),
         HttpStatus.BAD_REQUEST
       );
     }
@@ -154,7 +167,10 @@ export class ApprovalGateService {
       Number(gate.payload?.amount) !== Number(amount)
     ) {
       throw new HttpException(
-        "The recipient or amount differs from what was signed off.",
+        registryMessage(
+          "signoff.mismatch",
+          "The recipient or amount differs from what was signed off."
+        ),
         HttpStatus.BAD_REQUEST
       );
     }
@@ -196,7 +212,11 @@ export class ApprovalGateService {
 
     if (user.designation !== expectedDesignation) {
       throw new HttpException(
-        `Only a user with the ${expectedDesignation} designation can sign off as ${signoffRole}`,
+        registryMessage(
+          "signoff.wrongDesignation",
+          "Only a user with the {designation} designation can sign off as {role}",
+          { designation: expectedDesignation, role: signoffRole }
+        ),
         HttpStatus.FORBIDDEN
       );
     }

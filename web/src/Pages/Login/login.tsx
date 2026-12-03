@@ -16,6 +16,10 @@ import { LoginProps } from "../../Definitions/Definitions/userLogin.definitions"
 import { API_PATHS } from "../../Config/apiConfig";
 import { ROUTES } from "../../Config/uiRoutingConfig";
 import FeasibilityBanner from "../../Components/FeasibilityBanner/feasibilityBanner";
+import {
+  SUPPORTED_LANGUAGES,
+  toSupportedLanguage,
+} from "../../Definitions/Constants/languages";
 
 export interface LoginPageProps {
   forgotPassword?: boolean;
@@ -310,11 +314,9 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
                       <span className="sep">{":"}</span>
                       <Select
                         placeholder="Search to Select"
-                        defaultValue={
-                          localStorage.getItem("i18nextLng") !== null
-                            ? localStorage.getItem("i18nextLng")
-                            : "en"
-                        }
+                        defaultValue={toSupportedLanguage(
+                          i18n.resolvedLanguage || i18n.language
+                        )}
                         placement="topRight"
                         onChange={(lan: string) => handleLanguageChange(lan)}
                         optionFilterProp="children"
@@ -326,20 +328,7 @@ const Login: FC<LoginPageProps> = (props: LoginPageProps) => {
                             .toLowerCase()
                             .localeCompare((optionB?.label ?? "").toLowerCase())
                         }
-                        options={[
-                          {
-                            value: "en",
-                            label: "English",
-                          },
-                          {
-                            value: "es",
-                            label: "Español",
-                          },
-                          {
-                            value: "fr",
-                            label: "Français",
-                          },
-                        ]}
+                        options={SUPPORTED_LANGUAGES}
                       />
                     </span>
                   </div>

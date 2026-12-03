@@ -53,7 +53,7 @@ const LayoutSider = (props: LayoutSiderProps) => {
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [selectKey, setSelectKey] = useState<any>(selectedKey);
-  const { i18n, t } = useTranslation(["nav"]);
+  const { i18n, t } = useTranslation(["nav", "registry"]);
 
   const currentPage = location.pathname.replace(/^\/|\/$/g, "");
 
@@ -206,7 +206,9 @@ const LayoutSider = (props: LayoutSiderProps) => {
               <div className="title">
                 {import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX"}
               </div>
-              <div className="country-name">{"National Carbon Registry"}</div>
+              <div className="country-name">
+                {t("registry:brand.nationalCarbonRegistry")}
+              </div>
             </div>
           )}
           {collapsed && (

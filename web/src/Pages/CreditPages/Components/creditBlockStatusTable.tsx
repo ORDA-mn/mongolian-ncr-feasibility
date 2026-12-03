@@ -14,22 +14,23 @@ import { CreditBlockStatusInterface } from '../Interfaces/creditBlockStatus.inte
 // creditTransactionsTable.tsx's shape.
 const { Search } = Input;
 
-const LIFECYCLE_LABELS: Record<string, string> = {
-  ISSUED: 'Issued',
-  HELD: 'Held',
-  SPLIT: 'Split',
-  TRANSFERRED: 'Transferred',
-  RETIREMENT_REQUESTED: 'Retirement Requested',
-  RETIREMENT_APPROVED: 'Retirement Approved',
-  RETIREMENT_REJECTED: 'Retirement Rejected',
-  RETIREMENT_CANCELLED: 'Retirement Cancelled',
-  RETIRED: 'Retired',
-  INTERNATIONAL_TRANSFER_REQUESTED: 'Int\'l Transfer Requested',
-  INTERNATIONAL_TRANSFER_APPROVED: 'Int\'l Transfer Approved',
-  INTERNATIONAL_TRANSFER_REJECTED: 'Int\'l Transfer Rejected',
-  INTERNATIONAL_TRANSFER_CANCELLED: 'Int\'l Transfer Cancelled',
-  INTERNATIONALLY_TRANSFERRED: 'Internationally Transferred',
-  CANCELLED: 'Cancelled',
+// Values are keys under registry:creditTables.lifecycle.
+const LIFECYCLE_LABEL_KEYS: Record<string, string> = {
+  ISSUED: 'issued',
+  HELD: 'held',
+  SPLIT: 'split',
+  TRANSFERRED: 'transferred',
+  RETIREMENT_REQUESTED: 'retirementRequested',
+  RETIREMENT_APPROVED: 'retirementApproved',
+  RETIREMENT_REJECTED: 'retirementRejected',
+  RETIREMENT_CANCELLED: 'retirementCancelled',
+  RETIRED: 'retired',
+  INTERNATIONAL_TRANSFER_REQUESTED: 'internationalTransferRequested',
+  INTERNATIONAL_TRANSFER_APPROVED: 'internationalTransferApproved',
+  INTERNATIONAL_TRANSFER_REJECTED: 'internationalTransferRejected',
+  INTERNATIONAL_TRANSFER_CANCELLED: 'internationalTransferCancelled',
+  INTERNATIONALLY_TRANSFERRED: 'internationallyTransferred',
+  CANCELLED: 'cancelled',
 };
 
 const getLifecycleColor = (status?: string) => {
@@ -179,7 +180,13 @@ export const CreditBlockStatusTableComponent = (props: any) => {
       render: (item: CreditBlockStatusInterface) => {
         return item.creditLifecycleStatus ? (
           <Tag color={getLifecycleColor(item.creditLifecycleStatus)}>
-            {LIFECYCLE_LABELS[item.creditLifecycleStatus] || item.creditLifecycleStatus}
+            {LIFECYCLE_LABEL_KEYS[item.creditLifecycleStatus]
+              ? t(
+                  `registry:creditTables.lifecycle.${
+                    LIFECYCLE_LABEL_KEYS[item.creditLifecycleStatus]
+                  }`
+                )
+              : item.creditLifecycleStatus}
           </Tag>
         ) : (
           <span>—</span>

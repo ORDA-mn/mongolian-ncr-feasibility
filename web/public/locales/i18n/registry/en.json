@@ -1,0 +1,342 @@
+{
+  "ca": {
+    "title": "Corresponding Adjustment Register",
+    "registerTitle": "CA Register",
+    "registerEmpty": "No Corresponding Adjustment entries yet",
+    "badge": {
+      "page": "Corresponding Adjustment",
+      "sync": "Multi-Registry Synchronisation"
+    },
+    "party": {
+      "japan": "Japan (JCM)",
+      "singapore": "Singapore (via CAD Trust)",
+      "switzerland": "Switzerland",
+      "korea": "Republic of Korea"
+    },
+    "col": {
+      "status": "Status",
+      "project": "Project",
+      "from": "From",
+      "receivingParty": "Receiving Party",
+      "foreignOrganization": "Foreign Organization",
+      "caQuantity": "CA Quantity",
+      "timestamp": "Timestamp",
+      "synchronisation": "Synchronisation",
+      "synchronisationTooltip": "Every system a confirmed Article 6.2 transfer has to reach. CAD Trust is the one wired integration on this platform, running against a simulated CAD Trust responder (not the real CAD Trust service) — cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2), fired automatically once a CA entry is Confirmed; a failure never reopens the entry itself (Section 9.4.1 Open Risk), demoed here via the Retry Sync action. The partner registry, UNFCCC Article 6 review and NDC inventory tags are presentational placeholders built for the demo — there is no live connection behind them."
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pendingApproval": "Pending Approval"
+    },
+    "cadTrust": {
+      "none": "CAD Trust · —",
+      "synced": "CAD Trust · Synced",
+      "syncedAt": "Synced {{date}}",
+      "failed": "CAD Trust · Failed",
+      "pending": "CAD Trust · Pending",
+      "retry": "Retry Sync"
+    },
+    "sync": {
+      "notified": "Notified",
+      "queued": "Queued",
+      "notStarted": "Not started",
+      "awaitingReview": "Awaiting review",
+      "debited": "Debited",
+      "provisional": "Provisional",
+      "unfcccLabel": "UNFCCC Art. 6",
+      "ndcLabel": "NDC inventory",
+      "partnerTooltip": "Receiving party's own registry ({{party}}). Presentational placeholder for the demo — no live connection to the partner registry exists on this platform. \"Notified\" means the transfer has been pushed onward; no acknowledgement from the partner is modelled.",
+      "unfcccTooltip": "International Article 6 review / double-check of the corresponding adjustment, reported through Mongolia's annual information report and biennial transparency report. Presentational placeholder for the demo — the review is a periodic UNFCCC process, not a system integration, and no entry here has been through it.",
+      "ndcTooltip": "Mongolia's own NDC accounting. Presentational placeholder for the demo: it reflects the headroom debit this platform already applies (confirmed entries debit, pending entries hold a provisional debit) — it does not mean a national greenhouse gas inventory submission has been made."
+    },
+    "headroom": {
+      "title": "NDC Headroom",
+      "tooltip": "Prototype Configuration Parameter — NDC 3.0, Government Resolution No. 91 (10 September 2025). Not a final legal value; subject to subsidiary instruments.",
+      "syncFromNdc": "Sync from NDC Tracking System",
+      "edit": "Edit configuration",
+      "ndcTargetInput": "NDC target (tCO2e)",
+      "ringFenceInput": "Domestic reserve ring-fence (tCO2e)",
+      "save": "Save",
+      "cancel": "Cancel",
+      "debitedPercent": "{{percent}}% debited",
+      "ndcTarget": "NDC Target",
+      "confirmedDebits": "Confirmed Debits",
+      "pendingDebits": "Pending Debits",
+      "ringFence": "Domestic Reserve Ring-fence",
+      "available": "Available for Transfer",
+      "lastSynced": "Last synced: {{date}} · source: {{source}}",
+      "empty": "No headroom data"
+    }
+  },
+  "chain": {
+    "title": "Authorisation chain",
+    "sequenceTitle": "Authorisation sequence",
+    "projectsTitle": "Projects in the authorisation chain",
+    "actionsBadge": "Authorisation chain actions (simulated, not recorded)",
+    "allThreeNote": "All three bodies must act before a credit may be transferred internationally.",
+    "authorised": "Authorised",
+    "pathwayArt62": "Article 6.2 — cooperative approach (ITMO)",
+    "awaiting": "Awaiting {{stage}}",
+    "simulatedToast": "{{refId}}: {{stage}} — simulated, not recorded",
+    "action": {
+      "namem": "Record NAMEM evaluation",
+      "moed": "Record MoED consent",
+      "mecc": "Issue determination"
+    },
+    "stage": {
+      "namem": "NAMEM evaluation",
+      "moed": "MoED consent",
+      "mecc": "MECC determination",
+      "issued": "Letter of Authorisation issued"
+    },
+    "body": {
+      "namem": "National Agency for Meteorology and Environmental Monitoring (NAMEM)",
+      "moed": "Ministry of Economy and Development (MoED)",
+      "mecc": "Ministry of Environment and Climate Change (MECC)"
+    },
+    "col": {
+      "ref": "Ref",
+      "project": "Project",
+      "developer": "Developer",
+      "pathway": "Pathway",
+      "stage": "Stage",
+      "with": "With"
+    }
+  },
+  "signoff": {
+    "badge": "Dual Sign-off",
+    "title": "Dual Sign-off (Registry Authority)",
+    "signed": "Signed",
+    "pending": "Pending",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "signPrimary": "Sign as Primary",
+    "signSecondary": "Sign as Secondary",
+    "ready": "Both signatures collected — action may proceed"
+  },
+  "header": {
+    "signOut": "Sign Out",
+    "role": {
+      "pd": "Project Developer",
+      "ic": "Third-Party Verifier",
+      "dna": "National Authority · NAMEM",
+      "ministry": "Ministry",
+      "government": "Government",
+      "climateFund": "Climate Fund",
+      "executiveCommittee": "Executive Committee"
+    }
+  },
+  "banner": {
+    "text": "Feasibility Prototype"
+  },
+  "creditTables": {
+    "jcmSync": "JCM Sync",
+    "lifecycle": {
+      "issued": "Issued",
+      "held": "Held",
+      "split": "Split",
+      "transferred": "Transferred",
+      "retirementRequested": "Retirement Requested",
+      "retirementApproved": "Retirement Approved",
+      "retirementRejected": "Retirement Rejected",
+      "retirementCancelled": "Retirement Cancelled",
+      "retired": "Retired",
+      "internationalTransferRequested": "Int'l Transfer Requested",
+      "internationalTransferApproved": "Int'l Transfer Approved",
+      "internationalTransferRejected": "Int'l Transfer Rejected",
+      "internationalTransferCancelled": "Int'l Transfer Cancelled",
+      "internationallyTransferred": "Internationally Transferred",
+      "cancelled": "Cancelled"
+    },
+    "transactionTypes": {
+      "issued": "Issued",
+      "domesticInterAccountTransfer": "Domestic Inter-Account Transfer",
+      "transferToClosureAccount": "Transfer to Closure Account",
+      "internationalFirstTransfer": "International First Transfer",
+      "transferToCancellationAccount": "Transfer to Cancellation Account",
+      "transferToArticle6InternationalRegistry": "Transfer to Article 6 International Registry",
+      "otherInternationalMitigationPurpose": "Other International Mitigation Purpose",
+      "transferToReserveAccount": "Transfer to Reserve Account",
+      "transferToGovernmentAccount": "Transfer to Government Account",
+      "correctionTransfer": "Correction Transfer",
+      "correspondingAdjustmentDebit": "Corresponding Adjustment Debit",
+      "creditBlockSplit": "Credit Block Split"
+    },
+    "transactionStatus": {
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "pending": "Pending",
+      "cancelled": "Cancelled"
+    }
+  },
+  "creditTransfer": {
+    "requestDescription": "{{amount}} to {{company}}",
+    "requestSigned": "signed",
+    "awaitingSecondary": "awaiting Secondary",
+    "awaitingPrimary": "awaiting Primary",
+    "awaitingPrimaryAndSecondary": "awaiting Primary and Secondary",
+    "sentForSignoff": "Sent for Primary and Secondary sign-off. Open Transfer again once both have signed.",
+    "signoffRequestsOnBlock": "Sign-off requests on this block:",
+    "selected": "(selected)",
+    "newRequestInstead": "New request instead",
+    "use": "Use",
+    "requestSignoff": "Request sign-off",
+    "creditAmountWithMax": "{{label}} (max {{max}})"
+  },
+  "signoffs": {
+    "title": "Pending Sign-offs",
+    "notAuthorised": "Only Registry Authority (Primary/Secondary) users can view pending sign-offs",
+    "empty": "No pending sign-offs",
+    "ready": "Ready",
+    "awaitingSignoff": "Awaiting Sign-off",
+    "primaryLabel": "Primary:",
+    "secondaryLabel": "Secondary:",
+    "signed": "Signed",
+    "pending": "Pending",
+    "signAsPrimary": "Sign as Primary",
+    "signAsSecondary": "Sign as Secondary",
+    "targetTypes": {
+      "creditTransfer": "Credit Transfer",
+      "verificationIssuance": "Verification Issuance",
+      "caEntry": "Corresponding Adjustment Entry",
+      "internationalTransfer": "International Transfer"
+    }
+  },
+  "postAuthorisation": {
+    "statuses": {
+      "proposed": "Proposed",
+      "noObjectionLetterIssued": "No-Objection Letter Issued",
+      "underValidation": "Under Validation",
+      "validationCompleted": "Validation Completed",
+      "authorizationRequested": "Authorization Requested",
+      "authorized": "Authorized",
+      "registered": "Registered",
+      "implementing": "Implementing",
+      "verificationCompleted": "Verification Completed",
+      "creditIssuanceInProgress": "Credit Issuance In Progress",
+      "transferInProgress": "Transfer In Progress",
+      "suspended": "Suspended",
+      "closed": "Closed",
+      "cancelledOrInvalidated": "Cancelled Or Invalidated"
+    },
+    "authorizedAwaitingMonitoringReport": "Authorized — Awaiting Monitoring Report",
+    "cycleTags": {
+      "monitoringReportSubmitted": "Monitoring Report Submitted",
+      "monitoringReportRejected": "Monitoring Report Rejected",
+      "monitoringReportApproved": "Monitoring Report Approved",
+      "verificationReportSubmitted": "Verification Report Submitted",
+      "verificationReportRejected": "Verification Report Rejected",
+      "inProgress": "In Progress"
+    },
+    "creditsIssued": "Credits Issued ({{amount}})",
+    "creditsTransferred": "Credits Transferred ({{amount}})",
+    "creditsTransferredInternationally": "Credits Transferred Internationally ({{amount}})",
+    "creditsRetired": "Credits Retired ({{amount}})",
+    "dispositionClosed": "Closed",
+    "cycleSteps": {
+      "monitoringReport": "Monitoring Report",
+      "verificationReport": "Verification Report",
+      "creditIssuance": "Credit Issuance"
+    },
+    "lifecycleStatus": "Lifecycle Status",
+    "pendingAuthorisation": "Pending Authorisation",
+    "stepTitle": "Monitoring, Verification & Issuance",
+    "cycle": "Cycle {{number}}",
+    "vintageSuffix": " — Vintage {{vintage}}",
+    "creditDisposition": "Credit Disposition:"
+  },
+  "badges": {
+    "jcmSync": {
+      "confirmed": "Confirmed (Bilateral)",
+      "confirmedTooltip": "JCM Secretariat confirmation: {{ref}} ({{date}})",
+      "pending": "Pending Bilateral Confirmation",
+      "pendingTooltip": "No 2xx confirmation from the JCM Secretariat within the retry window — Mongolia's sovereign ledger record still completed (report Section 6.1); pending manual reconciliation."
+    },
+    "kyc": {
+      "screenedOn": "Screened {{date}}",
+      "flagged": "KYC: Flagged",
+      "clear": "KYC: Clear"
+    },
+    "khur": {
+      "checkedOn": "Checked {{date}}",
+      "status": "KHUR: {{status}}"
+    },
+    "mockup": {
+      "tooltip": "Simulated Custom Build: {{label}}",
+      "customBuild": "Custom Build"
+    },
+    "demoOverride": {
+      "tooltip": "This value is rewritten for display by a browser-side demo override; it is not what the registry recorded.",
+      "label": "Display override active"
+    }
+  },
+  "mockupBadges": {
+    "creditBlockLifecycle": "Credit Block Lifecycle (15-status)",
+    "creditTransactions": "Credit Transactions (10-type taxonomy)",
+    "internationalItmoTransfer": "International ITMO Transfer",
+    "postAuthorisationTimeline": "Monitoring, Verification, Issuance & Disposition Timeline"
+  },
+  "projectForm": {
+    "creditingPathway": "Crediting pathway",
+    "selectCreditingPathway": "Select the crediting pathway",
+    "creditingPathwayLabels": {
+      "article62Itmo": "Article 6.2 — cooperative approach (ITMO)",
+      "article64Itmo": "Article 6.4 — PACM, authorised for use towards an NDC (ITMO)",
+      "article64Mcu": "Article 6.4 — mitigation contribution unit (MCU)",
+      "vcm": "Voluntary carbon market (VCM)"
+    },
+    "creditingPathwayNotes": {
+      "article62Itmo": "First international transfer creates an ITMO and a corresponding-adjustment obligation.",
+      "article64Itmo": "Authorised units are ITMOs; a corresponding adjustment is required on first transfer.",
+      "article64Mcu": "Mitigation contribution units are not authorised for NDC use — no corresponding adjustment.",
+      "vcm": "Voluntary market credits are not internationally transferred under Article 6."
+    }
+  },
+  "companyProfile": {
+    "kycSanctionsScreening": "KYC Sanctions Screening",
+    "khurLegalEntityCheck": "KHUR Legal Entity Check"
+  },
+  "dashboard": {
+    "organisationNumber": "Organisation #{{id}}",
+    "approveRejectOrganisation": "Approve/Reject Organisation"
+  },
+  "publicProjects": {
+    "art62Authorised": "Art. 6.2 authorised",
+    "jcmRegisteredCreditingEnded": "JCM registered · crediting ended pre-2022"
+  },
+  "mrvGateway": {
+    "label": "MRV Gateway Verification:",
+    "notApplicable": "N/A",
+    "verified": "Verified",
+    "checkedTooltip": "{{source}} — checked {{date}}",
+    "failed": "Failed",
+    "failedTooltip": "Signature did not match — see MrvGatewayService for reconciliation.",
+    "sourcedFromNationalMrv": "Sourced from a national MRV framework"
+  },
+  "pdd": {
+    "validatedSuccessfully": "Project Design Document was validated successfully",
+    "approvedSuccessfully": "Project Design Document was approved successfully",
+    "confirmValidate": "Are you sure you want to validate this Project Design Document?"
+  },
+  "projectDetails": {
+    "verifiedSuccessfully": "The programme has been verified successfully"
+  },
+  "brand": {
+    "nationalCarbonRegistry": "National Carbon Registry"
+  },
+  "user": {
+    "designationBadge": "Designation (RBAC)",
+    "designation": "Designation",
+    "designationNone": "None",
+    "designations": {
+      "registryAdmin": "Registry Administrator",
+      "a6ComplianceOfficer": "Article 6 Compliance Officer",
+      "dataReportingOfficer": "Data & Reporting Officer",
+      "itSecurityOfficer": "IT Security Officer",
+      "authorityPrimary": "Registry Authority — Primary",
+      "authoritySecondary": "Registry Authority — Secondary",
+      "projectParticipant": "Project Participant",
+      "verifier": "Third-Party Verifier"
+    }
+  }
+}

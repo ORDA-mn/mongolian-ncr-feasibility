@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { Tag, Tooltip } from 'antd';
+import { useTranslation } from 'react-i18next';
 
 // Mongolia NCR demo Phase 4.4: KYC sanctions screening result (report
 // Module 1 KYC layer / §7.3 GASR legal-entity-register data source) — see
@@ -11,16 +12,22 @@ export interface KycStatusBadgeProps {
 }
 
 export const KycStatusBadge: FC<KycStatusBadgeProps> = ({ kycStatus, kycScreenedAt }) => {
+  const { t } = useTranslation(['registry']);
   if (!kycStatus) {
     return null;
   }
   const tooltip = kycScreenedAt
-    ? `Screened ${new Date(Number(kycScreenedAt)).toLocaleString()}`
+    ? t('registry:badges.kyc.screenedOn', {
+        date: new Date(Number(kycScreenedAt)).toLocaleString(),
+        interpolation: { escapeValue: false },
+      })
     : undefined;
   return (
     <Tooltip title={tooltip}>
       <Tag color={kycStatus === 'FLAGGED' ? 'error' : 'success'}>
-        KYC: {kycStatus === 'FLAGGED' ? 'Flagged' : 'Clear'}
+        {kycStatus === 'FLAGGED'
+          ? t('registry:badges.kyc.flagged')
+          : t('registry:badges.kyc.clear')}
       </Tag>
     </Tooltip>
   );

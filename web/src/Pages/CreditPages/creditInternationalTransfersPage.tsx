@@ -4,10 +4,10 @@ import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
 import './creditPageStyles.scss';
 
 export const CreditInternationalTransfersPage = () => {
-  const { t } = useTranslation(['creditPages']);
+  const { t } = useTranslation(['creditPages', 'registry']);
 
   return (
-    <MockupBadge label="International ITMO Transfer" placement="start">
+    <MockupBadge label={t('registry:mockupBadges.internationalItmoTransfer')} placement="start">
       <div className="content-container credit-management">
         <div className="credit-title-bar">
           <div className="title-bar">

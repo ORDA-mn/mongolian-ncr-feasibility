@@ -7,7 +7,8 @@
     "dev": "vite --port 3030",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "i18n:check": "node scripts/check-i18n.mjs && node scripts/check-i18n.mjs --dir ../backend/services/libs/shared/src/i18n --layout lang/ns"
   },
   "dependencies": {
     "@ant-design/icons": "^4.7.0",

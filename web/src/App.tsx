@@ -52,9 +52,17 @@ import { PendingSignoffsPage } from "./Pages/PendingSignoffsPage/pendingSignoffs
 import { CARegisterPage } from "./Pages/CorrespondingAdjustment/caRegisterPage";
 import { AuthorisationChainPage } from "./Pages/Authorisation/authorisationChainPage";
 import Reports from "./Pages/Reports/Reports";
+import { ConfigProvider } from "antd";
+import {
+  antdLocaleFor,
+  applyMomentLocale,
+} from "./Definitions/Constants/languages";
 
 const App = () => {
-  const { t } = useTranslation(["common"]);
+  const { t, i18n } = useTranslation(["common"]);
+  // useTranslation re-renders on language change; keep antd and moment in step.
+  const language = i18n.resolvedLanguage || i18n.language;
+  applyMomentLocale(language);
   const ability = defineAbility();
   const enableRegistration =
     import.meta.env.VITE_APP_ENABLE_REGISTRATION || "true";
@@ -76,6 +84,7 @@ const App = () => {
   }
 
   return (
+    <ConfigProvider locale={antdLocaleFor(language)}>
     <AbilityContext.Provider value={ability}>
       <ConnectionContextProvider
         serverURL={
@@ -266,6 +275,7 @@ const App = () => {
         </UserInformationContextProvider>
       </ConnectionContextProvider>
     </AbilityContext.Provider>
+    </ConfigProvider>
   );
 };
 

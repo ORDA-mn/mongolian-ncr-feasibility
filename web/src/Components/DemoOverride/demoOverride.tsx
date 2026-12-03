@@ -1,5 +1,6 @@
 import { CSSProperties, FC } from 'react';
 import { Tag, Tooltip } from 'antd';
+import { useTranslation } from 'react-i18next';
 
 // Display overrides (demoOrgOverride, demoTimelineOverride, demoChainOverride)
 // let a value set in localStorage from the browser console rewrite what a
@@ -16,12 +17,15 @@ import { Tag, Tooltip } from 'antd';
 export const demoOverridesEnabled = (): boolean =>
   import.meta.env.VITE_APP_ENABLE_DEMO_OVERRIDES === 'true';
 
-export const DemoOverrideTag: FC<{ style?: CSSProperties }> = ({ style }) => (
-  <Tooltip title="This value is rewritten for display by a browser-side demo override; it is not what the registry recorded.">
-    <Tag color="orange" style={{ marginInlineEnd: 0, fontSize: 11, ...style }}>
-      Display override active
-    </Tag>
-  </Tooltip>
-);
+export const DemoOverrideTag: FC<{ style?: CSSProperties }> = ({ style }) => {
+  const { t } = useTranslation(['registry']);
+  return (
+    <Tooltip title={t('registry:badges.demoOverride.tooltip')}>
+      <Tag color="orange" style={{ marginInlineEnd: 0, fontSize: 11, ...style }}>
+        {t('registry:badges.demoOverride.label')}
+      </Tag>
+    </Tooltip>
+  );
+};
 
 export default DemoOverrideTag;

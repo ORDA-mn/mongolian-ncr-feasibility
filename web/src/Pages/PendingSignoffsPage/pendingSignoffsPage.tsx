@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button, Card, Empty, Space, Tag, Typography } from 'antd';
 import { CheckCircleFilled, ClockCircleOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useConnection } from '../../Context/ConnectionContext/connectionContext';
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
@@ -21,22 +22,23 @@ interface PendingGate {
   ready: boolean;
 }
 
-const targetTypeLabel = (targetType: string) => {
-  switch (targetType) {
-    case 'CREDIT_TRANSFER':
-      return 'Credit Transfer';
-    case 'VERIFICATION_ISSUE':
-      return 'Verification Issuance';
-    case 'CA_ENTRY':
-      return 'Corresponding Adjustment Entry';
-    case 'INTERNATIONAL_TRANSFER':
-      return 'International Transfer';
-    default:
-      return targetType;
-  }
-};
-
 export const PendingSignoffsPage = () => {
+  const { t } = useTranslation(['registry']);
+  const targetTypeLabel = (targetType: string) => {
+    switch (targetType) {
+      case 'CREDIT_TRANSFER':
+        return t('registry:signoffs.targetTypes.creditTransfer');
+      case 'VERIFICATION_ISSUE':
+        return t('registry:signoffs.targetTypes.verificationIssuance');
+      case 'CA_ENTRY':
+        return t('registry:signoffs.targetTypes.caEntry');
+      case 'INTERNATIONAL_TRANSFER':
+        return t('registry:signoffs.targetTypes.internationalTransfer');
+      default:
+        return targetType;
+    }
+  };
+
   const { post } = useConnection();
   const { userInfoState } = useUserContext();
   const [gates, setGates] = useState<PendingGate[]>([]);
@@ -103,25 +105,25 @@ export const PendingSignoffsPage = () => {
 
   if (!isPrimary && !isSecondary) {
     return (
-      <MockupBadge label="Pending Sign-offs" placement="start">
+      <MockupBadge label={t('registry:signoffs.title')} placement="start">
         <div className="content-container pending-signoffs">
           <div className="pending-signoffs-title-bar">
-            <div className="body-title">Pending Sign-offs</div>
+            <div className="body-title">{t('registry:signoffs.title')}</div>
           </div>
-          <Empty description="Only Registry Authority (Primary/Secondary) users can view pending sign-offs" />
+          <Empty description={t('registry:signoffs.notAuthorised')} />
         </div>
       </MockupBadge>
     );
   }
 
   return (
-    <MockupBadge label="Pending Sign-offs" placement="start">
+    <MockupBadge label={t('registry:signoffs.title')} placement="start">
       <div className="content-container pending-signoffs">
         <div className="pending-signoffs-title-bar">
-          <div className="body-title">Pending Sign-offs</div>
+          <div className="body-title">{t('registry:signoffs.title')}</div>
         </div>
         {gates.length === 0 && !loading && (
-          <Empty description="No pending sign-offs" />
+          <Empty description={t('registry:signoffs.empty')} />
         )}
         <Space direction="vertical" style={{ width: '100%' }} size="middle">
           {gates.map((gate) => {
@@ -135,11 +137,11 @@ export const PendingSignoffsPage = () => {
               extra={
                 gate.ready ? (
                   <Tag icon={<CheckCircleFilled />} color="success">
-                    Ready
+                    {t('registry:signoffs.ready')}
                   </Tag>
                 ) : (
                   <Tag icon={<ClockCircleOutlined />} color="default">
-                    Awaiting Sign-off
+                    {t('registry:signoffs.awaitingSignoff')}
                   </Tag>
                 )
               }
@@ -147,19 +149,19 @@ export const PendingSignoffsPage = () => {
               {renderPayload(gate.payload)}
               <div className="pending-signoff-status">
                 <Typography.Text>
-                  Primary:{' '}
+                  {t('registry:signoffs.primaryLabel')}{' '}
                   {gate.primarySigned ? (
-                    <Tag color="success">Signed</Tag>
+                    <Tag color="success">{t('registry:signoffs.signed')}</Tag>
                   ) : (
-                    <Tag>Pending</Tag>
+                    <Tag>{t('registry:signoffs.pending')}</Tag>
                   )}
                 </Typography.Text>
                 <Typography.Text>
-                  Secondary:{' '}
+                  {t('registry:signoffs.secondaryLabel')}{' '}
                   {gate.secondarySigned ? (
-                    <Tag color="success">Signed</Tag>
+                    <Tag color="success">{t('registry:signoffs.signed')}</Tag>
                   ) : (
-                    <Tag>Pending</Tag>
+                    <Tag>{t('registry:signoffs.pending')}</Tag>
                   )}
                 </Typography.Text>
               </div>
@@ -169,7 +171,9 @@ export const PendingSignoffsPage = () => {
                 loading={signingKey === key}
                 onClick={() => signoff(gate)}
               >
-                Sign as {isPrimary ? 'Primary' : 'Secondary'}
+                {isPrimary
+                  ? t('registry:signoffs.signAsPrimary')
+                  : t('registry:signoffs.signAsSecondary')}
               </Button>
             </Card>
           );

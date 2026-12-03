@@ -25,6 +25,8 @@ import { useConnection } from '../../Context/ConnectionContext/connectionContext
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
 import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import './caRegisterPage.scss';
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module mockup
@@ -101,26 +103,21 @@ interface Headroom {
 // lists are separate and a party added to one but not the other shows as a bare
 // ISO code here. Stakeholder review asked for the other bilateral partners so the
 // registry does not read as Japan-only.
-const partyLabel = (iso: string) => {
-  switch (iso) {
-    case 'JP':
-      return 'Japan (JCM)';
-    case 'SG':
-      return 'Singapore (via CAD Trust)';
-    case 'CH':
-      return 'Switzerland';
-    case 'KR':
-      return 'Republic of Korea';
-    default:
-      return iso;
-  }
+const PARTY_KEYS: Record<string, string> = {
+  JP: 'japan',
+  SG: 'singapore',
+  CH: 'switzerland',
+  KR: 'korea',
 };
+const partyLabel = (t: TFunction, iso: string) =>
+  PARTY_KEYS[iso] ? t(`registry:ca.party.${PARTY_KEYS[iso]}`) : iso;
 
 // Compact form of partyLabel() for the synchronisation tags, where the full
 // label ("Singapore (via CAD Trust)") would wrap. Derived from partyLabel so
 // the ISO mapping stays in one place; the full label is still shown in the
 // Receiving Party column of the same row.
-const shortPartyLabel = (iso: string) => partyLabel(iso).replace(/\s*\(.*\)$/, '');
+const shortPartyLabel = (t: TFunction, iso: string) =>
+  partyLabel(t, iso).replace(/\s*\(.*\)$/, '');
 
 interface MockSyncStep {
   key: string;
@@ -134,35 +131,37 @@ interface MockSyncStep {
 // field or backend integration backs any of these; the state is derived from
 // the entry's own lifecycle purely so the demo shows an honest, mixed
 // picture rather than an all-green row.
-const mockSyncSteps = (entry: CaEntry): MockSyncStep[] => {
+const mockSyncSteps = (t: TFunction, entry: CaEntry): MockSyncStep[] => {
   const confirmed = entry.status === 'CONFIRMED';
   const cadTrustSynced = entry.cadTrustSyncStatus === 'SYNCED';
 
   return [
     {
       key: 'partnerRegistry',
-      label: shortPartyLabel(entry.receivingPartyIso),
-      state: confirmed ? (cadTrustSynced ? 'Notified' : 'Queued') : 'Not started',
+      label: shortPartyLabel(t, entry.receivingPartyIso),
+      state: confirmed
+        ? cadTrustSynced
+          ? t('registry:ca.sync.notified')
+          : t('registry:ca.sync.queued')
+        : t('registry:ca.sync.notStarted'),
       color: confirmed && cadTrustSynced ? 'processing' : 'default',
-      tooltip: `Receiving party's own registry (${partyLabel(
-        entry.receivingPartyIso
-      )}). Presentational placeholder for the demo — no live connection to the partner registry exists on this platform. "Notified" means the transfer has been pushed onward; no acknowledgement from the partner is modelled.`,
+      tooltip: t('registry:ca.sync.partnerTooltip', {
+        party: partyLabel(t, entry.receivingPartyIso),
+      }),
     },
     {
       key: 'unfcccReview',
-      label: 'UNFCCC Art. 6',
-      state: confirmed ? 'Awaiting review' : 'Not started',
+      label: t('registry:ca.sync.unfcccLabel'),
+      state: confirmed ? t('registry:ca.sync.awaitingReview') : t('registry:ca.sync.notStarted'),
       color: 'default',
-      tooltip:
-        'International Article 6 review / double-check of the corresponding adjustment, reported through Mongolia\'s annual information report and biennial transparency report. Presentational placeholder for the demo — the review is a periodic UNFCCC process, not a system integration, and no entry here has been through it.',
+      tooltip: t('registry:ca.sync.unfcccTooltip'),
     },
     {
       key: 'ndcInventory',
-      label: 'NDC inventory',
-      state: confirmed ? 'Debited' : 'Provisional',
+      label: t('registry:ca.sync.ndcLabel'),
+      state: confirmed ? t('registry:ca.sync.debited') : t('registry:ca.sync.provisional'),
       color: confirmed ? 'success' : 'default',
-      tooltip:
-        'Mongolia\'s own NDC accounting. Presentational placeholder for the demo: it reflects the headroom debit this platform already applies (confirmed entries debit, pending entries hold a provisional debit) — it does not mean a national greenhouse gas inventory submission has been made.',
+      tooltip: t('registry:ca.sync.ndcTooltip'),
     },
   ];
 };
@@ -171,6 +170,7 @@ const formatTco2e = (value?: number) =>
   value === undefined ? '-' : `${value.toLocaleString()} tCO2e`;
 
 export const CARegisterPage = () => {
+  const { t } = useTranslation(['registry']);
   const { post } = useConnection();
   const { userInfoState } = useUserContext();
   const [entries, setEntries] = useState<CaEntry[]>([]);
@@ -266,19 +266,21 @@ export const CARegisterPage = () => {
   const renderCadTrustTag = (record: CaEntry) => {
     const syncStatus = record.cadTrustSyncStatus;
     if (record.status !== 'CONFIRMED') {
-      return <Tag color="default">CAD Trust · —</Tag>;
+      return <Tag color="default">{t('registry:ca.cadTrust.none')}</Tag>;
     }
     if (syncStatus === 'SYNCED') {
       return (
         <Tooltip
           title={
             record.cadTrustSyncedAt
-              ? `Synced ${new Date(Number(record.cadTrustSyncedAt)).toLocaleString()}`
+              ? t('registry:ca.cadTrust.syncedAt', {
+                  date: new Date(Number(record.cadTrustSyncedAt)).toLocaleString(),
+                })
               : undefined
           }
         >
           <Tag icon={<CheckCircleFilled />} color="success">
-            CAD Trust · Synced
+            {t('registry:ca.cadTrust.synced')}
           </Tag>
         </Tooltip>
       );
@@ -287,7 +289,7 @@ export const CARegisterPage = () => {
       return (
         <span className="ca-sync-retry">
           <Tag icon={<CloseCircleFilled />} color="error">
-            CAD Trust · Failed
+            {t('registry:ca.cadTrust.failed')}
           </Tag>
           <Button
             size="small"
@@ -295,59 +297,59 @@ export const CARegisterPage = () => {
             loading={retryingId === record.caEventId}
             onClick={() => retryCadTrustSync(record.caEventId)}
           >
-            Retry Sync
+            {t('registry:ca.cadTrust.retry')}
           </Button>
         </span>
       );
     }
     return (
       <Tag icon={<ClockCircleOutlined />} color="default">
-        CAD Trust · Pending
+        {t('registry:ca.cadTrust.pending')}
       </Tag>
     );
   };
 
   const columns = [
     {
-      title: 'Status',
+      title: t('registry:ca.col.status'),
       dataIndex: 'status',
       key: 'status',
       render: (status: string) =>
         status === 'CONFIRMED' ? (
           <Tag icon={<CheckCircleFilled />} color="success">
-            Confirmed
+            {t('registry:ca.status.confirmed')}
           </Tag>
         ) : (
           <Tag icon={<ClockCircleOutlined />} color="default">
-            Pending Approval
+            {t('registry:ca.status.pendingApproval')}
           </Tag>
         ),
     },
-    { title: 'Project', dataIndex: 'projectRefId', key: 'projectRefId' },
+    { title: t('registry:ca.col.project'), dataIndex: 'projectRefId', key: 'projectRefId' },
     {
-      title: 'From',
+      title: t('registry:ca.col.from'),
       dataIndex: 'fromCompanyName',
       key: 'fromCompanyName',
     },
     {
-      title: 'Receiving Party',
+      title: t('registry:ca.col.receivingParty'),
       dataIndex: 'receivingPartyIso',
       key: 'receivingPartyIso',
-      render: (iso: string) => partyLabel(iso),
+      render: (iso: string) => partyLabel(t, iso),
     },
     {
-      title: 'Foreign Organization',
+      title: t('registry:ca.col.foreignOrganization'),
       dataIndex: 'organizationName',
       key: 'organizationName',
     },
     {
-      title: 'CA Quantity',
+      title: t('registry:ca.col.caQuantity'),
       dataIndex: 'caQuantityTco2e',
       key: 'caQuantityTco2e',
       render: (value: number) => formatTco2e(value),
     },
     {
-      title: 'Timestamp',
+      title: t('registry:ca.col.timestamp'),
       dataIndex: 'caTimestamp',
       key: 'caTimestamp',
       render: (value: number) => new Date(Number(value)).toLocaleString(),
@@ -355,8 +357,8 @@ export const CARegisterPage = () => {
     {
       title: (
         <Space>
-          Synchronisation
-          <Tooltip title="Every system a confirmed Article 6.2 transfer has to reach. CAD Trust is the one wired integration on this platform, running against a simulated CAD Trust responder (not the real CAD Trust service) — cross-registry deduplication sync (report Section 5.3 / Table 9.1 DC-2), fired automatically once a CA entry is Confirmed; a failure never reopens the entry itself (Section 9.4.1 Open Risk), demoed here via the Retry Sync action. The partner registry, UNFCCC Article 6 review and NDC inventory tags are presentational placeholders built for the demo — there is no live connection behind them.">
+          {t('registry:ca.col.synchronisation')}
+          <Tooltip title={t('registry:ca.col.synchronisationTooltip')}>
             <InfoCircleOutlined />
           </Tooltip>
         </Space>
@@ -366,7 +368,7 @@ export const CARegisterPage = () => {
       render: (_value: unknown, record: CaEntry) => (
         <div className="ca-sync-cell">
           {renderCadTrustTag(record)}
-          {mockSyncSteps(record).map((step) => (
+          {mockSyncSteps(t, record).map((step) => (
             <Tooltip key={step.key} title={step.tooltip}>
               <Tag color={step.color}>
                 {step.label} · {step.state}
@@ -379,20 +381,20 @@ export const CARegisterPage = () => {
   ];
 
   return (
-    <MockupBadge label="Corresponding Adjustment" placement="start">
+    <MockupBadge label={t('registry:ca.badge.page')} placement="start">
     <div className="content-container ca-register">
       <div className="ca-register-title-bar">
-        <div className="body-title">Corresponding Adjustment Register</div>
+        <div className="body-title">{t('registry:ca.title')}</div>
       </div>
 
-      <MockupBadge label="NDC Headroom">
+      <MockupBadge label={t('registry:ca.headroom.title')}>
       <Card
         size="small"
         className="ca-headroom-card"
         title={
           <Space>
-            NDC Headroom
-            <Tooltip title="Prototype Configuration Parameter — NDC 3.0, Government Resolution No. 91 (10 September 2025). Not a final legal value; subject to subsidiary instruments.">
+            {t('registry:ca.headroom.title')}
+            <Tooltip title={t('registry:ca.headroom.tooltip')}>
               <InfoCircleOutlined />
             </Tooltip>
           </Space>
@@ -402,10 +404,10 @@ export const CARegisterPage = () => {
           !editing && (
             <Space>
               <Button size="small" loading={syncing} onClick={syncFromNdcTracking}>
-                Sync from NDC Tracking System
+                {t('registry:ca.headroom.syncFromNdc')}
               </Button>
               <Button size="small" onClick={startEditing}>
-                Edit configuration
+                {t('registry:ca.headroom.edit')}
               </Button>
             </Space>
           )
@@ -417,7 +419,7 @@ export const CARegisterPage = () => {
               <Row gutter={16}>
                 <Col span={12}>
                   <Form.Item
-                    label="NDC target (tCO2e)"
+                    label={t('registry:ca.headroom.ndcTargetInput')}
                     name="ndcTargetTco2e"
                     rules={[{ required: true }]}
                   >
@@ -426,7 +428,7 @@ export const CARegisterPage = () => {
                 </Col>
                 <Col span={12}>
                   <Form.Item
-                    label="Domestic reserve ring-fence (tCO2e)"
+                    label={t('registry:ca.headroom.ringFenceInput')}
                     name="domesticReserveRingFenceTco2e"
                     rules={[{ required: true }]}
                   >
@@ -436,9 +438,9 @@ export const CARegisterPage = () => {
               </Row>
               <Space>
                 <Button type="primary" loading={saving} onClick={saveHeadroom}>
-                  Save
+                  {t('registry:ca.headroom.save')}
                 </Button>
-                <Button onClick={() => setEditing(false)}>Cancel</Button>
+                <Button onClick={() => setEditing(false)}>{t('registry:ca.headroom.cancel')}</Button>
               </Space>
             </Form>
           ) : (
@@ -447,40 +449,42 @@ export const CARegisterPage = () => {
                 percent={usedPercent}
                 success={{ percent: ringFencePercent }}
                 status="normal"
-                format={() => `${usedPercent.toFixed(4)}% debited`}
+                format={() => t('registry:ca.headroom.debitedPercent', { percent: usedPercent.toFixed(4) })}
               />
               <Row gutter={16} className="ca-headroom-stats">
                 <Col span={4}>
-                  <Typography.Text type="secondary">NDC Target</Typography.Text>
+                  <Typography.Text type="secondary">{t('registry:ca.headroom.ndcTarget')}</Typography.Text>
                   <div>{formatTco2e(headroom.ndcTargetTco2e)}</div>
                 </Col>
                 <Col span={5}>
-                  <Typography.Text type="secondary">Confirmed Debits</Typography.Text>
+                  <Typography.Text type="secondary">{t('registry:ca.headroom.confirmedDebits')}</Typography.Text>
                   <div>{formatTco2e(headroom.totalCaDebitsTco2e)}</div>
                 </Col>
                 <Col span={5}>
-                  <Typography.Text type="secondary">Pending Debits</Typography.Text>
+                  <Typography.Text type="secondary">{t('registry:ca.headroom.pendingDebits')}</Typography.Text>
                   <div>{formatTco2e(headroom.pendingCaDebitsTco2e)}</div>
                 </Col>
                 <Col span={5}>
-                  <Typography.Text type="secondary">Domestic Reserve Ring-fence</Typography.Text>
+                  <Typography.Text type="secondary">{t('registry:ca.headroom.ringFence')}</Typography.Text>
                   <div>{formatTco2e(headroom.domesticReserveRingFenceTco2e)}</div>
                 </Col>
                 <Col span={5}>
-                  <Typography.Text type="secondary">Available for Transfer</Typography.Text>
+                  <Typography.Text type="secondary">{t('registry:ca.headroom.available')}</Typography.Text>
                   <div>{formatTco2e(headroom.availableForTransferTco2e)}</div>
                 </Col>
               </Row>
               {headroom.lastSyncedAt && (
                 <Typography.Text type="secondary" style={{ display: 'block', marginTop: 8 }}>
-                  Last synced: {new Date(Number(headroom.lastSyncedAt)).toLocaleString()} · source:{' '}
-                  {headroom.syncSource}
+                  {t('registry:ca.headroom.lastSynced', {
+                    date: new Date(Number(headroom.lastSyncedAt)).toLocaleString(),
+                    source: headroom.syncSource,
+                  })}
                 </Typography.Text>
               )}
             </>
           )
         ) : (
-          <Empty description="No headroom data" />
+          <Empty description={t('registry:ca.headroom.empty')} />
         )}
       </Card>
       </MockupBadge>
@@ -488,15 +492,15 @@ export const CARegisterPage = () => {
       {/* Badge marks the Synchronisation column: only CAD Trust is a live
           integration, the partner registry / UNFCCC review / NDC inventory
           tags are simulated for the demo. */}
-      <MockupBadge label="Multi-Registry Synchronisation">
-      <Card size="small" className="ca-register-table-card" title="CA Register">
+      <MockupBadge label={t('registry:ca.badge.sync')}>
+      <Card size="small" className="ca-register-table-card" title={t('registry:ca.registerTitle')}>
         <Table
           rowKey="caEventId"
           loading={loading}
           columns={columns}
           dataSource={entries}
           pagination={{ pageSize: 10 }}
-          locale={{ emptyText: <Empty description="No Corresponding Adjustment entries yet" /> }}
+          locale={{ emptyText: <Empty description={t('registry:ca.registerEmpty')} /> }}
         />
       </Card>
       </MockupBadge>

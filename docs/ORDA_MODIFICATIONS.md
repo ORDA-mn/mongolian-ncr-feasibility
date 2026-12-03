@@ -17,17 +17,20 @@ The root `README.md` lists the rest of the documentation.
 |---|---|
 | Upstream repository | https://github.com/undp/undp-national-carbon-registry |
 | Upstream commit this fork starts from | `771b7ce7d6c2e052cd2f8ad5ef9446ce624de02b` (`main`, 27 May 2026; after tag `v2.0`, before `v2.1.0-beta.1`) |
-| Modified by | ORDA, July–October 2026 |
-| Licence | GNU Affero General Public License v3.0, unchanged (`LICENSE`) |
+| Modified by | ORDA, July–December 2026 |
+| Licence | GNU Affero General Public License v3.0, unchanged (`LICENSE`, `NOTICE`) |
 
-Every file listed below can be checked against the baseline with git:
+The repository contains upstream's full history up to the baseline, then
+ORDA's commits on top. The baseline is tagged `upstream-771b7ce7d` (and kept as
+branch `upstream-baseline`), so no network access is needed to check any file:
 
 ```bash
-git remote add upstream https://github.com/undp/undp-national-carbon-registry.git
-git fetch upstream
-git diff --stat 771b7ce7d HEAD            # every changed file
-git diff 771b7ce7d HEAD -- <path>         # one file's changes
+git log --stat upstream-771b7ce7d..HEAD             # ORDA's commits, oldest last
+git diff --stat upstream-771b7ce7d HEAD             # every changed file
+git diff upstream-771b7ce7d HEAD -- <path>          # one file's changes
 ```
+
+In a clone without the tag, use the commit id `771b7ce7d` instead.
 
 Some modified files show whole-file diffs because of line-ending changes.
 Add `-w --ignore-cr-at-eol` to see only the substantive lines.
@@ -36,7 +39,7 @@ Add `-w --ignore-cr-at-eol` to see only the substantive lines.
 
 This is a modified version of the UNDP National Carbon Registry, as
 required by section 5(a) of the AGPL-3.0. ORDA modified it between July
-and October 2026; the changes are the ones listed in this document. The
+and December 2026; the changes are the ones listed in this document. The
 AGPL's section 13 also applies to anyone who runs a modified version as
 a network service: its users must be offered the corresponding source
 code.
@@ -102,6 +105,7 @@ first mention.
 | KHUR and KYC status badges | 10, 18 | `Components/IconComponents/KhurStatusBadge/`, `KycStatusBadge/` |
 | Demo labelling | — | `Components/MockupBadge/` (marks screens for features not yet in law), `Components/FeasibilityBanner/`, `Components/DemoOverride/` (display overrides, off unless `VITE_APP_ENABLE_DEMO_OVERRIDES=true`) |
 | Mongolian imagery | — | `Assets/Images/mongolia_night_sky.jpg`, `.webp` |
+| Mongolian interface (machine translation; English default) | — | `Definitions/Constants/languages.ts` (offered languages, antd/moment locale), `Components/Internationalization/i18n.ts`, `Components/LanguageSelection/`, `Pages/Login/login.tsx` (selector), `Context/ConnectionContext/connectionContext.tsx` (`Accept-Language`), `App.tsx` (`ConfigProvider`); `web/public/locales/i18n/*/mn.json` (all namespaces), `web/public/locales/i18n/registry/` (strings of ORDA's own screens, previously hard-coded); backend `libs/shared/src/i18n/mn/`, `util/helpers.service.ts` (request language); `web/scripts/check-i18n.mjs`; `docs/i18n/glossary-mn.md` |
 
 ### Scripts, documentation and reference material
 

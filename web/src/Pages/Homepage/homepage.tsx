@@ -50,7 +50,7 @@ import PublicProjects from "../../Components/Homepage/PublicProjects";
 import PublicReserveAccount from "../../Components/Homepage/PublicReserveAccount";
 
 const Homepage = () => {
-  const { i18n, t } = useTranslation(["common", "homepage"]);
+  const { i18n, t } = useTranslation(["common", "homepage", "registry"]);
   const navigate = useNavigate();
   const [Visible, setVisible] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -156,7 +156,7 @@ const Homepage = () => {
                       </div>
                     </div>
                     <div className="country-name">
-                      {"National Carbon Registry"}
+                      {t("registry:brand.nationalCarbonRegistry")}
                     </div>
                   </div>
                 </div>

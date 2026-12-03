@@ -123,18 +123,20 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
   };
 
   const describeRequest = (request: GateStatus) =>
-    `${addCommSep(Number(request.payload?.amount))} to ${
-      request.payload?.toCompany
-    }`;
+    t("registry:creditTransfer.requestDescription", {
+      amount: addCommSep(Number(request.payload?.amount)),
+      company: request.payload?.toCompany,
+      interpolation: { escapeValue: false },
+    });
 
   const requestState = (request: GateStatus) =>
     request.ready
-      ? "signed"
+      ? t("registry:creditTransfer.requestSigned")
       : request.primarySigned
-      ? "awaiting Secondary"
+      ? t("registry:creditTransfer.awaitingSecondary")
       : request.secondarySigned
-      ? "awaiting Primary"
-      : "awaiting Primary and Secondary";
+      ? t("registry:creditTransfer.awaitingPrimary")
+      : t("registry:creditTransfer.awaitingPrimaryAndSecondary");
 
   const startNewRequest = () => {
     setSelectedRef(undefined);
@@ -315,8 +317,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
       });
       message.open({
         type: "success",
-        content:
-          "Sent for Primary and Secondary sign-off. Open Transfer again once both have signed.",
+        content: t("registry:creditTransfer.sentForSignoff"),
         duration: 5,
         style: { textAlign: "right", marginRight: 15, marginTop: 10 },
       });
@@ -795,7 +796,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
               transferRequests.length > 0 && (
                 <div style={{ fontSize: 12, margin: "8px 0 0" }}>
                   <div style={{ opacity: 0.7 }}>
-                    Sign-off requests on this block:
+                    {t("registry:creditTransfer.signoffRequestsOnBlock")}
                   </div>
                   {transferRequests.map((request) => (
                     <div key={request.targetRef}>
@@ -803,14 +804,14 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                       {request.targetRef === selectedRef ? (
                         <>
                           {" "}
-                          (selected){" "}
+                          {t("registry:creditTransfer.selected")}{" "}
                           <Button
                             type="link"
                             size="small"
                             style={{ fontSize: 12, padding: 0, height: "auto" }}
                             onClick={startNewRequest}
                           >
-                            New request instead
+                            {t("registry:creditTransfer.newRequestInstead")}
                           </Button>
                         </>
                       ) : (
@@ -827,7 +828,7 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                               }}
                               onClick={() => setSelectedRef(request.targetRef)}
                             >
-                              Use
+                              {t("registry:creditTransfer.use")}
                             </Button>
                           </>
                         )
@@ -869,7 +870,9 @@ export const CreditActionModal = (props: CreditActionModalProps) => {
                 loading={awaitingSignoff ? requestingSignoff : loading}
                 disabled={actionDisable}
               >
-                {awaitingSignoff ? "Request sign-off" : actionBtnText}
+                {awaitingSignoff
+                  ? t("registry:creditTransfer.requestSignoff")
+                  : actionBtnText}
               </Button>
             </Form.Item>
           </Form>

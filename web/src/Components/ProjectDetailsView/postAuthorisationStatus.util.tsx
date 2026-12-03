@@ -1,5 +1,6 @@
 import { CheckOutlined } from '@ant-design/icons';
 import * as Icon from 'react-bootstrap-icons';
+import i18next from 'i18next';
 import { ProjectLifecycleStatus } from '../../Definitions/Enums/programmeStage.enum';
 import {
   getCycleCurrentStep,
@@ -16,43 +17,38 @@ export { getCycleCurrentStep, isCycleCreditIssued };
 // (see the TODOs in backend project-lifecycle-status.enum.ts) — they're
 // labeled here so the reference sequence stays complete for whenever that
 // data exists.
-export const STATUS_LABELS: Record<ProjectLifecycleStatus, string> = {
-  [ProjectLifecycleStatus.PROPOSED]: 'Proposed',
-  [ProjectLifecycleStatus.NO_OBJECTION_LETTER_ISSUED]: 'No-Objection Letter Issued',
-  [ProjectLifecycleStatus.UNDER_VALIDATION]: 'Under Validation',
-  [ProjectLifecycleStatus.VALIDATION_COMPLETED]: 'Validation Completed',
-  [ProjectLifecycleStatus.AUTHORIZATION_REQUESTED]: 'Authorization Requested',
-  [ProjectLifecycleStatus.AUTHORIZED]: 'Authorized — Awaiting Monitoring Report',
-  [ProjectLifecycleStatus.REGISTERED]: 'Registered',
-  [ProjectLifecycleStatus.IMPLEMENTING]: 'Implementing',
-  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'Verification Completed',
-  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'Credit Issuance In Progress',
-  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'Transfer In Progress',
-  [ProjectLifecycleStatus.SUSPENDED]: 'Suspended',
-  [ProjectLifecycleStatus.CLOSED]: 'Closed',
-  [ProjectLifecycleStatus.CANCELLED_OR_INVALIDATED]: 'Cancelled Or Invalidated',
+//
+// Values are keys under registry:postAuthorisation.statuses; the text is
+// looked up when getStatusTitle/getStatusLabel is called, so it follows the
+// current language.
+const STATUS_KEYS: Record<ProjectLifecycleStatus, string> = {
+  [ProjectLifecycleStatus.PROPOSED]: 'proposed',
+  [ProjectLifecycleStatus.NO_OBJECTION_LETTER_ISSUED]: 'noObjectionLetterIssued',
+  [ProjectLifecycleStatus.UNDER_VALIDATION]: 'underValidation',
+  [ProjectLifecycleStatus.VALIDATION_COMPLETED]: 'validationCompleted',
+  [ProjectLifecycleStatus.AUTHORIZATION_REQUESTED]: 'authorizationRequested',
+  [ProjectLifecycleStatus.AUTHORIZED]: 'authorized',
+  [ProjectLifecycleStatus.REGISTERED]: 'registered',
+  [ProjectLifecycleStatus.IMPLEMENTING]: 'implementing',
+  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'verificationCompleted',
+  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'creditIssuanceInProgress',
+  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'transferInProgress',
+  [ProjectLifecycleStatus.SUSPENDED]: 'suspended',
+  [ProjectLifecycleStatus.CLOSED]: 'closed',
+  [ProjectLifecycleStatus.CANCELLED_OR_INVALIDATED]: 'cancelledOrInvalidated',
 };
 
 // Plain per-status names (Art. 8.7.2 wording) for the historical checklist —
-// distinct from STATUS_LABELS above, which carries richer current-status
+// distinct from getStatusLabel below, which carries richer current-status
 // phrasing (e.g. "Authorized — Awaiting Monitoring Report") meant for a
 // single active tag, not a list of 14 step titles.
-export const STATUS_TITLES: Record<ProjectLifecycleStatus, string> = {
-  [ProjectLifecycleStatus.PROPOSED]: 'Proposed',
-  [ProjectLifecycleStatus.NO_OBJECTION_LETTER_ISSUED]: 'No-Objection Letter Issued',
-  [ProjectLifecycleStatus.UNDER_VALIDATION]: 'Under Validation',
-  [ProjectLifecycleStatus.VALIDATION_COMPLETED]: 'Validation Completed',
-  [ProjectLifecycleStatus.AUTHORIZATION_REQUESTED]: 'Authorization Requested',
-  [ProjectLifecycleStatus.AUTHORIZED]: 'Authorized',
-  [ProjectLifecycleStatus.REGISTERED]: 'Registered',
-  [ProjectLifecycleStatus.IMPLEMENTING]: 'Implementing',
-  [ProjectLifecycleStatus.VERIFICATION_COMPLETED]: 'Verification Completed',
-  [ProjectLifecycleStatus.CREDIT_ISSUANCE_IN_PROGRESS]: 'Credit Issuance In Progress',
-  [ProjectLifecycleStatus.TRANSFER_IN_PROGRESS]: 'Transfer In Progress',
-  [ProjectLifecycleStatus.SUSPENDED]: 'Suspended',
-  [ProjectLifecycleStatus.CLOSED]: 'Closed',
-  [ProjectLifecycleStatus.CANCELLED_OR_INVALIDATED]: 'Cancelled Or Invalidated',
-};
+export const getStatusTitle = (status: ProjectLifecycleStatus): string =>
+  i18next.t(`registry:postAuthorisation.statuses.${STATUS_KEYS[status]}`);
+
+export const getStatusLabel = (status: ProjectLifecycleStatus): string =>
+  status === ProjectLifecycleStatus.AUTHORIZED
+    ? i18next.t('registry:postAuthorisation.authorizedAwaitingMonitoringReport')
+    : getStatusTitle(status);
 
 // Art. 8.7.2's own declaration order (8.7.2.1-14).
 export const STATUS_ORDER: ProjectLifecycleStatus[] = [
@@ -125,22 +121,42 @@ export const getCycleCreditAmount = (activity: any): number =>
 export const getCycleTag = (activity: any): { color: string; label: string } => {
   switch (activity?.stage) {
     case 'MONITORING_REPORT_UPLOADED':
-      return { color: 'processing', label: 'Monitoring Report Submitted' };
+      return {
+        color: 'processing',
+        label: i18next.t('registry:postAuthorisation.cycleTags.monitoringReportSubmitted'),
+      };
     case 'MONITORING_REPORT_REJECTED':
-      return { color: 'error', label: 'Monitoring Report Rejected' };
+      return {
+        color: 'error',
+        label: i18next.t('registry:postAuthorisation.cycleTags.monitoringReportRejected'),
+      };
     case 'MONITORING_REPORT_VERIFIED':
-      return { color: 'green', label: 'Monitoring Report Approved' };
+      return {
+        color: 'green',
+        label: i18next.t('registry:postAuthorisation.cycleTags.monitoringReportApproved'),
+      };
     case 'VERIFICATION_REPORT_UPLOADED':
-      return { color: 'processing', label: 'Verification Report Submitted' };
+      return {
+        color: 'processing',
+        label: i18next.t('registry:postAuthorisation.cycleTags.verificationReportSubmitted'),
+      };
     case 'VERIFICATION_REPORT_REJECTED':
-      return { color: 'error', label: 'Verification Report Rejected' };
+      return {
+        color: 'error',
+        label: i18next.t('registry:postAuthorisation.cycleTags.verificationReportRejected'),
+      };
     case 'VERIFICATION_REPORT_VERIFIED':
       return {
         color: 'gold',
-        label: `Credits Issued (${getCycleCreditAmount(activity)})`,
+        label: i18next.t('registry:postAuthorisation.creditsIssued', {
+          amount: getCycleCreditAmount(activity),
+        }),
       };
     default:
-      return { color: 'default', label: 'In Progress' };
+      return {
+        color: 'default',
+        label: i18next.t('registry:postAuthorisation.cycleTags.inProgress'),
+      };
   }
 };
 
@@ -149,15 +165,15 @@ export const buildCycleSteps = (activity: any) => {
   const verificationIcon = getVerificationStepIcon(activity.stage);
   return [
     {
-      title: 'Monitoring Report',
+      title: i18next.t('registry:postAuthorisation.cycleSteps.monitoringReport'),
       icon: <span className={monitoringIcon.className}>{monitoringIcon.icon}</span>,
     },
     {
-      title: 'Verification Report',
+      title: i18next.t('registry:postAuthorisation.cycleSteps.verificationReport'),
       icon: <span className={verificationIcon.className}>{verificationIcon.icon}</span>,
     },
     {
-      title: 'Credit Issuance',
+      title: i18next.t('registry:postAuthorisation.cycleSteps.creditIssuance'),
       icon: (
         <span
           className={isCycleCreditIssued(activity.stage) ? 'step-icon-completed' : 'step-icon-pending'}
@@ -188,22 +204,38 @@ export const getDispositionTags = (
   const totalDisposed = creditRetired + creditTransferred + creditInternationallyTransferred;
 
   const tags: { color: string; label: string }[] = [
-    { color: 'gold', label: `Credits Issued (${creditIssued})` },
+    {
+      color: 'gold',
+      label: i18next.t('registry:postAuthorisation.creditsIssued', { amount: creditIssued }),
+    },
   ];
   if (creditTransferred > 0) {
-    tags.push({ color: 'cyan', label: `Credits Transferred (${creditTransferred})` });
+    tags.push({
+      color: 'cyan',
+      label: i18next.t('registry:postAuthorisation.creditsTransferred', {
+        amount: creditTransferred,
+      }),
+    });
   }
   if (creditInternationallyTransferred > 0) {
     tags.push({
       color: 'blue',
-      label: `Credits Transferred Internationally (${creditInternationallyTransferred})`,
+      label: i18next.t('registry:postAuthorisation.creditsTransferredInternationally', {
+        amount: creditInternationallyTransferred,
+      }),
     });
   }
   if (creditRetired > 0) {
-    tags.push({ color: 'purple', label: `Credits Retired (${creditRetired})` });
+    tags.push({
+      color: 'purple',
+      label: i18next.t('registry:postAuthorisation.creditsRetired', { amount: creditRetired }),
+    });
   }
   if (totalDisposed >= creditIssued) {
-    tags.push({ color: 'default', label: 'Closed' });
+    tags.push({
+      color: 'default',
+      label: i18next.t('registry:postAuthorisation.dispositionClosed'),
+    });
   }
   return tags;
 };

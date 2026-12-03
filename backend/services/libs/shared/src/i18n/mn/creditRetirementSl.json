@@ -1,0 +1,16 @@
+{
+  "cannotRetireForOthers": "Зөвхөн өөрийн байгууллагын нэрийн өмнөөс хаах хүсэлт гаргах боломжтой",
+  "toCompanyIdRequired": "toCompanyId талбарыг заавал бөглөнө",
+  "programmeNotExist": "{} ID-тай төсөл байхгүй байна",
+  "programmeNotInCreditIssuedState": "Төсөл кредит олгосон төлөвт байхгүй байна",
+  "creditTypeMismatch": "Кредитийн төрөл төслийн кредитийн төрөлтэй таарахгүй байна",
+  "insufficientCredit": "Төслийн кредит хүрэлцэхгүй байна",
+  "companyDoesNotExist": "{} ID-тай байгууллага байхгүй байна",
+  "insufficientCompanyCredit": "{} ID-тай байгууллагад {} кредит хүрэлцэхгүй байна",
+  "requestNotExist": "{} ID-тай кредит шилжүүлэх/хаах хүсэлт байхгүй байна",
+  "notPendingRequest": "{} ID-тай кредит шилжүүлэх/хаах хүсэлт хүлээгдэж байгаа төлөвт байхгүй байна",
+  "retirementReqApproveFailed": "Кредит шилжүүлэх/хаах хүсэлтийг батлаж чадсангүй",
+  "retirementReqApproveSuccess": "Кредит шилжүүлэх/хаах хүсэлтийг амжилттай баталлаа",
+  "retirementReqRejectSuccess": "Кредит шилжүүлэх/хаах хүсэлтээс амжилттай татгалзлаа",
+  "retirementReqCancelSuccess": "Кредит шилжүүлэх/хаах хүсэлтийг амжилттай цуцаллаа"
+}

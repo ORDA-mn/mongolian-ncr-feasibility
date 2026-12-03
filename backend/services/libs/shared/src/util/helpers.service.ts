@@ -6,7 +6,7 @@ import { ProgrammeStage } from "../enum/programme-status.enum";
 import { Stat } from "../dto/stat.dto";
 import { chartStatsRequestDto } from "../dto/chartStats.request.dto";
 import { ConfigService } from "@nestjs/config";
-import { I18nService } from "nestjs-i18n";
+import { I18nContext, I18nService } from "nestjs-i18n";
 import { programmeStatusRequestDto } from "../dto/programmeStatus.request.dto";
 import { Integer } from "ion-js/dist/commonjs/es6/dom";
 
@@ -127,7 +127,12 @@ export class HelperService {
   }
 
   public formatReqMessagesString(langTag: string, vargs: any[]) {
-    const str: any = this.i18n.t(langTag);
+    // Use the language of the current request (Accept-Language or ?lang=),
+    // resolved by nestjs-i18n. Without it, t() always falls back to English.
+    // Outside a request (e-mails, async jobs) this is undefined -> English.
+    const str: any = this.i18n.t(langTag, {
+      lang: I18nContext.current()?.lang,
+    });
     const parts: any = str.split("{}");
     let insertAt = 1;
     for (const arg of vargs) {

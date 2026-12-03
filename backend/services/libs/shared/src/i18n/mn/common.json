@@ -1,0 +1,8 @@
+{
+  "addAsyncActionDatabaseFailed": "{} функцийг мэдээллийн санд нэмэхэд алдаа гарлаа",
+  "addAsyncActionQueueFailed": "{} функцийг дараалалд нэмэхэд алдаа гарлаа",
+  "settingsSavedMsg": "Тохиргоог амжилттай хадгаллаа",
+  "settingsSaveFailedMsg": "Тохиргоог хадгалж чадсангүй",
+  "invalidLogin": "Нэвтрэх мэдээлэл буруу байна. Хэрэглэгчийн нэр, нууц үгээ шалгаад дахин оролдоно уу.",
+  "programmeNotFound": "Өгөгдсөн programmeId-тай төсөл олдсонгүй"
+}

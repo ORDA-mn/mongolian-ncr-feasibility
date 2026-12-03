@@ -76,7 +76,7 @@ const article6Status = (title: string): Article6 => {
 const backendUrl = import.meta.env.VITE_APP_BACKEND || "http://localhost:3000";
 
 const PublicProjects = () => {
-  const { t } = useTranslation(["common", "homepage"]);
+  const { t } = useTranslation(["common", "homepage", "registry"]);
   const [projects, setProjects] = useState<PublicProject[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -132,9 +132,10 @@ const PublicProjects = () => {
       key: "article6",
       render: (_: unknown, record: PublicProject) => {
         const st = article6Status(record.title ?? "");
-        if (st === "current") return <Tag color="green">Art. 6.2 authorised</Tag>;
+        if (st === "current")
+          return <Tag color="green">{t("registry:publicProjects.art62Authorised")}</Tag>;
         if (st === "lapsed")
-          return <Tag>JCM registered · crediting ended pre-2022</Tag>;
+          return <Tag>{t("registry:publicProjects.jcmRegisteredCreditingEnded")}</Tag>;
         return <Tag color="default">—</Tag>;
       },
     },

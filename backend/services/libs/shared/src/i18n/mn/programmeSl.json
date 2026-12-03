@@ -1,0 +1,12 @@
+{
+  "notProjectParticipant": "Төслийн оролцогч биш байна",
+  "notAuthorised": "Эрх байхгүй",
+  "noCompanyExistingInSystem": "Нэвтэрсэн хэрэглэгчийн төслийн оролцогч байгууллага системд бүртгэлгүй байна",
+  "noICExistingInSystem": "Төслийн хараат бус гуравдагч талын нотлогч системд бүртгэлгүй байна",
+  "programmeExistsWithSameProgrammeId": "Ижил ID-тай төсөл бүртгэлтэй байна",
+  "cannotCreateCMAForOtherProjectParticipants": "Бусад төслийн оролцогчийн нэрийн өмнөөс CMA үүсгэх боломжгүй",
+  "programmeNotExist": "Өгөгдсөн ID-тай төсөл байхгүй байна",
+  "programmeIsNotInSuitableStageToProceed": "Төсөл үргэлжлүүлэх боломжтой төлөвт байхгүй байна",
+  "shouldHaveOnlySingleCoordinateForSingleProjectGeography": "Төслийн газарзүйн байршил нэг бол зөвхөн нэг хос координат байх ёстой",
+  "shouldHaveMoreThanSingleCoordinateForMultipleProjectGeography": "Төслийн газарзүйн байршил олон бол нэгээс олон хос координат байх ёстой"
+}

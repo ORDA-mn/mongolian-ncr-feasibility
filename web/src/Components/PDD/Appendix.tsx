@@ -244,7 +244,7 @@ const Step08 = (props: CustomStepsProps) => {
           if (res?.statusText === "SUCCESS") {
             message.open({
               type: "success",
-              content: "Project Design Document was validated successfully",
+              content: t("registry:pdd.validatedSuccessfully"),
               duration: 4,
               style: { textAlign: "right", marginRight: 15, marginTop: 10 },
             });
@@ -285,7 +285,7 @@ const Step08 = (props: CustomStepsProps) => {
           if (res?.statusText === "SUCCESS") {
             message.open({
               type: "success",
-              content: "Project Design Document was approved successfully",
+              content: t("registry:pdd.approvedSuccessfully"),
               duration: 4,
               style: { textAlign: "right", marginRight: 15, marginTop: 10 },
             });
@@ -446,7 +446,7 @@ const Step08 = (props: CustomStepsProps) => {
                     // rendered the raw key here even though t("pdd:certify")
                     // resolves two lines down.
                     state?.userCompanyRole === CompanyRole.INDEPENDENT_CERTIFIER
-                      ? "Are you sure you want to validate this Project Design Document?"
+                      ? t("registry:pdd.confirmValidate")
                       : "Are you sure you want to approve this Project Design Document?"
                   }
                   onFinish={() => {

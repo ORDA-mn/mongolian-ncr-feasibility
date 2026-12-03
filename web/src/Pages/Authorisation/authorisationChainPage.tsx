@@ -6,6 +6,7 @@ import {
   DemoOverrideTag,
   demoOverridesEnabled,
 } from '../../Components/DemoOverride/demoOverride';
+import { useTranslation } from 'react-i18next';
 
 /**
  * The authorisation chain — demo-only feature for the feasibility study, not a
@@ -75,18 +76,19 @@ const STAGE_ORDER: ChainStage[] = ['namem', 'moed', 'mecc', 'issued'];
 // What the acting body does at each stage. The label used to be a two-way
 // choice that said "Issue determination" for anything that was not MoED, so a
 // project awaiting NAMEM's evaluation offered to issue MECC's determination.
+// Translation keys under registry:chain (see public/locales/i18n/registry).
 const ACTION_LABEL: Record<ChainStage, string> = {
-  namem: 'Record NAMEM evaluation',
-  moed: 'Record MoED consent',
-  mecc: 'Issue determination',
+  namem: 'registry:chain.action.namem',
+  moed: 'registry:chain.action.moed',
+  mecc: 'registry:chain.action.mecc',
   issued: '',
 };
 
 const STAGE_LABEL: Record<ChainStage, string> = {
-  namem: 'NAMEM evaluation',
-  moed: 'MoED consent',
-  mecc: 'MECC determination',
-  issued: 'Letter of Authorisation issued',
+  namem: 'registry:chain.stage.namem',
+  moed: 'registry:chain.stage.moed',
+  mecc: 'registry:chain.stage.mecc',
+  issued: 'registry:chain.stage.issued',
 };
 
 // DEMO OVERRIDE — OFF BY DEFAULT. Same pattern as demoOrgOverride and
@@ -136,13 +138,14 @@ const startingStage = (proposalStage: string): ChainStage => {
 // three-authority process was the gap stakeholders raised, so the full names
 // have to be legible on the page and not only in an abbreviation.
 const STAGE_BODY: Record<ChainStage, string> = {
-  namem: 'National Agency for Meteorology and Environmental Monitoring (NAMEM)',
-  moed: 'Ministry of Economy and Development (MoED)',
-  mecc: 'Ministry of Environment and Climate Change (MECC)',
-  issued: 'Ministry of Environment and Climate Change (MECC)',
+  namem: 'registry:chain.body.namem',
+  moed: 'registry:chain.body.moed',
+  mecc: 'registry:chain.body.mecc',
+  issued: 'registry:chain.body.mecc',
 };
 
 export const AuthorisationChainPage = () => {
+  const { t } = useTranslation(['registry']);
   const [projects, setProjects] = useState<ChainProject[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -160,7 +163,7 @@ export const AuthorisationChainPage = () => {
               refId: r.refId,
               title: r.title,
               developer: r.developer,
-              pathway: 'Article 6.2 — cooperative approach (ITMO)',
+              pathway: 'registry:chain.pathwayArt62',
               stage: forced ?? startingStage(r.projectProposalStage),
               overridden: forced !== undefined,
             };
@@ -174,11 +177,11 @@ export const AuthorisationChainPage = () => {
   const stageTag = (stage: ChainStage) =>
     stage === 'issued' ? (
       <Tag icon={<CheckCircleOutlined />} color="success">
-        {STAGE_LABEL.issued}
+        {t(STAGE_LABEL.issued)}
       </Tag>
     ) : (
       <Tag icon={<ClockCircleOutlined />} color="warning">
-        Awaiting {STAGE_LABEL[stage]}
+        {t('registry:chain.awaiting', { stage: t(STAGE_LABEL[stage]) })}
       </Tag>
     );
 
@@ -188,19 +191,26 @@ export const AuthorisationChainPage = () => {
         if (p.refId !== refId) return p;
         const next = STAGE_ORDER[Math.min(STAGE_ORDER.indexOf(p.stage) + 1, STAGE_ORDER.length - 1)];
         // Nothing is persisted: the stage lives in page state only.
-        message.success(`${p.refId}: ${STAGE_LABEL[next]} — simulated, not recorded`);
+        message.success(
+          t('registry:chain.simulatedToast', { refId: p.refId, stage: t(STAGE_LABEL[next]) })
+        );
         return { ...p, stage: next };
       })
     );
   };
 
   const columns = [
-    { title: 'Ref', dataIndex: 'refId', key: 'refId', width: 90 },
-    { title: 'Project', dataIndex: 'title', key: 'title' },
-    { title: 'Developer', dataIndex: 'developer', key: 'developer' },
-    { title: 'Pathway', dataIndex: 'pathway', key: 'pathway' },
+    { title: t('registry:chain.col.ref'), dataIndex: 'refId', key: 'refId', width: 90 },
+    { title: t('registry:chain.col.project'), dataIndex: 'title', key: 'title' },
+    { title: t('registry:chain.col.developer'), dataIndex: 'developer', key: 'developer' },
     {
-      title: 'Stage',
+      title: t('registry:chain.col.pathway'),
+      dataIndex: 'pathway',
+      key: 'pathway',
+      render: (pathway: string) => t(pathway),
+    },
+    {
+      title: t('registry:chain.col.stage'),
       key: 'stage',
       render: (_: unknown, r: ChainProject) => (
         <>
@@ -210,11 +220,11 @@ export const AuthorisationChainPage = () => {
       ),
     },
     {
-      title: 'With',
+      title: t('registry:chain.col.with'),
       key: 'body',
       render: (_: unknown, r: ChainProject) => (
         <Typography.Text type={r.stage === 'issued' ? 'secondary' : undefined}>
-          {STAGE_BODY[r.stage]}
+          {t(STAGE_BODY[r.stage])}
         </Typography.Text>
       ),
     },
@@ -224,7 +234,7 @@ export const AuthorisationChainPage = () => {
       render: (_: unknown, r: ChainProject) =>
         r.stage === 'issued' ? null : (
           <Button type="primary" size="small" onClick={() => advance(r.refId)}>
-            {ACTION_LABEL[r.stage]}
+            {t(ACTION_LABEL[r.stage])}
           </Button>
         ),
     },
@@ -235,13 +245,13 @@ export const AuthorisationChainPage = () => {
   return (
     <div className="content-container">
       <div className="title-bar">
-        <div className="body-title">Authorisation chain</div>
+        <div className="body-title">{t('registry:chain.title')}</div>
       </div>
 
-      <MockupBadge label="Authorisation chain">
+      <MockupBadge label={t('registry:chain.title')}>
         <Card
           size="small"
-          title="Authorisation sequence"
+          title={t('registry:chain.sequenceTitle')}
           style={{ marginBottom: 16 }}
         >
           <Steps
@@ -254,30 +264,27 @@ export const AuthorisationChainPage = () => {
               // the page, and MoED then appeared NOWHERE until a project reached
               // its step — which is the exact gap stakeholder review raised. The
               // names are the substance; the step titles already say what happens.
-              { title: 'NAMEM evaluation', description: STAGE_BODY.namem },
-              { title: 'MoED consent', description: STAGE_BODY.moed },
-              { title: 'MECC determination', description: STAGE_BODY.mecc },
-              { title: 'Authorised', description: 'Letter of Authorisation issued' },
+              { title: t(STAGE_LABEL.namem), description: t(STAGE_BODY.namem) },
+              { title: t(STAGE_LABEL.moed), description: t(STAGE_BODY.moed) },
+              { title: t(STAGE_LABEL.mecc), description: t(STAGE_BODY.mecc) },
+              { title: t('registry:chain.authorised'), description: t(STAGE_LABEL.issued) },
             ]}
           />
           <Row gutter={16} style={{ marginTop: 12 }}>
             <Col span={24}>
               <Typography.Text type="secondary">
-                All three bodies must act before a credit may be transferred
-                internationally.
+                {t('registry:chain.allThreeNote')}
               </Typography.Text>
             </Col>
           </Row>
         </Card>
       </MockupBadge>
 
-      <MockupBadge label="Authorisation chain actions (simulated, not recorded)">
+      <MockupBadge label={t('registry:chain.actionsBadge')}>
         <Card
           size="small"
           title={
-            <span>
-              Projects in the authorisation chain
-            </span>
+            <span>{t('registry:chain.projectsTitle')}</span>
           }
         >
           <Table

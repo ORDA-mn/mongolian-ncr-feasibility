@@ -482,7 +482,7 @@ export const CompanyProfileComponent = (props: any) => {
                     ></OrganisationStatus>
                   </Row>
                   <Row justify="center" className="padding-top-1">
-                    <MockupBadge label="KYC Sanctions Screening">
+                    <MockupBadge label={t('registry:companyProfile.kycSanctionsScreening')}>
                       <KycStatusBadge
                         kycStatus={companyDetails.kycStatus}
                         kycScreenedAt={companyDetails.kycScreenedAt}
@@ -490,7 +490,7 @@ export const CompanyProfileComponent = (props: any) => {
                     </MockupBadge>
                   </Row>
                   <Row justify="center" className="padding-top-1">
-                    <MockupBadge label="KHUR Legal Entity Check">
+                    <MockupBadge label={t('registry:companyProfile.khurLegalEntityCheck')}>
                       <KhurStatusBadge
                         khurStatus={companyDetails.khurStatus}
                         khurCheckedAt={companyDetails.khurCheckedAt}

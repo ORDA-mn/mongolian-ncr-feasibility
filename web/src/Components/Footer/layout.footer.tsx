@@ -5,7 +5,7 @@ import "./layout.footer.scss";
 import { CcCircle } from "react-bootstrap-icons";
 
 const LayoutFooter = () => {
-  const { i18n, t } = useTranslation(["common", "homepage"]);
+  const { i18n, t } = useTranslation(["common", "homepage", "registry"]);
   const countryName = import.meta.env.VITE_APP_COUNTRY_NAME || "CountryX";
 
   return (
@@ -21,7 +21,7 @@ const LayoutFooter = () => {
                 <div className="title">{countryName}</div>
               </div>
               <div className="footer-country-name">
-                {"National Carbon Registry"}
+                {t("registry:brand.nationalCarbonRegistry")}
               </div>
             </div>
           </div>

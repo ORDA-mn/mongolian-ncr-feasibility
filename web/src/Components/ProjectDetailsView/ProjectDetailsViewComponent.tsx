@@ -134,6 +134,7 @@ const ProjectDetailsViewComponent = (props: any) => {
     "projectDetailsView",
     "slcfProgrammeTimeline",
     "slcfRoadmapTimeline",
+    "registry",
   ]);
   const { t: companyProfileTranslations } = useTranslation(["companyProfile"]);
   const [loadingHistory, setLoadingHistory] = useState<boolean>(false);
@@ -651,7 +652,7 @@ const ProjectDetailsViewComponent = (props: any) => {
                 : action === "Issue"
                 ? "Successfully issued"
                 : action === "Certify"
-                ? "The programme has been verified successfully"
+                ? t("registry:projectDetails.verifiedSuccessfully")
                 : action === "Revoke"
                 ? t("projectDetailsView:successRevokeCertifcate")
                 : t("projectDetailsView:successRetire"),

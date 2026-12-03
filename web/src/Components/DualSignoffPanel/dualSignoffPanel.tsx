@@ -5,6 +5,7 @@ import { useConnection } from '../../Context/ConnectionContext/connectionContext
 import { useUserContext } from '../../Context/UserInformationContext/userInformationContext';
 import { API_PATHS } from '../../Config/apiConfig';
 import { MockupBadge } from '../MockupBadge/mockupBadge';
+import { useTranslation } from 'react-i18next';
 import './dualSignoffPanel.scss';
 
 // Mongolia NCR demo: four-tier dual-signature mockup (feasibility report
@@ -44,6 +45,7 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   onReadyChange,
   onStatusChange,
 }) => {
+  const { t } = useTranslation(['registry']);
   const { post } = useConnection();
   const { userInfoState } = useUserContext();
   const [status, setStatus] = useState<GateStatus | null>(null);
@@ -104,37 +106,37 @@ export const DualSignoffPanel: FC<DualSignoffPanelProps> = ({
   const signoffTag = (signed?: boolean) =>
     signed ? (
       <Tag icon={<CheckCircleFilled />} color="success">
-        Signed
+        {t('registry:signoff.signed')}
       </Tag>
     ) : (
       <Tag icon={<ClockCircleOutlined />} color="default">
-        Pending
+        {t('registry:signoff.pending')}
       </Tag>
     );
 
   return (
-    <MockupBadge label="Dual Sign-off">
-      <Card size="small" className="dual-signoff-panel" title="Dual Sign-off (Registry Authority)">
+    <MockupBadge label={t('registry:signoff.badge')}>
+      <Card size="small" className="dual-signoff-panel" title={t('registry:signoff.title')}>
         <Space direction="vertical" style={{ width: '100%' }}>
           <div className="dual-signoff-row">
-            <span>Primary {signoffTag(status?.primarySigned)}</span>
+            <span>{t('registry:signoff.primary')} {signoffTag(status?.primarySigned)}</span>
             {canSignPrimary && (
               <Button size="small" type="primary" loading={loading} onClick={() => signoff('PRIMARY')}>
-                Sign as Primary
+                {t('registry:signoff.signPrimary')}
               </Button>
             )}
           </div>
           <div className="dual-signoff-row">
-            <span>Secondary {signoffTag(status?.secondarySigned)}</span>
+            <span>{t('registry:signoff.secondary')} {signoffTag(status?.secondarySigned)}</span>
             {canSignSecondary && (
               <Button size="small" type="primary" loading={loading} onClick={() => signoff('SECONDARY')}>
-                Sign as Secondary
+                {t('registry:signoff.signSecondary')}
               </Button>
             )}
           </div>
           {status?.ready && (
             <Tag icon={<CheckCircleFilled />} color="success">
-              Both signatures collected — action may proceed
+              {t('registry:signoff.ready')}
             </Tag>
           )}
         </Space>

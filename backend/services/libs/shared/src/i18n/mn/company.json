@@ -1,0 +1,23 @@
+{
+  "companyDeactivation": "Байгууллагыг амжилттай идэвхгүй болголоо",
+  "companyReactivationSuccess": "Байгууллагыг амжилттай дахин идэвхжүүллээ",
+  "noActiveCompany": "Идэвхтэй байгууллага олдсонгүй",
+  "suspendCompanySuccess": "Байгууллагыг амжилттай түдгэлзүүллээ",
+  "suspendFailed": "Байгууллагыг түдгэлзүүлж чадсангүй. Дахин оролдоно уу",
+  "noSuspendedCompany": "Түдгэлзүүлсэн байгууллага олдсонгүй",
+  "companyActivationSuccess": "Байгууллагыг амжилттай идэвхжүүллээ",
+  "companyActivationFailed": "Байгууллагыг идэвхжүүлж чадсангүй. Дахин оролдоно уу",
+  "companyTaxIdExist": "Энэ татвар төлөгчийн дугаар бүртгэлтэй байна",
+  "companyUpdateFailed": "Байгууллагын мэдээллийг шинэчилж чадсангүй. Дахин оролдоно уу",
+  "cantSuspendUrOwn": "Өөрийн байгууллагыг түдгэлзүүлэх боломжгүй",
+  "cantActivateUrOwn": "Өөрийн байгууллагыг идэвхжүүлэх боломжгүй",
+  "noPendingCompany": "Хүлээгдэж байгаа байгууллага олдсонгүй",
+  "companyApprovalFailed": "Байгууллагыг батлаж чадсангүй. Дахин оролдоно уу",
+  "companyApprovalSuccess": "Байгууллагыг амжилттай баталлаа",
+  "companyRejectionFailed": "Байгууллагаас татгалзаж чадсангүй. Дахин оролдоно уу",
+  "companyRejectionSuccess": "Байгууллагаас амжилттай татгалзлаа",
+  "nationalSopValue": "Орлогын үндэсний хувь",
+  "companyTaxIdCannotUpdate": "Байгууллагын татвар төлөгчийн дугаарыг өөрчлөх боломжгүй",
+  "wrongMinistryAndGovDep": "Сонгосон төрийн байгууллага буруу байна",
+  "MinistryDepartmentAlreadyExist": "Төрийн байгууллага аль хэдийн бүртгэлтэй байна"
+}

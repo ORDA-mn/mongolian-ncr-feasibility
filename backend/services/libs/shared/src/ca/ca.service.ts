@@ -18,6 +18,7 @@ import { ApprovalGateTargetType } from "../entities/approval.gate.entity";
 import { Company } from "../entities/company.entity";
 import { User } from "../entities/user.entity";
 import { Designation } from "../enum/designation.enum";
+import { registryMessage } from "../util/registry-message";
 
 // Mongolia NCR demo: Corresponding Adjustment (CA) module (feasibility
 // report Section 5) — see docs/DEVELOPMENT_LOG.md Phase 2/3. Implements the report's
@@ -181,7 +182,10 @@ export class CaService {
     const entry = await this.caRegisterRepo.findOneBy({ caEventId });
     if (!entry || entry.status !== CaEntryStatus.CONFIRMED) {
       throw new HttpException(
-        "Only a CONFIRMED CA entry can be re-synced to CAD Trust",
+        registryMessage(
+          "ca.onlyConfirmedResync",
+          "Only a CONFIRMED CA entry can be re-synced to CAD Trust"
+        ),
         HttpStatus.BAD_REQUEST
       );
     }
@@ -239,7 +243,10 @@ export class CaService {
       user.designation !== Designation.AUTHORITY_SECONDARY
     ) {
       throw new HttpException(
-        "Only Registry Authority (Primary/Secondary) users can update the NDC headroom configuration",
+        registryMessage(
+          "ca.onlyAuthorityUpdate",
+          "Only Registry Authority (Primary/Secondary) users can update the NDC headroom configuration"
+        ),
         HttpStatus.FORBIDDEN
       );
     }
@@ -266,7 +273,10 @@ export class CaService {
       user.designation !== Designation.AUTHORITY_SECONDARY
     ) {
       throw new HttpException(
-        "Only Registry Authority (Primary/Secondary) users can sync the NDC headroom configuration",
+        registryMessage(
+          "ca.onlyAuthoritySync",
+          "Only Registry Authority (Primary/Secondary) users can sync the NDC headroom configuration"
+        ),
         HttpStatus.FORBIDDEN
       );
     }
@@ -306,13 +316,19 @@ export class CaService {
     const available = remaining - Number(headroom.domesticReserveRingFenceTco2e);
     if (amount > available) {
       throw new HttpException(
-        `Corresponding Adjustment blocked: transferring ${amount} tCO2e to ${receivingPartyIso} would breach Mongolia's NDC domestic reserve ring-fence. Available headroom for transfer: ${available} tCO2e (NDC target ${Number(
-          headroom.ndcTargetTco2e
-        )} tCO2e − confirmed debits ${Number(
-          headroom.totalCaDebitsTco2e
-        )} tCO2e − pending debits ${pendingDebits} tCO2e − domestic reserve ring-fence ${Number(
-          headroom.domesticReserveRingFenceTco2e
-        )} tCO2e).`,
+        registryMessage(
+          "ca.ringFenceBlocked",
+          "Corresponding Adjustment blocked: transferring {amount} tCO2e to {party} would breach Mongolia's NDC domestic reserve ring-fence. Available headroom for transfer: {available} tCO2e (NDC target {target} tCO2e − confirmed debits {confirmed} tCO2e − pending debits {pending} tCO2e − domestic reserve ring-fence {ringFence} tCO2e).",
+          {
+            amount,
+            party: receivingPartyIso,
+            available,
+            target: Number(headroom.ndcTargetTco2e),
+            confirmed: Number(headroom.totalCaDebitsTco2e),
+            pending: pendingDebits,
+            ringFence: Number(headroom.domesticReserveRingFenceTco2e),
+          }
+        ),
         HttpStatus.BAD_REQUEST
       );
     }

@@ -22,7 +22,7 @@ import {
 } from '../../../Definitions/Enums/programmeStage.enum';
 import MockupBadge from '../../MockupBadge/mockupBadge';
 import {
-  STATUS_LABELS,
+  getStatusLabel,
   STATUS_TAG_COLORS,
   isPostAuthorisationStage,
   getPostAuthorisationStepStatus,
@@ -284,8 +284,8 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
   const postAuthReached = isPostAuthorisationStage(projectLifecycleStatus);
   const postAuthStepStatus = getPostAuthorisationStepStatus(projectLifecycleStatus);
   const postAuthLabel =
-    (projectLifecycleStatus && STATUS_LABELS[projectLifecycleStatus]) ||
-    'Pending Authorisation';
+    (projectLifecycleStatus && getStatusLabel(projectLifecycleStatus)) ||
+    t('registry:postAuthorisation.pendingAuthorisation');
   const postAuthTagColor =
     (projectLifecycleStatus && STATUS_TAG_COLORS[projectLifecycleStatus]) || 'default';
   const effectiveCurrentStep = postAuthReached ? 5 : currentStep;
@@ -653,9 +653,9 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
           status: currentStep === 3 ? 'process' : currentStep > 3 ? 'finish' : 'wait',
         },
         {
-          title: 'Monitoring, Verification & Issuance',
+          title: t('registry:postAuthorisation.stepTitle'),
           description: (
-            <MockupBadge label="Monitoring, Verification, Issuance & Disposition Timeline">
+            <MockupBadge label={t('registry:mockupBadges.postAuthorisationTimeline')}>
               <div className="item-description post-auth-badge-wrap">
                 {postAuthReached && cyclesMostRecentFirst.length > 0 ? (
                   <>
@@ -673,8 +673,13 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
                             header={
                               <span className="cycle-panel-header">
                                 <span className="cycle-panel-title">
-                                  Cycle {cycleNumber}
-                                  {vintage ? ` — Vintage ${vintage}` : ''}
+                                  {t('registry:postAuthorisation.cycle', { number: cycleNumber })}
+                                  {vintage
+                                    ? t('registry:postAuthorisation.vintageSuffix', {
+                                        vintage,
+                                        interpolation: { escapeValue: false },
+                                      })
+                                    : ''}
                                 </span>
                                 <Tag color={cycleTag.color}>{cycleTag.label}</Tag>
                               </span>
@@ -692,7 +697,9 @@ const ProgrammeStatusTimelineComponent: React.FC<ProgrammeStatusTimelineComponen
                     </Collapse>
                     {dispositionTags.length > 0 && (
                       <div className="disposition-summary">
-                        <span className="disposition-summary-label">Credit Disposition:</span>
+                        <span className="disposition-summary-label">
+                          {t('registry:postAuthorisation.creditDisposition')}
+                        </span>
                         {dispositionTags.map((tag) => (
                           <Tag color={tag.color} key={tag.label}>
                             {tag.label}

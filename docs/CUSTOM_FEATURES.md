@@ -34,7 +34,7 @@ production-hardened.
 | 8 | GHG Inventory System Integration (8.25) | Custom Development | A connector that pulls national GHG inventory baseline figures from CCRCC's (simulated) system into the registry — zero native coverage on the platform. | **DONE** (fake responder) — read-only baseline feed | Phase 4.3 |
 | 9 | One-Way Cryptographic MRV Ingestion Gateway | Custom Development | Verifies the cryptographic signature on monitoring-report data sourced from ADB's National MRV Framework before it's accepted into a Monitoring report, standing in for the real HSM-backed signer that doesn't exist yet. | **DONE** (fake responder, HMAC-based) — verify badge on Monitoring reports | Phase 4.5 |
 | 10 | KYC Sanctions Screening API | Custom Development | Screens new organisations against a sanctions deny-list at registration time, per Art. 8.6.3 — the platform has no KYC/sanctions-screening layer natively. | **DONE** (fake responder) — advisory, non-blocking on org registration | Phase 4.4 |
-| 11 | Mongolian Cyrillic Localization | Custom Development | Full UI, notifications, and public-portal translation into Mongolian Cyrillic script. | **NOT DONE** — explicitly out of scope this round (i18n loader is language-agnostic; see `docs/HANDOVER.md`, Known limitations) | — |
+| 11 | Mongolian Cyrillic Localization | Custom Development | Full UI, notifications, and public-portal translation into Mongolian Cyrillic script. | **DONE (machine translation)** — every web namespace and backend message file has a Mongolian version, ORDA's own screens moved to i18n keys (`registry` namespace), language selector offers English (default) and Монгол, backend messages follow the selected language. Not reviewed by a professional translator; see `docs/i18n/glossary-mn.md` for terminology and known limitations | — |
 | 12 | OMGE / Adaptation Levy Gates | Configuration | Hard validation gates enforcing the 2% Overall Mitigation in Global Emissions cancellation and the (Singapore IA) 5% adaptation levy on qualifying transfers. | **PARTIAL** — Reserve/Adaptation/Government withholding computed at issuance; OMGE 2% cancellation and Singapore adaptation-levy hard gates not built | Phase 7 (withholding only) |
 | 13 | Reserve Account Percentage | Configuration | An admin-editable buffer-reserve withholding percentage applied at credit issuance, with the resulting Reserve balance publicly disclosed per §8.14.6 — the platform has no buffer/reserve concept natively. | **DONE** — admin-editable withholding %, public disclosure endpoint | Phases 7, 9 |
 | 14 | JCM/JCMA Bilateral API Connector | Configuration | Reports issuances, transfers, and corresponding adjustments to Japan's JCM/JCMA bilateral partner system, and pulls activity status back — the platform has no bilateral-partner API integration natively. | **DONE** (fake responder) — issuance/transfer/CA/activity sync, non-blocking on failure | Phase 4.2 |
@@ -85,7 +85,7 @@ extended; `docs/ORDA_MODIFICATIONS.md` lists every upstream file changed.
 | Container deployment (`docker-compose.yml`) | Per-service Docker containers | Extended: a sixth `fake-external` service, secrets required from `.env`, Postgres bound to localhost, a `DB_SYNCHRONIZE` switch for first boot. This is the deployment path used and verified throughout |
 | Serverless/AWS Lambda deployment (`serverless.yml`) | Alternative FaaS deployment option | **Not evaluated this pass** — only the container path has been run |
 | User onboarding hierarchy | Root → DNA Admin → Company Admin → Manager/ViewOnly cascade | Untouched; #5's Designation split sits alongside it, not instead of it |
-| Localization framework (`web/public/locales/`) | i18n scaffolding — English native; French/Spanish in progress upstream | Framework unchanged; English strings edited (Mongolia text, new keys, "Independent Certifier" renamed "Third-Party Verifier"). Mongolian Cyrillic out of scope this round |
+| Localization framework (`web/public/locales/`) | i18n scaffolding — English native; French/Spanish in progress upstream | Framework unchanged; English strings edited (Mongolia text, new keys, "Independent Certifier" renamed "Third-Party Verifier"). Mongolian added as a machine translation (#11); Spanish and French files kept on disk but no longer offered in the selector |
 | Swagger API docs (`/national`, `/stats`) | Auto-generated REST API reference | Untouched |
 | Customization Framework (config/enum/DTO extension points, documented in upstream README) | Meta-documentation for country-specific forks | Not itself a feature — it's the reason every addition above could stay additive-only instead of forking core files |
 
@@ -118,7 +118,8 @@ File-level detail for all of these: `docs/ORDA_MODIFICATIONS.md`.
 
 Detail for each of these is in `docs/HANDOVER.md`, Known limitations.
 
-- **Mongolian Cyrillic localization** (#11) — out of scope this round.
+- **Mongolian Cyrillic localization** (#11) — machine translation only; a
+  professional terminology review is needed before production use.
 - **Full account routing for §8.5.2** (#19) — only Reserve, Adaptation and
   Government receive credits; the other account types show zero balances.
 - **OMGE 2% / adaptation-levy 5% hard gates** (#12) — not enforced.

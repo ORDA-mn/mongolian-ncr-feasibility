@@ -32,5 +32,6 @@
     "internationalTransfers": "International Transfers",
     "creditTransactions": "Credit Transactions",
     "creditBlockStatuses": "Credit Block Lifecycle",
-    "nationalAccounts": "National Accounts"
+    "nationalAccounts": "National Accounts",
+    "authorisationChain": "Authorisation chain"
 }

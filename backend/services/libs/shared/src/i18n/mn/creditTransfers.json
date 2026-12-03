@@ -1,0 +1,11 @@
+{
+  "transferReqSentSuccess": "Шилжүүлгийн хүсэлтийг амжилттай илгээлээ",
+  "transferReqCancelledSuccess": "Олон улсын шилжүүлгээр хаах хүсэлтийг амжилттай цуцаллаа",
+  "transferReqRejectSuccess": "Шилжүүлгийн хүсэлтээс амжилттай татгалзлаа",
+  "transferReqAcceptSuccess": "Шилжүүлгийн хүсэлтийг амжилттай хүлээн авлаа",
+  "rejectAlreadyRejectedTransferReq": "Энэ шилжүүлгийн хүсэлтээс аль хэдийн татгалзсан байна",
+  "acceptAlreadyAcceptedTransferReq": "Энэ шилжүүлгийн хүсэлтийг аль хэдийн хүлээн авсан байна",
+  "cancelAlreadyCancelledTransferReq": "Энэ шилжүүлгийн хүсэлтийг аль хэдийн цуцалсан байна",
+  "acceptAlreadyCancelledTransferReq": "Энэ шилжүүлгийн хүсэлтийг цуцалсан байна",
+  "rejectAlreadyCancelledTransferReq": "Энэ шилжүүлгийн хүсэлтийг цуцалсан байна"
+}

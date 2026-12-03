@@ -1,0 +1,20 @@
+{
+  "settingsTitle": "Тохиргоо",
+  "certificateSignatures": "Гэрчилгээний гарын үсэг",
+  "certificateSignaturesSub": "{{countryName}}-ын Уур амьсгалын сангийн даргын болон гүйцэтгэх захирлын одоогийн гарын үсгийг байршуулна уу.",
+  "upload": "Байршуулах",
+  "chairmanSign": "Даргын гарын үсэг",
+  "ceoSign": "Гүйцэтгэх захирлын гарын үсэг",
+  "save": "Байршуулж хадгалах",
+  "currentSignatures": "Одоогийн гарын үсэг",
+  "currentSignaturesSub": "Системд идэвхтэй байгаа даргын болон гүйцэтгэх захирлын гарын үсгийг доор харуулав.",
+  "previewCertificates": "Гэрчилгээг урьдчилан харах",
+  "previewCertificatesSub": "Байршуулсан гарын үсгийн байрлал, хэмжээг шалгахын тулд доорх гэрчилгээг урьдчилан харна уу.",
+  "previewRegCert": "Бүртгэлийн гэрчилгээ",
+  "previewCreditIssueCert": "Кредит олголтын гэрчилгээ",
+  "previewCreditRetirementCert": "Сайн дурын хаалтын гэрчилгээ",
+  "previewCarbonNeutralCert": "Нүүрстөрөгчийн тэнцвэрт байдлын гэрчилгээ",
+  "signUploadSuccess": "Гарын үсгийг хадгаллаа.",
+  "unsupportedFormat": "Зөвхөн JPG форматын зургийг дэмжинэ",
+  "maxUploadSize": "Байршуулах файлын дээд хэмжээ 5MB!"
+}

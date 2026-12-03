@@ -1,0 +1,10 @@
+{
+  "changePassword": "Нууц үг солих",
+  "oldPassword": "Хуучин нууц үг",
+  "newPassword": "Шинэ нууц үг",
+  "confirmNewPassword": "Шинэ нууц үгээ баталгаажуулах",
+  "setPassword": "НУУЦ ҮГ ТОХИРУУЛАХ",
+  "cancel": "БОЛИХ",
+  "isRequired": "заавал бөглөнө",
+  "passwordsNotMatchedErr": "Нууц үг таарахгүй байна"
+}

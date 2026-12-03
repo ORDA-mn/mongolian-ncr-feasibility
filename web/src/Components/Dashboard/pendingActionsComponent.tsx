@@ -226,7 +226,10 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
       id: `${gate.targetType}:${gate.targetRef}`,
       projectTitle,
       icon: <PatchCheck color={patchCheckColor} />,
-      nextTask: `Sign as ${gate.signAs}`,
+      nextTask:
+        gate.signAs === 'Primary'
+          ? t('registry:signoffs.signAsPrimary')
+          : t('registry:signoffs.signAsSecondary'),
       route: ROUTES.PENDING_SIGNOFFS,
     });
   });
@@ -234,9 +237,10 @@ export const PendingActionsComponent: FC<PendingActionsCardItemProps> = ({
   (pendingOrganisations ?? []).forEach((org) => {
     flattenedData.push({
       id: `org:${org.companyId}`,
-      projectTitle: org.name ?? `Organisation #${org.companyId}`,
+      projectTitle:
+        org.name ?? t('registry:dashboard.organisationNumber', { id: org.companyId }),
       icon: <PatchCheck color={orgApprovalColor} />,
-      nextTask: 'Approve/Reject Organisation',
+      nextTask: t('registry:dashboard.approveRejectOrganisation'),
       route: ROUTES.VIEW_ORGANIZATION_PROFILE,
       navState: { record: org },
     });

@@ -1,0 +1,7 @@
+{
+  "certifyPendingProgramme": "Төслийг амжилттай гэрчилгээжүүллээ",
+  "certifyRejectedProgramme": "Энэ үйлдлийг хийх эрх байхгүй байна",
+  "certifyProgrammeAlreadyCertifiedBySameCertifier": "Энэ төсөл аль хэдийн баталгаажсан байна",
+  "unAuthorizedCertification": "Энэ үйлдлийг хийх эрх байхгүй байна",
+  "certificationRevocation": "Гэрчилгээг амжилттай хүчингүй болголоо"
+}

@@ -1,0 +1,16 @@
+{
+  "signoff": {
+    "alreadySigned": "This transfer request has already been signed and can't be changed. Request sign-off for a new transfer instead.",
+    "needsSignoff": "A domestic transfer needs Registry Authority Primary and Secondary sign-off. Request sign-off first.",
+    "stillWaiting": "This transfer request is still waiting for Primary and Secondary sign-off.",
+    "alreadyUsed": "This transfer request has already been used. Request sign-off for a new transfer.",
+    "mismatch": "The recipient or amount differs from what was signed off.",
+    "wrongDesignation": "Only a user with the {designation} designation can sign off as {role}"
+  },
+  "ca": {
+    "onlyConfirmedResync": "Only a CONFIRMED CA entry can be re-synced to CAD Trust",
+    "onlyAuthorityUpdate": "Only Registry Authority (Primary/Secondary) users can update the NDC headroom configuration",
+    "onlyAuthoritySync": "Only Registry Authority (Primary/Secondary) users can sync the NDC headroom configuration",
+    "ringFenceBlocked": "Corresponding Adjustment blocked: transferring {amount} tCO2e to {party} would breach Mongolia's NDC domestic reserve ring-fence. Available headroom for transfer: {available} tCO2e (NDC target {target} tCO2e − confirmed debits {confirmed} tCO2e − pending debits {pending} tCO2e − domestic reserve ring-fence {ringFence} tCO2e)."
+  }
+}

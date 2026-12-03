@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Tag, Tooltip } from 'antd';
 import { CheckCircleFilled, ClockCircleOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useConnection } from '../../../Context/ConnectionContext/connectionContext';
 import { API_PATHS } from '../../../Config/apiConfig';
 
@@ -22,6 +23,7 @@ export const JcmSyncTag = ({
   transactionId: string;
   status: string;
 }) => {
+  const { t } = useTranslation(['registry']);
   const { post } = useConnection();
   const [sync, setSync] = useState<JcmSyncRecord | null>(null);
 
@@ -50,21 +52,23 @@ export const JcmSyncTag = ({
   if (sync.status === 'CONFIRMED') {
     return (
       <Tooltip
-        title={`JCM Secretariat confirmation: ${sync.jcmConfirmationRef} (${new Date(
-          Number(sync.syncedAt)
-        ).toLocaleString()})`}
+        title={t('registry:badges.jcmSync.confirmedTooltip', {
+          ref: sync.jcmConfirmationRef,
+          date: new Date(Number(sync.syncedAt)).toLocaleString(),
+          interpolation: { escapeValue: false },
+        })}
       >
         <Tag icon={<CheckCircleFilled />} color="success">
-          Confirmed (Bilateral)
+          {t('registry:badges.jcmSync.confirmed')}
         </Tag>
       </Tooltip>
     );
   }
 
   return (
-    <Tooltip title="No 2xx confirmation from the JCM Secretariat within the retry window — Mongolia's sovereign ledger record still completed (report Section 6.1); pending manual reconciliation.">
+    <Tooltip title={t('registry:badges.jcmSync.pendingTooltip')}>
       <Tag icon={<ClockCircleOutlined />} color="warning">
-        Pending Bilateral Confirmation
+        {t('registry:badges.jcmSync.pending')}
       </Tag>
     </Tooltip>
   );

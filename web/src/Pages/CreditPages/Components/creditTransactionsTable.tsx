@@ -36,34 +36,44 @@ enum TransactionColumns {
 //
 // Upstream's three values (Issued/Transfered/Retired) keep their stored
 // names for mergeability with UNDP releases and are relabelled here — this
-// map is the only place that translation happens.
-const TYPE_LABELS: Record<string, string> = {
+// map is the only place that translation happens. Values are keys under
+// registry:creditTables.transactionTypes.
+const TYPE_LABEL_KEYS: Record<string, string> = {
   // Not a §8.12.1 transfer type — an issuance.
-  Issued: 'Issued',
+  Issued: 'issued',
   // §8.12.1.1.1 — дотоодын данс хоорондын шилжүүлэг
-  Transfered: 'Domestic Inter-Account Transfer',
+  Transfered: 'domesticInterAccountTransfer',
   // §8.12.1.1.7 — Хаалтын данс руу хийх шилжүүлэг
-  Retired: 'Transfer to Closure Account',
+  Retired: 'transferToClosureAccount',
   // §8.12.1.1.2/.3 — олон улсын анхны шилжүүлэг / хүлээн авагч талын
   // бүртгэл рүү хийх шилжүүлэг (modelled as one; see the enum comment)
-  InternationalTransfer: 'International First Transfer',
+  InternationalTransfer: 'internationalFirstTransfer',
   // §8.12.1.1.6 — Цуцлах данс руу хийх шилжүүлэг
-  VoluntaryCancellation: 'Transfer to Cancellation Account',
+  VoluntaryCancellation: 'transferToCancellationAccount',
   // §8.12.1.1.4 — Парисын хэлэлцээрийн 6 дугаар зүйлийн олон улсын
   // бүртгэл рүү хийх шилжүүлэг
-  Article64Transfer: 'Transfer to Article 6 International Registry',
+  Article64Transfer: 'transferToArticle6InternationalRegistry',
   // §8.12.1.1.5 — бусад олон улсын ялгарлыг бууруулах зорилгод ашиглах
   // шилжүүлэг
-  OtherInternationalMitigationPurpose: 'Other International Mitigation Purpose',
+  OtherInternationalMitigationPurpose: 'otherInternationalMitigationPurpose',
   // §8.12.1.1.8 — Нөөц данс руу хийх шилжүүлэг
-  TransferToReserveAccount: 'Transfer to Reserve Account',
+  TransferToReserveAccount: 'transferToReserveAccount',
   // §8.12.1.1.9 — Засгийн газрын данс руу хийх шилжүүлэг
-  TransferToGovernmentAccount: 'Transfer to Government Account',
+  TransferToGovernmentAccount: 'transferToGovernmentAccount',
   // §8.12.1.1.10 — залруулгын шилжүүлэг
-  CorrectionTransfer: 'Correction Transfer',
+  CorrectionTransfer: 'correctionTransfer',
   // Ledger events, not §8.12.1 transfer types.
-  CorrespondingAdjustmentDebit: 'Corresponding Adjustment Debit',
-  CreditBlockSplit: 'Credit Block Split',
+  CorrespondingAdjustmentDebit: 'correspondingAdjustmentDebit',
+  CreditBlockSplit: 'creditBlockSplit',
+};
+
+// Display labels for the persisted status strings; keys under
+// registry:creditTables.transactionStatus.
+const STATUS_LABEL_KEYS: Record<string, string> = {
+  Completed: 'completed',
+  Rejected: 'rejected',
+  Pending: 'pending',
+  Cancelled: 'cancelled',
 };
 
 const getTypeColor = (type: string) => {
@@ -209,7 +219,9 @@ export const CreditTransactionsTableComponent = (props: any) => {
       render: (item: CreditTransactionInterface) => {
         return (
           <Tag color={getTypeColor(item.type)}>
-            {TYPE_LABELS[item.type] || item.type}
+            {TYPE_LABEL_KEYS[item.type]
+              ? t(`registry:creditTables.transactionTypes.${TYPE_LABEL_KEYS[item.type]}`)
+              : item.type}
           </Tag>
         );
       },
@@ -253,7 +265,13 @@ export const CreditTransactionsTableComponent = (props: any) => {
       sorter: true,
       align: 'center' as const,
       render: (item: CreditTransactionInterface) => {
-        return <Tag color={getStatusColor(item.status)}>{item.status}</Tag>;
+        return (
+          <Tag color={getStatusColor(item.status)}>
+            {STATUS_LABEL_KEYS[item.status]
+              ? t(`registry:creditTables.transactionStatus.${STATUS_LABEL_KEYS[item.status]}`)
+              : item.status}
+          </Tag>
+        );
       },
     },
   ];

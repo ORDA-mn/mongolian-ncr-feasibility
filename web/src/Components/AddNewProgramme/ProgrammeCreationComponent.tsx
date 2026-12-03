@@ -41,8 +41,7 @@ import { ROUTES } from "../../Config/uiRoutingConfig";
 import { SectoralScope } from "../../Definitions/Enums/sectoralScope.enum";
 import {
   CreditingPathway,
-  CreditingPathwayLabel,
-  CreditingPathwayNote,
+  CreditingPathwayI18nKey,
 } from "../../Definitions/Enums/creditingPathway.enum";
 import ConfirmDialog from "../ConfirmDialog/ConfirmDialog";
 import ConfirmSubmitSVG from "../../Assets/DialogIcons/ConfirmSubmit.svg";
@@ -611,18 +610,22 @@ export const ProgrammeCreationComponent = (props: any) => {
                                   Definitions/Enums/creditingPathway.enum.ts.
                                   Display only; not yet persisted. */}
                               <Form.Item
-                                label="Crediting pathway"
+                                label={t("registry:projectForm.creditingPathway")}
                                 name="creditingPathway"
                                 extra={
                                   selectedPathway
-                                    ? CreditingPathwayNote[selectedPathway]
+                                    ? t(
+                                        `registry:projectForm.creditingPathwayNotes.${CreditingPathwayI18nKey[selectedPathway]}`
+                                      )
                                     : undefined
                                 }
                                 rules={[{ required: true, message: "" }]}
                               >
                                 <Select
                                   size="large"
-                                  placeholder="Select the crediting pathway"
+                                  placeholder={t(
+                                    "registry:projectForm.selectCreditingPathway"
+                                  )}
                                   disabled={disableFields}
                                   onChange={(value) =>
                                     setSelectedPathway(value as CreditingPathway)
@@ -630,7 +633,9 @@ export const ProgrammeCreationComponent = (props: any) => {
                                 >
                                   {Object.values(CreditingPathway).map((key) => (
                                     <Select.Option key={key} value={key}>
-                                      {CreditingPathwayLabel[key]}
+                                      {t(
+                                        `registry:projectForm.creditingPathwayLabels.${CreditingPathwayI18nKey[key]}`
+                                      )}
                                     </Select.Option>
                                   ))}
                                 </Select>

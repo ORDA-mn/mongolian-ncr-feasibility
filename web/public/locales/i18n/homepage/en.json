@@ -81,5 +81,12 @@
   "privacy": "Privacy Policy",
   "help": "Help",
   "nationalNdc": "NATIONAL NDC",
-  "example": "(example)"
+  "example": "(example)",
+  "publicProjectsTitle": "Project",
+  "publicProjectsDeveloper": "Developer",
+  "publicProjectsSector": "Sector",
+  "publicProjectsCreditsIssued": "Credits Issued",
+  "publicProjectsSectionTitle": "Registered Projects",
+  "publicReserveAccountLabel": "National Reserve Account Balance",
+  "publicReserveAccountNote": "Credits withheld from issuance to cover non-permanence and over-issuance risk, per the National Carbon Registry regulation."
 }

@@ -72,7 +72,7 @@ const LayoutHeader = (props: HeaderProps) => {
   const location = useLocation();
   const { updateToken } = useConnection();
   const { removeUserInfo, userInfoState } = useUserContext();
-  const { i18n } = useTranslation(['common', 'login']);
+  const { i18n, t } = useTranslation(['common', 'login', 'registry']);
   
   const handleLanguageChange = (lang: string) => {
     i18n.changeLanguage(lang);
@@ -90,19 +90,19 @@ const LayoutHeader = (props: HeaderProps) => {
   // Role is the part that matters to a viewer, so it is the larger line. The
   // labels are spelled out rather than showing the stored CompanyRole codes
   // ("PD", "IC"), which mean nothing outside the codebase.
-  const ROLE_LABELS: Record<string, string> = {
-    PD: 'Project Developer',
-    IC: 'Third-Party Verifier',
-    DNA: 'National Authority · NAMEM',
-    Ministry: 'Ministry',
-    Government: 'Government',
-    ClimateFund: 'Climate Fund',
-    ExecutiveCommittee: 'Executive Committee',
+  const ROLE_LABEL_KEYS: Record<string, string> = {
+    PD: 'registry:header.role.pd',
+    IC: 'registry:header.role.ic',
+    DNA: 'registry:header.role.dna',
+    Ministry: 'registry:header.role.ministry',
+    Government: 'registry:header.role.government',
+    ClimateFund: 'registry:header.role.climateFund',
+    ExecutiveCommittee: 'registry:header.role.executiveCommittee',
   };
-  const realRoleLabel =
-    ROLE_LABELS[userInfoState?.companyRole as string] ||
-    (userInfoState?.companyRole as string) ||
-    '';
+  const roleKey = ROLE_LABEL_KEYS[userInfoState?.companyRole as string];
+  const realRoleLabel = roleKey
+    ? t(roleKey)
+    : (userInfoState?.companyRole as string) || '';
 
   // Demo override only — see readDemoOrgOverride above (returns {} unless the
   // build flag is on). Keyed on the route so it is re-read on every navigation
@@ -122,7 +122,7 @@ const LayoutHeader = (props: HeaderProps) => {
   const items: MenuProps['items'] = [
     {
       key: '1',
-      label: <a onClick={() => signOut()}>Sign Out</a>,
+      label: <a onClick={() => signOut()}>{t('registry:header.signOut')}</a>,
     },
   ];
 

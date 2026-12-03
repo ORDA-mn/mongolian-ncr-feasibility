@@ -1,6 +1,7 @@
 import React, { FC } from 'react';
 import { Select } from 'antd';
 import './languageSelection.scss';
+import { SUPPORTED_LANGUAGES, toSupportedLanguage } from '../../Definitions/Constants/languages';
 
 export interface LanguageSelectionProps {
   i18n: any;
@@ -18,9 +19,7 @@ const LanguageSelection: FC<LanguageSelectionProps> = (props: LanguageSelectionP
         <Select
           placeholder="Search to Select"
           popupClassName="login-language-selection"
-          defaultValue={
-            localStorage.getItem('i18nextLng') !== null ? localStorage.getItem('i18nextLng') : 'en'
-          }
+          defaultValue={toSupportedLanguage(i18n.resolvedLanguage || i18n.language)}
           placement="topRight"
           onChange={(lan: string) => handleLanguageChange(lan)}
           optionFilterProp="children"
@@ -28,20 +27,7 @@ const LanguageSelection: FC<LanguageSelectionProps> = (props: LanguageSelectionP
           filterSort={(optionA, optionB) =>
             (optionA?.label ?? '').toLowerCase().localeCompare((optionB?.label ?? '').toLowerCase())
           }
-          options={[
-            {
-              value: 'en',
-              label: 'English',
-            },
-            {
-              value: 'es',
-              label: 'Español',
-            },
-            {
-              value: 'fr',
-              label: 'Français',
-            },
-          ]}
+          options={SUPPORTED_LANGUAGES}
         />
       </span>
     </div>

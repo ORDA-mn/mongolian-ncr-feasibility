@@ -4,10 +4,10 @@ import { MockupBadge } from '../../Components/MockupBadge/mockupBadge';
 import './creditPageStyles.scss';
 
 export const CreditBlockStatusPage = () => {
-  const { t } = useTranslation(['creditPages']);
+  const { t } = useTranslation(['creditPages', 'registry']);
 
   return (
-    <MockupBadge label="Credit Block Lifecycle (15-status)" placement="start">
+    <MockupBadge label={t('registry:mockupBadges.creditBlockLifecycle')} placement="start">
       <div className="content-container credit-management">
         <div className="credit-title-bar">
           <div className="title-bar">

@@ -372,7 +372,7 @@ export const AddNewUserComponent = (props: any) => {
                 </Form.Item>
 
                 <div style={{ position: 'relative' }}>
-                  <MockupBadge label="Designation (RBAC)">
+                  <MockupBadge label={t('registry:user.designationBadge')}>
                     <Form.Item
                       // The "(demo: eight-role RBAC mockup)" qualifier that
                       // used to be here is carried by MockupBadge instead, so
@@ -380,23 +380,47 @@ export const AddNewUserComponent = (props: any) => {
                       // like every other mockup marker — rather than being
                       // baked into the label where the badge toggle cannot
                       // reach it.
-                      label="Designation"
+                      label={t('registry:user.designation')}
                       initialValue={state?.record?.designation}
                       name="designation"
                     >
                       <Select
                         size="large"
                         allowClear
-                        placeholder="None"
+                        placeholder={t('registry:user.designationNone')}
                         options={[
-                          { value: 'REGISTRY_ADMIN', label: 'Registry Administrator' },
-                          { value: 'A6_COMPLIANCE_OFFICER', label: 'Article 6 Compliance Officer' },
-                          { value: 'DATA_REPORTING_OFFICER', label: 'Data & Reporting Officer' },
-                          { value: 'IT_SECURITY_OFFICER', label: 'IT Security Officer' },
-                          { value: 'AUTHORITY_PRIMARY', label: 'Registry Authority — Primary' },
-                          { value: 'AUTHORITY_SECONDARY', label: 'Registry Authority — Secondary' },
-                          { value: 'PROJECT_PARTICIPANT', label: 'Project Participant' },
-                          { value: 'VERIFIER', label: 'Third-Party Verifier' },
+                          {
+                            value: 'REGISTRY_ADMIN',
+                            label: t('registry:user.designations.registryAdmin'),
+                          },
+                          {
+                            value: 'A6_COMPLIANCE_OFFICER',
+                            label: t('registry:user.designations.a6ComplianceOfficer'),
+                          },
+                          {
+                            value: 'DATA_REPORTING_OFFICER',
+                            label: t('registry:user.designations.dataReportingOfficer'),
+                          },
+                          {
+                            value: 'IT_SECURITY_OFFICER',
+                            label: t('registry:user.designations.itSecurityOfficer'),
+                          },
+                          {
+                            value: 'AUTHORITY_PRIMARY',
+                            label: t('registry:user.designations.authorityPrimary'),
+                          },
+                          {
+                            value: 'AUTHORITY_SECONDARY',
+                            label: t('registry:user.designations.authoritySecondary'),
+                          },
+                          {
+                            value: 'PROJECT_PARTICIPANT',
+                            label: t('registry:user.designations.projectParticipant'),
+                          },
+                          {
+                            value: 'VERIFIER',
+                            label: t('registry:user.designations.verifier'),
+                          },
                         ]}
                       />
                     </Form.Item>

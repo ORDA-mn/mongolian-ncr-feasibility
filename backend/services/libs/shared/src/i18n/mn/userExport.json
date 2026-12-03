@@ -1,0 +1,21 @@
+{
+  "id": "Хэрэглэгчийн ID",
+  "email": "Имэйл",
+  "role": "Эрх",
+  "name": "Нэр",
+  "country": "Улс",
+  "phoneNo": "Утасны дугаар",
+  "companyId": "Байгууллагын ID",
+  "companyName": "Байгууллагын нэр",
+  "companyRole": "Байгууллагын төрөл",
+  "createdTime": "Үүсгэсэн огноо",
+  "isPending": "Батлагдахыг хүлээж байгаа",
+  "nothingToExport": "Экспортлох өгөгдөл олдсонгүй",
+  "users": "Хэрэглэгчид",
+  "ProgrammeDeveloper": "Төслийн оролцогч",
+  "Government": "Засгийн газар",
+  "Certifier": "Гуравдагч талын нотлогч",
+  "ClimateFund": "Зимбабвегийн уур амьсгалын сан",
+  "ExecutiveCommittee": "Гүйцэтгэх хороо",
+  "Ministry": "Яам"
+}

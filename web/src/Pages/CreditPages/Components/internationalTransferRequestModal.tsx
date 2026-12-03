@@ -26,12 +26,13 @@ interface InternationalTransferRequestModalProps {
   t: any;
 }
 
-// Kept in step with partyLabel() in Pages/CorrespondingAdjustment/caRegisterPage.tsx.
+// Kept in step with partyLabel() in Pages/CorrespondingAdjustment/caRegisterPage.tsx:
+// labels are the same registry:ca.party.<key> entries it uses.
 const BILATERAL_PARTNERS = [
-  { label: 'Japan (JCM)', value: 'JP' },
-  { label: 'Singapore (via CAD Trust)', value: 'SG' },
-  { label: 'Switzerland', value: 'CH' },
-  { label: 'Republic of Korea', value: 'KR' },
+  { labelKey: 'japan', value: 'JP' },
+  { labelKey: 'singapore', value: 'SG' },
+  { labelKey: 'switzerland', value: 'CH' },
+  { labelKey: 'korea', value: 'KR' },
 ];
 
 export const InternationalTransferRequestModal = ({
@@ -80,7 +81,13 @@ export const InternationalTransferRequestModal = ({
             name="country"
             rules={[{ required: true, message: t('required') }]}
           >
-            <Select options={BILATERAL_PARTNERS} placeholder={t('receivingCountry')} />
+            <Select
+              options={BILATERAL_PARTNERS.map((partner) => ({
+                label: t(`registry:ca.party.${partner.labelKey}`),
+                value: partner.value,
+              }))}
+              placeholder={t('receivingCountry')}
+            />
           </Form.Item>
           <Form.Item
             label={t('receivingOrganization')}
@@ -90,7 +97,11 @@ export const InternationalTransferRequestModal = ({
             <Input placeholder={t('receivingOrganization')} />
           </Form.Item>
           <Form.Item
-            label={`${t('creditAmount')} (max ${addCommSep(String(data.creditAmount))})`}
+            label={t('registry:creditTransfer.creditAmountWithMax', {
+              label: t('creditAmount'),
+              max: addCommSep(String(data.creditAmount)),
+              interpolation: { escapeValue: false },
+            })}
             name="amount"
             rules={[
               { required: true, message: t('required') },

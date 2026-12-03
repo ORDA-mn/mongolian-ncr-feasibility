@@ -1,0 +1,16 @@
+{
+  "creditsTransferred": "Кредитийг амжилттай шилжүүллээ",
+  "creditBlockNotExists": "Заасан кредитийн блок байхгүй байна.",
+  "creditBlockDoesNotOwnBySender": "Илгээгч энэ кредитийн блокийг эзэмшдэггүй.",
+  "notEnoughCreditAmount": "Шилжүүлэг хийхэд хангалттай кредит байхгүй байна.",
+  "retirementReqCreated": "Кредит хаах хүсэлт үүслээ.",
+  "noTransferPermission": "Танд кредит шилжүүлэх эрх байхгүй байна.",
+  "noRetirePermission": "Танд кредит хаах эрх байхгүй байна.",
+  "noRetireActionPermission": "Танд кредит хаах хүсэлтийг батлах эсхүл татгалзах эрх байхгүй байна.",
+  "creditRetirementReqAction": "Кредит хаах хүсэлт: {}",
+  "internationalTransferReqCreated": "ITMO-ийн олон улсын шилжүүлгийн хүсэлт үүслээ.",
+  "internationalTransferReqAction": "ITMO-ийн олон улсын шилжүүлгийн хүсэлт: {}",
+  "invalidWithholdingPercentage": "Суутгалын хувь 0-ээс 100-ийн хооронд байх ёстой.",
+  "combinedWithholdingPercentageExceeds100": "Нөөц, дасан зохицол болон Засгийн газрын суутгалын нийт хувь 100-аас хэтрэх ёсгүй.",
+  "nationalAccountsUnauthorized": "Үндэсний бүртгэлийн дансны дэлгэрэнгүйг зөвхөн Яам эсхүл Үндэсний эрх бүхий байгууллагын хэрэглэгч харах боломжтой."
+}

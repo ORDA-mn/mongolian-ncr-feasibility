@@ -1,7 +1,8 @@
 import { CheckOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import UploadingSVG from '../../../Assets/Images/uploading.svg';
 import { ProjectLifecycleStatus } from '../../../Definitions/Enums/programmeStage.enum';
-import { STATUS_TITLES, STATUS_ORDER } from '../postAuthorisationStatus.util';
+import { getStatusTitle, STATUS_ORDER } from '../postAuthorisationStatus.util';
 import './verificationPhaseStatus.scss';
 
 interface IVerificationPhaseStatus {
@@ -10,6 +11,7 @@ interface IVerificationPhaseStatus {
 
 const VerificationPhaseStatus = (props: IVerificationPhaseStatus) => {
   const { programmeDetails } = props;
+  const { t } = useTranslation(['registry']);
 
   const projectLifecycleStatus: ProjectLifecycleStatus | undefined =
     programmeDetails?.projectLifecycleStatus;
@@ -19,7 +21,7 @@ const VerificationPhaseStatus = (props: IVerificationPhaseStatus) => {
     <div className="verification-phase-section">
       <div className="verification-title-section">
         <UploadingSVG className="uploading-icon" />
-        <p className="title">Lifecycle Status</p>
+        <p className="title">{t('registry:postAuthorisation.lifecycleStatus')}</p>
       </div>
       <div className="verification-activities">
         <div className="lifecycle-status-scroll">
@@ -62,7 +64,7 @@ const VerificationPhaseStatus = (props: IVerificationPhaseStatus) => {
                       }`}
                     />
                   </div>
-                  <div className="lifecycle-status-title">{STATUS_TITLES[status]}</div>
+                  <div className="lifecycle-status-title">{getStatusTitle(status)}</div>
                 </div>
               );
             })}

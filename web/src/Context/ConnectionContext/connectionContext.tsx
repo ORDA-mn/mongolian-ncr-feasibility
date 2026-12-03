@@ -8,6 +8,8 @@ import React, {
 } from "react";
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
 import jwt_decode from "jwt-decode";
+import i18next from "i18next";
+import { toSupportedLanguage } from "../../Definitions/Constants/languages";
 import {
   ConnectionProps,
   ConnectionContextProviderProps,
@@ -65,6 +67,11 @@ export const ConnectionContextProvider: FC<ConnectionContextProviderProps> = (
             };
           }
         }
+
+        // Backend messages (nestjs-i18n) follow the interface language.
+        headers["Accept-Language"] = toSupportedLanguage(
+          i18next.resolvedLanguage || i18next.language
+        );
 
         console.log("--------data request-----", data);
         axios({

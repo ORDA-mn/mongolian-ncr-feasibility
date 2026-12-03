@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './feasibilityBanner.scss';
 
 const FeasibilityBanner = () => {
+  const { t } = useTranslation(['registry']);
   const [dismissed, setDismissed] = useState(false);
 
   if (dismissed) {
@@ -10,7 +12,7 @@ const FeasibilityBanner = () => {
 
   return (
     <div className="feasibility-banner">
-      <span>Feasibility Prototype</span>
+      <span>{t('registry:banner.text')}</span>
       <span className="feasibility-banner-close" onClick={() => setDismissed(true)}>
         &times;
       </span>

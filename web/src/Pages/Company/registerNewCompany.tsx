@@ -9,7 +9,7 @@ import { ROUTES } from "../../Config/uiRoutingConfig";
 
 const RegisterNewCompany = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation(["addCompany"]);
+  const { t } = useTranslation(["addCompany", "registry"]);
 
   const maximumImageSize = import.meta.env.VITE_APP_MAXIMUM_FILE_SIZE
     ? parseInt(import.meta.env.VITE_APP_MAXIMUM_FILE_SIZE)
@@ -34,7 +34,7 @@ const RegisterNewCompany = () => {
               <div>
                 <div style={{ display: "flex" }}>
                   <div className="title">
-                    {"National Carbon Registry"}
+                    {t("registry:brand.nationalCarbonRegistry")}
                   </div>
                   {/* <div className="title-sub">{'REGISTRY'}</div> */}
                 </div>

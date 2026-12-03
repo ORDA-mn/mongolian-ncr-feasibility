@@ -1,0 +1,11 @@
+{
+  "cannotEditEmissionFinalized": "Эцэслэсэн ялгарлын мэдээллийг засах боломжгүй",
+  "cannotEditProjectionFinalized": "Эцэслэсэн төсөөллийг засах боломжгүй",
+  "emissionUpdateFailed": "Ялгарлын мэдээллийг шинэчилж чадсангүй",
+  "emissionSaveFailed": "Ялгарлын мэдээллийг хадгалж чадсангүй",
+  "projectionUpdateFailed": "Төсөөллийг шинэчилж чадсангүй",
+  "projectionSaveFailed": "Төсөөллийг хадгалж чадсангүй",
+  "notTheLatestVersion": "Шинэчилж буй маягт хамгийн сүүлийн хувилбар биш байна",
+  "negativeValuesNotAllowed": "Сөрөг утга оруулах боломжгүй",
+  "invalidDataType": "Өгөгдлийн төрөл буруу байна"
+}

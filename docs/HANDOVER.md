@@ -172,9 +172,11 @@ otherwise fail on the inherited history.
 
 **Scope and quality**
 
-- No Mongolian locale. The i18n framework supports it, but only English,
-  French and Spanish files exist, and many new pages hardcode English
-  strings rather than using i18n keys.
+- The Mongolian interface is a machine translation offered for convenience.
+  It has not been reviewed by a professional translator and may contain
+  errors; English is the default and authoritative version. A few upstream
+  messages are assembled in English word order and read awkwardly in
+  Mongolian (`docs/i18n/glossary-mn.md`, Known limitations).
 - The fork's new services have no automated tests, and upstream's backend
   specs largely fail in this setup. The web lint run reports pre-existing
   errors.

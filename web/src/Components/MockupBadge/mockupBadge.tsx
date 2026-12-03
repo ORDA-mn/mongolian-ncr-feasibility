@@ -1,5 +1,6 @@
 import { FC, ReactNode } from 'react';
 import { Tooltip } from 'antd';
+import { useTranslation } from 'react-i18next';
 import './mockupBadge.scss';
 
 // Marks a Phase 1/2/... custom mockup surface built on top of the real
@@ -18,6 +19,7 @@ export interface MockupBadgeProps {
 const PILL_COLOR = 'rgba(114, 46, 209, 0.4)';
 
 export const MockupBadge: FC<MockupBadgeProps> = ({ label, children, placement = 'end' }) => {
+  const { t } = useTranslation(['registry']);
   const enabled = import.meta.env.VITE_APP_ENABLE_MOCKUP_BADGES !== 'false';
   if (!enabled) {
     return <>{children}</>;
@@ -25,7 +27,13 @@ export const MockupBadge: FC<MockupBadgeProps> = ({ label, children, placement =
   return (
     <div style={{ position: 'relative' }}>
       {children}
-      <Tooltip title={`Simulated Custom Build: ${label}`} overlayClassName="mockup-badge-tooltip">
+      <Tooltip
+        title={t('registry:badges.mockup.tooltip', {
+          label,
+          interpolation: { escapeValue: false },
+        })}
+        overlayClassName="mockup-badge-tooltip"
+      >
         <span
           style={{
             position: 'absolute',
@@ -42,7 +50,7 @@ export const MockupBadge: FC<MockupBadgeProps> = ({ label, children, placement =
             cursor: 'default',
           }}
         >
-          Custom Build
+          {t('registry:badges.mockup.customBuild')}
         </span>
       </Tooltip>
     </div>
