@@ -1,5 +1,88 @@
 # Changelog
 
+This file has two parts. **ORDA's changes** for the Mongolia National Carbon
+Registry feasibility study come first. **Upstream UNDP's changelog** follows
+unchanged, from "UNDP National Carbon Registry" below.
+
+# ORDA's changes (Mongolia National Carbon Registry feasibility demo)
+
+| | |
+|---|---|
+| Upstream repository | https://github.com/undp/undp-national-carbon-registry |
+| Upstream baseline | commit `771b7ce7d6c2e052cd2f8ad5ef9446ce624de02b` (`main`, 27 May 2026; after upstream tag `v2.0`, before `v2.1.0-beta.1`), tagged `upstream-771b7ce7d` and kept as branch `upstream-baseline` in this repository |
+| Modified by | ORDA, July–December 2026 |
+| Licence | AGPL-3.0, unchanged (`LICENSE`, `NOTICE`) |
+
+Every change is a commit after the baseline. To see them:
+
+```bash
+git log --stat upstream-771b7ce7d..HEAD          # every ORDA commit and the files it touched
+git diff --name-status upstream-771b7ce7d HEAD   # every file added (A), modified (M) or deleted (D)
+git diff upstream-771b7ce7d HEAD -- <path>       # the change to one file
+```
+
+`docs/ORDA_MODIFICATIONS.md` lists each component and file with its purpose;
+`docs/CUSTOM_FEATURES.md` describes each feature and how complete it is.
+
+## v1.1-feasibility (December 2026)
+
+Response to the client's review of the feasibility deliverables.
+
+- **Version history.** The delivery repository now carries ORDA's full commit
+  history on top of the upstream baseline, instead of one combined commit.
+  Commits for internal material that was never part of the deliverable (demo
+  video scripts, meeting preparation notes) were left out; every commit that
+  changed delivered files is kept with its original date and author.
+- **Mongolian interface (machine translation).** English (default) and
+  Монгол in the language selector. Mongolian versions of every web namespace
+  and backend message file; ORDA's own screens (CA register, authorisation
+  chain, sign-off, credit lifecycle tables, badges) moved from hard-coded
+  English to translation keys (`web/public/locales/i18n/registry/`); API
+  messages follow the selected language; date pickers and other components
+  switch locale. The translation was produced with an AI model, has not been
+  reviewed by a professional translator, and may contain errors. Terminology
+  follows the draft NCR regulation, Chapter 8 (`docs/i18n/glossary-mn.md`).
+  `yarn i18n:check` (in `web/`) verifies every English string has a Mongolian
+  counterpart.
+- **Licence and changelog.** `NOTICE` and this section added; the README's
+  licence summary corrected.
+
+## v1.0-feasibility (October 2026)
+
+The feasibility-study demo as presented to stakeholders. Relative to the
+baseline: 275 files added (182 of them reference documents in `context/`),
+160 upstream files modified, 14 removed. Features (numbers as in
+`docs/CUSTOM_FEATURES.md`):
+
+1. Corresponding Adjustment register with NDC headroom and a domestic-reserve
+   ring-fence that blocks transfers which would breach it.
+2. 14-status activity lifecycle (draft NCR Reg. §8.7.2).
+3. 15-status credit-block lifecycle (§8.8.2).
+4. Ten transfer types (§8.12.1.1).
+5. Dual sign-off by Primary and Secondary Registry Authority officers
+   (§8.19.3), enforced server-side, including on domestic transfers.
+6. Pre-transfer validation chain (eligibility, sign-off, CA headroom).
+7. NDC tracking system connector (simulated source).
+8. GHG inventory connector (simulated source).
+9. Signed MRV data ingestion gateway (simulated source).
+10. KYC sanctions screening at registration (simulated list).
+11. *(v1.1)* Mongolian interface.
+12. OMGE and adaptation share-of-proceeds gates.
+13. Reserve-account withholding at issuance.
+14. JCM/JCMA bilateral connector (simulated partner).
+15. CAD Trust sync of confirmed CA entries (simulated responder).
+16. Consent capture at registration.
+17. §8.6 registration documents and declarations.
+18. KHUR legal-entity check (simulated).
+19. §8.5.2 national registry accounts and public reserve balance.
+
+Also: authorisation chain view (NAMEM → MoED → MECC), Mongolian branding and
+place data, demo seed scripts with real JCM Mongolia project data, a deploy
+bundle script for offline installation, and security and bug fixes to upstream
+code (listed in `docs/ORDA_MODIFICATIONS.md`).
+
+# UNDP National Carbon Registry (upstream changelog)
+
 ## v2.0 (2024-03-26)
 
 ### Breaking Changes

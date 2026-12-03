@@ -1,0 +1,22 @@
+Mongolia National Carbon Registry — feasibility-study demo
+
+This software is a modified version of the UNDP National Carbon Registry
+(https://github.com/undp/undp-national-carbon-registry), a Digital Public Good
+developed by UNDP and licensed under the GNU Affero General Public License,
+version 3 (AGPL-3.0). The full licence text is in LICENSE.
+
+Modification notice (AGPL-3.0, section 5(a)):
+
+  Modified by ORDA, July–December 2026, for UNDP Mongolia and the Ministry of
+  Environment and Climate Change of Mongolia.
+
+  Upstream baseline: commit 771b7ce7d6c2e052cd2f8ad5ef9446ce624de02b
+  (upstream main, 27 May 2026), tagged `upstream-771b7ce7d` in this repository.
+
+  Every modification is recorded in this repository's git history after that
+  commit (`git log upstream-771b7ce7d..HEAD`) and summarised in CHANGES.md and
+  docs/ORDA_MODIFICATIONS.md.
+
+The modified version remains licensed under AGPL-3.0. Anyone who distributes it,
+or runs it as a network service, must make the complete corresponding source code
+available to its recipients or users as AGPL-3.0 sections 6 and 13 require.
