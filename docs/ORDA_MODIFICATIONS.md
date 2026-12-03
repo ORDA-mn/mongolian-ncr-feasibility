@@ -48,11 +48,11 @@ code.
 
 | | Files |
 |---|---|
-| Added by ORDA | 276 |
-| Upstream files modified by ORDA | 160 |
+| Added by ORDA | 355 |
+| Upstream files modified by ORDA | 166 |
 | Upstream files removed by ORDA | 15 |
 
-Of the added files, 182 are reference documents in `context/`
+Of the added files, 183 are reference documents in `context/`
 (public JCM project filings, the Climate Change Law, the draft NCR
 regulation chapter and requirement memos). They are not code.
 
@@ -140,6 +140,7 @@ the demo only), **security** and **fix** (corrections to upstream code),
 | `.github/workflows/gitleaks.yml` | Scans only the commits a push or PR adds. Upstream's history has findings, so a full scan fails every time. | infra/security |
 | `.gitleaksignore` (added) | Marks one gitleaks false positive: a table column key in `caRegisterPage.tsx`. | infra/security |
 | `.gitignore` | Ignores `.env`, `*.tsbuildinfo` and offline install bundles (`dist-deploy/`). | infra |
+| `CHANGES.md` | ORDA's changes come first: the upstream baseline, git commands to list every change, and what v1.0 and v1.1 contain. Upstream's changelog kept below. | docs |
 | `COMMUNITY.md` | Contributors link now points at the upstream UNDP repo, not the removed workflow. | infra |
 | `README.md` | Adds a fork section and a quick start; upstream README kept below its own heading. | docs |
 | `docker-compose.yml` | Covers secrets, ports and the new service: <ul><li>Secrets come from `.env` and are required, including the DB password and JWT secrets.</li><li>Postgres binds to loopback only.</li><li>Adds a `DB_SYNCHRONIZE` switch.</li><li>The replicator restarts on failure, so a first boot recovers on its own.</li><li>Mongolian country, ministry and serial values.</li><li>Adds the `fake-external` service.</li><li>Web build args renamed from `REACT_APP_*` to `VITE_*`.</li></ul> | infra, branding, 7–10/14/15/18 |
@@ -152,6 +153,7 @@ the demo only), **security** and **fix** (corrections to upstream code),
 | `web/.env-cmdrc` | Turns mockup badges on in local dev env. | infra (MockupBadge) |
 | `web/Dockerfile` | Adds `--frozen-lockfile` and passes the STAT_URL, REGISTRY_NAME, file-size, mockup-badge and demo-override build args. | infra |
 | `web/index.html` | Mongolia title and OG/Twitter meta; removed UNDP's hardcoded Hotjar tracker. | branding/privacy |
+| `web/package.json` | Adds `yarn i18n:check`: every English string must have a Mongolian counterpart with the same placeholders. | 11 |
 | `web/yarn.lock` | Yarn normalised the lockfile and dropped the unused `fill-range` 7.0.1 entry; everything resolves to 7.1.1. | infra |
 
 ### backend/services (root files)
@@ -195,6 +197,7 @@ the demo only), **security** and **fix** (corrections to upstream code),
 | `shared.module.ts` | Registers and exports `ApprovalGateModule` and `CaModule`. | 1, 5 |
 | `user/user.module.ts` | Provides the KYC screening and KHUR exchange services to the user module. | 10, 18 |
 | `user/user.service.ts` | Covers registration rules and screening: <ul><li>Self-registration requires position, the three declarations and the KYC documents.</li><li>Runs KYC and KHUR screening (non-blocking).</li><li>Saves the designation.</li></ul> | 5, 10, 16, 17, 18 |
+| `util/helpers.service.ts` | Passes the request's language to nestjs-i18n; without it every API message came back in English. | 11 |
 
 ### backend/services/libs/shared — document generators
 
@@ -296,6 +299,7 @@ the demo only), **security** and **fix** (corrections to upstream code),
 | web/src/Casl/ability.ts | Comment-only: removed "Added for Zimbabwe Registry Permission" remarks; no rule changes. | cleanup |
 | web/src/Config/apiConfig.ts | API paths for approval gate, CA register/headroom, public projects, international transfer, lifecycle views. | 1, 3, 4, 5, 7, 13, 14, 19 |
 | web/src/Config/uiRoutingConfig.ts | Adds PENDING_SIGNOFFS route. | 5 |
+| web/src/Context/ConnectionContext/connectionContext.tsx | Sends `Accept-Language` with every API request, so backend messages follow the language selector. | 11 |
 | web/src/Context/UserInformationContext/userInformationContext.tsx | Stores the user's sign-off designation in context/localStorage. | 5 |
 | web/src/Definitions/Definitions/programme.definitions.tsx | Display-only normalisation of placeholder serial "CA0NNN-MN-XX" in stored serial numbers. | demo |
 | web/src/Definitions/Definitions/userInformationContext.definitions.tsx | Adds optional `designation` field. | 5 |
@@ -322,6 +326,8 @@ the demo only), **security** and **fix** (corrections to upstream code),
 | Homepage/DemoSite.tsx | Removed UNDP contact text, GitHub link and demo video embed. | branding |
 | Homepage/DigitalPublic.tsx | Body now plain Mongolia text; DPG/GitHub links removed. | branding |
 | IconComponents/ProfileIcon/profile.icon.tsx | Falls back to initial letter when image fails to load. | fix |
+| Internationalization/i18n.ts | Offers English and Mongolian only; English on first visit; adds the `registry` namespace; React already escapes output, so i18next doesn't. | 11 |
+| LanguageSelection/languageSelection.tsx | Uses the shared list of offered languages (English, Монгол). | 11 |
 | Layout/layout.tsx | Adds FeasibilityBanner to signed-in layout. | demo |
 | Maps/GetLocationMapComponent.tsx | Default map centre Sri Lanka → Mongolia. | localisation |
 | Maps/GetMultipleLocationsMapComponent.tsx | Default map centre Sri Lanka → Mongolia. | localisation |
@@ -401,24 +407,16 @@ rather than continuing from this fork's baseline. Adopt upstream's
 Corresponding Adjustment, ITMO and CAD Trust modules in place of ORDA's
 demo versions, then port the Mongolia-specific components listed in the
 previous paragraph on top, adding TypeORM migrations for their tables.
-64 files were changed by both ORDA and upstream since the
+66 files were changed by both ORDA and upstream since the
 baseline; those are where the rebase will need manual merging.
 
 ## Appendix: every file ORDA added
 
-Except the 182 reference documents in `context/`.
+Except the 183 reference documents in `context/`.
 
 ```
 .gitleaksignore
-docs/CUSTOM_FEATURES.md
-docs/Carbon Registry Architecture (with external systems).drawio
-docs/DEMO_GUIDE.md
-docs/DEVELOPMENT_LOG.md
-docs/HANDOVER.md
-docs/ORDA_MODIFICATIONS.md
-docs/README_feasibility.md
-docs/STAKEHOLDER_DEMO_GUIDE.md
-"context/\320\221\322\256\320\233\320\255\320\223 8. \322\256\320\235\320\224\320\255\320\241\320\235\320\230\320\231 \320\235\322\256\322\256\320\240\320\241\320\242\323\250\320\240\323\250\320\223\320\247\320\230\320\231\320\235 \320\221\322\256\320\240\320\242\320\223\320\255\320\233 (1).docx.md"
+NOTICE
 backend/services/libs/shared/src/approval-gate/approval-gate.module.ts
 backend/services/libs/shared/src/approval-gate/approval-gate.service.ts
 backend/services/libs/shared/src/ca/ca.module.ts
@@ -437,12 +435,37 @@ backend/services/libs/shared/src/enum/credit.lifecycle.status.enum.ts
 backend/services/libs/shared/src/enum/credit.serial.use.code.enum.ts
 backend/services/libs/shared/src/enum/designation.enum.ts
 backend/services/libs/shared/src/enum/project-lifecycle-status.enum.ts
+backend/services/libs/shared/src/i18n/en/registry.json
+backend/services/libs/shared/src/i18n/mn/aef.json
+backend/services/libs/shared/src/i18n/mn/common.json
+backend/services/libs/shared/src/i18n/mn/company.json
+backend/services/libs/shared/src/i18n/mn/companyExport.json
+backend/services/libs/shared/src/i18n/mn/creditBlocks.json
+backend/services/libs/shared/src/i18n/mn/creditCertification.json
+backend/services/libs/shared/src/i18n/mn/creditRetirement.json
+backend/services/libs/shared/src/i18n/mn/creditRetirementSl.json
+backend/services/libs/shared/src/i18n/mn/creditTransaction.json
+backend/services/libs/shared/src/i18n/mn/creditTransfers.json
+backend/services/libs/shared/src/i18n/mn/ghgInventory.json
+backend/services/libs/shared/src/i18n/mn/investmentExport.json
+backend/services/libs/shared/src/i18n/mn/ndcActionExport.json
+backend/services/libs/shared/src/i18n/mn/programme.json
+backend/services/libs/shared/src/i18n/mn/programmeExport.json
+backend/services/libs/shared/src/i18n/mn/programmeSl.json
+backend/services/libs/shared/src/i18n/mn/project.json
+backend/services/libs/shared/src/i18n/mn/registry.json
+backend/services/libs/shared/src/i18n/mn/serialNumber.json
+backend/services/libs/shared/src/i18n/mn/transferExport.json
+backend/services/libs/shared/src/i18n/mn/user.json
+backend/services/libs/shared/src/i18n/mn/userExport.json
+backend/services/libs/shared/src/i18n/mn/verification.json
 backend/services/libs/shared/src/jcm/jcm-api.service.ts
 backend/services/libs/shared/src/jcm/jcm.module.ts
 backend/services/libs/shared/src/khur/khur-exchange.service.ts
 backend/services/libs/shared/src/kyc/kyc-screening.service.ts
 backend/services/libs/shared/src/mrv/mrv-gateway.service.ts
 backend/services/libs/shared/src/project-management/project-lifecycle-status.util.ts
+backend/services/libs/shared/src/util/registry-message.ts
 backend/services/libs/shared/src/view-entities/credit.block.international.transfers.view.entity.ts
 backend/services/libs/shared/src/view-entities/credit.block.status.view.entity.ts
 backend/services/libs/shared/src/view-entities/credit.transactions.list.view.entity.ts
@@ -457,6 +480,15 @@ backend/services/src/fake-external-systems/mrv.controller.ts
 backend/services/src/fake-external-systems/ndc-ghg.controller.ts
 backend/services/src/national-api/approval-gate.controller.ts
 backend/services/src/national-api/ca.controller.ts
+docs/CUSTOM_FEATURES.md
+docs/Carbon Registry Architecture (with external systems).drawio
+docs/DEMO_GUIDE.md
+docs/DEVELOPMENT_LOG.md
+docs/HANDOVER.md
+docs/ORDA_MODIFICATIONS.md
+docs/README_feasibility.md
+docs/STAKEHOLDER_DEMO_GUIDE.md
+docs/i18n/glossary-mn.md
 scripts/backdate-jcm-dates.py
 scripts/deploy-and-seed.sh
 scripts/deploy.sh
@@ -465,6 +497,57 @@ scripts/seed-all.sh
 scripts/seed-demo-data-jcm.sh
 scripts/seed-demo-data.sh
 scripts/seed-phase-a-jcm.sh
+web/public/locales/i18n/PDD/mn.json
+web/public/locales/i18n/addCompany/mn.json
+web/public/locales/i18n/addProgramme/mn.json
+web/public/locales/i18n/addUser/mn.json
+web/public/locales/i18n/coBenifits/mn.json
+web/public/locales/i18n/common/mn.json
+web/public/locales/i18n/company/mn.json
+web/public/locales/i18n/companyDetails/mn.json
+web/public/locales/i18n/companyProfile/mn.json
+web/public/locales/i18n/companyRoles/mn.json
+web/public/locales/i18n/costQuotation/mn.json
+web/public/locales/i18n/creditPages/mn.json
+web/public/locales/i18n/creditTransfer/mn.json
+web/public/locales/i18n/dashboard/mn.json
+web/public/locales/i18n/economic/mn.json
+web/public/locales/i18n/environment/mn.json
+web/public/locales/i18n/forgotPassword/mn.json
+web/public/locales/i18n/genderParity/mn.json
+web/public/locales/i18n/ghgInventory/mn.json
+web/public/locales/i18n/homepage/mn.json
+web/public/locales/i18n/login/mn.json
+web/public/locales/i18n/monitoringReport/mn.json
+web/public/locales/i18n/mrvdashboard/mn.json
+web/public/locales/i18n/nationalAccounting/mn.json
+web/public/locales/i18n/nav/mn.json
+web/public/locales/i18n/ndc/mn.json
+web/public/locales/i18n/ndcAction/mn.json
+web/public/locales/i18n/passwordReset/mn.json
+web/public/locales/i18n/programme/mn.json
+web/public/locales/i18n/projectDetailsView/mn.json
+web/public/locales/i18n/projectList/mn.json
+web/public/locales/i18n/projectProposal/mn.json
+web/public/locales/i18n/registry/en.json
+web/public/locales/i18n/registry/mn.json
+web/public/locales/i18n/reporting/mn.json
+web/public/locales/i18n/resetPassword/mn.json
+web/public/locales/i18n/safeguards/mn.json
+web/public/locales/i18n/settings/mn.json
+web/public/locales/i18n/siteVisitCheckList/mn.json
+web/public/locales/i18n/slcfProgrammeTimeline/mn.json
+web/public/locales/i18n/slcfRoadmapTimeline/mn.json
+web/public/locales/i18n/social/mn.json
+web/public/locales/i18n/socialEnvironmentalRisk/mn.json
+web/public/locales/i18n/unfcccSdTool/mn.json
+web/public/locales/i18n/user/mn.json
+web/public/locales/i18n/userProfile/mn.json
+web/public/locales/i18n/validationAgreement/mn.json
+web/public/locales/i18n/validationReport/mn.json
+web/public/locales/i18n/verificationReport/mn.json
+web/public/locales/i18n/view/mn.json
+web/scripts/check-i18n.mjs
 web/src/Assets/Images/mongolia_night_sky.jpg
 web/src/Assets/Images/mongolia_night_sky.webp
 web/src/Components/DemoOverride/demoOverride.tsx
@@ -482,6 +565,7 @@ web/src/Components/MockupBadge/mockupBadge.scss
 web/src/Components/MockupBadge/mockupBadge.tsx
 web/src/Components/ProjectDetailsView/activityCycleSteps.util.tsx
 web/src/Components/ProjectDetailsView/postAuthorisationStatus.util.tsx
+web/src/Definitions/Constants/languages.ts
 web/src/Definitions/Enums/creditingPathway.enum.ts
 web/src/Pages/Authorisation/authorisationChainPage.tsx
 web/src/Pages/CorrespondingAdjustment/caRegisterPage.scss

@@ -50,8 +50,8 @@ Response to the client's review of the feasibility deliverables.
 ## v1.0-feasibility (October 2026)
 
 The feasibility-study demo as presented to stakeholders. Relative to the
-baseline: 275 files added (182 of them reference documents in `context/`),
-160 upstream files modified, 14 removed. Features (numbers as in
+baseline: 276 files added (183 of them reference documents in `context/`),
+160 upstream files modified, 15 removed. Features (numbers as in
 `docs/CUSTOM_FEATURES.md`):
 
 1. Corresponding Adjustment register with NDC headroom and a domestic-reserve
