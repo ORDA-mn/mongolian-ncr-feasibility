@@ -8185,10 +8185,31 @@ mn006_block() {
 DOMESTIC_AMOUNT=1000
 DOMESTIC_BLOCK=$(mn006_block "$DOMESTIC_AMOUNT")
 log "Requesting transfer of $DOMESTIC_AMOUNT credits from $DOMESTIC_BLOCK to $KHANGAI_NAME..."
+# A domestic transfer needs its own sign-off request, signed by the Primary
+# (root) and Secondary (Ministry) Registry Authority officers, and the transfer
+# must match its recipient and amount. Same steps as the web form's
+# "Request sign-off" button.
+DOMESTIC_GATE_REF="$DOMESTIC_BLOCK:seed-$(date +%s)"
+GATE_RESP=$(api POST "/approvalGate/register" "$MN006_PD_TOKEN" "$(jq -n \
+  --arg ref "$DOMESTIC_GATE_REF" --arg block "$DOMESTIC_BLOCK" \
+  --arg to "$KHANGAI_NAME" --argjson toId "$KHANGAI_ID" --argjson amount "$DOMESTIC_AMOUNT" \
+  '{targetType: "CREDIT_TRANSFER", targetRef: $ref,
+    payload: {toCompany: $to, amount: $amount, blockId: $block, _toCompanyId: $toId}}')")
+echo "$GATE_RESP" | jq -e '.targetRef' >/dev/null || die "Domestic transfer sign-off request failed: $GATE_RESP"
+SECONDARY_TOKEN=$(login "d.narantsetseg@mecc.gov.mn" "$DEMO_PASSWORD")
+for signer in "PRIMARY:$ROOT_TOKEN" "SECONDARY:$SECONDARY_TOKEN"; do
+  SIGN_RESP=$(api POST "/approvalGate/signoff" "${signer#*:}" '{
+  "targetType": "CREDIT_TRANSFER",
+  "targetRef": "'"$DOMESTIC_GATE_REF"'",
+  "signoffRole": "'"${signer%%:*}"'"
+}')
+  echo "$SIGN_RESP" | jq -e '.primarySigned or .secondarySigned' >/dev/null || die "Domestic transfer ${signer%%:*} sign-off failed: $SIGN_RESP"
+done
 TRANSFER_RESP=$(api POST "/creditTransactionsManagement/transfer" "$MN006_PD_TOKEN" '{
   "receiverOrgId": '"$KHANGAI_ID"',
   "blockId": "'"$DOMESTIC_BLOCK"'",
-  "amount": '"$DOMESTIC_AMOUNT"'
+  "amount": '"$DOMESTIC_AMOUNT"',
+  "approvalGateRef": "'"$DOMESTIC_GATE_REF"'"
 }')
 echo "$TRANSFER_RESP" | jq -e '.statusCode == 200' >/dev/null || die "Domestic transfer failed: $TRANSFER_RESP"
 log "Domestic transfer completed."
